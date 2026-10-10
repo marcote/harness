@@ -25,7 +25,7 @@
         1,
         50
       ],
-      "blob": "8217685a17c0a17c114ce02a8b0f66b80fea6928"
+      "blob": "54331765f5608a4041f3537c73552a3e6923cc6f"
     },
     {
       "id": "PF3",
@@ -187,6 +187,64 @@
         "PF11",
         "PF12"
       ]
+    },
+    {
+      "id": "W1b",
+      "deliverable": "bin/harness.mjs honors err.exit: bad usage exits 2, a failed check exits 1.",
+      "covers": [
+        "R31"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1"
+      ],
+      "files": {
+        "create": [
+          "test/dispatcher.test.mjs"
+        ],
+        "modify": [
+          "bin/harness.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "lib/cmd/lint.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W1",
+          "W2"
+        ]
+      },
+      "interfaces": {
+        "consumes": [
+          "W1 dispatcher"
+        ],
+        "produces": [
+          "bin/harness.mjs: an error with .exit sets that exit code; an error without .exit exits 1; stdout carries {error, code?, data?}"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "regression",
+          "path": "test/dispatcher.test.mjs",
+          "name": "a command that throws with exit 2 makes the CLI exit 2; one without exit makes it exit 1"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/dispatcher.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
     },
     {
       "files": {
@@ -397,7 +455,8 @@
       ],
       "depends_on": [
         "W1",
-        "W3"
+        "W3",
+        "W1b"
       ],
       "interfaces": {
         "consumes": [
@@ -475,7 +534,8 @@
       "scenarios": [],
       "depends_on": [
         "W1",
-        "W3"
+        "W3",
+        "W1b"
       ],
       "interfaces": {
         "consumes": [
@@ -900,7 +960,8 @@
       ],
       "depends_on": [
         "W3",
-        "W9"
+        "W9",
+        "W1b"
       ],
       "interfaces": {
         "consumes": [
@@ -979,7 +1040,8 @@
       "depends_on": [
         "W3",
         "W5",
-        "W10"
+        "W10",
+        "W1b"
       ],
       "interfaces": {
         "consumes": [
@@ -1395,5 +1457,17 @@
       "npm test"
     ]
   },
-  "approved": null
+  "approved": {
+    "at": "2026-10-10T20:55:17Z",
+    "sha256": "7d274c870b6acf13beca01bd51e6b943e726baee94809341807683e45f50482a",
+    "by": [
+      "R32.Q1",
+      "R33.Q1",
+      "R34.Q2",
+      "R35.Q1",
+      "R36.Q1",
+      "R38.Q1"
+    ],
+    "hashed": "plan.json with approved = null"
+  }
 }
