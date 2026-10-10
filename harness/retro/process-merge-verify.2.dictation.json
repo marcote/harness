@@ -1,0 +1,8 @@
+{
+  "id": "process-merge-verify.2",
+  "dictation": "R48: harness merge runs constitution verify on the spec branch while the last measured verify time is at most merge.verify_max_seconds (default 60); above it, merge runs the item checks and records verify-skipped with both times. The CLI records verify seconds in lessons.jsonl; retro proposes action when verify time grows. Expected effect: Cross-item regressions fail at merge time while verify cost stays bounded and visible.",
+  "evidence": [
+    "W7 merge broke test/lint-spec.test.mjs of W2; item checks passed",
+    "user: suite time must be measured or it can grow without bound"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "process-interfaces.1",
+  "dictation": "Planner rule: item interfaces name every cross-item data format: file locations, JSON shapes and id formats that another item reads or writes. Expected effect: Fewer integration findings and fix rounds caused by formats that 2 items guess differently.",
+  "evidence": [
+    "W2 vs W4 supersedes format conflict",
+    "lint-ignore.json location and proposals.json shape decided by implementers",
+    "concern entries for W2, W4, W11"
+  ]
+}

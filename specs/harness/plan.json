@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "d41eea5ad8b8d4f6fe39776639ac52faa749277c48062b2ff614384fefbfad33"
+    "sha256": "4c608a4d49b35f3d79a958ab440660463a901392b77d4097be5fd8f36f9212b3"
   },
   "constitution_version": 1,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -690,7 +690,9 @@
             6,
             7,
             8,
-            9
+            9,
+            10,
+            11
           ]
         }
       ],
@@ -780,7 +782,8 @@
             6,
             7,
             8,
-            9
+            9,
+            10
           ]
         }
       ],
@@ -1232,7 +1235,8 @@
             0,
             1,
             2,
-            3
+            3,
+            4
           ]
         },
         {
@@ -1254,7 +1258,8 @@
             0,
             1,
             2,
-            3
+            3,
+            4
           ]
         },
         {
@@ -1542,6 +1547,90 @@
       "model": "sonnet",
       "tier": "integration",
       "rung": "reuse"
+    },
+    {
+      "id": "W18",
+      "deliverable": "Bootstrap lessons: P12 and P13 plan checks, the shared-format principle, and a time-bounded verify on merge.",
+      "covers": [
+        "R156",
+        "R157",
+        "R158",
+        "R159",
+        "R160",
+        "R48"
+      ],
+      "scenarios": [
+        "S2",
+        "S4",
+        "S6",
+        "S9"
+      ],
+      "depends_on": [
+        "W7",
+        "W8",
+        "W9",
+        "W11",
+        "W13",
+        "W17"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/lint-plan.mjs",
+          "baseline/lint-rules.json",
+          "baseline/constitution.json",
+          "harness/constitution.json",
+          "schemas/constitution.schema.json",
+          "lib/cmd/merge.mjs",
+          "baseline/retro-patterns.json",
+          "test/s2-onboard.test.mjs",
+          "test/s4-plan.test.mjs",
+          "test/s6-breaker.test.mjs",
+          "test/s9-parallel.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "harness/proposals.json"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W7",
+          "W8",
+          "W9",
+          "W11",
+          "W13",
+          "W17"
+        ]
+      },
+      "interfaces": {
+        "consumes": [
+          "W7 lintPlan",
+          "W8 baseline and C1",
+          "W9 merge",
+          "W11 retro patterns",
+          "W13 run workflow escalation"
+        ],
+        "produces": [
+          "lib/lint-plan.mjs: P12 and P13 active in baseline/lint-rules.json",
+          "baseline/constitution.json and harness/constitution.json (version 2): principle \"shared formats have a JSON Schema named in the producer interfaces\", enforced_by lint, check P12",
+          "schemas/constitution.schema.json: merge.verify_max_seconds (number, default 60)",
+          "lib/cmd/merge.mjs: runs commands.verify while the last measured verify seconds <= merge.verify_max_seconds, else the item checks; appends {signal: verify-seconds | verify-skipped, value, max} to harness/lessons.jsonl",
+          "baseline/retro-patterns.json: verify seconds growth pattern"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s2-onboard.test.mjs test/s4-plan.test.mjs test/s6-breaker.test.mjs test/s9-parallel.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
     }
   ],
   "final": {
@@ -1551,7 +1640,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "dc28a06a125517f76d3bf7e15589d43f8de543030876ac66b75331977240ce81",
+    "sha256": "e19d12b7401a7d9faa44c104d7d79c7371ab6742d4ed9fb1c3593e633b7f2708",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1563,7 +1652,21 @@
       "R39.Q1",
       "R40.Q1",
       "R41.Q1",
-      "controller ruling: W6 escalation, out-of-fence S3 asserts and R72 to W17"
+      "controller ruling: W6 escalation, out-of-fence S3 asserts and R72 to W17",
+      "R31.Q1 (feedback: alternatives per decision, stored in memory)",
+      "R31.Q2 (cost: pilot W1 before fan-out)",
+      "R34.Q1 (clarification that led to R34.Q2)",
+      "R37.Q1 (one refuter per round)",
+      "R42.Q1",
+      "R42.Q2",
+      "R43.Q1",
+      "R44.Q1",
+      "R45.Q1",
+      "R46.Q1",
+      "R46.Q2",
+      "R47.Q1",
+      "R47.Q2",
+      "R48.Q1"
     ],
     "hashed": "plan.json with approved = null"
   }

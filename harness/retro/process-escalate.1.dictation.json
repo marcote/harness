@@ -1,0 +1,8 @@
+{
+  "id": "process-escalate.1",
+  "dictation": "A fix round that returns NEEDS_CONTEXT or BLOCKED, or a finding that needs files outside the item fence, goes to the adjudicator at once instead of the next fix round. Expected effect: No fix rounds spent on findings the implementer cannot fix inside its fence.",
+  "evidence": [
+    "workflow wf_64e16752-b65: W4 ran 5 fix rounds on an out-of-fence format conflict",
+    "workflow wf_ae8f3332-edf: W6 escalated at round 2, wave cost 0.93M vs 1.56M"
+  ]
+}

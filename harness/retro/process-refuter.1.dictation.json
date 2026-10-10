@@ -1,0 +1,9 @@
+{
+  "id": "process-refuter.1",
+  "dictation": "R126: one refuter agent per round judges all open Important findings together and returns a verdict per finding. Expected effect: About 20% fewer subagent tokens per wave with the same refutation coverage.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e: 15 refuter agents for 4 items",
+    "workflow wf_ae8f3332-edf: 1 refuter per round",
+    "R37.Q1"
+  ]
+}

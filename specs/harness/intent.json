@@ -483,6 +483,111 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 42,
+      "questions": [
+        {
+          "id": "R42.Q1",
+          "q": "Status check during wave 5",
+          "recommended": "",
+          "answer": "del resultado de los workflows veo muchos \"with_concerns\". estamos capturando esos concerns? y luego aprendiendo/impplementando del fix?",
+          "phase": "plan"
+        },
+        {
+          "id": "R42.Q2",
+          "q": "How to capture concerns and lessons?",
+          "recommended": "",
+          "answer": "Mecánico + propuestas (Recommended)",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "questions": [
+        {
+          "id": "R43.Q1",
+          "q": "Review the 5 proposals now or at the final review?",
+          "recommended": "",
+          "answer": "ahora, de a una",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "questions": [
+        {
+          "id": "R44.Q1",
+          "q": "Accept process-refuter.1?",
+          "recommended": "",
+          "answer": "Aceptar (Recommended)",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "questions": [
+        {
+          "id": "R45.Q1",
+          "q": "Accept process-escalate.1?",
+          "recommended": "",
+          "answer": "Aceptar (Recommended)",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "questions": [
+        {
+          "id": "R46.Q1",
+          "q": "Accept process-interfaces.1, and who enforces it?",
+          "recommended": "",
+          "answer": "1 pero revisemos quien es el enforcer. no deberia ser a nivel constuticion esto? digo, todo tiene que tener su formato...",
+          "phase": "spec"
+        },
+        {
+          "id": "R46.Q2",
+          "q": "Where does the shared-format principle live?",
+          "recommended": "",
+          "answer": "Baseline + proto (Recommended)",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "questions": [
+        {
+          "id": "R47.Q1",
+          "q": "Accept process-merge-verify.1?",
+          "recommended": "",
+          "answer": "hay que timear el tiempo de la suite. sino se puede disparar.",
+          "phase": "spec"
+        },
+        {
+          "id": "R47.Q2",
+          "q": "How to bound suite time on each merge?",
+          "recommended": "",
+          "answer": "Presupuesto medido (Recommended)",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "questions": [
+        {
+          "id": "R48.Q1",
+          "q": "Accept lint-scope.1?",
+          "recommended": "",
+          "answer": "no entiendo tu ojo... me cierra la opción 1, pero tu remark me confunde",
+          "phase": "spec"
+        }
+      ]
     }
   ]
 }

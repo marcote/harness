@@ -9,8 +9,8 @@
     ],
     "expected_effect": "About 20% fewer subagent tokens per wave with the same refutation coverage.",
     "id": "process-refuter.1",
-    "status": "pending",
-    "at": "2026-10-10T21:29:04.904Z"
+    "status": "accepted",
+    "at": "2026-10-10T21:30:31.407Z"
   },
   {
     "target": "harness",
@@ -21,8 +21,8 @@
     ],
     "expected_effect": "No fix rounds spent on findings the implementer cannot fix inside its fence.",
     "id": "process-escalate.1",
-    "status": "pending",
-    "at": "2026-10-10T21:29:04.959Z"
+    "status": "accepted",
+    "at": "2026-10-10T21:30:57.125Z"
   },
   {
     "target": "harness",
@@ -34,8 +34,8 @@
     ],
     "expected_effect": "Fewer integration findings and fix rounds caused by formats that 2 items guess differently.",
     "id": "process-interfaces.1",
-    "status": "pending",
-    "at": "2026-10-10T21:29:05.014Z"
+    "status": "accepted",
+    "at": "2026-10-10T21:32:42.999Z"
   },
   {
     "target": "harness",
@@ -46,8 +46,9 @@
     ],
     "expected_effect": "Cross-item regressions fail at merge time instead of after the wave.",
     "id": "process-merge-verify.1",
-    "status": "pending",
-    "at": "2026-10-10T21:29:05.069Z"
+    "status": "rejected",
+    "at": "2026-10-10T21:34:09.157Z",
+    "reason": "Replaced by process-merge-verify.2: the user wants verify time measured and bounded."
   },
   {
     "target": "harness",
@@ -59,7 +60,19 @@
     ],
     "expected_effect": "The spec text matches the lint that W6 shipped; no false L11 or L12 failures.",
     "id": "lint-scope.1",
-    "status": "pending",
-    "at": "2026-10-10T21:29:05.126Z"
+    "status": "accepted",
+    "at": "2026-10-10T21:35:22.250Z"
+  },
+  {
+    "target": "harness",
+    "change": "R48: harness merge runs constitution verify on the spec branch while the last measured verify time is at most merge.verify_max_seconds (default 60); above it, merge runs the item checks and records verify-skipped with both times. The CLI records verify seconds in lessons.jsonl; retro proposes action when verify time grows.",
+    "evidence": [
+      "W7 merge broke test/lint-spec.test.mjs of W2; item checks passed",
+      "user: suite time must be measured or it can grow without bound"
+    ],
+    "expected_effect": "Cross-item regressions fail at merge time while verify cost stays bounded and visible.",
+    "id": "process-merge-verify.2",
+    "status": "accepted",
+    "at": "2026-10-10T21:34:09.104Z"
   }
 ]

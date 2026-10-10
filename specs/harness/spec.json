@@ -1075,7 +1075,7 @@
     {
       "id": "R48",
       "area": "run",
-      "text": "harness merge merges one item, runs its checks on the spec branch, and reverts on failure.",
+      "text": "harness merge merges one item, runs constitution verify within merge.verify_max_seconds or else the item checks, and reverts on failure.",
       "source": {
         "answer": "R16.Q1"
       },
@@ -1085,7 +1085,8 @@
       "serves": [
         "O2"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R47.Q2"
     },
     {
       "id": "R49",
@@ -2100,7 +2101,7 @@
     {
       "id": "R126",
       "area": "run",
-      "text": "A refuter checks each Important finding before the fix loop, at levels full and ultra.",
+      "text": "One refuter agent per round checks each open Important finding before the fix loop, at levels full and ultra.",
       "source": {
         "decision": "D23"
       },
@@ -2110,7 +2111,8 @@
       "serves": [
         "O2"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R44.Q1"
     },
     {
       "id": "R127",
@@ -2549,6 +2551,81 @@
         "O1"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R156",
+      "area": "run",
+      "text": "A fix round that returns NEEDS_CONTEXT or BLOCKED, or a finding outside the item fence, goes to the adjudicator at once.",
+      "source": {
+        "answer": "R45.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R157",
+      "area": "onboard",
+      "text": "The baseline holds a principle: each format that crosses an item boundary has a JSON Schema named in the producer interfaces.",
+      "source": {
+        "answer": "R46.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R158",
+      "area": "plan",
+      "text": "P12 fails an item that reads or modifies a file another item creates, when the producer interfaces do not name it.",
+      "source": {
+        "answer": "R46.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R159",
+      "area": "run",
+      "text": "harness merge records verify seconds in lessons.jsonl, or verify-skipped with the measured and maximum seconds.",
+      "source": {
+        "answer": "R47.Q1"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R160",
+      "area": "plan",
+      "text": "P13 fails a plan-phase answer that plan.approved.by and item amended_by do not name.",
+      "source": {
+        "answer": "R48.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -2586,7 +2663,8 @@
         "The constitution has branching.trunk.",
         "An existing CLAUDE.md keeps its content and gains 1 import line.",
         "Existing .claude/settings.json entries stay unchanged.",
-        "harness lint fails a principle whose named check does not exist."
+        "harness lint fails a principle whose named check does not exist.",
+        "The baseline has the shared-format principle with enforced_by lint and check P12."
       ]
     },
     {
@@ -2632,7 +2710,9 @@
         "plan.json has 0 items for later requirements.",
         "Each item with rung new code lists facts that rule out the higher rungs.",
         "Each then item has 1 or more acceptance tests that assert it.",
-        "Each review_focus entry names an item with a test for it."
+        "Each review_focus entry names an item with a test for it.",
+        "P12 fails a reader item whose file the producer interfaces do not name.",
+        "P13 fails a plan-phase answer that the plan does not name."
       ]
     },
     {
@@ -2673,7 +2753,8 @@
         "ledger.jsonl has 1 ruling for the finding.",
         "A load-bearing ruling is in the prompt of each item that depends on W2.",
         "The run continues with 0 user questions.",
-        "A ruling that departs from a requirement is a deviation entry."
+        "A ruling that departs from a requirement is a deviation entry.",
+        "A fix round that returns NEEDS_CONTEXT goes to the adjudicator without another fix round."
       ]
     },
     {
@@ -2718,7 +2799,8 @@
         "W1 and W2 run at the same time in 2 worktrees.",
         "W3 starts after the W1 and W2 merges pass their checks.",
         "ledger.jsonl has 1 merge record per item.",
-        "Item branches start with harness-wt/."
+        "Item branches start with harness-wt/.",
+        "Each merge record has verify seconds or verify-skipped with both times."
       ]
     },
     {
@@ -2967,11 +3049,11 @@
       },
       {
         "id": "L11",
-        "rule": "A quote- or answer-sourced requirement is must unless the user set later. A guard requirement is must. A later requirement with cut_by names the user answer that cut it."
+        "rule": "A quote- or answer-sourced requirement is must unless it carries cut_by, the user answer that cut it. A guard requirement is must."
       },
       {
         "id": "L12",
-        "rule": "List each sentence of dictation and answers with no quote, answer, cut_by or amended_by citation and no coverage label."
+        "rule": "List each sentence of dictation and spec-phase answers with no quote, answer, cut_by or amended_by citation and no coverage label."
       },
       {
         "id": "L13",
@@ -3022,6 +3104,14 @@
       {
         "id": "P11",
         "rule": "Rung new code needs 1 or more facts that rule out reuse. A regression item lists caller facts."
+      },
+      {
+        "id": "P12",
+        "rule": "An item that reads or modifies a file created by another item needs that file named in the producer interfaces.produces."
+      },
+      {
+        "id": "P13",
+        "rule": "Each plan-phase answer in intent.json appears in plan.approved.by or in an item amended_by."
       }
     ],
     "run_roles": [
@@ -3223,6 +3313,11 @@
         "signal": "Output tokens per item",
         "threshold": "+50% versus the mean of the last 5 runs",
         "proposal": "Name the phase that grew. Propose a prompt or tier change."
+      },
+      {
+        "signal": "Verify seconds per merge",
+        "threshold": "+50% versus the mean of the last 5 runs, or verify-skipped once",
+        "proposal": "Parallelize or split slow tests, or raise merge.verify_max_seconds"
       }
     ],
     "levels": [
@@ -3288,7 +3383,7 @@
   "amendments": [],
   "approved": {
     "at": "2026-10-10T20:36:25Z",
-    "sha256": "d41eea5ad8b8d4f6fe39776639ac52faa749277c48062b2ff614384fefbfad33",
+    "sha256": "4c608a4d49b35f3d79a958ab440660463a901392b77d4097be5fd8f36f9212b3",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3298,7 +3393,14 @@
       "R36.Q1",
       "R39.Q1",
       "R40.Q1",
-      "R41.Q1"
+      "R41.Q1",
+      "R44.Q1",
+      "R45.Q1",
+      "R46.Q1",
+      "R46.Q2",
+      "R47.Q1",
+      "R47.Q2",
+      "R48.Q1"
     ],
     "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
     "hashed": "spec.json with approved = null"
@@ -3544,6 +3646,12 @@
       "sentence": "Temprano, en W12 (Recommended)",
       "label": "covered",
       "ref": "A12, plan W12 probe"
+    },
+    {
+      "from": "R46.Q2",
+      "sentence": "Baseline + proto (Recommended)",
+      "label": "covered",
+      "ref": "R157 (baseline) and plan W18 (harness/constitution.json v2)"
     }
   ]
 }

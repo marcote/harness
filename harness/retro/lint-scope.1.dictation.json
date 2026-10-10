@@ -1,0 +1,9 @@
+{
+  "id": "lint-scope.1",
+  "dictation": "Spec reference: L11 accepts a later requirement with cut_by; L12 considers only intent rounds with phase spec or no phase. Expected effect: The spec text matches the lint that W6 shipped; no false L11 or L12 failures.",
+  "evidence": [
+    "harness lint spec on specs/harness flagged R28 and R39 (cut_by R19.Q2)",
+    "L12 flagged plan-phase answers R37.Q1 and R38.Q1",
+    "W6 implemented both"
+  ]
+}
