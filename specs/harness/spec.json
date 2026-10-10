@@ -2193,7 +2193,7 @@
     {
       "id": "R132",
       "area": "memory",
-      "text": "An implementer concern that review does not resolve becomes a concern entry.",
+      "text": "An implementer concern that the reviewer judges unresolved becomes a concern entry.",
       "source": {
         "decision": "D22"
       },
@@ -2203,7 +2203,8 @@
       "serves": [
         "O7"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R49.Q2"
     },
     {
       "id": "R133",
@@ -2626,6 +2627,21 @@
         "O1"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R161",
+      "area": "run",
+      "text": "The reviewer receives the implementer concerns and returns a verdict for each: resolved, finding or not applicable.",
+      "source": {
+        "answer": "R49.Q2"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -2738,7 +2754,8 @@
         "report.html shows open backlog counts by kind.",
         "Each Important finding has a refuter verdict before the fix loop.",
         "Each new acceptance test fails on the base source and passes on the item head.",
-        "lessons.jsonl has output tokens per phase."
+        "lessons.jsonl has output tokens per phase.",
+        "Each implementer concern has a reviewer verdict."
       ]
     },
     {
@@ -3383,7 +3400,7 @@
   "amendments": [],
   "approved": {
     "at": "2026-10-10T20:36:25Z",
-    "sha256": "4c608a4d49b35f3d79a958ab440660463a901392b77d4097be5fd8f36f9212b3",
+    "sha256": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3400,7 +3417,8 @@
       "R46.Q2",
       "R47.Q1",
       "R47.Q2",
-      "R48.Q1"
+      "R48.Q1",
+      "R49.Q2"
     ],
     "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
     "hashed": "spec.json with approved = null"
@@ -3652,6 +3670,17 @@
       "sentence": "Baseline + proto (Recommended)",
       "label": "covered",
       "ref": "R157 (baseline) and plan W18 (harness/constitution.json v2)"
+    },
+    {
+      "from": "R49.Q1",
+      "sentence": "solo por las dudas.",
+      "label": "noise"
+    },
+    {
+      "from": "R49.Q1",
+      "sentence": "estamos cubriendo los  \"status\": \"DONE_WITH_CONCERNS\" de los implementadores, no?",
+      "label": "covered",
+      "ref": "R161, R132"
     }
   ]
 }

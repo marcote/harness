@@ -588,6 +588,25 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 49,
+      "questions": [
+        {
+          "id": "R49.Q1",
+          "q": "Status check during wave 6",
+          "recommended": "",
+          "answer": "solo por las dudas. estamos cubriendo los  \"status\": \"DONE_WITH_CONCERNS\" de los implementadores, no?",
+          "phase": "spec"
+        },
+        {
+          "id": "R49.Q2",
+          "q": "How do we process implementer concerns?",
+          "recommended": "The reviewer judges them",
+          "answer": "El revisor las juzga (Recommended)",
+          "phase": "spec"
+        }
+      ]
     }
   ]
 }

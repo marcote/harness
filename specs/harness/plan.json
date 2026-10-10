@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "4c608a4d49b35f3d79a958ab440660463a901392b77d4097be5fd8f36f9212b3"
+    "sha256": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1"
   },
   "constitution_version": 1,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -1224,7 +1224,8 @@
             10,
             11,
             12,
-            13
+            13,
+            14
           ]
         },
         {
@@ -1645,6 +1646,64 @@
       "model": "sonnet",
       "tier": "integration",
       "rung": "reuse"
+    },
+    {
+      "id": "W19",
+      "deliverable": "The reviewer judges each implementer concern: resolved, finding or not applicable. Only unresolved concerns reach memory.",
+      "covers": [
+        "R161",
+        "R132"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W13"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "agents/reviewer.md",
+          "schemas/agents/reviewer.schema.json",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "agents/reviewer.md"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W13",
+          "W12"
+        ]
+      },
+      "interfaces": {
+        "consumes": [
+          "W13 run workflow",
+          "W12 reviewer schema"
+        ],
+        "produces": [
+          "schemas/agents/reviewer.schema.json: concern_verdicts [{concern, verdict: resolved|finding|not_applicable, why}]",
+          "workflows/run.mjs: the reviewer context carries the implementer concerns; a finding verdict joins the findings; record gets only concerns with no resolved or not_applicable verdict"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s5-run.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
     }
   ],
   "final": {
@@ -1654,7 +1713,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "b1a8cb45491db6d820d2c65293da1c41354479cc460c187a6eb3bb5fe5ebe3c8",
+    "sha256": "7bc7b87f4f181d750f49e2e0c556b2b14f439ce0eafa39385500b385c94e7fd4",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1681,7 +1740,9 @@
       "R47.Q1",
       "R47.Q2",
       "R48.Q1",
-      "controller ruling: W13 breaker findings to W14; W13 found W9 begin blocker, to W18"
+      "controller ruling: W13 breaker findings to W14; W13 found W9 begin blocker, to W18",
+      "R49.Q1",
+      "R49.Q2"
     ],
     "hashed": "plan.json with approved = null"
   }
