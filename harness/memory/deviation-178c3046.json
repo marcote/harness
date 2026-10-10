@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "kind": "deviation",
+  "text": "R72 guard requirements cannot be later: spec.schema.json has no guard field, so W2 moved the guard clause to lint rule L14 with status later.",
+  "evidence": [
+    "W2 fix round 2 concern",
+    "baseline/lint-rules.json L14"
+  ],
+  "files": [
+    "schemas/spec.schema.json",
+    "lib/lint-spec.mjs",
+    "baseline/lint-rules.json"
+  ],
+  "origin": {
+    "by": "W2 review"
+  },
+  "spec": {
+    "id": "harness",
+    "ref": "R72"
+  },
+  "id": "deviation-178c3046"
+}

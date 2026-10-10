@@ -912,7 +912,9 @@
           "lib/cmd/audit.mjs",
           "test/s13-backlog.test.mjs"
         ],
-        "modify": []
+        "modify": [
+          "schemas/memory-entry.schema.json"
+        ]
       },
       "context": {
         "read": [],
@@ -1459,14 +1461,15 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "7d274c870b6acf13beca01bd51e6b943e726baee94809341807683e45f50482a",
+    "sha256": "68f77b64dd617c8fd517d38a057f6ac44421fbcdc7704120892bcb5a1ed2ca84",
     "by": [
       "R32.Q1",
       "R33.Q1",
       "R34.Q2",
       "R35.Q1",
       "R36.Q1",
-      "R38.Q1"
+      "R38.Q1",
+      "R39 (W3 concern: R128 lines field routed to W10)"
     ],
     "hashed": "plan.json with approved = null"
   }
