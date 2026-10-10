@@ -1,0 +1,342 @@
+{
+  "dictation": "diseñemos un harness para claude code usando best practices y lessons learned. que propones. foco en context engineering, minimizar human in the loop, tokens. es clave que lo que digo se traduzca en specs sin slop",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "What form does the harness take?",
+          "recommended": "Own plugin",
+          "answer": "Plugin propio (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Where does the user intervene?",
+          "recommended": "Spec only",
+          "answer": "el spec y plan. pero son htmls con diagramas... o sea tiene que ser claro el diseño y el plan de ejecución para evitar el drift"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "What is the source of truth for spec and plan?",
+          "recommended": "Markdown source, HTML render",
+          "answer": "1, pero usando interdfig @~/code/interfig"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "How does the user input reach the harness?",
+          "recommended": "Free dictation",
+          "answer": "Dictado / texto suelto (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Which slop types matter?",
+          "recommended": "",
+          "answer": "Vaguedad, Pérdida de intención, Inventos / scope creep, Relleno, todo. podemos usar un poco de STE si te parece. la spec tiene que ser clara y concisa. es un doc tecnico. no una novela "
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Which approach: A thin pipeline, B headless run, C trimmed superpowers?",
+          "recommended": "A",
+          "answer": "ayudame a entender a que llamamos headless aca"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Who orchestrates execution after plan approval?",
+          "recommended": "Workflow script",
+          "answer": "Script de Workflow (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "questions": [
+        {
+          "id": "R8.Q1",
+          "q": "Approve section 1: architecture and flow?",
+          "recommended": "Approve",
+          "answer": "me cierra. quiero minimizar greps y parsing de markdown porque rompe sin contexto. y eso hace q la info se pierda ente los pasos"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "questions": [
+        {
+          "id": "R9.Q1",
+          "q": "Approve section 2: context engineering?",
+          "recommended": "Approve",
+          "answer": "si, traigamos la maquinaria de ponytails. superpowers y de matpocock grill me y otros skills. esta es nuestra version tailor made. de superpowers centrate en la ejecucion con sub agentes"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "questions": [
+        {
+          "id": "R10.Q1",
+          "q": "Approve the machinery map?",
+          "recommended": "Approve",
+          "answer": "es clave la parte de spec que sea solido. nos esta faltando un setup para el constituition/baseline practices. eso es para el comienzo de un desarrollo. onboarding te diria...."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "questions": [
+        {
+          "id": "R11.Q1",
+          "q": "Approve section 1b: /onboard?",
+          "recommended": "Approve",
+          "answer": "me cierra pero te propongo algo mas. no todos los repos son de codigo/imeplementacion. aveces hago data analyisis. otra condenson informacion y la presento (second brain / ontology). me gustaria que esto sea algo que me ayude en esos escenarios tambien. no todo es implementacion, me seguis?"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "questions": [
+        {
+          "id": "R12.Q1",
+          "q": "Which profile ships first?",
+          "recommended": "code",
+          "answer": "code primero (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "questions": [
+        {
+          "id": "R13.Q1",
+          "q": "Approve section 3: spec.json and lint L1-L9?",
+          "recommended": "Approve",
+          "answer": "me cierra, seguí con la sección 4"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "questions": [
+        {
+          "id": "R14.Q1",
+          "q": "Approve section 4: plan.json and lint P1-P8?",
+          "recommended": "Approve",
+          "answer": "me cierra, seguí con la sección 5"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "questions": [
+        {
+          "id": "R15.Q1",
+          "q": "Approve section 5: /run. Write this spec as JSON + HTML or Markdown?",
+          "recommended": "JSON + HTML",
+          "answer": "json + html.\nalgo que no hablamos. no quiero TDD sin sentido. es para garantizar los slices. no quiero escribir 80% tests 20% implementacion real."
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "questions": [
+        {
+          "id": "R16.Q1",
+          "q": "Review spec v1. Approve or request changes?",
+          "recommended": "Approve",
+          "answer": "no me cierra esto: Work items run in sequence. If wrong, long plans need worktrees and a merge step.\n\ncreo que eso debe dependen de cada scenario... me gustaria que se pudiera paralelizar lo que se pueda. la velocidad de implementación es importante"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "questions": [
+        {
+          "id": "R17.Q1",
+          "q": "Approve spec v2 with parallel items?",
+          "recommended": "Approve",
+          "answer": "ahi va mejor. otro tema: branching model. vamos por trunk-based-development. o sea, short-live feature branches. la velcidad de iteración es imporante.\ny con respecto a STE, veamos que no nos muerda mucho. podemos tener cierta flexibilidad. no es lo que mas me preocupa. si me preocupa no perder tiempo en implementar cosas que no necesitamos o que no agregan valor."
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "questions": [
+        {
+          "id": "R18.Q1",
+          "q": "Approve spec v3, or cut v1 to about 40 requirements first?",
+          "recommended": "Cut first",
+          "answer": "la verdad que me encanta la filosofia de ponytail. asegurarte de capturarla en detalle o avisame donde crees que no cuadra"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "questions": [
+        {
+          "id": "R19.Q1",
+          "q": "Do transcription items get their own review?",
+          "recommended": "Skip when green",
+          "answer": "Siempre revisar"
+        },
+        {
+          "id": "R19.Q2",
+          "q": "What scope for harness v1?",
+          "recommended": "Ponytail cut",
+          "answer": "Corte ponytail (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "questions": [
+        {
+          "id": "R20.Q1",
+          "q": "Approve spec v4 with the ponytail v1 cut?",
+          "recommended": "Approve",
+          "answer": "creo que nos esta faltando una etapa de ajuste o /retro para aprender y retroalimentar el harness. como lo ves?"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "questions": [
+        {
+          "id": "R21.Q1",
+          "q": "Approve /retro: on demand, plus a suggestion when a pattern crosses its threshold?",
+          "recommended": "Approve",
+          "answer": "me cierra todo salvo el tema a pedido. para mi tiene que ser un proceso mas deterministico. si nunca lo llamo o nunca cruzo el umbral no lo veo bien."
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "questions": [
+        {
+          "id": "R22.Q1",
+          "q": "Approve spec v5 with the deterministic retro?",
+          "recommended": "Approve",
+          "answer": "una consulta: que pasas con los verificador detectan que hay algo para hacer o que se puede hacer mas tarde? tenemos algo como back o issue tracker?"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "questions": [
+        {
+          "id": "R23.Q1",
+          "q": "Add the local backlog as proposed?",
+          "recommended": "Add",
+          "answer": "si, sumalo a la spec. y por ultimo. me gustaria poder calibrar el nivel de reasoning de harness en caso que considere que sea necesario... como lo tiene ponytail"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "questions": [
+        {
+          "id": "R24.Q1",
+          "q": "Approve spec v6 with backlog and level?",
+          "recommended": "Approve",
+          "answer": "dos cosas..\n- nos nos faltar algun adversarial o judge?\n- me quede pensando en el backlog y la tabla que armaste, basicamente mostraba que se pedia la información.... hay algun otro casi similar?"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "questions": [
+        {
+          "id": "R25.Q1",
+          "q": "What to add: fidelity and coverage judges, tests per then, project memory, refute Important in ultra?",
+          "recommended": "First 3",
+          "answer": "Fidelity y coverage (Recommended), Tests por then (Recommended), Memoria de proyecto (Recommended), Refutar Important en ultra, \" para mi, el refutar en tiene que ser por defecto. nos va a ahorrar turnos de humano y es lo que queremos minimizar.\""
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "questions": [
+        {
+          "id": "R26.Q1",
+          "q": "Approve spec v7 with judges, tests per then and project memory?",
+          "recommended": "Approve",
+          "answer": "un tema mas: S1 · Install replaces the old stack\nyo quiero desinstalar nada... ojo con eso. buscamos la forma de evitaro colisiones."
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "questions": [
+        {
+          "id": "R27.Q1",
+          "q": "Approve spec v8 with coexistence?",
+          "recommended": "Approve",
+          "answer": "no me quedo claro algo. entonces samos superpowers como subagente de de TDD?"
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "questions": [
+        {
+          "id": "R28.Q1",
+          "q": "Superpowers is not a runtime dependency; ideas are rewritten in harness prompts. Approve the spec?",
+          "recommended": "Approve",
+          "answer": "check final. hay algo que nos olvidemos? algo de información que estemos generando y no estemos olvidando? vuelvo al slop y el bloat. son cosas a evitar"
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "questions": [
+        {
+          "id": "R29.Q1",
+          "q": "Apply the fixes for write-only data, gaps and bloat?",
+          "recommended": "Apply all",
+          "answer": "si, aplicá todo"
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "questions": [
+        {
+          "id": "R30.Q1",
+          "q": "Approve the spec?",
+          "recommended": "Approve",
+          "answer": "si. vamos",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}

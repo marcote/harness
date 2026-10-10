@@ -1,0 +1,3442 @@
+{
+  "id": "harness",
+  "profile": "code",
+  "constitution_version": null,
+  "goal": {
+    "text": "A Claude Code plugin turns user dictation into an approved spec, an approved plan and verified output.",
+    "source": {
+      "quote": "es clave que lo que digo se traduzca en specs sin slop"
+    }
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The harness is one Claude Code plugin.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The user approves two gates: the spec and the plan.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "Each gate shows one HTML file with interfig figures.",
+      "source": {
+        "answer": "R3.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "JSON with a JSON Schema is the source of truth. HTML is a render.",
+      "source": {
+        "quote": "minimizar greps y parsing de markdown"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "The input is free dictation.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "id": "D6",
+      "text": "Spec and plan text follow ASD-STE100 as a guide. Only vagueness fails lint.",
+      "source": {
+        "quote": "podemos usar un poco de STE"
+      }
+    },
+    {
+      "id": "D7",
+      "text": "A Workflow script orchestrates execution after plan approval.",
+      "source": {
+        "answer": "R7.Q1"
+      }
+    },
+    {
+      "id": "D8",
+      "text": "The plugin adapts ponytail rules, superpowers subagent execution, and mattpocock grilling, TDD and domain modeling.",
+      "source": {
+        "quote": "traigamos la maquinaria de ponytails"
+      }
+    },
+    {
+      "id": "D9",
+      "text": "A one-time /onboard phase writes the project constitution.",
+      "source": {
+        "quote": "nos esta faltando un setup para el constituition"
+      }
+    },
+    {
+      "id": "D10",
+      "text": "The core is domain-agnostic. Profiles add domain rules as data.",
+      "source": {
+        "quote": "no todo es implementacion"
+      }
+    },
+    {
+      "id": "D11",
+      "text": "The code profile ships first.",
+      "source": {
+        "answer": "R12.Q1"
+      }
+    },
+    {
+      "id": "D12",
+      "text": "Tests prove slices. Implementation is the main output.",
+      "source": {
+        "quote": "es para garantizar los slices"
+      }
+    },
+    {
+      "id": "D13",
+      "text": "The plan DAG decides parallelism. Items without a dependency path run in parallel.",
+      "source": {
+        "quote": "me gustaria que se pudiera paralelizar lo que se pueda"
+      }
+    },
+    {
+      "id": "D14",
+      "text": "Branching is trunk-based: one short-lived branch per spec, merged into trunk after audit.",
+      "source": {
+        "quote": "vamos por trunk-based-development"
+      }
+    },
+    {
+      "id": "D15",
+      "text": "Each requirement serves an outcome. Only must requirements reach the plan.",
+      "source": {
+        "quote": "no perder tiempo en implementar cosas que no necesitamos"
+      }
+    },
+    {
+      "id": "D16",
+      "text": "ponytail is a constitution baseline, not a session mode. Its rules live in principles and worker prompts.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      }
+    },
+    {
+      "id": "D17",
+      "text": "A retro phase learns from run data and feeds changes back to the project and the harness.",
+      "source": {
+        "quote": "retroalimentar el harness"
+      }
+    },
+    {
+      "id": "D18",
+      "text": "The retro runs on every /run exit. The user sees its table every time.",
+      "source": {
+        "quote": "tiene que ser un proceso mas deterministico"
+      }
+    },
+    {
+      "id": "D19",
+      "text": "One local backlog holds all deferred work. The harness CLI writes it in project memory.",
+      "source": {
+        "quote": "tenemos algo como back o issue tracker"
+      }
+    },
+    {
+      "id": "D20",
+      "text": "One level setting scales model judgment. The mechanical floor stays the same.",
+      "source": {
+        "quote": "calibrar el nivel de reasoning de harness"
+      }
+    },
+    {
+      "id": "D21",
+      "text": "Adversarial judges check requirement fidelity and dictation coverage before gate 1.",
+      "source": {
+        "quote": "algun adversarial o judge"
+      }
+    },
+    {
+      "id": "D22",
+      "text": "Backlog, facts, decisions, deviations and concerns share one project memory store.",
+      "source": {
+        "quote": "hay algun otro casi similar"
+      }
+    },
+    {
+      "id": "D23",
+      "text": "A refuter checks each Important finding before the fix loop at levels full and ultra.",
+      "source": {
+        "quote": "el refutar en tiene que ser por defecto"
+      }
+    },
+    {
+      "id": "D24",
+      "text": "The harness coexists with installed plugins. Namespace, agent tool lists and project settings prevent collisions.",
+      "source": {
+        "quote": "buscamos la forma de evitaro colisiones"
+      }
+    },
+    {
+      "id": "D25",
+      "text": "Each generated datum has a reader. Code checks each agent claim that code can check.",
+      "source": {
+        "quote": "vuelvo al slop y el bloat"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Spec, plan and prompts are in English. Chat stays in Spanish.",
+      "risk": "If wrong, STE word lists need a Spanish version.",
+      "signal": "Gate corrections about the spec language"
+    },
+    {
+      "id": "A2",
+      "text": "One user operates the harness.",
+      "risk": "If wrong, approvals need user identity.",
+      "signal": "Commits from a second author"
+    },
+    {
+      "id": "A4",
+      "text": "interfig ignores an extra id field on steps in JSON specs.",
+      "risk": "If wrong, L3 and P8 match on the exact step label.",
+      "signal": "harness render fails on a step id"
+    },
+    {
+      "id": "A5",
+      "text": "Each project uses git.",
+      "risk": "If wrong, blob, fence and audit checks cannot run.",
+      "signal": "harness begin fails outside a git repo"
+    },
+    {
+      "id": "A6",
+      "text": "The default test ratio limit is 1.0 with a floor of 40 test lines.",
+      "risk": "If wrong, small fixes get false findings or test bloat passes.",
+      "signal": "Test-ratio findings refuted or ignored"
+    },
+    {
+      "id": "A7",
+      "text": "Plugin skills can start the Workflow tool.",
+      "risk": "If wrong, /run falls back to subagents that the model dispatches.",
+      "signal": "/harness:run cannot start the Workflow tool"
+    },
+    {
+      "id": "A8",
+      "text": "Disjoint file sets make merges of parallel items free of text conflicts.",
+      "risk": "If wrong, the merge check fails and the item spends 1 fix round.",
+      "signal": "Failed merge checks"
+    },
+    {
+      "id": "A9",
+      "text": "worktree.setup prepares a new worktree in less than 60 seconds.",
+      "risk": "If wrong, parallel gains shrink for small items.",
+      "signal": "worktree.setup duration above 60 seconds in lessons.jsonl"
+    },
+    {
+      "id": "A10",
+      "text": "Push to the remote stays a user action.",
+      "risk": "If wrong, trunk on the remote lags until the user pushes.",
+      "signal": "Gate corrections that ask for an automatic push"
+    },
+    {
+      "id": "A11",
+      "text": "Project settings can disable a plugin that user settings enable.",
+      "risk": "If wrong, isolation relies on namespace, agent tool lists and explicit invocation only.",
+      "signal": "/harness:onboard cannot disable a plugin in project settings"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "interfig renders a JSON spec from stdin to one animated SVG with plain node.",
+      "file": "~/Code/interfig/scripts/figure-svg.mjs",
+      "symbol": "header comment",
+      "lines": [
+        1,
+        15
+      ],
+      "blob": "dccdf0b2ac8ae84b3ac964f970c5d3d0de1a5b92"
+    },
+    {
+      "id": "F2",
+      "claim": "Workflow scripts have no filesystem or Node.js access. agent() accepts schema, model and effort. budget.spent() returns output tokens of the turn.",
+      "ref": "skill:workflow-authoring"
+    },
+    {
+      "id": "F3",
+      "claim": "Skills with disable-model-invocation are absent from the model skill listing.",
+      "ref": "session 2026-10-10: listing omits mattpocock grill-me, to-spec, implement-spec"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "plugin install (enabledPlugins)",
+      "new": true
+    },
+    {
+      "id": "U2",
+      "name": "/harness:onboard",
+      "new": true
+    },
+    {
+      "id": "U3",
+      "name": "/harness:spec <dictation | backlog id>",
+      "new": true
+    },
+    {
+      "id": "U4",
+      "name": "/harness:plan",
+      "new": true
+    },
+    {
+      "id": "U5",
+      "name": "/harness:run",
+      "new": true
+    },
+    {
+      "id": "U6",
+      "name": "bin/harness.mjs lint | render | approve | begin | check | merge | record | audit | retro",
+      "new": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "core",
+      "text": "Each artifact that passes between phases is a JSON file with a JSON Schema in the plugin.",
+      "source": {
+        "decision": "D4"
+      },
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "core",
+      "text": "No phase extracts data from Markdown or from agent prose.",
+      "source": {
+        "quote": "parsing de markdown porque rompe sin contexto"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "core",
+      "text": "Workflow agents return data only through agent() schemas.",
+      "source": {
+        "decision": "D7"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "core",
+      "text": "harness render writes one self-contained HTML file per spec, plan and report.",
+      "source": {
+        "quote": "son htmls con diagramas"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "core",
+      "text": "harness render pipes each figure JSON to the interfig CLI and inlines the SVG.",
+      "source": {
+        "fact": "F1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "core",
+      "text": "Each gate stores the sha256 of the approved artifact in its approved field.",
+      "source": {
+        "quote": "para evitar el drift"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "core",
+      "text": "/plan and /run refuse an artifact that is unapproved or changed after approval.",
+      "source": {
+        "quote": "para evitar el drift"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "core",
+      "text": "A fact stores file, lines and git blob. A changed blob marks the fact stale.",
+      "source": {
+        "answer": "R9.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "core",
+      "text": "A worker receives only its item, context pack, scenarios and review principles.",
+      "source": {
+        "answer": "R9.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "core",
+      "text": "The plugin installs beside superpowers, mattpocock-skills, GSD and ponytail and changes none of them.",
+      "source": {
+        "answer": "R26.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "core",
+      "text": "Always-loaded context gains 0 harness skill descriptions and max 30 generated CLAUDE.md lines.",
+      "source": {
+        "quote": "foco en context engineering"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "onboard",
+      "text": "/onboard writes constitution.json from the plugin baseline, detected repo facts and user answers.",
+      "source": {
+        "decision": "D9"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R13",
+      "area": "onboard",
+      "text": "/onboard asks only for values it cannot detect and for deltas from the baseline.",
+      "source": {
+        "quote": "minimizar human in the loop"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R14",
+      "area": "onboard",
+      "text": "Each principle declares enforced_by, lint, verify, review or hook, and names the exact check.",
+      "source": {
+        "answer": "R11.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R15",
+      "area": "onboard",
+      "text": "/onboard generates CLAUDE.md and the permission allow list from constitution.json.",
+      "source": {
+        "answer": "R11.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R16",
+      "area": "onboard",
+      "text": "constitution.json declares one profile: code, analysis or knowledge.",
+      "source": {
+        "decision": "D10"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "later",
+      "add_when": "A second profile starts.",
+      "cut_by": "R19.Q2"
+    },
+    {
+      "id": "R17",
+      "area": "onboard",
+      "text": "A profile is data: schema fields, evidence types, checks, reviewer rubric and worker prompt fragment.",
+      "source": {
+        "decision": "D10"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "later",
+      "add_when": "The analysis or knowledge profile starts. One profile needs no data abstraction."
+    },
+    {
+      "id": "R18",
+      "area": "spec",
+      "text": "/spec stores the dictation and each grilling answer verbatim in intent.json.",
+      "source": {
+        "quote": "lo que digo se traduzca en specs"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R19",
+      "area": "spec",
+      "text": "Each grilling round asks all unblocked questions, numbered, each with a recommended answer.",
+      "source": {
+        "quote": "matpocock grill me"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R20",
+      "area": "spec",
+      "text": "Each decision, requirement and out-of-scope item has one source: quote, answer, fact, assumption or decision.",
+      "source": {
+        "quote": "sin slop"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R21",
+      "area": "spec",
+      "text": "Spec lint runs checks L1 to L9 and returns each failure with a JSON pointer.",
+      "source": {
+        "answer": "R13.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R22",
+      "area": "spec",
+      "text": "Sentence length, sentence count per field and passive voice are lint warnings.",
+      "source": {
+        "answer": "R17.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R23",
+      "area": "spec",
+      "text": "A requirement that breaks a principle needs an amendment that names the principle.",
+      "source": {
+        "answer": "R11.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "later",
+      "add_when": "A spec needs to break a principle for the first time."
+    },
+    {
+      "id": "R24",
+      "area": "spec",
+      "text": "After 3 failed lint passes, /spec turns open failures into grilling questions.",
+      "source": {
+        "answer": "R13.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R53",
+      "area": "spec",
+      "text": "The spec lists outcomes. Each outcome states a measurable result.",
+      "source": {
+        "decision": "D15"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R54",
+      "area": "spec",
+      "text": "Each requirement lists the outcomes it serves and a priority: must or later.",
+      "source": {
+        "decision": "D15"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R55",
+      "area": "spec",
+      "text": "A requirement with an assumption source starts as later.",
+      "source": {
+        "quote": "cosas que no necesitamos o que no agregan valor"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R56",
+      "area": "spec",
+      "text": "Each later requirement has add_when. spec.html lists later requirements apart.",
+      "source": {
+        "decision": "D15"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R57",
+      "area": "spec",
+      "text": "Vague words without a number, weak modals in requirements and glossary avoid terms fail lint.",
+      "source": {
+        "answer": "R5.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R25",
+      "area": "plan",
+      "text": "/plan runs in a fresh context and reads only the approved spec, constitution and referenced facts.",
+      "source": {
+        "answer": "R8.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R26",
+      "area": "plan",
+      "text": "Each work item declares covers, scenarios, depends_on, files, context, tests, checks, model and tier.",
+      "source": {
+        "answer": "R14.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R27",
+      "area": "plan",
+      "text": "Plan lint runs checks P1 to P9 and returns each failure with a JSON pointer.",
+      "source": {
+        "answer": "R14.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R28",
+      "area": "plan",
+      "text": "Each plan figure step has the id of one work item, in topological order.",
+      "source": {
+        "quote": "el plan de ejecución para evitar el drift"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "later",
+      "add_when": "Parallel waves in plan.html are not enough to review the plan.",
+      "cut_by": "R19.Q2"
+    },
+    {
+      "id": "R58",
+      "area": "plan",
+      "text": "Each item declares its ladder rung: reuse, stdlib, native, installed dependency or new code.",
+      "source": {
+        "answer": "R9.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R59",
+      "area": "plan",
+      "text": "plan.html marks each item that adds a dependency.",
+      "source": {
+        "decision": "D15"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R60",
+      "area": "plan",
+      "text": "No item covers a later requirement.",
+      "source": {
+        "decision": "D15"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R29",
+      "area": "run",
+      "text": "/run executes the approved plan with one Workflow script.",
+      "source": {
+        "decision": "D7"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R30",
+      "area": "run",
+      "text": "Items without a dependency path run in parallel, up to run.max_parallel in the constitution.",
+      "source": {
+        "decision": "D13"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R31",
+      "area": "run",
+      "text": "harness CLI does each file, git and command operation. A runner agent only executes it.",
+      "source": {
+        "fact": "F2"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R32",
+      "area": "run",
+      "text": "A worker never asks the user. It returns NEEDS_CONTEXT or BLOCKED.",
+      "source": {
+        "quote": "minimizar human in the loop"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R33",
+      "area": "run",
+      "text": "A failed check or a file outside the item fence is a finding before review.",
+      "source": {
+        "answer": "R14.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R84",
+      "area": "run",
+      "text": "Each item gets a review, including transcription items.",
+      "source": {
+        "answer": "R19.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R34",
+      "area": "run",
+      "text": "The fix loop has max 5 rounds. Rounds 4 and 5 use a model one tier higher.",
+      "source": {
+        "quote": "de superpowers centrate en la ejecucion con sub agentes"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R35",
+      "area": "run",
+      "text": "After round 5, an adjudicator records one ruling for each open finding.",
+      "source": {
+        "quote": "de superpowers centrate en la ejecucion con sub agentes"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R36",
+      "area": "run",
+      "text": "The run stops only for irreversible, security, outside-worktree or broken-plan conditions.",
+      "source": {
+        "quote": "minimizar human in the loop"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R37",
+      "area": "run",
+      "text": "harness audit compares check evidence, fences and ledger with git after the workflow returns.",
+      "source": {
+        "answer": "R15.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R38",
+      "area": "run",
+      "text": "report.html lists each ruling with its cost if wrong.",
+      "source": {
+        "quote": "de superpowers centrate en la ejecucion con sub agentes"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R39",
+      "area": "run",
+      "text": "/run resumes from ledger.jsonl and skips each completed item.",
+      "source": {
+        "quote": "minimizar human in the loop"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "add_when": "A session closes during a run and same-session resume is not enough.",
+      "cut_by": "R19.Q2"
+    },
+    {
+      "id": "R46",
+      "area": "run",
+      "text": "harness begin creates one git worktree per item from the spec branch head.",
+      "source": {
+        "quote": "la velocidad de implementación es importante"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R47",
+      "area": "run",
+      "text": "An item starts when each item in its depends_on list has merged.",
+      "source": {
+        "decision": "D13"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R48",
+      "area": "run",
+      "text": "harness merge merges one item, runs its checks on the spec branch, and reverts on failure.",
+      "source": {
+        "answer": "R16.Q1"
+      },
+      "scenarios": [
+        "S10"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R49",
+      "area": "run",
+      "text": "Merges run one at a time.",
+      "source": {
+        "decision": "D13"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R50",
+      "area": "run",
+      "text": "A failed merge check returns to the item fix loop as an integration finding.",
+      "source": {
+        "answer": "R16.Q1"
+      },
+      "scenarios": [
+        "S10"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R61",
+      "area": "run",
+      "text": "Code that serves no scenario of its item is an Important extra finding.",
+      "source": {
+        "decision": "D15"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R62",
+      "area": "run",
+      "text": "/run creates one spec branch from the trunk head.",
+      "source": {
+        "decision": "D14"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R63",
+      "area": "run",
+      "text": "Item branches merge into the spec branch. harness deletes each item branch after its merge.",
+      "source": {
+        "quote": "short-live feature branches"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R64",
+      "area": "run",
+      "text": "After audit, /run rebases the spec branch on trunk, runs verify, and fast-forwards trunk.",
+      "source": {
+        "decision": "D14"
+      },
+      "scenarios": [
+        "S5",
+        "S11"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R65",
+      "area": "run",
+      "text": "A rebase conflict or red verify after rebase goes to the final fix wave.",
+      "source": {
+        "decision": "D14"
+      },
+      "scenarios": [
+        "S11"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R66",
+      "area": "run",
+      "text": "/run deletes the spec branch and each worktree after the trunk merge.",
+      "source": {
+        "quote": "short-live feature branches"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R67",
+      "area": "run",
+      "text": "harness pushes trunk only when branching.push is true in the constitution.",
+      "source": {
+        "assumption": "A10"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "add_when": "The user wants /run to push without a manual step."
+    },
+    {
+      "id": "R51",
+      "area": "plan",
+      "text": "plan.html shows items in parallel waves, the critical path length and the max parallel width.",
+      "source": {
+        "quote": "la velocidad de implementación es importante"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R52",
+      "area": "onboard",
+      "text": "constitution.json declares worktree.setup and run.max_parallel.",
+      "source": {
+        "quote": "la velocidad de implementación es importante"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R68",
+      "area": "onboard",
+      "text": "constitution.json declares branching.trunk.",
+      "source": {
+        "decision": "D14"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R40",
+      "area": "tests",
+      "text": "Each scenario has exactly one acceptance test at its surface.",
+      "source": {
+        "quote": "es para garantizar los slices"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R41",
+      "area": "tests",
+      "text": "A test without a scenario declares reason non_trivial_logic or regression.",
+      "source": {
+        "quote": "no quiero TDD sin sentido"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R42",
+      "area": "tests",
+      "text": "harness check runs each new acceptance test on the base source. The test must fail there.",
+      "source": {
+        "quote": "es para garantizar los slices"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R43",
+      "area": "tests",
+      "text": "harness check reports added test lines and added source lines per item.",
+      "source": {
+        "quote": "no quiero escribir 80% tests 20% implementacion real"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R44",
+      "area": "tests",
+      "text": "A test-to-source ratio above the constitution limit is an Important review finding.",
+      "source": {
+        "quote": "no quiero escribir 80% tests 20% implementacion real"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R45",
+      "area": "tests",
+      "text": "Tests call the real surface. Mocks replace external systems only.",
+      "source": {
+        "answer": "R9.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R69",
+      "area": "onboard",
+      "text": "The constitution baseline holds each ponytail rule as a principle with enforced_by.",
+      "source": {
+        "decision": "D16"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R70",
+      "area": "core",
+      "text": "Worker and reviewer prompts carry the ponytail ladder. The harness adds no session hook.",
+      "source": {
+        "decision": "D16"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R71",
+      "area": "spec",
+      "text": "A requirement with a quote or answer source starts as must. Only the user moves it to later.",
+      "source": {
+        "decision": "D16"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R72",
+      "area": "spec",
+      "text": "A requirement with guard true cannot be later. Guards: input validation, data-loss errors, security, accessibility.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R73",
+      "area": "spec",
+      "text": "Grilling asks only when a wrong default costs more than 1 fix round. Other gaps become assumptions.",
+      "source": {
+        "quote": "minimizar human in the loop"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R74",
+      "area": "plan",
+      "text": "An item with rung new code lists the facts that rule out reuse, stdlib, native and installed dependencies.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R75",
+      "area": "plan",
+      "text": "Item facts cover the full flow it touches: entry point, callers and persistence.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R76",
+      "area": "plan",
+      "text": "A regression item lists each caller of the changed function as a fact.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R77",
+      "area": "run",
+      "text": "The reviewer reports reinvented code, unrequested abstraction and scaffolding as Important extra findings.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R78",
+      "area": "run",
+      "text": "A symptom fix in 1 caller, when the shared function is the root cause, is an Important finding.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R79",
+      "area": "run",
+      "text": "Each ponytail comment names its ceiling and its upgrade path.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R80",
+      "area": "run",
+      "text": "A ponytail ceiling below a number in the spec outcomes is an Important finding.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R81",
+      "area": "run",
+      "text": "The implementer returns skipped items with add_when. report.html lists them beside later requirements.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R82",
+      "area": "run",
+      "text": "The final /run message is the result, then max 3 lines of skipped items with add_when.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R83",
+      "area": "onboard",
+      "text": "A value from a physical sensor or clock keeps a calibration setting.",
+      "source": {
+        "quote": "me encanta la filosofia de ponytail"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "later",
+      "add_when": "A project drives hardware."
+    },
+    {
+      "id": "R85",
+      "area": "retro",
+      "text": "The /run workflow ends with a retro phase on each exit: done, stop or failure.",
+      "source": {
+        "decision": "D18"
+      },
+      "scenarios": [
+        "S5",
+        "S7"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R86",
+      "area": "retro",
+      "text": "harness lint appends each result to .harness/lint.jsonl.",
+      "source": {
+        "decision": "D17"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R87",
+      "area": "retro",
+      "text": "harness retro appends run signals to harness/lessons.jsonl and checks the pattern rules over all runs.",
+      "source": {
+        "decision": "D17"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R88",
+      "area": "retro",
+      "text": "The final /run message and report.html always show each retro signal with its value and threshold.",
+      "source": {
+        "quote": "si nunca lo llamo o nunca cruzo el umbral no lo veo bien"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R89",
+      "area": "retro",
+      "text": "Each gate correction gets a proposal or a no-lesson verdict, without a threshold.",
+      "source": {
+        "decision": "D18"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R90",
+      "area": "retro",
+      "text": "A proposer agent runs only when a pattern crosses its threshold or a gate correction exists.",
+      "source": {
+        "quote": "tokens"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R91",
+      "area": "retro",
+      "text": "A proposal states target, change, evidence ids and expected effect.",
+      "source": {
+        "decision": "D17"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R92",
+      "area": "retro",
+      "text": "Each gate shows pending proposals until the user accepts or rejects each one.",
+      "source": {
+        "decision": "D18"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R93",
+      "area": "retro",
+      "text": "An accepted project proposal edits the constitution, raises its version and logs the evidence.",
+      "source": {
+        "decision": "D17"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R94",
+      "area": "retro",
+      "text": "An accepted harness proposal becomes a dictation for /spec in the harness repo.",
+      "source": {
+        "decision": "D17"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R95",
+      "area": "retro",
+      "text": "A rejection stores its reason. The same pattern needs 2 times the threshold to return.",
+      "source": {
+        "decision": "D18"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R96",
+      "area": "spec",
+      "text": "Spec lint accepts an ignore entry with rule, JSON pointer and reason.",
+      "source": {
+        "decision": "D17"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R103",
+      "area": "memory",
+      "text": "Project memory lives in harness/memory/<id>.json, with 1 file per entry.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S13"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R104",
+      "area": "memory",
+      "text": "An entry has id, kind, text, evidence, files, origin and status. Backlog kinds add add_when.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S13"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R105",
+      "area": "memory",
+      "text": "harness record writes minor, parked, skipped and observation entries from agent schema output.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S13"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R106",
+      "area": "memory",
+      "text": "Gate 1 approval writes a backlog entry that points to each later requirement.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R107",
+      "area": "memory",
+      "text": "harness check writes each new ponytail comment in the diff as a debt entry.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R108",
+      "area": "memory",
+      "text": "A reviewer finding outside the item fence becomes an observation entry, not a fix.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S13"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R109",
+      "area": "memory",
+      "text": "The final reviewer sends each Minor finding to the final fix wave or to the backlog.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R110",
+      "area": "memory",
+      "text": "/spec round 1 lists open entries, active decisions and fresh facts whose files overlap the spec facts.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S13",
+        "S15"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R111",
+      "area": "memory",
+      "text": "Each gate and each report shows open backlog counts by kind.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R112",
+      "area": "memory",
+      "text": "/spec accepts a backlog id and uses the entry text and evidence as dictation.",
+      "source": {
+        "decision": "D19"
+      },
+      "scenarios": [
+        "S13"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R113",
+      "area": "memory",
+      "text": "harness exports open entries to GitHub Issues.",
+      "source": {
+        "assumption": "A2"
+      },
+      "scenarios": [
+        "S13"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "later",
+      "add_when": "A second person works in the repo."
+    },
+    {
+      "id": "R114",
+      "area": "level",
+      "text": "The constitution sets a default level: lite, full or ultra.",
+      "source": {
+        "decision": "D20"
+      },
+      "scenarios": [
+        "S14"
+      ],
+      "serves": [
+        "O8"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R115",
+      "area": "level",
+      "text": "/spec, /plan and /run accept a level argument that overrides the default for that call.",
+      "source": {
+        "decision": "D20"
+      },
+      "scenarios": [
+        "S14"
+      ],
+      "serves": [
+        "O8"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R116",
+      "area": "level",
+      "text": "Each level maps to fixed values in the levels table of the plugin.",
+      "source": {
+        "decision": "D20"
+      },
+      "scenarios": [
+        "S14"
+      ],
+      "serves": [
+        "O8"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R117",
+      "area": "level",
+      "text": "Lint, verify, fence, audit, gates, guards, retro and backlog run the same at each level.",
+      "source": {
+        "decision": "D20"
+      },
+      "scenarios": [
+        "S14"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R118",
+      "area": "level",
+      "text": "spec.json, plan.json and ledger.jsonl record the level of each call.",
+      "source": {
+        "decision": "D20"
+      },
+      "scenarios": [
+        "S14"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R119",
+      "area": "spec",
+      "text": "A fidelity judge tries to refute that each requirement source supports the requirement.",
+      "source": {
+        "decision": "D21"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R120",
+      "area": "spec",
+      "text": "A refuted requirement returns to /spec for a rewrite or becomes a grilling question.",
+      "source": {
+        "decision": "D21"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R121",
+      "area": "spec",
+      "text": "harness lint lists each sentence of dictation and answers that no quote cites.",
+      "source": {
+        "decision": "D21"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O9"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R122",
+      "area": "spec",
+      "text": "A coverage critic labels each uncited sentence noise or lost intent.",
+      "source": {
+        "decision": "D21"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O9"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R123",
+      "area": "spec",
+      "text": "Each lost-intent sentence becomes a requirement, a later item or an out-of-scope item.",
+      "source": {
+        "decision": "D21"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O9"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R124",
+      "area": "spec",
+      "text": "Gate 1 shows each lint ignore and its reason in a highlighted block.",
+      "source": {
+        "answer": "R25.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R125",
+      "area": "plan",
+      "text": "Each acceptance test lists the then items it asserts. Each then item has 1 or more tests.",
+      "source": {
+        "answer": "R25.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R126",
+      "area": "run",
+      "text": "A refuter checks each Important finding before the fix loop, at levels full and ultra.",
+      "source": {
+        "decision": "D23"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R127",
+      "area": "run",
+      "text": "A refuted finding skips the fix loop. ledger.jsonl records the refutation.",
+      "source": {
+        "decision": "D23"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R128",
+      "area": "memory",
+      "text": "Facts that explorers and implementers find become fact entries with file, lines and blob.",
+      "source": {
+        "decision": "D22"
+      },
+      "scenarios": [
+        "S15"
+      ],
+      "serves": [
+        "O10"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R129",
+      "area": "memory",
+      "text": "Gate 1 approval writes a decision entry with status active that points to each spec decision.",
+      "source": {
+        "decision": "D22"
+      },
+      "scenarios": [
+        "S15"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R130",
+      "area": "memory",
+      "text": "A new decision that contradicts an active decision marks it superseded at gate 1.",
+      "source": {
+        "decision": "D22"
+      },
+      "scenarios": [
+        "S15"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R131",
+      "area": "memory",
+      "text": "A ruling that departs from a requirement becomes a deviation entry. The report lists it.",
+      "source": {
+        "decision": "D22"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R132",
+      "area": "memory",
+      "text": "An implementer concern that review does not resolve becomes a concern entry.",
+      "source": {
+        "decision": "D22"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R133",
+      "area": "coexist",
+      "text": "Harness skills set disable-model-invocation and run only through explicit /harness: commands.",
+      "source": {
+        "fact": "F3"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R134",
+      "area": "coexist",
+      "text": "Workflow agents use plugin agent types whose tool lists exclude the Skill tool.",
+      "source": {
+        "decision": "D24"
+      },
+      "scenarios": [
+        "S1",
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R135",
+      "area": "coexist",
+      "text": "/harness:onboard offers to disable other process plugins in project settings only.",
+      "source": {
+        "decision": "D24"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R136",
+      "area": "coexist",
+      "text": "/harness:onboard adds 1 import line to an existing CLAUDE.md and keeps its content.",
+      "source": {
+        "decision": "D24"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R137",
+      "area": "coexist",
+      "text": "/harness:onboard merges into .claude/settings.json and keeps each existing entry.",
+      "source": {
+        "decision": "D24"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R138",
+      "area": "coexist",
+      "text": "Harness files live only under harness/ and .harness/ in the project.",
+      "source": {
+        "decision": "D24"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R139",
+      "area": "coexist",
+      "text": "Spec branches use prefix harness/. Item branches use prefix harness-wt/.",
+      "source": {
+        "decision": "D24"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R140",
+      "area": "retro",
+      "text": "Each assumption names the retro signal that proves it wrong.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R141",
+      "area": "retro",
+      "text": "The retro reports each assumption as held, broken or unseen, with evidence ids.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R142",
+      "area": "run",
+      "text": "The reviewer receives the spec out_of_scope list with each item.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O5"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R143",
+      "area": "spec",
+      "text": "Each user message at a gate is appended verbatim to intent.json with phase spec or plan.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R144",
+      "area": "spec",
+      "text": "spec.coverage stores each coverage label. Lint skips each sentence with a label or a cut_by citation.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O9"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R145",
+      "area": "spec",
+      "text": "/harness:spec writes each term that grilling resolves to glossary.json with its avoid list.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R146",
+      "area": "retro",
+      "text": "The workflow records budget.spent() per phase in lessons.jsonl.",
+      "source": {
+        "quote": "tokens"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R147",
+      "area": "onboard",
+      "text": "harness lint fails a principle whose named check does not exist.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R148",
+      "area": "core",
+      "text": "harness approve writes approved with timestamp and sha256 after the user confirms in chat.",
+      "source": {
+        "decision": "D2"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R149",
+      "area": "level",
+      "text": "Model and effort of each role come only from the levels table and the item tier.",
+      "source": {
+        "decision": "D20"
+      },
+      "scenarios": [
+        "S14"
+      ],
+      "serves": [
+        "O8"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R150",
+      "area": "run",
+      "text": "The implementer schema has status, concerns, skipped and stop. harness check reads tests and commits from git.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R151",
+      "area": "memory",
+      "text": "A memory entry from a spec points to spec and id. It stores no text copy.",
+      "source": {
+        "decision": "D25"
+      },
+      "scenarios": [
+        "S15"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R152",
+      "area": "coexist",
+      "text": "The harness calls no skill, agent or hook of another plugin at runtime.",
+      "source": {
+        "answer": "R27.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R153",
+      "area": "coexist",
+      "text": "Text adapted from superpowers and mattpocock-skills keeps its MIT attribution in the plugin.",
+      "source": {
+        "answer": "R27.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Install beside the current stack",
+      "surface": "U1",
+      "given": [
+        "superpowers, mattpocock-skills, GSD and ponytail are installed and enabled."
+      ],
+      "when": "The user installs the plugin.",
+      "then": [
+        "Files of other plugins and user settings stay unchanged.",
+        "The model skill listing has 0 harness skill descriptions.",
+        "Each harness workflow agent type has no Skill tool.",
+        "A harness run loads 0 skills of other plugins."
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Onboard an existing repo",
+      "surface": "U2",
+      "given": [
+        "package.json has scripts test and typecheck.",
+        "harness/constitution.json does not exist."
+      ],
+      "when": "The user runs /onboard and accepts each recommended answer.",
+      "then": [
+        "constitution.json validates against its schema.",
+        "commands.test is npm test.",
+        "Each principle has an enforced_by value.",
+        "CLAUDE.md has max 30 lines.",
+        "The allow list contains only constitution commands and harness.",
+        "The constitution has worktree.setup and run.max_parallel.",
+        "The constitution has branching.trunk.",
+        "An existing CLAUDE.md keeps its content and gains 1 import line.",
+        "Existing .claude/settings.json entries stay unchanged.",
+        "harness lint fails a principle whose named check does not exist."
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Dictation to approved spec",
+      "surface": "U3",
+      "given": [
+        "constitution.json exists with profile code."
+      ],
+      "when": "The user runs /spec with a dictation.",
+      "then": [
+        "intent.json contains the dictation verbatim.",
+        "spec.json passes L1 to L9.",
+        "spec.html shows the source of each requirement.",
+        "spec.html shows assumptions before requirements.",
+        "spec.approved stays null until the user approves.",
+        "Each must requirement serves 1 or more outcomes.",
+        "spec.html lists later requirements with add_when.",
+        "A guard requirement has priority must.",
+        "Gate 1 approval writes each later requirement to the backlog.",
+        "Each requirement survives the fidelity judge or returns to /spec.",
+        "Each uncited sentence has a coverage label.",
+        "Each gate message is appended verbatim to intent.json.",
+        "Coverage labels persist in spec.coverage.",
+        "harness approve writes the sha256 after the user confirms."
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Spec to approved plan",
+      "surface": "U4",
+      "given": [
+        "spec.json is approved and its sha256 matches."
+      ],
+      "when": "The user runs /plan.",
+      "then": [
+        "plan.json passes P1 to P9.",
+        "Each requirement has at least one covering item.",
+        "plan.html shows items in parallel waves.",
+        "A fact with a changed blob makes P4 fail.",
+        "plan.html shows the critical path length and max parallel width.",
+        "Each item has a ladder rung.",
+        "plan.json has 0 items for later requirements.",
+        "Each item with rung new code lists facts that rule out the higher rungs.",
+        "Each then item has 1 or more acceptance tests that assert it."
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Plan to audited report",
+      "surface": "U5",
+      "given": [
+        "plan.json is approved.",
+        "verify exits 0 on the clean tree."
+      ],
+      "when": "The user runs /run.",
+      "then": [
+        "Each item has check evidence with exit code 0.",
+        "Each scenario has one green acceptance test.",
+        "harness audit exits 0.",
+        "report.html lists rulings, deferred findings and ponytail debt.",
+        "The user gets 1 notification.",
+        "trunk points to the rebased spec branch head.",
+        "The spec branch and worktrees no longer exist.",
+        "Each ponytail comment in the diff names a ceiling and an upgrade path.",
+        "report.html lists skipped items with add_when.",
+        "report.html shows each retro signal with its value and threshold.",
+        "report.html shows open backlog counts by kind.",
+        "Each Important finding has a refuter verdict before the fix loop.",
+        "Each new acceptance test fails on the base source and passes on the item head.",
+        "lessons.jsonl has output tokens per phase."
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Breaker after 5 fix rounds",
+      "surface": "U5",
+      "given": [
+        "Item W2 has 1 open Important finding after fix round 5."
+      ],
+      "when": "The workflow reaches the breaker.",
+      "then": [
+        "ledger.jsonl has 1 ruling for the finding.",
+        "A load-bearing ruling is in the prompt of each item that depends on W2.",
+        "The run continues with 0 user questions.",
+        "A ruling that departs from a requirement is a deviation entry."
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Stop on irreversible change, then resume",
+      "surface": "U5",
+      "given": [
+        "Item W3 drops a database column."
+      ],
+      "when": "The worker returns stop with class irreversible.",
+      "then": [
+        "The workflow ends and ledger.jsonl marks W1 and W2 complete.",
+        "The user gets 1 notification with class irreversible.",
+        "The next /run in the same session starts at W3.",
+        "The retro phase runs after the stop."
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Changed spec blocks the plan",
+      "surface": "U4",
+      "given": [
+        "spec.json changed after approval."
+      ],
+      "when": "The user runs /plan.",
+      "then": [
+        "/plan exits without writing plan.json.",
+        "The output shows the approved and current sha256."
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Independent items run in parallel",
+      "surface": "U5",
+      "given": [
+        "W1 and W2 have no dependency path.",
+        "W3 depends on W1 and W2.",
+        "run.max_parallel is 4."
+      ],
+      "when": "The user runs /run.",
+      "then": [
+        "W1 and W2 run at the same time in 2 worktrees.",
+        "W3 starts after the W1 and W2 merges pass their checks.",
+        "ledger.jsonl has 1 merge record per item.",
+        "Item branches start with harness-wt/."
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Failed merge check",
+      "surface": "U5",
+      "given": [
+        "W1 merged.",
+        "The W2 tests fail on the spec branch after the W2 merge."
+      ],
+      "when": "harness merge W2 runs.",
+      "then": [
+        "The spec branch head is the W1 merge commit.",
+        "W2 has 1 integration finding in its fix loop."
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Trunk moved during the run",
+      "surface": "U5",
+      "given": [
+        "Trunk gets 1 new commit during /run."
+      ],
+      "when": "/run finishes the audit.",
+      "then": [
+        "/run rebases the spec branch on the new trunk head.",
+        "verify passes on the rebased branch before trunk moves."
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Retro turns a pattern into a proposal",
+      "surface": "U5",
+      "given": [
+        "lessons.jsonl has review findings for principle P3 in 3 items.",
+        "The user corrected gate 1 once in this spec."
+      ],
+      "when": "The /run workflow reaches the retro phase.",
+      "then": [
+        "proposals.json has 1 proposal to move P3 enforcement from review to lint.",
+        "The proposal cites the 3 ledger ids.",
+        "The gate correction has 1 proposal or 1 no-lesson verdict.",
+        "Gate 1 of the next spec shows each pending proposal.",
+        "The retro table reports each assumption as held, broken or unseen."
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Out-of-fence finding goes to the backlog",
+      "surface": "U5",
+      "given": [
+        "The W2 reviewer reports a bug in src/billing.ts.",
+        "src/billing.ts is outside the W2 fence."
+      ],
+      "when": "harness record W2 runs.",
+      "then": [
+        "harness/memory has 1 observation entry with files src/billing.ts.",
+        "The next /spec with a fact in src/billing.ts lists the entry in grilling round 1.",
+        "/spec B1 uses the entry text as dictation."
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Run at level lite",
+      "surface": "U5",
+      "given": [
+        "The constitution level is full."
+      ],
+      "when": "The user runs /run with level lite.",
+      "then": [
+        "Reviewers run with effort low.",
+        "The fix loop stops after 3 rounds.",
+        "harness audit runs the same checks as at level full.",
+        "ledger.jsonl records level lite."
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "A new spec sees past decisions and facts",
+      "surface": "U3",
+      "given": [
+        "Spec A stored decision D2, use Postgres, with files src/db.ts.",
+        "An explorer stored fact F9 for src/db.ts in the spec A run."
+      ],
+      "when": "The user runs /spec for spec B with a fact in src/db.ts.",
+      "then": [
+        "Grilling round 1 lists decision D2 of spec A.",
+        "/spec reuses fact F9 while its blob matches.",
+        "A spec B decision that contradicts D2 marks D2 superseded at gate 1.",
+        "The decision entry points to spec A and D2 without a text copy."
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Implementation of the analysis and knowledge profiles in v1.",
+      "source": {
+        "answer": "R12.Q1"
+      }
+    },
+    {
+      "text": "Headless orchestration with claude -p.",
+      "source": {
+        "answer": "R7.Q1"
+      }
+    },
+    {
+      "text": "A /debug skill.",
+      "source": {
+        "answer": "R10.Q1"
+      }
+    },
+    {
+      "text": "Team roles and approval identities.",
+      "source": {
+        "assumption": "A2"
+      }
+    },
+    {
+      "text": "Uninstalling or editing other plugins.",
+      "source": {
+        "answer": "R26.Q1"
+      }
+    },
+    {
+      "text": "A reference field in the product spec schema.",
+      "source": {
+        "decision": "D25"
+      }
+    }
+  ],
+  "reference": {
+    "layout": [
+      {
+        "path": "harness/constitution.json",
+        "writer": "/onboard",
+        "reader": "all phases"
+      },
+      {
+        "path": "harness/glossary.json",
+        "writer": "/onboard, /spec",
+        "reader": "lint L7, workers"
+      },
+      {
+        "path": "harness/specs/<slug>/intent.json",
+        "writer": "/harness:spec and each gate (append only)",
+        "reader": "lint L2"
+      },
+      {
+        "path": "harness/specs/<slug>/spec.json",
+        "writer": "/spec",
+        "reader": "/plan, /run"
+      },
+      {
+        "path": "harness/specs/<slug>/plan.json",
+        "writer": "/plan",
+        "reader": "/run"
+      },
+      {
+        "path": "harness/specs/<slug>/figures/*.json",
+        "writer": "/spec, /plan",
+        "reader": "harness render"
+      },
+      {
+        "path": "harness/specs/<slug>/*.html",
+        "writer": "harness render",
+        "reader": "user"
+      },
+      {
+        "path": ".harness/runs/<id>/",
+        "writer": "harness check, record",
+        "reader": "harness audit, /run resume"
+      },
+      {
+        "path": ".harness/wt/<item>/",
+        "writer": "harness begin",
+        "reader": "implementer, harness check"
+      },
+      {
+        "path": "harness/lessons.jsonl",
+        "writer": "harness retro",
+        "reader": "harness retro"
+      },
+      {
+        "path": "harness/proposals.json",
+        "writer": "retro proposer",
+        "reader": "each gate"
+      },
+      {
+        "path": ".harness/lint.jsonl",
+        "writer": "harness lint",
+        "reader": "harness retro"
+      },
+      {
+        "path": "harness/memory/<id>.json",
+        "writer": "harness record, check, gate 1",
+        "reader": "/spec round 1, gates, report, retro"
+      }
+    ],
+    "lint_spec": [
+      {
+        "id": "L1",
+        "rule": "Schema is valid. Ids are unique. Each referenced id exists."
+      },
+      {
+        "id": "L2",
+        "rule": "Each quote is a substring of the dictation or of an answer, after case and space normalization. Each answer id exists."
+      },
+      {
+        "id": "L3",
+        "rule": "Each requirement has 1 or more scenarios. Each scenario has a requirement and a figure step with its id."
+      },
+      {
+        "id": "L4",
+        "rule": "Each fact blob equals git hash-object of its file."
+      },
+      {
+        "id": "L5",
+        "rule": "Warnings only: more than 25 words, more than 1 sentence per field, passive voice."
+      },
+      {
+        "id": "L6",
+        "rule": "Failure: a vague word without a number, or a weak modal in a requirement or then item. Quoted terms are exempt. Hyphenated compounds are exempt."
+      },
+      {
+        "id": "L7",
+        "rule": "Failure: a glossary avoid term. Warning: a capitalized domain term missing from the glossary."
+      },
+      {
+        "id": "L8",
+        "rule": "Each then item names a value, a state or an output of the surface."
+      },
+      {
+        "id": "L9",
+        "rule": "Later (R23): an amendment names the principle it breaks."
+      },
+      {
+        "id": "L10",
+        "rule": "Each requirement serves 1 or more outcomes. Each later requirement has add_when. Assumption-sourced requirements are later unless the user promotes them."
+      },
+      {
+        "id": "L11",
+        "rule": "A quote- or answer-sourced requirement is must unless the user set later. A guard requirement is must. A later requirement with cut_by names the user answer that cut it."
+      },
+      {
+        "id": "L12",
+        "rule": "List each sentence of dictation and answers with no quote, answer or cut_by citation and no coverage label."
+      },
+      {
+        "id": "L13",
+        "rule": "Each assumption names a retro signal."
+      }
+    ],
+    "lint_plan": [
+      {
+        "id": "P1",
+        "rule": "The spec is approved. plan.spec.sha256 equals the current spec sha256."
+      },
+      {
+        "id": "P2",
+        "rule": "Each requirement has a covering item. Each scenario has an acceptance test. Each item covers 1 or more requirements."
+      },
+      {
+        "id": "P3",
+        "rule": "depends_on is acyclic. Two items that touch one file have a dependency path."
+      },
+      {
+        "id": "P4",
+        "rule": "Each modify and read path exists. No referenced fact is stale."
+      },
+      {
+        "id": "P5",
+        "rule": "Each acceptance test names a scenario whose surface exists, and the then items it asserts. Each then item has 1 or more tests."
+      },
+      {
+        "id": "P6",
+        "rule": "Each item has model and tier. Model top requires tier design."
+      },
+      {
+        "id": "P7",
+        "rule": "Each deliverable follows L5. More than 5 modified files is a warning."
+      },
+      {
+        "id": "P8",
+        "rule": "Later (R28): plan figure step ids equal item ids in topological order."
+      },
+      {
+        "id": "P9",
+        "rule": "Each test has a scenario, or a reason of non_trivial_logic or regression."
+      },
+      {
+        "id": "P10",
+        "rule": "No item covers a later requirement. Each item has a rung. Rung installed dependency names the package."
+      },
+      {
+        "id": "P11",
+        "rule": "Rung new code needs 1 or more facts that rule out reuse. A regression item lists caller facts."
+      }
+    ],
+    "run_roles": [
+      {
+        "role": "runner",
+        "model": "haiku",
+        "does": "Executes one harness CLI command and returns its JSON stdout."
+      },
+      {
+        "role": "implementer",
+        "model": "item.model",
+        "does": "Implements one item in its worktree and commits. Returns status, concerns, skipped and stop."
+      },
+      {
+        "role": "explorer",
+        "model": "sonnet",
+        "does": "Finds missing context after NEEDS_CONTEXT and returns facts."
+      },
+      {
+        "role": "reviewer",
+        "model": "sonnet, opus for tier design",
+        "does": "Returns missing, extra, misunderstood and issues with file and line."
+      },
+      {
+        "role": "adjudicator",
+        "model": "opus",
+        "does": "Rules on BLOCKED items and on open findings after round 5."
+      },
+      {
+        "role": "final reviewer",
+        "model": "opus",
+        "does": "Reviews the full branch and the deferred Minor findings."
+      },
+      {
+        "role": "proposer",
+        "model": "sonnet",
+        "does": "Turns crossed patterns and gate corrections into proposals with evidence."
+      },
+      {
+        "role": "fidelity judge",
+        "model": "per level",
+        "does": "Tries to refute that each requirement source supports the requirement."
+      },
+      {
+        "role": "coverage critic",
+        "model": "per level",
+        "does": "Labels each uncited dictation sentence noise or lost intent."
+      },
+      {
+        "role": "refuter",
+        "model": "sonnet",
+        "does": "Tries to refute each Important finding before the fix loop."
+      }
+    ],
+    "ponytail_map": [
+      {
+        "ponytail": "Ladder rung 1: does this need to exist?",
+        "harness": "Value cut: outcomes, must and later, add_when",
+        "where": "L10, L11, gate 1"
+      },
+      {
+        "ponytail": "Rung 2: already in this codebase?",
+        "harness": "Rung new code lists facts that rule out reuse",
+        "where": "P11, reviewer"
+      },
+      {
+        "ponytail": "Rungs 3-6: stdlib, native, installed dependency, one line",
+        "harness": "Item rung field. A new dependency is marked at gate 2",
+        "where": "P10, gate 2"
+      },
+      {
+        "ponytail": "Understand first, then climb",
+        "harness": "Facts cover entry point, callers and persistence",
+        "where": "R75, P4"
+      },
+      {
+        "ponytail": "Bug fix is root cause",
+        "harness": "Regression items list callers. Symptom fixes are Important",
+        "where": "P11, reviewer"
+      },
+      {
+        "ponytail": "No unrequested abstraction or scaffolding",
+        "harness": "Important extra finding",
+        "where": "reviewer"
+      },
+      {
+        "ponytail": "Shortest diff, fewest files",
+        "harness": "File fence per item. More than 5 files is a warning",
+        "where": "P7, harness check"
+      },
+      {
+        "ponytail": "Mark corners with ponytail: ceiling and upgrade",
+        "harness": "Format check. Ceiling below spec numbers is Important. Debt in report",
+        "where": "reviewer, report"
+      },
+      {
+        "ponytail": "Output: result, then skipped and add when",
+        "harness": "Implementer skipped list. Final /run message format",
+        "where": "schema, report"
+      },
+      {
+        "ponytail": "Never stall on a default",
+        "harness": "Grilling only when a wrong default costs more than 1 fix round",
+        "where": "/spec prompt"
+      },
+      {
+        "ponytail": "Never lazy on validation, data loss, security, a11y",
+        "harness": "guard requirements cannot be later",
+        "where": "L11"
+      },
+      {
+        "ponytail": "Anything explicitly requested",
+        "harness": "Quote and answer sources start as must",
+        "where": "L11"
+      },
+      {
+        "ponytail": "One runnable check for non-trivial logic",
+        "harness": "Test without scenario needs reason non_trivial_logic or regression",
+        "where": "P9"
+      },
+      {
+        "ponytail": "Calibration knob for hardware",
+        "harness": "Later: R83",
+        "where": "add when a project drives hardware"
+      },
+      {
+        "ponytail": "Intensity levels lite, full, ultra",
+        "harness": "Harness level lite, full, ultra. Scales model judgment only. Added on explicit request",
+        "where": "R114-R118, R23.Q1"
+      },
+      {
+        "ponytail": "Ladder applied to the harness itself",
+        "harness": "v1 cut: R16, R28, R39 moved to later",
+        "where": "R19.Q2"
+      }
+    ],
+    "retro_patterns": [
+      {
+        "signal": "Review finding with the same principle",
+        "threshold": "3 items, all runs",
+        "proposal": "Move enforcement from review to lint or hook"
+      },
+      {
+        "signal": "NEEDS_CONTEXT",
+        "threshold": "25% of items, last 3 runs",
+        "proposal": "Change the planner context-pack rule"
+      },
+      {
+        "signal": "Lint ignore for the same rule",
+        "threshold": "2 ignores, all runs",
+        "proposal": "Narrow or relax the lint rule"
+      },
+      {
+        "signal": "Gate correction",
+        "threshold": "none: each one",
+        "proposal": "Change a baseline default, or record no lesson"
+      },
+      {
+        "signal": "Transcription item with 3+ fix rounds",
+        "threshold": "2 items, all runs",
+        "proposal": "Change the tier-to-model map"
+      },
+      {
+        "signal": "Failed merge check",
+        "threshold": "2 in 1 run",
+        "proposal": "Add a dependency rule beyond shared files (P3)"
+      },
+      {
+        "signal": "Backlog entry still open",
+        "threshold": "5 specs",
+        "proposal": "Drop the entry"
+      },
+      {
+        "signal": "Gate corrections or failed merges at level lite",
+        "threshold": "2 runs",
+        "proposal": "Raise the default level to full"
+      },
+      {
+        "signal": "Refuted Important findings",
+        "threshold": "30% of findings in 1 run",
+        "proposal": "Tighten the reviewer rubric"
+      },
+      {
+        "signal": "Deviation entries",
+        "threshold": "2 in 1 spec",
+        "proposal": "Change the planner rule that missed the spec detail"
+      },
+      {
+        "signal": "Fidelity refutations",
+        "threshold": "3 in 1 spec",
+        "proposal": "Change the /spec writer prompt"
+      },
+      {
+        "signal": "Assumption signal seen",
+        "threshold": "1",
+        "proposal": "Mark the assumption broken. Propose the spec or baseline change."
+      },
+      {
+        "signal": "Output tokens per item",
+        "threshold": "+50% versus the mean of the last 5 runs",
+        "proposal": "Name the phase that grew. Propose a prompt or tier change."
+      }
+    ],
+    "levels": [
+      {
+        "setting": "Grilling",
+        "lite": "1 round, blocking questions only",
+        "full": "Until the frontier is empty (R73)",
+        "ultra": "Also challenges each must: does it need to exist?"
+      },
+      {
+        "setting": "Planner",
+        "lite": "opus, effort medium",
+        "full": "opus, effort high",
+        "ultra": "opus, effort max"
+      },
+      {
+        "setting": "Implementer",
+        "lite": "item.model, effort low",
+        "full": "item.model, effort medium",
+        "ultra": "item.model, effort high"
+      },
+      {
+        "setting": "Spec judges",
+        "lite": "fidelity and coverage, sonnet, effort low",
+        "full": "fidelity and coverage, sonnet",
+        "ultra": "fidelity and coverage, opus"
+      },
+      {
+        "setting": "Reviewer",
+        "lite": "sonnet, effort low",
+        "full": "sonnet, opus for tier design, refuter on each Important",
+        "ultra": "opus, effort high, refuter on each Important, plus a ponytail over-engineering reviewer"
+      },
+      {
+        "setting": "Fix loop",
+        "lite": "max 3 rounds",
+        "full": "max 5 rounds",
+        "ultra": "max 5 rounds"
+      },
+      {
+        "setting": "Final review",
+        "lite": "sonnet",
+        "full": "opus",
+        "ultra": "opus, each finding checked by 3 refuters"
+      },
+      {
+        "setting": "Floor",
+        "lite": "same",
+        "full": "lint, verify, fence, audit, gates, guards, retro, backlog",
+        "ultra": "same"
+      }
+    ],
+    "lint_constitution": [
+      {
+        "id": "C1",
+        "rule": "Each principle names an existing check: a lint id, a verify command or a hook."
+      }
+    ]
+  },
+  "figures": [
+    "figures/pipeline.json"
+  ],
+  "amendments": [],
+  "approved": {
+    "at": "2026-10-10T20:18:16Z",
+    "sha256": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
+    "by": "R30.Q1",
+    "hashed": "spec.json with approved = null"
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Each line of an approved spec traces to a source.",
+      "source": {
+        "quote": "lo que digo se traduzca en specs sin slop"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "After gate 2, a run needs 0 user inputs outside the 4 stop classes.",
+      "source": {
+        "quote": "minimizar human in the loop"
+      }
+    },
+    {
+      "id": "O3",
+      "text": "The harness adds 0 always-loaded skill descriptions and max 30 CLAUDE.md lines.",
+      "source": {
+        "quote": "foco en context engineering"
+      }
+    },
+    {
+      "id": "O4",
+      "text": "Run wall-clock time follows the plan critical path, not the item count.",
+      "source": {
+        "quote": "la velocidad de implementación es importante"
+      }
+    },
+    {
+      "id": "O5",
+      "text": "The plan contains 0 items for later requirements.",
+      "source": {
+        "quote": "no perder tiempo en implementar cosas que no necesitamos"
+      }
+    },
+    {
+      "id": "O6",
+      "text": "Each crossed pattern and each gate correction gets a proposal or a no-lesson verdict in the same run.",
+      "source": {
+        "quote": "retroalimentar el harness"
+      }
+    },
+    {
+      "id": "O7",
+      "text": "Each item deferred by any phase has 1 backlog entry.",
+      "source": {
+        "quote": "algo para hacer o que se puede hacer mas tarde"
+      }
+    },
+    {
+      "id": "O8",
+      "text": "The user changes harness depth with 1 argument and 0 prompt edits.",
+      "source": {
+        "quote": "calibrar el nivel de reasoning de harness"
+      }
+    },
+    {
+      "id": "O9",
+      "text": "Before gate 1, each dictation span is cited or labeled noise.",
+      "source": {
+        "quote": "Pérdida de intención"
+      }
+    },
+    {
+      "id": "O10",
+      "text": "A fact found once is not searched again while its blob matches.",
+      "source": {
+        "quote": "minimizar greps"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "diseñemos un harness para claude code usando best practices y lessons learned.",
+      "label": "covered",
+      "ref": "D8, D17"
+    },
+    {
+      "from": "dictation",
+      "sentence": "que propones.",
+      "label": "noise"
+    },
+    {
+      "from": "R6.Q1",
+      "sentence": "ayudame a entender a que llamamos headless aca",
+      "label": "noise"
+    },
+    {
+      "from": "R18.Q1",
+      "sentence": "asegurarte de capturarla en detalle o avisame donde crees que no cuadra",
+      "label": "covered",
+      "ref": "D16, reference.ponytail_map"
+    },
+    {
+      "from": "R20.Q1",
+      "sentence": "como lo ves?",
+      "label": "noise"
+    },
+    {
+      "from": "R21.Q1",
+      "sentence": "me cierra todo salvo el tema a pedido.",
+      "label": "covered",
+      "ref": "D18"
+    },
+    {
+      "from": "R23.Q1",
+      "sentence": "si, sumalo a la spec.",
+      "label": "noise"
+    },
+    {
+      "from": "R23.Q1",
+      "sentence": "y por ultimo.",
+      "label": "noise"
+    },
+    {
+      "from": "R23.Q1",
+      "sentence": "como lo tiene ponytail",
+      "label": "covered",
+      "ref": "D20"
+    },
+    {
+      "from": "R24.Q1",
+      "sentence": "dos cosas..",
+      "label": "noise"
+    },
+    {
+      "from": "R24.Q1",
+      "sentence": "- me quede pensando en el backlog y la tabla que armaste, basicamente mostraba que se pedia la información....",
+      "label": "covered",
+      "ref": "D22"
+    },
+    {
+      "from": "R27.Q1",
+      "sentence": "no me quedo claro algo.",
+      "label": "noise"
+    },
+    {
+      "from": "R27.Q1",
+      "sentence": "entonces samos superpowers como subagente de de TDD?",
+      "label": "lost_intent",
+      "ref": "R152, R153"
+    },
+    {
+      "from": "R28.Q1",
+      "sentence": "check final.",
+      "label": "noise"
+    },
+    {
+      "from": "R28.Q1",
+      "sentence": "hay algo que nos olvidemos?",
+      "label": "covered",
+      "ref": "D25"
+    },
+    {
+      "from": "R28.Q1",
+      "sentence": "algo de información que estemos generando y no estemos olvidando?",
+      "label": "covered",
+      "ref": "D25"
+    },
+    {
+      "from": "R28.Q1",
+      "sentence": "son cosas a evitar",
+      "label": "covered",
+      "ref": "D25"
+    },
+    {
+      "from": "R29.Q1",
+      "sentence": "si, aplicá todo",
+      "label": "covered",
+      "ref": "R140-R151"
+    },
+    {
+      "from": "R30.Q1",
+      "sentence": "si. vamos",
+      "label": "noise"
+    }
+  ]
+}

@@ -1,0 +1,841 @@
+{
+  "props": {
+    "layout": {
+      "children": [
+        {
+          "id": "you",
+          "label": "You"
+        },
+        {
+          "id": "plugin",
+          "label": "Plugin",
+          "direction": "column",
+          "children": [
+            {
+              "id": "onboard",
+              "label": "/onboard"
+            },
+            {
+              "id": "spec",
+              "label": "/spec"
+            },
+            {
+              "id": "plan",
+              "label": "/plan"
+            },
+            {
+              "id": "run",
+              "label": "/run"
+            }
+          ]
+        },
+        {
+          "id": "wf",
+          "label": "Workflow",
+          "direction": "column",
+          "children": [
+            {
+              "id": "impl",
+              "label": "Implementers",
+              "sub": "1 per item · own worktree"
+            },
+            {
+              "id": "rev",
+              "label": "Reviewer"
+            },
+            {
+              "id": "judge",
+              "label": "Adjudicator"
+            },
+            {
+              "id": "proposer",
+              "label": "Proposer",
+              "sub": "retro"
+            },
+            {
+              "id": "runner",
+              "label": "Runner",
+              "sub": "haiku"
+            }
+          ]
+        },
+        {
+          "id": "cli",
+          "label": "harness CLI",
+          "sub": "lint · render · check · merge · audit"
+        },
+        {
+          "id": "repo",
+          "label": "Repo",
+          "direction": "column",
+          "children": [
+            {
+              "id": "files",
+              "label": "JSON artifacts",
+              "shape": "store",
+              "width": 190
+            },
+            {
+              "id": "git",
+              "label": "git",
+              "shape": "store",
+              "width": 190
+            },
+            {
+              "id": "integ",
+              "label": "spec branch",
+              "shape": "store",
+              "width": 190
+            },
+            {
+              "id": "trunk",
+              "label": "trunk",
+              "shape": "store",
+              "width": 190
+            }
+          ]
+        }
+      ]
+    },
+    "edges": [
+      {
+        "id": "install",
+        "from": "you",
+        "to": "plugin",
+        "label": "install",
+        "quiet": true
+      },
+      {
+        "id": "onboard",
+        "from": "you",
+        "to": "onboard",
+        "label": "/onboard"
+      },
+      {
+        "id": "dictation",
+        "from": "you",
+        "to": "spec",
+        "label": "dictation"
+      },
+      {
+        "id": "approve-spec",
+        "from": "you",
+        "to": "plan",
+        "label": "gate 1"
+      },
+      {
+        "id": "approve-plan",
+        "from": "you",
+        "to": "run",
+        "label": "gate 2"
+      },
+      {
+        "id": "onboard-cli",
+        "from": "onboard",
+        "to": "cli",
+        "quiet": true
+      },
+      {
+        "id": "spec-cli",
+        "from": "spec",
+        "to": "cli",
+        "quiet": true
+      },
+      {
+        "id": "plan-cli",
+        "from": "plan",
+        "to": "cli",
+        "quiet": true
+      },
+      {
+        "id": "run-impl",
+        "from": "run",
+        "to": "impl",
+        "label": "item"
+      },
+      {
+        "id": "impl-rev",
+        "from": "impl",
+        "to": "rev",
+        "label": "diff"
+      },
+      {
+        "id": "rev-judge",
+        "from": "rev",
+        "to": "judge",
+        "label": "round 5"
+      },
+      {
+        "id": "impl-runner",
+        "from": "impl",
+        "to": "runner",
+        "label": "done",
+        "quiet": true
+      },
+      {
+        "id": "judge-runner",
+        "from": "judge",
+        "to": "runner",
+        "label": "ruling",
+        "quiet": true
+      },
+      {
+        "id": "runner-cli",
+        "from": "runner",
+        "to": "cli",
+        "label": "exec"
+      },
+      {
+        "id": "cli-files",
+        "from": "cli",
+        "to": "files",
+        "label": "write"
+      },
+      {
+        "id": "cli-git",
+        "from": "cli",
+        "to": "git",
+        "label": "diff · hash"
+      },
+      {
+        "id": "cli-integ",
+        "from": "cli",
+        "to": "integ",
+        "label": "merge",
+        "quiet": true
+      },
+      {
+        "id": "cli-trunk",
+        "from": "cli",
+        "to": "trunk",
+        "label": "rebase · ff",
+        "quiet": true
+      },
+      {
+        "id": "proposer-runner",
+        "from": "proposer",
+        "to": "runner",
+        "label": "proposal",
+        "quiet": true
+      }
+    ],
+    "steps": [
+      {
+        "id": "S1",
+        "label": "S1 Install",
+        "caption": "Installs beside the current stack. Nothing is uninstalled.",
+        "flow": [
+          {
+            "edges": [
+              "install"
+            ],
+            "say": "/harness: skills run on explicit call only. Agents have no Skill tool."
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "label": "S2 Onboard",
+        "caption": "constitution.json, CLAUDE.md and the allow list exist.",
+        "flow": [
+          "onboard",
+          {
+            "edges": [
+              "onboard-cli"
+            ],
+            "say": "Detect repo facts. Ask only deltas from the baseline."
+          },
+          {
+            "edges": [
+              {
+                "edge": "cli-files",
+                "data": "constitution.json"
+              }
+            ],
+            "show": {
+              "files": [
+                {
+                  "tag": "new",
+                  "text": "constitution.json"
+                },
+                {
+                  "text": "CLAUDE.md",
+                  "meta": "≤ 30 lines"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "S3",
+        "label": "S3 Spec",
+        "caption": "spec.json passes L1–L9. The user approves spec.html.",
+        "flow": [
+          "dictation",
+          {
+            "edges": [
+              "spec-cli"
+            ],
+            "say": "Grilling, lint, then fidelity and coverage judges."
+          },
+          {
+            "edges": [
+              {
+                "edge": "cli-files",
+                "data": "spec.json"
+              }
+            ],
+            "show": {
+              "files": [
+                {
+                  "text": "intent.json"
+                },
+                {
+                  "text": "spec.json"
+                },
+                {
+                  "text": "spec.html"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "dictation",
+                "back": true
+              }
+            ],
+            "say": "Gate 1: approved stores the sha256."
+          }
+        ]
+      },
+      {
+        "id": "S4",
+        "label": "S4 Plan",
+        "caption": "plan.json passes P1–P9. The user approves plan.html.",
+        "flow": [
+          "approve-spec",
+          {
+            "edges": [
+              "plan-cli"
+            ],
+            "say": "Fresh context. P1 checks the spec sha256."
+          },
+          {
+            "edges": [
+              {
+                "edge": "cli-files",
+                "data": "plan.json"
+              }
+            ],
+            "show": {
+              "files": [
+                {
+                  "text": "plan.json"
+                },
+                {
+                  "text": "plan.html"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "approve-spec",
+                "back": true
+              }
+            ],
+            "say": "Gate 2: approved stores the sha256."
+          }
+        ]
+      },
+      {
+        "id": "S5",
+        "label": "S5 Run",
+        "caption": "Each item is checked, reviewed and recorded. audit passes.",
+        "flow": [
+          "approve-plan",
+          {
+            "edges": [
+              "run-impl"
+            ],
+            "say": "One fresh implementer per item, in topological order."
+          },
+          {
+            "edges": [
+              "impl-runner"
+            ],
+            "say": "The runner executes harness check."
+          },
+          {
+            "edges": [
+              "runner-cli"
+            ]
+          },
+          {
+            "edges": [
+              "cli-git"
+            ],
+            "show": {
+              "git": [
+                {
+                  "text": "W1",
+                  "meta": "exit 0 · fence clean",
+                  "mark": "✓"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              "impl-rev"
+            ],
+            "say": "The reviewer reads the diff file."
+          },
+          {
+            "edges": [
+              "cli-trunk"
+            ],
+            "say": "Rebase on trunk, verify, fast-forward. Delete branches.",
+            "show": {
+              "trunk": [
+                {
+                  "text": "main",
+                  "meta": "ff",
+                  "mark": "✓"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "approve-plan",
+                "back": true
+              }
+            ],
+            "say": "audit passes. report.html. 1 notification."
+          }
+        ]
+      },
+      {
+        "id": "S6",
+        "label": "S6 Breaker",
+        "caption": "Round 5 ends in a ruling, not a question.",
+        "flow": [
+          {
+            "edges": [
+              "impl-rev"
+            ],
+            "say": "Round 5: 1 Important finding stays open."
+          },
+          "rev-judge",
+          {
+            "edges": [
+              "judge-runner"
+            ],
+            "say": "The adjudicator rules. Dependent items get the ruling."
+          },
+          "runner-cli",
+          {
+            "edges": [
+              "cli-files"
+            ],
+            "show": {
+              "files": [
+                {
+                  "tag": "ruling",
+                  "tone": "orange",
+                  "text": "W2 parked",
+                  "meta": "cost if wrong"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "S7",
+        "label": "S7 Stop",
+        "caption": "Only 4 classes stop the run. The next /run resumes.",
+        "flow": [
+          "approve-plan",
+          "run-impl",
+          {
+            "edges": [
+              {
+                "edge": "run-impl",
+                "back": true
+              }
+            ],
+            "say": "W3 drops a column: stop, class irreversible."
+          },
+          {
+            "edges": [
+              {
+                "edge": "approve-plan",
+                "back": true
+              }
+            ],
+            "say": "1 notification. The next /run starts at W3."
+          }
+        ]
+      },
+      {
+        "id": "S8",
+        "label": "S8 Drift",
+        "caption": "A spec changed after approval blocks /plan.",
+        "flow": [
+          "approve-spec",
+          {
+            "edges": [
+              "plan-cli"
+            ],
+            "say": "P1: the sha256 differs from the approved one."
+          },
+          {
+            "edges": [
+              {
+                "edge": "approve-spec",
+                "back": true
+              }
+            ],
+            "say": "/plan exits. No plan.json."
+          }
+        ]
+      },
+      {
+        "id": "S9",
+        "label": "S9 Parallel",
+        "caption": "Items without a dependency path run at the same time.",
+        "flow": [
+          "approve-plan",
+          {
+            "edges": [
+              "run-impl"
+            ],
+            "say": "W1 and W2 start together, each in its own worktree.",
+            "show": {
+              "git": [
+                {
+                  "text": "wt/W1"
+                },
+                {
+                  "text": "wt/W2"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              "impl-runner"
+            ],
+            "say": "Each item passes check and review."
+          },
+          "runner-cli",
+          {
+            "edges": [
+              {
+                "edge": "cli-integ",
+                "data": "W1, then W2"
+              }
+            ],
+            "say": "Merges run one at a time.",
+            "show": {
+              "integ": [
+                {
+                  "text": "W1 merged",
+                  "mark": "✓"
+                },
+                {
+                  "text": "W2 merged",
+                  "mark": "✓"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              "run-impl"
+            ],
+            "say": "W3 starts after both merges."
+          }
+        ]
+      },
+      {
+        "id": "S10",
+        "label": "S10 Merge fail",
+        "caption": "A red merge reverts. The item fixes in its worktree.",
+        "flow": [
+          "runner-cli",
+          {
+            "edges": [
+              {
+                "edge": "cli-integ",
+                "data": "W2"
+              }
+            ],
+            "say": "W2 tests fail on the spec branch."
+          },
+          {
+            "edges": [
+              {
+                "edge": "cli-integ",
+                "back": true
+              }
+            ],
+            "say": "Revert. The head stays at the W1 merge.",
+            "show": {
+              "integ": [
+                {
+                  "text": "W1 merged",
+                  "mark": "✓"
+                },
+                {
+                  "tag": "reverted",
+                  "tone": "orange",
+                  "text": "W2"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "impl-runner",
+                "back": true
+              }
+            ],
+            "say": "W2 gets 1 integration finding."
+          }
+        ]
+      },
+      {
+        "id": "S11",
+        "label": "S11 Trunk moved",
+        "caption": "Trunk moved during the run: rebase, then verify.",
+        "flow": [
+          "runner-cli",
+          {
+            "edges": [
+              {
+                "edge": "cli-trunk",
+                "back": true
+              }
+            ],
+            "say": "Trunk has 1 new commit.",
+            "show": {
+              "trunk": [
+                {
+                  "text": "main",
+                  "meta": "+1 commit"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              "cli-integ"
+            ],
+            "say": "Rebase the spec branch on the new trunk head."
+          },
+          {
+            "edges": [
+              "cli-trunk"
+            ],
+            "say": "verify passes. Fast-forward trunk.",
+            "show": {
+              "trunk": [
+                {
+                  "text": "main",
+                  "meta": "ff",
+                  "mark": "✓"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "S12",
+        "label": "S12 Retro",
+        "caption": "Every run ends with a retro. Proposals wait at each gate.",
+        "flow": [
+          {
+            "edges": [
+              "runner-cli"
+            ],
+            "say": "harness retro: signals over all runs."
+          },
+          {
+            "edges": [
+              "cli-files"
+            ],
+            "say": "P3 findings in 3 items: threshold crossed.",
+            "show": {
+              "files": [
+                {
+                  "text": "lessons.jsonl",
+                  "meta": "P3 × 3"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              "proposer-runner"
+            ],
+            "say": "The proposer writes 1 proposal with evidence."
+          },
+          {
+            "edges": [
+              "runner-cli",
+              "cli-files"
+            ],
+            "show": {
+              "files": [
+                {
+                  "tag": "proposal",
+                  "tone": "purple",
+                  "text": "P3: review → lint"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "dictation",
+                "back": true
+              }
+            ],
+            "say": "The next gate shows the proposal until the user decides."
+          }
+        ]
+      },
+      {
+        "id": "S13",
+        "label": "S13 Backlog",
+        "caption": "Out-of-fence findings become backlog entries, not fixes.",
+        "flow": [
+          {
+            "edges": [
+              "impl-rev"
+            ],
+            "say": "The W2 reviewer sees a bug in src/billing.ts, outside the fence."
+          },
+          "runner-cli",
+          {
+            "edges": [
+              "cli-files"
+            ],
+            "show": {
+              "files": [
+                {
+                  "tag": "observation",
+                  "tone": "gray",
+                  "text": "B1",
+                  "meta": "src/billing.ts"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "dictation",
+                "back": true
+              }
+            ],
+            "say": "The next /spec on billing lists B1 in round 1."
+          }
+        ]
+      },
+      {
+        "id": "S14",
+        "label": "S14 Level lite",
+        "caption": "The level scales model judgment. The floor stays the same.",
+        "flow": [
+          {
+            "edges": [
+              "approve-plan"
+            ],
+            "say": "/run with level lite."
+          },
+          {
+            "edges": [
+              "run-impl"
+            ],
+            "say": "Effort low. Max 3 fix rounds."
+          },
+          "impl-rev",
+          "runner-cli",
+          {
+            "edges": [
+              "cli-git"
+            ],
+            "show": {
+              "git": [
+                {
+                  "text": "audit",
+                  "meta": "same checks as full",
+                  "mark": "✓"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "S15",
+        "label": "S15 Memory",
+        "caption": "A new spec sees past decisions and fresh facts for the same files.",
+        "flow": [
+          "dictation",
+          {
+            "edges": [
+              "spec-cli"
+            ],
+            "say": "Spec B has a fact in src/db.ts."
+          },
+          {
+            "edges": [
+              {
+                "edge": "cli-files",
+                "back": true
+              }
+            ],
+            "show": {
+              "files": [
+                {
+                  "tag": "decision",
+                  "tone": "purple",
+                  "text": "D2 use Postgres",
+                  "meta": "spec A"
+                },
+                {
+                  "tag": "fact",
+                  "tone": "green",
+                  "text": "F9 src/db.ts",
+                  "meta": "blob ok"
+                }
+              ]
+            }
+          },
+          {
+            "edges": [
+              {
+                "edge": "dictation",
+                "back": true
+              }
+            ],
+            "say": "Round 1 lists D2. F9 is reused, not searched again."
+          }
+        ]
+      }
+    ]
+  }
+}
