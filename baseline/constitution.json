@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "plugin baseline; /harness:onboard fills commands from detected repo facts",
   "commands": {
     "test": "",
@@ -53,6 +53,12 @@
       "rule": "Each principle names a check that exists.",
       "enforced_by": "lint",
       "check": "C1"
+    },
+    {
+      "id": "P9",
+      "rule": "Each format that crosses an item boundary has a JSON Schema named in the producer interfaces.",
+      "enforced_by": "lint",
+      "check": "P12"
     }
   ],
   "branching": {

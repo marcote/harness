@@ -25,7 +25,7 @@ function fixture(items) {
   writeFileSync(join(dir, '.gitignore'), '.harness/\nharness/memory/\nharness/lessons.jsonl\n');
   mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
   const commands = { test: 'node --test', verify: "node --test 'test/*.test.mjs'" };
-  writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands, branching: { trunk: 'main' }, run: { max_parallel: 4 } }));
+  writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands, branching: { trunk: 'main' }, run: { max_parallel: 4 }, merge: { verify_max_seconds: 60 } }));
   git(dir, 'add', '-A');
   git(dir, 'commit', '-qm', 'init');
   const plan = { spec: { id: 's', sha256: '0'.repeat(64) }, base: git(dir, 'rev-parse', 'HEAD'), level: 'full', items: items.map(([id, deps = []]) => ({
@@ -83,6 +83,7 @@ function agents(dir, { implement, review, final, adjudicate } = {}) {
 
 const args = (fx, extra = {}) => ({ run: 'r1', plan: fx.plan, scenarios: [], principles: [], out_of_scope: [], review_focus: [], commands: fx.commands, levels: LEVELS, level: 'full', max_parallel: 4, done: [], ...extra });
 const ledger = (dir) => readFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const lessons = (dir) => readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim().split('\n').flatMap((l) => JSON.parse(l).signals);
 const memory = (dir) => readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
 
 test('independent items run in parallel worktrees and merge one at a time', async () => {
@@ -121,4 +122,18 @@ test('independent items run in parallel worktrees and merge one at a time', asyn
   assert.deepEqual(ledger(dir).filter((r) => r.commit).map((r) => r.item).sort(), ['W1', 'W2', 'W3']);
   // then 3: item branches start with harness-wt/.
   assert.deepEqual(begins.map((b) => b.out.branch).sort(), ['harness-wt/s-W1', 'harness-wt/s-W2', 'harness-wt/s-W3']);
+  // then 4: each merge reports verify seconds, and lessons.jsonl holds one verify-seconds signal per merge.
+  for (const id of ['W1', 'W2', 'W3']) assert.equal(typeof log[at(`harness merge r1 ${id}`)].out.verify.seconds, 'number');
+  assert.equal(lessons(dir).filter((s) => s.signal === 'verify-seconds').length, 3);
+});
+
+test('a last verify time over merge.verify_max_seconds is skipped and recorded with both times', async () => {
+  const fx = fixture([['W1']]);
+  const { dir } = fx;
+  writeFileSync(join(dir, 'harness/lessons.jsonl'), JSON.stringify({ run: 'old', at: 'x', signals: [{ signal: 'verify-seconds', value: 99, threshold: 60, crossed: false }] }) + '\n');
+  const { log, stub } = agents(dir);
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  assert.deepEqual(log.find((l) => l.cmd === 'harness merge r1 W1').out.verify, { skipped: true, measured: 99, max: 60 });
+  assert.deepEqual(lessons(dir).filter((s) => s.signal === 'verify-skipped').map((s) => [s.value, s.threshold]), [[99, 60]]);
 });

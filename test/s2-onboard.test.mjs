@@ -47,6 +47,10 @@ test('onboard an existing repo without overwriting its CLAUDE.md or settings', (
   assert.deepEqual(s.env, prior.env);
 
   assert.equal(lintConstitution(c, { root: dir }).ok, true);       // 9
+  // then 10: the baseline has the shared-format principle, enforced by lint with check P12.
+  const base = JSON.parse(readFileSync(new URL('../baseline/constitution.json', import.meta.url), 'utf8'));
+  assert.ok(base.principles.some((p) => /JSON Schema/.test(p.rule) && p.enforced_by === 'lint' && p.check === 'P12'));
+  assert.ok(c.principles.some((p) => p.enforced_by === 'lint' && p.check === 'P12'));
   c.principles[0] = { ...c.principles[0], enforced_by: 'verify', check: 'commands.nope' };
   writeFileSync(join(dir, 'bad.json'), JSON.stringify(c));
   const l = cli('lint', 'constitution', 'bad.json');

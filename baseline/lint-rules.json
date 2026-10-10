@@ -144,6 +144,18 @@
     "status": "active"
   },
   {
+    "id": "P12",
+    "scope": "plan",
+    "rule": "An item that reads or modifies a file created by another item needs that file named in the producer interfaces.produces.",
+    "status": "active"
+  },
+  {
+    "id": "P13",
+    "scope": "plan",
+    "rule": "Each plan-phase answer in intent.json appears in plan.approved.by or in an item amended_by.",
+    "status": "active"
+  },
+  {
     "id": "L14",
     "scope": "spec",
     "rule": "A guard requirement is must (R72).",

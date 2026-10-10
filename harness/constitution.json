@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "hand-written bootstrap (R33.Q1); /harness:onboard replaces it",
   "commands": {
     "test": "npm test",
@@ -48,6 +48,12 @@
       "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade.",
       "enforced_by": "review",
       "check": "reviewer"
+    },
+    {
+      "id": "P8",
+      "rule": "Each format that crosses an item boundary has a JSON Schema named in the producer interfaces.",
+      "enforced_by": "lint",
+      "check": "P12"
     }
   ],
   "branching": {
