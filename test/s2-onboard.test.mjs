@@ -53,3 +53,19 @@ test('onboard an existing repo without overwriting its CLAUDE.md or settings', (
   assert.equal(l.code, 1);
   assert.equal(l.out.failures[0].rule, 'C1');
 });
+
+test('onboard disables only listed plugins and keeps an enabled existing entry', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s2 '));
+  execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: dir });
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ scripts: { test: 'node --test' } }));
+  mkdirSync(join(dir, '.claude'));
+  writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify({ enabledPlugins: { 'keep@x': true, 'off@x': false } }));
+  const rec = cli('onboard', 'detect').out.recommended;
+  writeFileSync(join(dir, 'answers.json'), JSON.stringify({ ...rec, disable_plugins: ['new@x', 'keep@x', 'off@x'] }));
+  const r = cli('onboard', 'apply', 'answers.json');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
+  assert.deepEqual(s.enabledPlugins, { 'keep@x': true, 'off@x': false, 'new@x': false });
+  assert.deepEqual(r.out.plugins_kept_enabled, ['keep@x']);
+});
