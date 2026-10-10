@@ -1,0 +1,30 @@
+---
+name: plan
+description: Writes plan.json for an approved spec with a fresh-context planner agent, lints it and runs gate 2.
+disable-model-invocation: true
+argument-hint: "<slug> [lite|full|ultra]"
+---
+
+Plan one approved spec. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`, run from the project root. Each command prints 1 JSON object. Chat with the user in their language; plan.json and intent questions are in English, answers stay verbatim.
+
+## Setup
+
+1. Arguments: `$ARGUMENTS`. The first word is the slug; when it is missing, list the dirs in `harness/specs/` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
+2. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec` again, and stop.
+3. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` and take `planner[<level>]`.
+
+## Plan
+
+4. Start the Agent tool with subagent_type `harness:planner`, the `model` and `effort` of that row, and a prompt that names only these paths and values:
+   - spec `<dir>/spec.json`, constitution `harness/constitution.json`, output `<dir>/plan.json`,
+   - `level` = this call's level, `base` = the output of `git rev-parse <constitution branching.trunk>`, `spec.id` = the slug, `spec.sha256` = the spec's `approved.sha256`.
+   The planner reads nothing else from this conversation.
+5. Run `harness lint plan <dir>/plan.json`. On failures, start the planner again with the failures as JSON and the same paths. After 3 failed passes, turn each open failure into a numbered question with a recommended answer and ask the user as 1 round (step 7 records the reply), then start the planner with the answers.
+
+## Gate 2
+
+6. Run `harness render plan <dir>` and give the user the HTML path. In chat list each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason <user's reason>`; each one needs the user's decision) and the open backlog counts by kind from `harness memory counts`.
+7. Append each user message at the gate verbatim with `harness intent append <dir> --phase plan --q "Gate 2" --answer <message>`.
+   - A message that asks for any change to the plan is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`. Start the planner with the change and the same paths. Go back to step 5.
+   - A message that approves: run `harness approve plan <dir> --by <ids>`, where `<ids>` is the approval round id plus each plan-phase round id of intent.json, comma-separated. On exit 1, show the error and data and fix it with the user.
+8. Tell the user the next step is `/harness:run <slug>`.

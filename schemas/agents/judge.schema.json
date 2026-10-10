@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "fidelity judge {id, refuted, why} or coverage critic {sentence, label, ref} result",
+  "title": "fidelity judge {id, refuted, why} or coverage critic {sentence, label} result; /harness:spec adds ref later",
   "type": "object",
   "anyOf": [
     {
@@ -29,8 +29,7 @@
       "type": "object",
       "required": [
         "sentence",
-        "label",
-        "ref"
+        "label"
       ],
       "properties": {
         "sentence": {
