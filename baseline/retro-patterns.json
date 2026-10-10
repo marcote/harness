@@ -1,0 +1,18 @@
+{
+  "note": "Spec reference table for retro pattern rules. computed: false rows need data no command records yet.",
+  "patterns": [
+    {"id": "finding", "signal": "Review finding with the same principle", "threshold_text": "3 items, all runs", "threshold": 3, "proposal": "Move enforcement from review to lint or hook", "computed": true},
+    {"id": "needs-context", "signal": "NEEDS_CONTEXT", "threshold_text": "25% of items, last 3 runs", "threshold": 25, "proposal": "Change the planner context-pack rule", "computed": true},
+    {"id": "lint-ignore", "signal": "Lint ignore for the same rule", "threshold_text": "2 ignores, all runs", "threshold": 2, "proposal": "Narrow or relax the lint rule", "computed": true},
+    {"id": "gate-correction", "signal": "Gate correction", "threshold_text": "none: each one", "threshold": 0, "proposal": "Change a baseline default, or record no lesson", "computed": true},
+    {"id": "fix-rounds", "signal": "Transcription item with 3+ fix rounds", "threshold_text": "2 items, all runs", "threshold": 2, "proposal": "Change the tier-to-model map", "computed": false},
+    {"id": "merge-fail", "signal": "Failed merge check", "threshold_text": "2 in 1 run", "threshold": 2, "proposal": "Add a dependency rule beyond shared files (P3)", "computed": false},
+    {"id": "backlog-open", "signal": "Backlog entry still open", "threshold_text": "5 specs", "threshold": 5, "proposal": "Drop the entry", "computed": false},
+    {"id": "lite-failures", "signal": "Gate corrections or failed merges at level lite", "threshold_text": "2 runs", "threshold": 2, "proposal": "Raise the default level to full", "computed": false},
+    {"id": "refuted", "signal": "Refuted Important findings", "threshold_text": "30% of findings in 1 run", "threshold": 30, "proposal": "Tighten the reviewer rubric", "computed": true},
+    {"id": "deviation", "signal": "Deviation entries", "threshold_text": "2 in 1 spec", "threshold": 2, "proposal": "Change the planner rule that missed the spec detail", "computed": true},
+    {"id": "fidelity", "signal": "Fidelity refutations", "threshold_text": "3 in 1 spec", "threshold": 3, "proposal": "Change the /spec writer prompt", "computed": false},
+    {"id": "assumption", "signal": "Assumption signal seen", "threshold_text": "1", "threshold": 1, "proposal": "Mark the assumption broken. Propose the spec or baseline change.", "computed": true},
+    {"id": "tokens", "signal": "Output tokens per item", "threshold_text": "+50% versus the mean of the last 5 runs", "threshold": 50, "proposal": "Name the phase that grew. Propose a prompt or tier change.", "computed": true}
+  ]
+}
