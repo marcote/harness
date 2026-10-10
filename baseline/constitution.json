@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "source": "plugin baseline; /harness:onboard fills commands from detected repo facts",
+  "commands": {
+    "test": "",
+    "verify": ""
+  },
+  "principles": [
+    {
+      "id": "P1",
+      "rule": "Build only what a requirement needs. A speculative need is skipped and named.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P2",
+      "rule": "Reuse code already in the repo before writing new code.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P3",
+      "rule": "Prefer stdlib, then native platform features, then an installed dependency. A new dependency needs a reason.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P4",
+      "rule": "No unrequested abstraction, config or scaffolding for later.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P5",
+      "rule": "Each deliberate corner has a ponytail: comment naming its ceiling and upgrade path.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P6",
+      "rule": "Non-trivial logic ships with a runnable check that fails if the logic breaks.",
+      "enforced_by": "verify",
+      "check": "commands.test"
+    },
+    {
+      "id": "P7",
+      "rule": "Test code stays under the test-to-source ratio limit in tests.max_test_ratio.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P8",
+      "rule": "Each principle names a check that exists.",
+      "enforced_by": "lint",
+      "check": "C1"
+    }
+  ],
+  "branching": {
+    "trunk": "main"
+  },
+  "run": {
+    "max_parallel": 4
+  },
+  "worktree": {
+    "setup": ""
+  },
+  "tests": {
+    "max_test_ratio": 1.0,
+    "test_floor": 40
+  },
+  "level": "full"
+}
