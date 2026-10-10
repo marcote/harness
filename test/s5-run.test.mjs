@@ -7,6 +7,7 @@ import { execFileSync, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { runWorkflow } from './support/wf-stub.mjs';
+import { lineKind } from '../lib/cmd/check.mjs';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 const WF = fileURLToPath(new URL('../workflows/run.mjs', import.meta.url));
@@ -65,7 +66,7 @@ function agents(dir, { implement, review, final, adjudicate } = {}) {
       return r;
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);
-    calls.push({ type, label: o.label, model: o.model, effort: o.effort, d });
+    calls.push({ type, label: o.label, model: o.model, effort: o.effort, d, prompt });
     if (type === 'implementer') {
       if (implement) { const r = await implement(d); if (r) return r; }
       if (d.fix_round) git(d.worktree, 'commit', '-q', '--allow-empty', '-m', `${d.item.id}: fix`);
@@ -210,4 +211,30 @@ test('agents see the text of covered requirements, and a test ratio above the fl
   for (const label of ['implement:W1', 'review:W1', 'final:review']) assert.deepEqual(seen(label), [{ id: 'R1', text: 'W1 exports 1.' }], label);
   // 49 test lines against 2 source lines: above the 40-line floor, so check sends it to the fix loop.
   assert.match(JSON.stringify(calls.find((c) => c.label === 'implement:W1:fix1').d.findings), /ratio 49:2 is above 1/);
+});
+
+test('refuter and adjudicator see the item, the final review diffs from the fork, a blocked final fixer fails the run', async () => {
+  const fx = fixture([['W1']]);
+  fx.plan.items[0].covers = ['R1'];
+  const requirements = [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }];
+  const { log, calls, stub } = agents(fx.dir, {
+    implement: (d) => (d.item.id === 'final' ? { status: 'BLOCKED', concerns: ['cannot reach the file'], skipped: [] } : undefined),
+    review: (d) => (calls.filter((c) => c.label === 'review:W1').length === 1 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
+    final: { minor: [{ text: 'W1.mjs:1 wording', to: 'fix' }] },
+  });
+  const { result } = await runWorkflow(WF, args(fx, { requirements }), stub);
+  const refuter = calls.find((c) => c.type === 'refuter');
+  assert.deepEqual([refuter.d.item.id, refuter.d.requirements], ['W1', [{ id: 'R1', text: 'W1 exports 1.' }]]);
+  const fork = log.find((l) => l.cmd.startsWith('harness begin')).out.fork;
+  assert.notEqual(fork, fx.plan.base);
+  assert.match(calls.find((c) => c.label === 'final:review').prompt, new RegExp(`git diff ${fork}\\.\\.\\.`));
+  assert.equal(calls.find((c) => c.label === 'final:fix').d.item.files.modify.includes('W1.mjs'), true);
+  assert.equal(result.status, 'failed');
+  assert.match(result.summary, /final fix wave BLOCKED: cannot reach the file/);
+});
+
+test('fixtures and data under a test dir are neither test nor source lines', () => {
+  const paths = new Set(['spec/x.mjs']);
+  assert.deepEqual(['test/a.test.mjs', 'test/support/h.mjs', 'spec/x.mjs', 'test/fixtures/big.json', 'test/data/rows.csv', 'test/notes.md', 'lib/a.mjs', 'harness/memory/m.json'].map((f) => lineKind(f, paths)),
+    ['test', 'test', 'test', null, null, null, 'src', null]);
 });

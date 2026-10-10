@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-10, L1): Item worktrees live at .harness/wt/<item> with no slug: 2 specs in flight with the same item id collide. begin fails loudly; a resume (run skill step 4) can force-remove the other spec worktree.",
+  "files": [
+    "lib/git-run.mjs",
+    "lib/cmd/begin.mjs",
+    "skills/run/SKILL.md"
+  ],
+  "evidence": [
+    "scratchpad b.sh reproduced",
+    "general review: 3 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-057056e0"
+}

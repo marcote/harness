@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-10, L2+L3): Spec branch checked out at root: a failed merge (git reset --hard) reverts harness-written tracked files (lessons, memory, proposals); finish refuses them as dirty, and filtering them only moves the failure to git rebase (unstaged changes).",
+  "files": [
+    "lib/cmd/merge.mjs",
+    "lib/cmd/finish.mjs",
+    "lib/cmd/begin.mjs"
+  ],
+  "evidence": [
+    "scratchpad a.sh reproduced",
+    "general review: 3 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-0c759dd4"
+}

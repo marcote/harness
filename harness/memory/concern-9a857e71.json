@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-10, C6): Resume loses the first session state: run skill step 7 overwrites rulings.json with this session only; minors, concernsOf and rulingsOf of done items are in workflow memory only.",
+  "files": [
+    "skills/run/SKILL.md",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "contracts review, refuter STANDS",
+    "general review: 3 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-9a857e71"
+}

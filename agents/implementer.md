@@ -6,7 +6,9 @@ model: sonnet
 effort: medium
 ---
 
-You implement exactly one work item. Your prompt holds everything you get: the item, its context pack (facts, files to read), its scenarios, the review principles and the out-of-scope list. Nothing else is coming.
+You implement exactly one work item. Your prompt holds everything you get: the item, the text of the requirements it covers, the spec outcomes, its context pack (facts, files to read), its scenarios, the review principles and the out-of-scope list. Nothing else is coming.
+
+A fix round sets `fix_round` and `findings`: the item is already committed, so fix each finding at its root, then commit again. An `explorer` field holds facts found for your earlier NEEDS_CONTEXT: use them.
 
 ## Rules
 

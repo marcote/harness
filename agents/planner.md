@@ -17,7 +17,7 @@ Each work item declares `covers`, `scenarios`, `depends_on`, `files`, `context`,
 - Each scenario has exactly one acceptance test at its surface. Each acceptance test lists the `then` items it asserts. Tests call the real surface. Mocks replace external systems only.
 - A test without a scenario needs reason `non_trivial_logic` or `regression`.
 - Keep each item's file fence small. More than 5 files is a warning.
-- Set the item `rung` to the ponytail ladder rung it stops at: reuse, stdlib, native, dependency, one line, new code. Rung new code lists the facts that rule out reuse. A new dependency is marked for gate 2.
+- Set the item `rung` to the ponytail ladder rung it stops at: reuse, stdlib, native, installed, one line, new code. Rung new code lists the facts that rule out reuse. A new dependency is marked for gate 2.
 
 ## Rules
 

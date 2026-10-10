@@ -39,7 +39,8 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   const root = mkdtempSync(join(tmpdir(), 'harness render '));
   const j = (f, o) => { mkdirSync(join(f, '..'), { recursive: true }); writeFileSync(f, JSON.stringify(o)); };
   j(join(root, 'harness/constitution.json'), { version: 7, principles: [{ id: 'P1', rule: 'stdlib only', enforced_by: 'lint', check: 'no deps' }], commands: { test: 'npm test' } });
-  j(join(root, 'harness/memory/dev-1.json'), { id: 'dev-1', kind: 'deviation', text: 'skipped R9 on purpose', evidence: ['e'], files: [], origin: { by: 'x' }, status: 'open' });
+  j(join(root, 'harness/memory/dev-1.json'), { id: 'dev-1', kind: 'deviation', text: 'skipped R9 on purpose', evidence: ['e'], files: [], origin: { by: 'x', run: 'r1' }, status: 'open' });
+  j(join(root, 'harness/memory/dev-0.json'), { id: 'dev-0', kind: 'deviation', text: 'an older run deviation', evidence: ['e'], files: [], origin: { by: 'x', run: 'r0' }, status: 'open' });
   const sd = join(root, 'harness/specs/s');
   j(join(sd, 'plan.json'), { spec: { id: 's' }, items: [
     { id: 'W1', tier: 'unit', model: 'haiku', deliverable: 'first', depends_on: [], covers: ['R1'] },
@@ -55,7 +56,9 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   assert.match(rep, /costs a day/);            // R38
   assert.match(rep, /rework/); assert.match(rep, /<td>3<\/td>/); assert.match(rep, /<td>2<\/td>/); // R88
   assert.match(rep, /reason A/); assert.match(rep, /skipped R9 on purpose/); // R131
-  assert.match(rep, /1 deviation/);            // R111
+  assert.match(rep, /2 deviation/);            // R111: the open backlog counts the whole project
+  assert.doesNotMatch(rep, /an older run deviation/);
+  assert.equal(rep.split('<h2>Deviations</h2>')[1].split('<h2>')[0].match(/<tr>/g).length, 2); // header + 1 row: the ruling is not listed twice
   const con = readFileSync(renderConstitution(root), 'utf8');
   assert.match(con, /stdlib only/); assert.match(con, /npm test/);
 });

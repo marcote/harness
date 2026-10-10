@@ -103,3 +103,23 @@ test('retro flags a verify-seconds jump of 50% over the last runs and any verify
   assert.equal(sig('d').find((s) => s.signal === 'verify-skipped-merges').crossed, true);
   assert.equal(sig('zz').find((s) => s.signal === 'verify-seconds'), undefined); // no merges in this run
 });
+
+test('the retro counts findings and NEEDS_CONTEXT from every round, and marks a crossed signal that already has a proposal', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  // Each item: round 1 has a P3 finding, round 2 fixed it. W1 first answered NEEDS_CONTEXT, then the explorer filled the gap.
+  const finding = { severity: 'Important', text: 'P3 output not one object', principle: 'P3' };
+  const recs = ['W1', 'W2', 'W3'].flatMap((item, i) => [
+    ...(item === 'W1' ? [{ status: 'NEEDS_CONTEXT', findings: [] }] : []), { status: 'DONE', findings: [finding] }, { status: 'DONE', findings: [], commit: 'c' },
+  ].map((x, k) => ({ id: `r1-${item}-${k}`, at: `2026-01-0${i + 1}T00:0${k}:00Z`, run: 'r1', item, level: 'full', ...x })));
+  put('.harness/runs/r1/ledger.jsonl', recs.map((x) => JSON.stringify(x)).join('\n') + '\n');
+  const sig = (out, name) => out.signals.find((s) => s.signal === name);
+  let out = cli('retro', 'r1', '--tokens', '{}').out;
+  assert.deepEqual([sig(out, 'finding-P3').value, sig(out, 'finding-P3').crossed, sig(out, 'finding-P3').proposed], [3, true, undefined]);
+  assert.equal(sig(out, 'needs-context').value, 33);
+  assert.equal(cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'c', evidence: ['r1-W1-2'], expected_effect: 'e' })).code, 0);
+  out = cli('retro', 'r1', '--tokens', '{}').out;
+  assert.equal(sig(out, 'finding-P3').proposed, true);
+});

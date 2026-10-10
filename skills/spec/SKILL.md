@@ -37,6 +37,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 10. Run `harness lint spec <dir>`. Fix each failure at its pointer and lint again. Count each failed pass.
     - After 3 failed passes, stop fixing: turn each open failure into a numbered grilling question with a recommended answer, ask them as 1 round, then go back to step 9.
     - Failures with message `uncited sentence ...` (rule L12) are handled in step 11, not by edits.
+    - A failure the user's own words force (a quoted modal, a term the user keeps after a grilling question) is not edited away: append `{"rule", "pointer", "reason"}` to the array in `<dir>/lint-ignore.json`, with the user's answer id in `reason`.
 11. When the only failures left are uncited sentences, or there are none, start the Workflow tool with script `${CLAUDE_PLUGIN_ROOT}/workflows/spec-check.mjs` and args:
     - `requirements`: the spec requirements.
     - `sources`: for each requirement id, the text its source names (the dictation, the answer, the fact claim, the assumption or the decision text).

@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-10, L5): finish: a rebase conflict cannot be repaired by the final fix wave. git rebase drops a merge-commit resolution, and a fixer rebase puts trunk files in check --final --base fork. The run fails.",
+  "files": [
+    "lib/cmd/finish.mjs",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "scratchpad e.sh reproduced",
+    "general review: 3 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-39f57191"
+}
