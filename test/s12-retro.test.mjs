@@ -1,0 +1,90 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
+const BASE = fileURLToPath(new URL('../baseline/constitution.json', import.meta.url));
+
+test('a repeated principle finding becomes a pending proposal with evidence', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  const finding = { severity: 'Important', text: 'P3 output not one object', principle: 'P3' };
+
+  // given: P3 findings in 3 items, 1 correction at gate 1, a spec with 2 assumptions, A2 seen.
+  const recs = ['W1', 'W2', 'W3'].map((item, i) => ({ id: `r1-${item}-x`, at: `2026-01-0${i + 1}T00:00:00Z`, run: 'r1', item, level: 'full', status: 'DONE', findings: [finding] }));
+  put('.harness/runs/r1/ledger.jsonl', recs.map((r) => JSON.stringify(r)).join('\n') + '\n');
+  put('.harness/runs/r1/corrections.json', ['Gate 1: spec language', 'Gate 1: scope']);
+  put('.harness/runs/r1/assumptions-seen.json', { A2: ['commit by a second author'] });
+  put('harness/specs/s/spec.json', { assumptions: [{ id: 'A1', text: 't', risk: 'r', signal: 's' }, { id: 'A2', text: 't', risk: 'r', signal: 's' }, { id: 'A3', text: 't', risk: 'r', signal: 's' }] });
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  const ids = recs.map((r) => r.id);
+
+  // when: the retro phase runs.
+  const retro = cli('retro', 'r1', '--tokens', '{"implement":3000,"review":900}');
+  assert.equal(retro.code, 0, JSON.stringify(retro.out));
+  const p3 = retro.out.signals.find((s) => s.signal === 'finding-P3');
+  assert.deepEqual([p3.value, p3.threshold, p3.crossed, p3.evidence], [3, 3, true, ids]);
+  assert.equal(retro.out.needs_proposer, true);
+  assert.deepEqual(retro.out.corrections, ['Gate 1: spec language', 'Gate 1: scope']);
+  assert.deepEqual(retro.out.open_corrections.map((c) => c.key), ['gate-r1-1', 'gate-r1-2']);
+  const lesson = JSON.parse(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim());
+  assert.deepEqual(lesson.budget, { implement: 3000, review: 900 }); // R146
+
+  // then[4]: each assumption is held, broken or unseen.
+  assert.deepEqual(retro.out.assumptions.map((a) => [a.id, a.status]), [['A1', 'held'], ['A2', 'broken'], ['A3', 'held']]);
+  assert.equal(cli('retro', 'empty', '--tokens', '{}').out.assumptions[0].status, 'unseen');
+
+  // then[0], then[1]: 1 pending proposal for P3 citing the 3 ledger ids.
+  const added = cli('proposal', 'add', JSON.stringify({
+    pattern: 'finding-P3', target: 'project', change: 'set principles.P3.enforced_by = "lint" ; set principles.P3.check = "lint rule L12"',
+    evidence: ids, expected_effect: 'P3 breaks fail at lint, not in review.',
+  }));
+  assert.equal(added.code, 0, JSON.stringify(added.out));
+  const props = JSON.parse(readFileSync(join(dir, 'harness/proposals.json'), 'utf8'));
+  assert.equal(props.length, 1);
+  assert.deepEqual([props[0].status, props[0].evidence], ['pending', ids]);
+
+  // then[2]: each gate correction gets 1 proposal or 1 no-lesson verdict, and then stops being open (R89).
+  assert.equal(cli('proposal', 'add', JSON.stringify({ pattern: 'gate-r1-1', target: 'harness', change: 'Default the spec language to English.', evidence: ['Gate 1: spec language'], expected_effect: 'No language correction at gate 1.' })).code, 0);
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-2').code, 2); // no reason
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-9', '--reason', 'x').code, 2); // no such correction
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-2', '--reason', 'one-off scope call').code, 0);
+  const closed = cli('retro', 'r1', '--tokens', '{}').out;
+  assert.deepEqual(closed.open_corrections, []);
+  assert.equal(closed.needs_proposer, true); // A2 is broken and has no proposal yet
+
+  // R93: accept patches the constitution and raises its version.
+  const acc = cli('proposal', 'accept', 'finding-P3.1');
+  assert.equal(acc.code, 0, JSON.stringify(acc.out));
+  const c = JSON.parse(readFileSync(join(dir, 'harness/constitution.json'), 'utf8'));
+  assert.equal(c.version, 2);
+  assert.equal(c.principles.find((x) => x.id === 'P3').enforced_by, 'lint');
+
+  // An accepted proposal is remembered: with A2 unseen, the proposer is not re-triggered for P3.
+  put('.harness/runs/r1/assumptions-seen.json', {});
+  assert.equal(cli('retro', 'r1', '--tokens', '{}').out.needs_proposer, false);
+
+  // R94, R95: harness accept writes a dictation; a rejection stores its reason and doubles the threshold.
+  cli('proposal', 'add', JSON.stringify({ target: 'harness', change: 'Tighten the reviewer rubric.', evidence: ['x'], expected_effect: 'Fewer refuted findings.' }));
+  const h = JSON.parse(readFileSync(join(dir, 'harness/proposals.json'), 'utf8')).find((x) => x.change.startsWith('Tighten')).id;
+  assert.equal(cli('proposal', 'accept', h).code, 0);
+  assert.ok(readFileSync(join(dir, `harness/retro/${h}.dictation.json`), 'utf8').includes('Tighten'));
+  cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'set level = "lite"', evidence: ids, expected_effect: 'e' }));
+  assert.equal(cli('proposal', 'reject', 'finding-P3.2').code, 2); // no reason
+  assert.equal(cli('proposal', 'reject', 'finding-P3.2', '--reason', 'review is fine').code, 0);
+  const again = cli('retro', 'r1', '--tokens', '{}').out.signals.find((s) => s.signal === 'finding-P3');
+  assert.deepEqual([again.threshold, again.crossed], [6, false]);
+
+  // R87: merge-fail and lite-failures are computed over the ledgers.
+  const bad = { severity: 'Important', text: 'integration: merging x failed: conflicts' };
+  put('.harness/runs/r2/ledger.jsonl', ['W1', 'W2'].map((item) => JSON.stringify({ id: `r2-${item}`, at: '2026-02-01T00:00:00Z', run: 'r2', item, level: 'lite', status: 'DONE', findings: [bad] })).join('\n') + '\n');
+  const sig = cli('retro', 'r2', '--tokens', '{}').out.signals;
+  const m = sig.find((x) => x.signal === 'merge-fail');
+  assert.deepEqual([m.value, m.crossed, m.evidence], [2, true, ['r2-W1', 'r2-W2']]);
+  assert.deepEqual([sig.find((x) => x.signal === 'lite-failures').value], [1]);
+});
