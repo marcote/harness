@@ -18,7 +18,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   // given: P3 findings in 3 items, 1 correction at gate 1, a spec with 2 assumptions, A2 seen.
   const recs = ['W1', 'W2', 'W3'].map((item, i) => ({ id: `r1-${item}-x`, at: `2026-01-0${i + 1}T00:00:00Z`, run: 'r1', item, level: 'full', status: 'DONE', findings: [finding] }));
   put('.harness/runs/r1/ledger.jsonl', recs.map((r) => JSON.stringify(r)).join('\n') + '\n');
-  put('.harness/runs/r1/corrections.json', ['Gate 1: spec language']);
+  put('.harness/runs/r1/corrections.json', ['Gate 1: spec language', 'Gate 1: scope']);
   put('.harness/runs/r1/assumptions-seen.json', { A2: ['commit by a second author'] });
   put('harness/specs/s/spec.json', { assumptions: [{ id: 'A1', text: 't', risk: 'r', signal: 's' }, { id: 'A2', text: 't', risk: 'r', signal: 's' }, { id: 'A3', text: 't', risk: 'r', signal: 's' }] });
   put('harness/constitution.json', readFileSync(BASE, 'utf8'));
@@ -30,7 +30,8 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   const p3 = retro.out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([p3.value, p3.threshold, p3.crossed, p3.evidence], [3, 3, true, ids]);
   assert.equal(retro.out.needs_proposer, true);
-  assert.deepEqual(retro.out.corrections, ['Gate 1: spec language']);
+  assert.deepEqual(retro.out.corrections, ['Gate 1: spec language', 'Gate 1: scope']);
+  assert.deepEqual(retro.out.open_corrections.map((c) => c.key), ['gate-r1-1', 'gate-r1-2']);
   const lesson = JSON.parse(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim());
   assert.deepEqual(lesson.budget, { implement: 3000, review: 900 }); // R146
 
@@ -48,8 +49,14 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.equal(props.length, 1);
   assert.deepEqual([props[0].status, props[0].evidence], ['pending', ids]);
 
-  // then[2]: the gate correction gets a proposal or a no-lesson verdict (the proposer's output); a pending proposal stops a second proposer run only when no correction remains.
-  assert.equal(cli('retro', 'r1', '--tokens', '{}').out.needs_proposer, true);
+  // then[2]: each gate correction gets 1 proposal or 1 no-lesson verdict, and then stops being open (R89).
+  assert.equal(cli('proposal', 'add', JSON.stringify({ pattern: 'gate-r1-1', target: 'harness', change: 'Default the spec language to English.', evidence: ['Gate 1: spec language'], expected_effect: 'No language correction at gate 1.' })).code, 0);
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-2').code, 2); // no reason
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-9', '--reason', 'x').code, 2); // no such correction
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-2', '--reason', 'one-off scope call').code, 0);
+  const closed = cli('retro', 'r1', '--tokens', '{}').out;
+  assert.deepEqual(closed.open_corrections, []);
+  assert.equal(closed.needs_proposer, true); // A2 is broken and has no proposal yet
 
   // R93: accept patches the constitution and raises its version.
   const acc = cli('proposal', 'accept', 'finding-P3.1');
@@ -58,9 +65,13 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.equal(c.version, 2);
   assert.equal(c.principles.find((x) => x.id === 'P3').enforced_by, 'lint');
 
+  // An accepted proposal is remembered: with A2 unseen, the proposer is not re-triggered for P3.
+  put('.harness/runs/r1/assumptions-seen.json', {});
+  assert.equal(cli('retro', 'r1', '--tokens', '{}').out.needs_proposer, false);
+
   // R94, R95: harness accept writes a dictation; a rejection stores its reason and doubles the threshold.
   cli('proposal', 'add', JSON.stringify({ target: 'harness', change: 'Tighten the reviewer rubric.', evidence: ['x'], expected_effect: 'Fewer refuted findings.' }));
-  const h = JSON.parse(readFileSync(join(dir, 'harness/proposals.json'), 'utf8'))[1].id;
+  const h = JSON.parse(readFileSync(join(dir, 'harness/proposals.json'), 'utf8')).find((x) => x.change.startsWith('Tighten')).id;
   assert.equal(cli('proposal', 'accept', h).code, 0);
   assert.ok(readFileSync(join(dir, `harness/retro/${h}.dictation.json`), 'utf8').includes('Tighten'));
   cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'set level = "lite"', evidence: ids, expected_effect: 'e' }));
@@ -68,4 +79,12 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.equal(cli('proposal', 'reject', 'finding-P3.2', '--reason', 'review is fine').code, 0);
   const again = cli('retro', 'r1', '--tokens', '{}').out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([again.threshold, again.crossed], [6, false]);
+
+  // R87: merge-fail and lite-failures are computed over the ledgers.
+  const bad = { severity: 'Important', text: 'integration: merging x failed: conflicts' };
+  put('.harness/runs/r2/ledger.jsonl', ['W1', 'W2'].map((item) => JSON.stringify({ id: `r2-${item}`, at: '2026-02-01T00:00:00Z', run: 'r2', item, level: 'lite', status: 'DONE', findings: [bad] })).join('\n') + '\n');
+  const sig = cli('retro', 'r2', '--tokens', '{}').out.signals;
+  const m = sig.find((x) => x.signal === 'merge-fail');
+  assert.deepEqual([m.value, m.crossed, m.evidence], [2, true, ['r2-W1', 'r2-W2']]);
+  assert.deepEqual([sig.find((x) => x.signal === 'lite-failures').value], [1]);
 });
