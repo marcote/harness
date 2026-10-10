@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -47,4 +47,18 @@ test('a new spec sees past decisions and fresh facts', () => {
   const b = cli('approve', 'spec', 'harness/specs/b', '--by', 'R1.Q1');
   assert.deepEqual(b.superseded, a.decisions);
   assert.deepEqual(cli('memory', 'match', 'src/db.ts').decisions, []);
+
+  // An unresolved or ambiguous supersedes ref refuses gate 1 and writes nothing.
+  const refuse = (slug, n) => {
+    const r = spawnSync(process.execPath, [BIN, 'approve', 'spec', `harness/specs/${slug}`, '--by', 'R1.Q1'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    const o = JSON.parse(r.stdout);
+    assert.equal(o.code, 'SUPERSEDES');
+    assert.equal(o.data[0].candidates.length, n);
+  };
+  const spec = (slug, sup) => put(`harness/specs/${slug}/spec.json`, { id: slug, facts: [], requirements: [], approved: null, decisions: [{ id: 'D9', text: 'x', source: { quote: 'q' }, ...(sup && { supersedes: ['D9'] }) }] });
+  spec('c', true); refuse('c', 0);
+  spec('e'); spec('f'); cli('approve', 'spec', 'harness/specs/e', '--by', 'R1.Q1'); cli('approve', 'spec', 'harness/specs/f', '--by', 'R1.Q1');
+  spec('g', true); refuse('g', 2);
+  assert.equal(JSON.parse(readFileSync(join(dir, 'harness/specs/g/spec.json'), 'utf8')).approved, null);
 });
