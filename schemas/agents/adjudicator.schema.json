@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "adjudicator agent result: one ruling per open finding or blocked item",
+  "type": "object",
+  "required": [
+    "rulings"
+  ],
+  "properties": {
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ruling",
+          "why",
+          "cost_if_wrong",
+          "deviation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ruling": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cost_if_wrong": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deviation": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

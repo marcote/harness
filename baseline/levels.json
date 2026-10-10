@@ -1,0 +1,47 @@
+{
+  "grilling": {
+    "lite": {"model": null, "effort": null, "rounds": 1, "refuter": 0},
+    "full": {"model": null, "effort": null, "rounds": null, "refuter": 0},
+    "ultra": {"model": null, "effort": null, "rounds": null, "refuter": 1}
+  },
+  "planner": {
+    "lite": {"model": "opus", "effort": "medium", "rounds": null, "refuter": 0},
+    "full": {"model": "opus", "effort": "high", "rounds": null, "refuter": 0},
+    "ultra": {"model": "opus", "effort": "max", "rounds": null, "refuter": 0}
+  },
+  "implementer": {
+    "lite": {"model": "item.model", "effort": "low", "rounds": null, "refuter": 0},
+    "full": {"model": "item.model", "effort": "medium", "rounds": null, "refuter": 0},
+    "ultra": {"model": "item.model", "effort": "high", "rounds": null, "refuter": 0}
+  },
+  "fidelity-judge": {
+    "lite": {"model": "sonnet", "effort": "low", "rounds": null, "refuter": 0},
+    "full": {"model": "sonnet", "effort": null, "rounds": null, "refuter": 0},
+    "ultra": {"model": "opus", "effort": null, "rounds": null, "refuter": 0}
+  },
+  "coverage-critic": {
+    "lite": {"model": "sonnet", "effort": "low", "rounds": null, "refuter": 0},
+    "full": {"model": "sonnet", "effort": null, "rounds": null, "refuter": 0},
+    "ultra": {"model": "opus", "effort": null, "rounds": null, "refuter": 0}
+  },
+  "reviewer": {
+    "lite": {"model": "sonnet", "effort": "low", "rounds": null, "refuter": 0},
+    "full": {"model": {"default": "sonnet", "design": "opus"}, "effort": null, "rounds": null, "refuter": 1},
+    "ultra": {"model": "opus", "effort": "high", "rounds": null, "refuter": 1}
+  },
+  "fix-loop": {
+    "lite": {"model": null, "effort": null, "rounds": 3, "refuter": 0},
+    "full": {"model": null, "effort": null, "rounds": 5, "refuter": 0},
+    "ultra": {"model": null, "effort": null, "rounds": 5, "refuter": 0}
+  },
+  "ponytail-reviewer": {
+    "lite": {"model": null, "effort": null, "rounds": 0, "refuter": 0},
+    "full": {"model": null, "effort": null, "rounds": 0, "refuter": 0},
+    "ultra": {"model": "opus", "effort": "high", "rounds": null, "refuter": 1}
+  },
+  "final-reviewer": {
+    "lite": {"model": "sonnet", "effort": null, "rounds": null, "refuter": 0},
+    "full": {"model": "opus", "effort": null, "rounds": null, "refuter": 0},
+    "ultra": {"model": "opus", "effort": null, "rounds": null, "refuter": 3}
+  }
+}

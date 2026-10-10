@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fidelity judge {id, refuted, why} or coverage critic {sentence, label, ref} result",
+  "type": "object",
+  "anyOf": [
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "refuted",
+        "why"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refuted": {
+          "type": "boolean"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "sentence",
+        "label",
+        "ref"
+      ],
+      "properties": {
+        "sentence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "enum": [
+            "noise",
+            "lost_intent"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
