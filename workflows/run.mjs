@@ -20,7 +20,9 @@ const IMPL = obj({
   stop: obj({ class: { enum: ['irreversible', 'security', 'outside_worktree', 'broken_plan'] }, why: S }),
 }, ['status', 'concerns', 'skipped']);
 const ISSUE = obj({ severity: { enum: ['Critical', 'Important', 'Minor'] }, file: S, line: { type: 'integer' }, principle: S, what: S }, ['severity', 'file', 'line', 'what']);
-const REVIEW_PROPS = { spec: obj({ missing: arr(S), extra: arr(S), misunderstood: arr(S) }), issues: arr(ISSUE), cannot_verify: arr(S), outside_fence: arr(obj({ file: S, what: S })) };
+// R161: 1 verdict per implementer concern. Empty when the prompt carries no concerns.
+const VERDICT = obj({ concern: S, verdict: { enum: ['resolved', 'finding', 'not_applicable'] }, why: S });
+const REVIEW_PROPS = { concern_verdicts: arr(VERDICT), spec: obj({ missing: arr(S), extra: arr(S), misunderstood: arr(S) }), issues: arr(ISSUE), cannot_verify: arr(S), outside_fence: arr(obj({ file: S, what: S })) };
 const REVIEW = obj(REVIEW_PROPS);
 const FINAL = obj({ ...REVIEW_PROPS, minor: arr(obj({ text: S, to: { enum: ['fix', 'backlog'] } })) });
 // R37.Q1: 1 refuter call judges all findings of a round, 1 verdict per finding in order.
@@ -93,19 +95,23 @@ function implement(item, wt, extra = {}, model) {
   })}`, model ? { ...o, model } : o);
 }
 
-async function assess(item, wt) {
+async function assess(item, wt, res) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   // R33: a failed check or a file outside the fence is a finding before review.
   if (c.exit) return c.out.data?.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
-  const ctx = { item, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head };
+  const ctx = { item, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
   const reviews = [agent(`Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}. ${data(ctx)}`, opts('reviewer', `review:${item.id}`, REVIEW, item))];
   if (lv('ponytail-reviewer').model) {
     reviews.push(agent(`Review work item ${item.id} for over-engineering only: what to delete, simplify or replace with stdlib or native. ${data(ctx)}`, opts('ponytail-reviewer', `ponytail:${item.id}`, REVIEW, item, 'reviewer')));
   }
   const rs = await Promise.all(reviews);
+  // R161, R132: a finding verdict joins the findings; resolved and not_applicable concerns never reach memory. The latest verdict per concern wins.
+  const verdicts = rs[0].concern_verdicts ?? [];
+  wt.verdicts = new Map(verdicts.map((v) => [v.concern, v.verdict]));
   wt.observed = rs.flatMap((r) => r.outside_fence);
   wt.cannot = rs.flatMap((r) => r.cannot_verify.map((t) => `cannot verify: ${t}`));
-  return refute(rs.flatMap(toFindings), lv('reviewer').refuter, { item: item.id, worktree: wt.worktree, base: wt.base, head: c.out.head }, item.id);
+  const fromConcerns = verdicts.filter((v) => v.verdict === 'finding').map((v) => ({ severity: 'Important', text: `concern: ${v.concern}: ${v.why}` }));
+  return refute([...rs.flatMap(toFindings), ...fromConcerns], lv('reviewer').refuter, { item: item.id, worktree: wt.worktree, base: wt.base, head: c.out.head }, item.id);
 }
 
 // R35: 1 ruling per open finding or blocked item. Rulings reach dependent items and the report.
@@ -126,7 +132,7 @@ async function finishItem(item, res, wt, findings, extra = {}) {
   skipped.push(...res.skipped);
   minors.push(...findings.filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: item.id, text: f.text })));
   await record(item, {
-    status: res.status, findings, concerns: [...res.concerns, ...(wt.cannot ?? [])], skipped: res.skipped,
+    status: res.status, findings, concerns: [...res.concerns.filter((c) => !['resolved', 'not_applicable'].includes(wt.verdicts?.get(c))), ...(wt.cannot ?? [])], skipped: res.skipped,
     ...(wt.observed?.length && { outside_fence: wt.observed }), ...extra,
   });
 }
@@ -154,7 +160,7 @@ async function runItem(item) {
       await finishItem(item, res, wt, [...findings, ...blocked], { deviations });
       return 'failed';
     }
-    findings = await assess(item, wt);
+    findings = await assess(item, wt, res);
     if (!findings.some(isOpen)) {
       const m = await harness('merge', run, item.id);
       if (!m.exit) {

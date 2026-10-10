@@ -3,12 +3,42 @@
   "title": "reviewer agent result",
   "type": "object",
   "required": [
+    "concern_verdicts",
     "spec",
     "issues",
     "cannot_verify",
     "outside_fence"
   ],
   "properties": {
+    "concern_verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concern",
+          "verdict",
+          "why"
+        ],
+        "properties": {
+          "concern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verdict": {
+            "enum": [
+              "resolved",
+              "finding",
+              "not_applicable"
+            ]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "spec": {
       "type": "object",
       "required": [

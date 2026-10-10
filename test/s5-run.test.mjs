@@ -13,7 +13,7 @@ const WF = fileURLToPath(new URL('../workflows/run.mjs', import.meta.url));
 const LEVELS = JSON.parse(readFileSync(new URL('../baseline/levels.json', import.meta.url)));
 const pexec = promisify(execFile);
 const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
-const CLEAN = { spec: { missing: [], extra: [], misunderstood: [] }, issues: [], cannot_verify: [], outside_fence: [] };
+const CLEAN = { concern_verdicts: [], spec: { missing: [], extra: [], misunderstood: [] }, issues: [], cannot_verify: [], outside_fence: [] };
 
 // Temp git repo with a constitution and an approved plan; each item creates <id>.mjs and test/<id>.test.mjs.
 // .gitignore: begin refuses a root dirty with harness/memory or lessons.jsonl written earlier in the run (W13 concern).
@@ -164,4 +164,29 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   // then 4: the final message summarizes the run (R82: result, signals, max 3 skipped lines).
   assert.match(result.summary, /^run r1 \(full\): done\nmerged: W1, W2\ntrunk main at [0-9a-f]{40}\nrulings: 1 \(1 deviation\)\nsignals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
   assert.deepEqual(result.phases.map((p) => p.name), ['items', 'final', 'retro']);
+});
+
+test('each implementer concern gets a reviewer verdict and only unresolved concerns reach memory', async () => {
+  const fx = fixture([['W1']]);
+  const { dir } = fx;
+  const concerns = ['uses a constant', 'W2 must know the export name', 'name may collide', 'timing unverified'];
+  let reviews = 0;
+  const { calls, stub } = agents(dir, {
+    implement: (d) => { if (d.fix_round) return; writeItem(d); return { status: 'DONE_WITH_CONCERNS', concerns, skipped: [] }; },
+    review: (d) => {
+      const v = (concern, verdict) => ({ concern, verdict, why: `${verdict}: judged from the diff` });
+      const round = reviews++;
+      return { concern_verdicts: [v(concerns[0], 'resolved'), v(concerns[1], 'not_applicable'), v(concerns[2], round ? 'resolved' : 'finding')] };
+    },
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  // The reviewer context carries every implementer concern.
+  assert.deepEqual(calls.find((c) => c.label === 'review:W1').d.concerns, concerns);
+  // A finding verdict joins the findings and starts a fix round.
+  const [round1] = ledger(dir).filter((r) => r.item === 'W1');
+  assert.deepEqual(round1.findings.map((f) => [f.severity, f.text]), [['Important', 'concern: name may collide: finding: judged from the diff']]);
+  assert.ok(calls.some((c) => c.label === 'implement:W1:fix1'));
+  // Only the concern without a resolved or not_applicable verdict reaches memory.
+  assert.deepEqual(memory(dir).filter((e) => e.kind === 'concern').map((e) => e.text), ['timing unverified']);
 });
