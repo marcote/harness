@@ -39,6 +39,7 @@ test('onboard an existing repo without overwriting its CLAUDE.md or settings', (
   assert.equal(typeof c.worktree.setup, 'string');                 // 5
   assert.equal(c.run.max_parallel, 4);
   assert.equal(c.branching.trunk, 'main');                         // 6
+  assert.equal(readFileSync(join(dir, '.harness/.gitignore'), 'utf8'), '*\n'); // git status ignores .harness/
   const md = readFileSync(join(dir, 'CLAUDE.md'), 'utf8');         // 7
   assert.equal(md, '# Mine\nkeep this\n@harness/CLAUDE.md\n');
   assert.equal(s.permissions.allow[0], 'Bash(ls)');                // 8

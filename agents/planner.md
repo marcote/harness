@@ -22,4 +22,4 @@ Each work item declares `covers`, `scenarios`, `depends_on`, `files`, `context`,
 ## Rules
 
 - Never invoke skills, spawn subagents or ask the user. A gap becomes an assumption in the plan.
-- Write the plan to the path your prompt names, then run `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs lint plan <path>` and fix every error it reports.
+- Write the plan to the path your prompt names, then run `harness lint plan <path>` and fix every error it reports.

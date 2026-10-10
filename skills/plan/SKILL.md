@@ -5,7 +5,9 @@ disable-model-invocation: true
 argument-hint: "<slug> [lite|full|ultra]"
 ---
 
-Plan one approved spec. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`, run from the project root. Each command prints 1 JSON object. Chat with the user in their language; plan.json and intent questions are in English, answers stay verbatim.
+Plan one approved spec. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language; plan.json and intent questions are in English, answers stay verbatim.
+
+Free text (a dictation, a user reply, a reason, a proposal) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file`, `--answer-file`, `--reason-file` or `proposal add --file`.
 
 ## Setup
 
@@ -23,8 +25,8 @@ Plan one approved spec. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/ha
 
 ## Gate 2
 
-6. Run `harness render plan <dir>` and give the user the HTML path. In chat list each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason <user's reason>`; each one needs the user's decision) and the open backlog counts by kind from `harness memory counts`.
-7. Append each user message at the gate verbatim with `harness intent append <dir> --phase plan --q "Gate 2" --answer <message>`.
+6. Run `harness render plan <dir>` and give the user the HTML path. In chat list each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision) and the open backlog counts by kind from `harness memory counts`.
+7. Append each user message at the gate verbatim with `harness intent append <dir> --phase plan --q "Gate 2" --answer-file <file with the message>`.
    - A message that asks for any change to the plan is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`. Start the planner with the change and the same paths. Go back to step 5.
    - A message that approves: run `harness approve plan <dir> --by <ids>`, where `<ids>` is the approval round id plus each plan-phase round id of intent.json, comma-separated. On exit 1, show the error and data and fix it with the user.
 8. Tell the user the next step is `/harness:run <slug>`.

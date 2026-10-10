@@ -12,12 +12,17 @@
       "items": {
         "type": "object",
         "required": [
+          "key",
           "target",
           "change",
           "evidence",
           "expected_effect"
         ],
         "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
           "target": {
             "enum": [
               "project",
@@ -41,7 +46,27 @@
             "minLength": 1
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "target": {
+                "const": "harness"
+              }
+            }
+          },
+          {
+            "properties": {
+              "target": {
+                "const": "project"
+              },
+              "change": {
+                "type": "string",
+                "pattern": "^set\\s+\\S+\\s*=\\s*\\S"
+              }
+            }
+          }
+        ]
       }
     },
     "no_lesson": {

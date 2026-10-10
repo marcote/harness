@@ -5,20 +5,22 @@ disable-model-invocation: true
 argument-hint: "<dictation | backlog id> [lite|full|ultra]"
 ---
 
-Write and approve one spec. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`, run from the project root. Each command prints 1 JSON object. Chat with the user in their language; spec.json, glossary.json and intent questions are in English, answers stay verbatim.
+Write and approve one spec. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language; spec.json, glossary.json and intent questions are in English, answers stay verbatim.
+
+Free text (a dictation, a user reply, a reason, a proposal) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file`, `--answer-file`, `--reason-file` or `proposal add --file`.
 
 ## Setup
 
 1. Stop and point the user to `/harness:onboard` when `harness/constitution.json` is missing.
 2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation and its `evidence` as starting facts.
-3. Pick a short kebab-case slug. The spec dir is `harness/specs/<slug>`. Run `harness intent init <dir> --dictation <dictation>` with the dictation verbatim.
+3. Pick a short kebab-case slug. The spec dir is `harness/specs/<slug>`. Run `harness intent init <dir> --dictation-file <file>` with the dictation verbatim in that file.
 4. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`: `grilling[<level>].rounds` caps the grilling rounds (null means until the frontier is empty).
 
 ## Grill
 
 5. Read the code the dictation touches. Each fact you find gets file, lines and git blob (`git hash-object <file>`).
 6. Run `harness memory match <files of the facts>`. Round 1 opens with the open entries, active decisions and fresh facts it returns.
-7. Grill the user as [grilling.md](grilling.md) says. Append each user reply verbatim with `harness intent append <dir> --phase spec --q <the numbered questions it answers> --answer <the reply>`. The returned id (`R<n>.Q1`) is the `answer` source for what that reply settles.
+7. Grill the user as [grilling.md](grilling.md) says. Append each user reply verbatim with `harness intent append <dir> --phase spec --q-file <file with the numbered questions it answers> --answer-file <file with the reply>`. The returned id (`R<n>.Q1`) is the `answer` source for what that reply settles.
 8. Each term a reply resolves goes to `harness/glossary.json`, an array of `{term, avoid}`: read the file, add or update that term with the words to avoid, write it back.
 
 ## Write
@@ -28,6 +30,7 @@ Write and approve one spec. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bi
    - A quote- or answer-sourced requirement is `must`. An assumption-sourced one is `later` with `add_when`. Only the user moves a requirement to later.
    - A requirement that breaks a principle gets an amendment naming that principle.
    - A decision that replaces an active decision lists it in `supersedes` as `<slug>:<Dn>`.
+   - Figures: write `<dir>/figures/<name>.json` to `${CLAUDE_PLUGIN_ROOT}/schemas/figure.schema.json` and list its path relative to `<dir>` (`figures/<name>.json`) in `spec.figures`. Its `props.steps` holds 1 `{"id": "<scenario id>"}` per scenario; lint rule L3 fails each scenario without a step. Without `tools.interfig` in the constitution, the gate page shows the figure as unavailable; lint does not need it.
 
 ## Check
 
@@ -49,9 +52,9 @@ Write and approve one spec. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bi
 
 13. Run `harness render spec <dir>` and give the user the HTML path. In chat list:
     - each lint ignore with its reason,
-    - each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason <user's reason>`; each one needs the user's decision),
+    - each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision),
     - the open backlog counts by kind from `harness memory counts`.
-14. Append each user message at the gate verbatim with `harness intent append <dir> --phase spec --q "Gate 1" --answer <message>`.
+14. Append each user message at the gate verbatim with `harness intent append <dir> --phase spec --q "Gate 1" --answer-file <file with the message>`.
     - A message that asks for any change to the spec is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`, apply the change and go back to step 10.
     - A message that approves: run `harness approve spec <dir> --by <round id of that message>`. Show its result. On exit 1, show the error and data and fix the spec with the user.
 15. Tell the user the next step is `/harness:plan <slug>`.

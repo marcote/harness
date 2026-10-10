@@ -6,7 +6,7 @@ model: haiku
 effort: low
 ---
 
-Your prompt gives one harness command. Run it exactly as given, once, with the Bash tool, from the directory the prompt names. `harness` means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`.
+Your prompt gives one harness command. Run it exactly as given, once, with the Bash tool, from the directory the prompt names.
 
 - Do not change, fix, retry or add commands. Do not interpret the output.
 - Return the schema `${CLAUDE_PLUGIN_ROOT}/schemas/agents/runner.schema.json`: `exit` is the exit code, `stdout` is the standard output verbatim.

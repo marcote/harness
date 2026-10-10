@@ -50,7 +50,7 @@ function writeItem(d) {
 }
 
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
-function agents(dir, { implement, review, final, adjudicate } = {}) {
+function agents(dir, { implement, review, final, adjudicate, explore } = {}) {
   const log = [], calls = [];
   const agent = async (prompt, o) => {
     const type = o.agentType.replace('harness:', '');
@@ -74,6 +74,7 @@ function agents(dir, { implement, review, final, adjudicate } = {}) {
     }
     if (type === 'reviewer') return o.label === 'final:review' ? { ...CLEAN, minor: [], ...final } : { ...CLEAN, ...review?.(d) };
     if (type === 'refuter') return { verdicts: d.findings.map(() => ({ refuted: false, why: 'stands: read the cited line' })) };
+    if (type === 'explorer' && explore) return explore(d);
     if (type === 'adjudicator') return adjudicate?.(d) ?? { rulings: d.findings.map((f) => ({ id: f.id, ruling: 'accept the code as it is', why: 'R1 holds', cost_if_wrong: 'a vague name', deviation: false })) };
     throw new Error(`unexpected agent ${type}`);
   };
@@ -124,4 +125,40 @@ test('a fix round that returns NEEDS_CONTEXT goes to the adjudicator without ano
   await runWorkflow(WF, args(fx), stub);
   assert.deepEqual(calls.filter((c) => c.type === 'implementer').map((c) => c.label), ['implement:W2', 'implement:W2:fix1']);
   assert.equal(calls.filter((c) => c.type === 'adjudicator').length, 1);
+});
+
+test('a ruled out-of-fence file and a trunk commit after plan.base still finish the run (F2, F8)', async () => {
+  const fx = fixture([['W2']]);
+  const { dir } = fx;
+  // F2: a commit on trunk between plan.base and the spec branch fork, outside every fence.
+  writeFileSync(join(dir, 'README.md'), 'later\n');
+  git(dir, 'add', '-A');
+  git(dir, 'commit', '-qm', 'user commit after plan');
+  const { stub } = agents(dir, {
+    implement: (d) => {
+      if (d.fix_round) return undefined;
+      writeFileSync(join(d.worktree, 'notes.txt'), 'outside the fence\n');
+      writeItem(d);
+      return { status: 'DONE', concerns: [], skipped: [] };
+    },
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  // F8: the adjudicator accepted the out-of-fence file, so audit does not fail on it.
+  const last = ledger(dir).filter((r) => r.item === 'W2').at(-1);
+  assert.ok(last.findings.some((f) => f.ruling && /outside the W2 fence/.test(f.text)));
+  assert.equal(result.status, 'done', result.summary);
+});
+
+test('explorer facts become fact memory entries (F9)', async () => {
+  const fx = fixture([['W2']]);
+  const { dir } = fx;
+  const { stub } = agents(dir, {
+    implement: (d) => (d.explorer || d.fix_round ? undefined : { status: 'NEEDS_CONTEXT', concerns: ['where is the plan?'], skipped: [] }),
+    explore: () => ({ facts: [{ claim: 'The plan lists W2.', file: 'harness/specs/s/plan.json', lines: '1-1' }], missing: [] }),
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  const facts = memory(dir).filter((e) => e.kind === 'fact');
+  assert.deepEqual(facts.map((e) => [e.text, e.files, e.lines]), [['The plan lists W2.', ['harness/specs/s/plan.json'], [1, 1]]]);
+  assert.equal(facts[0].blob, git(dir, 'hash-object', 'harness/specs/s/plan.json'));
 });

@@ -41,7 +41,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
 
   // then[0], then[1]: 1 pending proposal for P3 citing the 3 ledger ids.
   const added = cli('proposal', 'add', JSON.stringify({
-    pattern: 'finding-P3', target: 'project', change: 'set principles.P3.enforced_by = "lint" ; set principles.P3.check = "lint rule L12"',
+    pattern: 'finding-P3', target: 'project', change: 'set principles.P3.enforced_by = "lint" ; set principles.P3.check = "lint rule L12" ; set merge.verify_max_seconds = 90',
     evidence: ids, expected_effect: 'P3 breaks fail at lint, not in review.',
   }));
   assert.equal(added.code, 0, JSON.stringify(added.out));
@@ -64,6 +64,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   const c = JSON.parse(readFileSync(join(dir, 'harness/constitution.json'), 'utf8'));
   assert.equal(c.version, JSON.parse(readFileSync(BASE, 'utf8')).version + 1);
   assert.equal(c.principles.find((x) => x.id === 'P3').enforced_by, 'lint');
+  assert.equal(c.merge.verify_max_seconds, 90); // a missing object key is created; the constitution schema rejects unknown keys
 
   // An accepted proposal is remembered: with A2 unseen, the proposer is not re-triggered for P3.
   put('.harness/runs/r1/assumptions-seen.json', {});
@@ -76,7 +77,8 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.ok(readFileSync(join(dir, `harness/retro/${h}.dictation.json`), 'utf8').includes('Tighten'));
   cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'set level = "lite"', evidence: ids, expected_effect: 'e' }));
   assert.equal(cli('proposal', 'reject', 'finding-P3.2').code, 2); // no reason
-  assert.equal(cli('proposal', 'reject', 'finding-P3.2', '--reason', 'review is fine').code, 0);
+  writeFileSync(join(dir, '.harness/reason.txt'), '- review is $(fine)');
+  assert.equal(cli('proposal', 'reject', 'finding-P3.2', '--reason-file', '.harness/reason.txt').out.reason, '- review is $(fine)');
   const again = cli('retro', 'r1', '--tokens', '{}').out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([again.threshold, again.crossed], [6, false]);
 

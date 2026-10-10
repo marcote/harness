@@ -5,14 +5,16 @@ disable-model-invocation: true
 argument-hint: "<slug> [lite|full|ultra]"
 ---
 
-Run one approved plan. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`, run from the project root. Each command prints 1 JSON object. Chat with the user in their language.
+Run one approved plan. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language.
+
+Free text (a dictation, a user reply, a reason, a proposal) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file`, `--answer-file`, `--reason-file` or `proposal add --file`.
 
 ## Before the workflow
 
 1. Arguments: `$ARGUMENTS`. The first word is the slug; when it is missing, list the dirs in `harness/specs/` that have a `plan.json` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
 2. Run `harness gate check spec <dir>` and `harness gate check plan <dir>`. On exit 1, show the error, name `/harness:spec` or `/harness:plan` to run again, and stop.
-3. The worktrees branch from the trunk head, so the approved files must be on the trunk. Check out `branching.trunk` of the constitution. When `git status --porcelain -- harness` shows changes, commit them with message `harness: approve <slug>`. When other files are uncommitted, ask the user to commit or stash them and stop.
-4. Resume or new run. A run of this slug did not finish when a dir `.harness/runs/<slug>-*` exists and the branch `harness/<slug>` still exists (`harness finish` deletes it).
+3. The worktrees branch from the trunk head, so the approved files must be on the trunk. Check out `branching.trunk` of the constitution. When `git status --porcelain -- harness` shows changes, commit them with message `harness: approve <slug>`. When `git status --porcelain -- . ':!.harness'` shows other uncommitted files, ask the user to commit or stash them and stop.
+4. Resume or new run. A run dir of this slug is `.harness/runs/<slug>-<12 digits>` (the `YYYYMMDDHHmm` run id); `<slug>-v2-...` belongs to another slug. A run of this slug did not finish when such a dir exists and the branch `harness/<slug>` still exists (`harness finish` deletes it).
    - Resume: the run id is the newest such dir name. `done` = the ids of items whose record in `<run dir>/ledger.jsonl` has a `commit`. For each other item of `plan.json`, when `.harness/wt/<id>` exists run `git worktree remove --force .harness/wt/<id>`, and when the branch `harness-wt/<slug>-<id>` exists run `git branch -D harness-wt/<slug>-<id>`. Tell the user which items are done and that the run resumes. Keep the files already in the run dir and skip the writes below, except `corrections.json` when `.harness/specs/<slug>/corrections.json` exists: append its array, then delete the source file.
    - New run: the run id is `<slug>-<UTC time as YYYYMMDDHHmm>` and `done` = `[]`.
    The run dir is `.harness/runs/<run>`. For a new run, write there:
@@ -34,8 +36,8 @@ Run one approved plan. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/har
    - each entry of `result.retro.open_corrections` as `{key, text, evidence: [key]}`,
    - the path `harness/constitution.json`.
 9. Record the proposer result:
-   - Each proposal: run `harness proposal add <json>` with the proposal fields plus `pattern` = the key of the signal or correction whose evidence it cites.
-   - Each `no_lesson` entry: run `harness proposal verdict <key of that correction> --reason <why>`.
+   - Each proposal: run `harness proposal add --file <json file>` with the proposal fields, its `key` renamed to `pattern`, unchanged.
+   - Each `no_lesson` entry: run `harness proposal verdict <its correction> --reason-file <file with its why>`.
    - Each open correction needs a proposal or a verdict. For one left out, start the proposer again with that correction only.
    Tell the user how many proposals are pending; gate 1 and gate 2 show them.
 10. Your final message is `result.summary` verbatim and nothing else.

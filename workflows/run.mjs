@@ -50,6 +50,8 @@ async function harness(...a) {
   let out;
   try { out = JSON.parse(r.stdout); } catch { throw new Error(`\`${a[0]}\` printed no JSON (exit ${r.exit}): ${String(r.stdout).slice(0, 400)}`); }
   if (r.exit !== 0 && !(r.exit === 1 && CHECKS.has(a[0]))) throw new Error(`\`${cmd.slice(0, 200)}\` exited ${r.exit}: ${out.error ?? r.stdout}`);
+  // merge and finish also exit 1 on a thrown error (dirty worktree, lock timeout, no git.json): no finding means an error.
+  if (r.exit === 1 && ['merge', 'finish'].includes(a[0]) && !out.finding) throw new Error(`\`${cmd.slice(0, 200)}\` failed: ${out.error ?? r.stdout}`);
   return { exit: r.exit, out };
 }
 
@@ -78,6 +80,8 @@ async function refute(findings, n, ctx, label) {
 
 const concernsOf = {}, rulingsOf = {}, minors = [], skipped = [], rulings = [];
 let stopped;
+// Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to plan.base.
+let fork;
 const deps = (item) => [...new Set([...(item.depends_on ?? []), ...(item.context?.from_items ?? [])])];
 const scenariosOf = (item) => {
   const ids = new Set([...(item.scenarios ?? []), ...item.tests.map((t) => t.scenario)]);
@@ -119,7 +123,8 @@ async function adjudicate(item, wt, open, why) {
   const ids = open.map((f, i) => ({ id: `${item.id}-F${i + 1}`, ...f }));
   const r = await agent(`Rule on each of these ${why}. ${data({ item, worktree: wt.worktree, base: wt.base, findings: ids })}`, opts('adjudicator', `adjudicate:${item.id}`, RULINGS, item));
   for (const f of ids) {
-    const x = r.rulings.find((y) => y.id === f.id) ?? r.rulings[0];
+    const x = r.rulings.find((y) => y.id === f.id);
+    if (!x) throw new Error(`adjudicator gave no ruling for ${f.id}: ${f.text}`);
     open[ids.indexOf(f)].ruling = x.ruling;
   }
   rulingsOf[item.id] = r.rulings;
@@ -133,15 +138,18 @@ async function finishItem(item, res, wt, findings, extra = {}) {
   minors.push(...findings.filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: item.id, text: f.text })));
   await record(item, {
     status: res.status, findings, concerns: [...res.concerns.filter((c) => !['resolved', 'not_applicable'].includes(wt.verdicts?.get(c))), ...(wt.cannot ?? [])], skipped: res.skipped,
-    ...(wt.observed?.length && { outside_fence: wt.observed }), ...extra,
+    ...(wt.observed?.length && { outside_fence: wt.observed }), ...(wt.facts?.length && { facts: wt.facts }), ...extra,
   });
 }
 
 async function runItem(item) {
   const wt = (await harness('begin', run, item.id, '--from', spec)).out;
+  fork = wt.fork;
   let res = await implement(item, wt);
   if (res.status === 'NEEDS_CONTEXT' && !res.stop) {
     const ex = await agent(`Find the context work item ${item.id} is missing. ${data({ item, worktree: wt.worktree, missing: res.concerns })}`, opts('explorer', `explore:${item.id}`, EXPLORE, item));
+    // R128: explorer facts become fact memory entries; record adds the blob.
+    wt.facts = ex.facts.map((f) => ({ text: f.claim, file: f.file, lines: f.lines.split('-').map(Number) }));
     res = await implement(item, wt, { explorer: ex });
   }
   const max = lv('fix-loop').rounds ?? 5;
@@ -206,7 +214,7 @@ async function fixWave(findings) {
   const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ findings, principles, out_of_scope, commands })}`,
     opts('implementer', 'final:fix', IMPL, { model: opts('final-reviewer', '').model }));
   if (res.stop) { stopped = { item: 'final', ...res.stop }; return false; }
-  const c = await harness('check', run, '--final', '--base', plan.base);
+  const c = await harness('check', run, '--final', '--base', fork ?? plan.base);
   if (c.exit) throw new Error(`final fix wave left red checks: ${(c.out.data?.findings ?? []).map((f) => f.text).join('; ') || c.out.error}`);
   return true;
 }
