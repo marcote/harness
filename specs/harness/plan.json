@@ -1,0 +1,1420 @@
+{
+  "spec": {
+    "id": "harness",
+    "sha256": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0"
+  },
+  "constitution_version": null,
+  "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
+  "level": "full",
+  "facts": [
+    {
+      "id": "PF1",
+      "claim": "interfig renders a JSON spec from stdin to one SVG with plain node.",
+      "file": "~/Code/interfig/scripts/figure-svg.mjs",
+      "lines": [
+        1,
+        15
+      ],
+      "blob": "dccdf0b2ac8ae84b3ac964f970c5d3d0de1a5b92"
+    },
+    {
+      "id": "PF2",
+      "claim": "A working prototype checks L1, L2, L3, L5, L6, L12 and L13 on spec.json.",
+      "file": "specs/harness/prototype/selfcheck.mjs",
+      "lines": [
+        1,
+        50
+      ],
+      "blob": "8217685a17c0a17c114ce02a8b0f66b80fea6928"
+    },
+    {
+      "id": "PF3",
+      "claim": "A working prototype renders spec.json, intent.json and an SVG to one HTML file.",
+      "file": "specs/harness/prototype/render.mjs",
+      "lines": [
+        1,
+        64
+      ],
+      "blob": "ad822eac8f3cad1208cc27e4409fb66aae12ae2b"
+    },
+    {
+      "id": "PF4",
+      "claim": "Workflow scripts have no fs access. agent() takes schema, model, effort and agentType. budget.spent() gives turn output tokens.",
+      "ref": "skill:workflow-authoring"
+    },
+    {
+      "id": "PF5",
+      "claim": "Plugin bin/ is on the Bash PATH. ${CLAUDE_PLUGIN_ROOT} resolves in skill and agent bodies.",
+      "ref": "code.claude.com/docs/en/plugins/components, manifest-reference"
+    },
+    {
+      "id": "PF6",
+      "claim": "disable-model-invocation removes a skill description from model context. The user can still run /plugin:skill.",
+      "ref": "code.claude.com/docs/en/skills"
+    },
+    {
+      "id": "PF7",
+      "claim": "An agent without Skill in tools cannot invoke skills. Agent frontmatter accepts model and effort.",
+      "ref": "code.claude.com/docs/en/sub-agents"
+    },
+    {
+      "id": "PF8",
+      "claim": "Project .claude/settings.json enabledPlugins false overrides user true for that repo.",
+      "ref": "code.claude.com/docs/en/plugins/install"
+    },
+    {
+      "id": "PF9",
+      "claim": "CLAUDE.md @path imports resolve relative to the importing file, max depth 4.",
+      "ref": "code.claude.com/docs/en/memory"
+    },
+    {
+      "id": "PF10",
+      "claim": "This Claude Code session lists a PushNotification tool.",
+      "ref": "session 2026-10-10 deferred tool list"
+    },
+    {
+      "id": "PF11",
+      "claim": "The repo has no package.json, no lib/ and no dependencies.",
+      "ref": "git ls-files at base"
+    },
+    {
+      "id": "PF12",
+      "claim": "Node stdlib has no JSON Schema validator. node:test and node:vm exist.",
+      "ref": "Node 25.4.0 docs"
+    }
+  ],
+  "constraints": [
+    "Node 22 or later. Stdlib only. 0 npm dependencies.",
+    "ES modules, .mjs files. Tests use node:test and run with npm test.",
+    "Each CLI command prints 1 JSON object on stdout. Exit 0 on pass, 1 on a failed check, 2 on bad usage.",
+    "Code, schemas, prompts and artifacts are in English.",
+    "Harness files in a target project live only under harness/ and .harness/.",
+    "Each subcommand lives in lib/cmd/<name>.mjs. bin/harness.mjs loads it by name.",
+    "ponytail ladder applies. Mark each deliberate corner with a ponytail: comment that names ceiling and upgrade."
+  ],
+  "review_focus": [
+    {
+      "input": "A repo or worktree path with spaces",
+      "expect": "git and node calls pass paths as argv, never through a shell string",
+      "test_in": "W9"
+    },
+    {
+      "input": "Two merge calls at the same time",
+      "expect": "The second call waits on .harness/merge.lock or fails with a clear error",
+      "test_in": "W9"
+    },
+    {
+      "input": "Spanish dictation with accents and ¿ ¡ marks",
+      "expect": "Sentence split and quote match work after normalization",
+      "test_in": "W2"
+    },
+    {
+      "input": "Uncommitted changes when /run starts",
+      "expect": "harness begin refuses with exit 1 and names the dirty files",
+      "test_in": "W9"
+    },
+    {
+      "input": "interfig path missing or broken",
+      "expect": "render writes the HTML with a visible figure-unavailable note and exits 0",
+      "test_in": "W5"
+    }
+  ],
+  "deltas": [
+    {
+      "field": "item.interfaces",
+      "why": "Parallel implementers need exact names from other items. R26 does not list this field."
+    },
+    {
+      "field": "plan.constraints and plan.review_focus",
+      "why": "Bootstrap has no constitution. The reviewer needs a lens for untested inputs."
+    },
+    {
+      "field": "R21, R27, S3, S4 text",
+      "why": "They say L1 to L9 and P1 to P9. L9 and P8 are later. L10 to L13, P10 and P11 exist."
+    },
+    {
+      "field": "S5 notification",
+      "why": "The workflow returns 1 notify payload. /harness:run sends it with PushNotification. No hook, per R70."
+    },
+    {
+      "field": "Assumption PA1",
+      "why": "Docs do not confirm agentType \"harness:implementer\" in Workflow. W15 checks it on a live session."
+    }
+  ],
+  "items": [
+    {
+      "files": {
+        "create": [
+          "package.json",
+          "bin/harness.mjs",
+          "lib/io.mjs",
+          "lib/validate.mjs",
+          "schemas/intent.schema.json",
+          "schemas/spec.schema.json",
+          "schemas/plan.schema.json",
+          "schemas/constitution.schema.json",
+          "schemas/memory-entry.schema.json",
+          "schemas/ledger-record.schema.json",
+          "schemas/check-evidence.schema.json",
+          "schemas/proposal.schema.json",
+          "schemas/lesson.schema.json",
+          "test/validate.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/spec.json"
+          },
+          {
+            "path": "specs/harness/intent.json"
+          }
+        ],
+        "facts": [
+          "PF11",
+          "PF12"
+        ],
+        "from_items": []
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/validate.test.mjs",
+          "name": "validator reports pointer and message for each failing keyword"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/validate.test.mjs"
+        }
+      ],
+      "id": "W1",
+      "deliverable": "Shared contracts: JSON Schemas, a schema validator, JSON and git helpers, and the CLI dispatcher.",
+      "covers": [
+        "R1",
+        "R2",
+        "R104",
+        "R118",
+        "R138"
+      ],
+      "scenarios": [],
+      "depends_on": [],
+      "interfaces": {
+        "consumes": [],
+        "produces": [
+          "lib/io.mjs: readJson(path), writeJson(path, obj), appendJsonl(path, obj), sha256Artifact(obj) hashes JSON.stringify({...obj, approved: null}, null, 2) + \"\\n\"",
+          "lib/io.mjs: git(args[], {cwd}) returns stdout, blobOf(path, {cwd}) returns git hash-object, paths(root) returns {harness, dot, specs, memory, constitution, glossary, lessons, proposals, lintLog, runs}",
+          "lib/validate.mjs: validate(schema, value) returns [{pointer, message}]. Keywords: type, required, properties, additionalProperties, enum, const, items, minItems, minLength, pattern, anyOf",
+          "bin/harness.mjs: \"harness <cmd> ...args\" imports lib/cmd/<cmd>.mjs and calls run(args, {root: process.cwd()}). It prints the JSON result. Unknown cmd exits 2",
+          "schemas/*.schema.json: field sets of spec.json and intent.json in specs/harness, plus level fields from R118"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11",
+        "PF12"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "lib/ste.mjs",
+          "lib/coverage.mjs",
+          "lib/lint-spec.mjs",
+          "lib/cmd/lint.mjs",
+          "test/lint-spec.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/prototype/selfcheck.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          },
+          {
+            "path": "specs/harness/spec.json"
+          }
+        ],
+        "facts": [
+          "PF2"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/lint-spec.test.mjs",
+          "name": "each L rule fails on its bad fixture and passes on the good one, including quoted modals, hyphen compounds and Spanish accents"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/lint-spec.test.mjs"
+        }
+      ],
+      "id": "W2",
+      "deliverable": "harness lint spec: L1 to L8 and L10 to L13 with JSON pointers, ignore entries and lint.jsonl logging.",
+      "covers": [
+        "R8",
+        "R20",
+        "R21",
+        "R22",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R71",
+        "R72",
+        "R86",
+        "R96",
+        "R121",
+        "R140",
+        "R144"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W1 io, validate, schemas/spec and intent"
+        ],
+        "produces": [
+          "lib/ste.mjs: vague(text), weakModal(text), sentenceWarnings(text). Quoted terms and hyphenated compounds are exempt",
+          "lib/coverage.mjs: sentences(text) and uncited(intent, spec) returns [{from, sentence}]",
+          "lib/lint-spec.mjs: lintSpec(dir) returns {ok, failures: [{rule, pointer, message}], warnings: []}. Export LINT_SPEC_IDS",
+          "lib/cmd/lint.mjs: \"harness lint spec|plan|constitution <path>\". plan and constitution import lib/lint-plan.mjs and lib/lint-constitution.mjs when present. Each result appends to .harness/lint.jsonl"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "files": {
+        "create": [
+          "lib/memory.mjs",
+          "lib/cmd/memory.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/spec.json"
+          }
+        ],
+        "facts": [
+          "PF11"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "tests": [],
+      "checks": [],
+      "id": "W3",
+      "deliverable": "Project memory store: 1 JSON file per entry, spec pointers, overlap match by files and fresh-fact filter.",
+      "covers": [
+        "R103",
+        "R110",
+        "R111",
+        "R112",
+        "R128",
+        "R151"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W1 io.blobOf, schemas/memory-entry"
+        ],
+        "produces": [
+          "lib/memory.mjs: writeEntry(root, entry) returns id, readEntry(root, id), resolve(root, entry) reads the pointed spec text, match(root, files) returns {open, decisions, facts}. facts keep only entries whose blob matches",
+          "lib/memory.mjs: setStatus(root, id, status), counts(root) returns {kind: n} for open entries",
+          "lib/cmd/memory.mjs: \"harness memory match <files...>\", \"harness memory show <id>\" returns {dictation, evidence}, \"harness memory counts\""
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "lib/gate.mjs",
+          "lib/cmd/approve.mjs",
+          "lib/cmd/gate.mjs",
+          "test/s8-drift.test.mjs",
+          "test/s15-memory.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/spec.json"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W1",
+          "W3"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/s8-drift.test.mjs",
+          "name": "a spec changed after approval blocks the plan gate",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S15",
+          "path": "test/s15-memory.test.mjs",
+          "name": "a new spec sees past decisions and fresh facts",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s8-drift.test.mjs test/s15-memory.test.mjs"
+        }
+      ],
+      "id": "W4",
+      "deliverable": "harness approve and harness gate check: sha256 gates, refusal with both hashes, and gate-1 memory writes.",
+      "covers": [
+        "R6",
+        "R7",
+        "R106",
+        "R129",
+        "R130",
+        "R148"
+      ],
+      "scenarios": [
+        "S8",
+        "S15"
+      ],
+      "depends_on": [
+        "W1",
+        "W3"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W1 io.sha256Artifact",
+          "W3 memory.writeEntry, setStatus, match"
+        ],
+        "produces": [
+          "lib/gate.mjs: assertApproved(path) throws {code: \"UNAPPROVED\" | \"CHANGED\", approved, current}",
+          "lib/cmd/approve.mjs: \"harness approve spec|plan <dir> --by <round id>\". For a spec it writes 1 later entry per later requirement, 1 decision entry per decision, and marks each decision.supersedes entry superseded",
+          "lib/cmd/gate.mjs: \"harness gate check spec|plan <dir>\" exits 1 with {approved, current} on refusal"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "lib/render.mjs",
+          "lib/cmd/render.mjs",
+          "test/render.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/prototype/render.mjs",
+            "lines": [
+              1,
+              64
+            ]
+          }
+        ],
+        "facts": [
+          "PF1",
+          "PF3"
+        ],
+        "from_items": [
+          "W1",
+          "W3"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "regression",
+          "path": "test/render.test.mjs",
+          "name": "render writes HTML with a figure-unavailable note when interfig is missing"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/render.test.mjs"
+        }
+      ],
+      "id": "W5",
+      "deliverable": "harness render for spec, plan, report and constitution HTML, with interfig SVG and a fallback note.",
+      "covers": [
+        "R4",
+        "R5",
+        "R38",
+        "R56",
+        "R81",
+        "R88",
+        "R92",
+        "R111",
+        "R124",
+        "R131"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1",
+        "W3"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W1 schemas",
+          "W3 memory.counts, resolve"
+        ],
+        "produces": [
+          "lib/render.mjs: renderSpec(dir), renderPlan(dir, {waves}), renderReport(runDir), renderConstitution(root). Each returns the written path",
+          "Each gate page shows pending proposals from harness/proposals.json and open memory counts by kind",
+          "Interfig path comes from constitution tools.interfig or env HARNESS_INTERFIG"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "files": {
+        "create": [
+          "workflows/spec-check.mjs",
+          "lib/cmd/intent.mjs",
+          "lib/cmd/coverage.mjs",
+          "test/support/wf-stub.mjs",
+          "test/s3-spec.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "facts": [
+          "PF4"
+        ],
+        "from_items": [
+          "W2",
+          "W4",
+          "W5"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/s3-spec.test.mjs",
+          "name": "dictation becomes an approved spec through lint, judges, render and approve",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s3-spec.test.mjs"
+        }
+      ],
+      "id": "W6",
+      "deliverable": "Spec-check workflow with fidelity and coverage fan-out, intent and coverage commands, and the workflow stub harness.",
+      "covers": [
+        "R18",
+        "R119",
+        "R120",
+        "R122",
+        "R123",
+        "R143"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W2 lintSpec, coverage.uncited",
+          "W4 approve",
+          "W5 renderSpec"
+        ],
+        "produces": [
+          "workflows/spec-check.mjs: args {requirements, sources, uncited, level, levels} returns {refuted: [{id, why}], labels: [{from, sentence, label, ref}]}",
+          "test/support/wf-stub.mjs: runWorkflow(path, args, stub) runs the script in node:vm with stubbed agent, parallel, pipeline, phase, log and budget. Returns {result, calls}",
+          "lib/cmd/intent.mjs: \"harness intent init <dir> --dictation <text>\", \"harness intent append <dir> --phase spec|plan --q <text> --answer <text>\"",
+          "lib/cmd/coverage.mjs: \"harness coverage set <dir> <labels.json>\" writes spec.coverage"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "native",
+      "rung_facts": [
+        "PF4"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "lib/lint-plan.mjs",
+          "test/s4-plan.test.mjs"
+        ],
+        "modify": [
+          "lib/render.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/plan.json"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W2",
+          "W4",
+          "W5"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/s4-plan.test.mjs",
+          "name": "an approved spec yields a plan that passes lint and shows waves",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s4-plan.test.mjs"
+        }
+      ],
+      "id": "W7",
+      "deliverable": "harness lint plan: P1 to P7 and P9 to P11, plus parallel waves, critical path and width in plan.html.",
+      "covers": [
+        "R26",
+        "R27",
+        "R41",
+        "R51",
+        "R58",
+        "R59",
+        "R60",
+        "R74",
+        "R76",
+        "R125"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W2 ste for P7",
+          "W4 assertApproved for P1",
+          "W5 renderPlan"
+        ],
+        "produces": [
+          "lib/lint-plan.mjs: lintPlan(dir) returns {ok, failures, warnings}. Export LINT_PLAN_IDS",
+          "lib/lint-plan.mjs: waves(plan) returns {waves: [[ids]], criticalPath, maxWidth}"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "baseline/constitution.json",
+          "lib/lint-constitution.mjs",
+          "lib/cmd/onboard.mjs",
+          "test/s2-onboard.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "specs/harness/spec.json"
+          }
+        ],
+        "facts": [
+          "PF8",
+          "PF9"
+        ],
+        "from_items": [
+          "W2",
+          "W7"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/s2-onboard.test.mjs",
+          "name": "onboard an existing repo without overwriting its CLAUDE.md or settings",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s2-onboard.test.mjs"
+        }
+      ],
+      "id": "W8",
+      "deliverable": "Baseline constitution, constitution lint C1, and harness onboard detect and apply with safe CLAUDE.md and settings merges.",
+      "covers": [
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R44",
+        "R52",
+        "R68",
+        "R69",
+        "R114",
+        "R135",
+        "R136",
+        "R137",
+        "R147"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [
+        "W2",
+        "W7"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W2 LINT_SPEC_IDS",
+          "W7 LINT_PLAN_IDS"
+        ],
+        "produces": [
+          "baseline/constitution.json: principles with enforced_by and check, defaults: max_test_ratio 1.0, test_floor 40, run.max_parallel 4, worktree.setup, branching.trunk main, level full",
+          "lib/lint-constitution.mjs: lintConstitution(obj) fails a principle whose check id, command or hook does not exist",
+          "lib/cmd/onboard.mjs: \"harness onboard detect\" returns repo facts from package.json scripts. \"harness onboard apply <answers.json>\" writes harness/constitution.json, harness/CLAUDE.md and merges .claude/settings.json"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "lib/git-run.mjs",
+          "lib/cmd/begin.mjs",
+          "lib/cmd/merge.mjs",
+          "lib/cmd/finish.mjs",
+          "test/s10-merge-fail.test.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/git-run.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "facts": [],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S10",
+          "path": "test/s10-merge-fail.test.mjs",
+          "name": "a failed merge check reverts and returns an integration finding",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S11",
+          "path": "test/s11-trunk-moved.test.mjs",
+          "name": "finish rebases on a moved trunk and verifies before fast-forward",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/git-run.test.mjs",
+          "name": "paths with spaces, concurrent merge lock, and dirty tree refusal"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s10-merge-fail.test.mjs test/s11-trunk-moved.test.mjs test/git-run.test.mjs"
+        }
+      ],
+      "id": "W9",
+      "deliverable": "harness begin, merge and finish: spec branch, item worktrees, serialized merge with revert, rebase and fast-forward.",
+      "covers": [
+        "R46",
+        "R48",
+        "R50",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R139"
+      ],
+      "scenarios": [
+        "S10",
+        "S11"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W1 io.git, paths"
+        ],
+        "produces": [
+          "lib/cmd/begin.mjs: \"harness begin <run> <item> --from <spec branch>\" creates branch harness-wt/<slug>-<item> and worktree .harness/wt/<item>, runs worktree.setup. Creates harness/<slug> from trunk when absent. Refuses a dirty tree",
+          "lib/cmd/merge.mjs: \"harness merge <run> <item>\" takes .harness/merge.lock, merges into the spec branch, runs item checks, reverts on failure and returns {merged, finding?}",
+          "lib/cmd/finish.mjs: \"harness finish <run>\" rebases the spec branch on trunk, runs verify, fast-forwards trunk, deletes branches and worktrees. On conflict or red it returns {finding} and changes nothing"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "native"
+    },
+    {
+      "files": {
+        "create": [
+          "lib/cmd/check.mjs",
+          "lib/cmd/record.mjs",
+          "lib/cmd/audit.mjs",
+          "test/s13-backlog.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "facts": [],
+        "from_items": [
+          "W3",
+          "W9"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S13",
+          "path": "test/s13-backlog.test.mjs",
+          "name": "an out-of-fence finding becomes an observation entry that the next spec sees",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s13-backlog.test.mjs"
+        }
+      ],
+      "id": "W10",
+      "deliverable": "harness check, record and audit: checks, fence, red at base, line counts, debt scan, ledger and memory writes.",
+      "covers": [
+        "R31",
+        "R33",
+        "R37",
+        "R42",
+        "R43",
+        "R105",
+        "R107",
+        "R108",
+        "R127",
+        "R132",
+        "R150"
+      ],
+      "scenarios": [
+        "S13"
+      ],
+      "depends_on": [
+        "W3",
+        "W9"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W3 memory.writeEntry",
+          "W9 worktree layout"
+        ],
+        "produces": [
+          "lib/cmd/check.mjs: \"harness check <run> <item> --base <sha>\" writes .harness/runs/<run>/<item>.check.json {checks: [{run, exit}], fence_outside, red_at_base: [{test, failed}], lines: {test, src}, debt: [ids], diff_path, head}",
+          "lib/cmd/check.mjs: \"--final\" runs constitution verify and the fence of the whole plan",
+          "lib/cmd/record.mjs: \"harness record <run> <item> --outcome <json>\" appends 1 ledger record and writes minor, parked, skipped, observation, concern, deviation and fact entries",
+          "lib/cmd/audit.mjs: \"harness audit <run>\" exits 1 unless each item has passing evidence at a commit reachable from HEAD, the fence is clean, each scenario test is green and each ruling is in the ledger"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "lib/cmd/retro.mjs",
+          "lib/cmd/proposal.mjs",
+          "test/s12-retro.test.mjs",
+          "baseline/retro-patterns.json"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "facts": [],
+        "from_items": [
+          "W3",
+          "W5",
+          "W10"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S12",
+          "path": "test/s12-retro.test.mjs",
+          "name": "a repeated principle finding becomes a pending proposal with evidence",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs"
+        }
+      ],
+      "id": "W11",
+      "deliverable": "harness retro and proposal commands: lessons, pattern rules, assumption status, proposals and rejection memory.",
+      "covers": [
+        "R87",
+        "R89",
+        "R90",
+        "R91",
+        "R93",
+        "R94",
+        "R95",
+        "R141",
+        "R146"
+      ],
+      "scenarios": [
+        "S12"
+      ],
+      "depends_on": [
+        "W3",
+        "W5",
+        "W10"
+      ],
+      "interfaces": {
+        "consumes": [
+          "baseline/retro-patterns.json (created here from the spec reference)",
+          "W10 ledger records",
+          "W5 renderSpec for pending proposals"
+        ],
+        "produces": [
+          "lib/cmd/retro.mjs: \"harness retro <run> --tokens <json>\" appends harness/lessons.jsonl and returns {signals: [{signal, value, threshold, crossed}], assumptions: [{id, status, evidence}], corrections, needs_proposer}",
+          "lib/cmd/proposal.mjs: \"harness proposal add <json>\", \"accept <id>\", \"reject <id> --reason <text>\". Accept on target project patches the constitution, raises version and logs evidence. Accept on target harness writes harness/retro/<id>.dictation.json"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "agents/implementer.md",
+          "agents/reviewer.md",
+          "agents/refuter.md",
+          "agents/adjudicator.md",
+          "agents/explorer.md",
+          "agents/runner.md",
+          "agents/proposer.md",
+          "agents/fidelity-judge.md",
+          "agents/coverage-critic.md",
+          "agents/planner.md",
+          "schemas/agents/implementer.schema.json",
+          "schemas/agents/reviewer.schema.json",
+          "schemas/agents/refuter.schema.json",
+          "schemas/agents/adjudicator.schema.json",
+          "schemas/agents/explorer.schema.json",
+          "schemas/agents/runner.schema.json",
+          "schemas/agents/proposer.schema.json",
+          "schemas/agents/judge.schema.json",
+          "NOTICE",
+          "baseline/levels.json"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "~/.claude/plugins/cache/claude-plugins-official/superpowers/6.4.1/skills/subagent-driven-development/implementer-prompt.md"
+          },
+          {
+            "path": "~/.claude/plugins/cache/claude-plugins-official/superpowers/6.4.1/skills/subagent-driven-development/task-reviewer-prompt.md"
+          },
+          {
+            "path": "~/.claude/plugins/cache/ponytail/ponytail/4.9.0/skills/ponytail/SKILL.md"
+          },
+          {
+            "path": "~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.2.3/skills/engineering/tdd/SKILL.md"
+          }
+        ],
+        "facts": [
+          "PF5",
+          "PF7"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "tests": [],
+      "checks": [],
+      "id": "W12",
+      "deliverable": "Plugin agent types with prompts, output schemas and no Skill tool, plus NOTICE attribution.",
+      "covers": [
+        "R3",
+        "R9",
+        "R25",
+        "R32",
+        "R40",
+        "R45",
+        "R61",
+        "R70",
+        "R73",
+        "R75",
+        "R77",
+        "R78",
+        "R79",
+        "R80",
+        "R134",
+        "R142",
+        "R152",
+        "R153",
+        "R116"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W1 schemas"
+        ],
+        "produces": [
+          "agents/<role>.md: name, description, tools without Skill, model and effort defaults. Bodies use ${CLAUDE_PLUGIN_ROOT}",
+          "schemas/agents/implementer.schema.json: {status: DONE|DONE_WITH_CONCERNS|NEEDS_CONTEXT|BLOCKED, concerns, skipped: [{what, add_when}], stop: {class, why}?}",
+          "schemas/agents/reviewer.schema.json: {spec: {missing, extra, misunderstood}, issues: [{severity, file, line, principle?, what}], cannot_verify, outside_fence: [{file, what}]}",
+          "schemas/agents/refuter.schema.json: {refuted, why}. judge.schema.json: {id, refuted, why} or {sentence, label, ref}",
+          "baseline/levels.json: the levels table of the spec reference, as role -> {lite, full, ultra} -> {model, effort, rounds, refuter}"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse"
+    },
+    {
+      "files": {
+        "create": [
+          "workflows/run.mjs",
+          "test/s5-run.test.mjs",
+          "test/s6-breaker.test.mjs",
+          "test/s7-stop.test.mjs",
+          "test/s9-parallel.test.mjs",
+          "test/s14-level.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "facts": [
+          "PF4"
+        ],
+        "from_items": [
+          "W6",
+          "W9",
+          "W10",
+          "W11",
+          "W12"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s5-run.test.mjs",
+          "name": "an approved plan runs to an audited report with 1 notification",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/s6-breaker.test.mjs",
+          "name": "round 5 ends in a ruling that reaches dependent items",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/s7-stop.test.mjs",
+          "name": "an irreversible stop ends the run, runs retro and resumes at W3",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S9",
+          "path": "test/s9-parallel.test.mjs",
+          "name": "independent items run in parallel worktrees and merge one at a time",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S14",
+          "path": "test/s14-level.test.mjs",
+          "name": "level lite lowers effort and rounds and keeps the same audit",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s5-run.test.mjs test/s6-breaker.test.mjs test/s7-stop.test.mjs test/s9-parallel.test.mjs test/s14-level.test.mjs"
+        }
+      ],
+      "id": "W13",
+      "deliverable": "Run workflow: DAG scheduler, item pipeline, refuter, fix loop, breaker, merges, final phase and retro on each exit.",
+      "covers": [
+        "R29",
+        "R30",
+        "R34",
+        "R35",
+        "R36",
+        "R47",
+        "R49",
+        "R84",
+        "R85",
+        "R109",
+        "R115",
+        "R117",
+        "R126",
+        "R146",
+        "R149"
+      ],
+      "scenarios": [
+        "S5",
+        "S6",
+        "S7",
+        "S9",
+        "S14"
+      ],
+      "depends_on": [
+        "W6",
+        "W9",
+        "W10",
+        "W11",
+        "W12"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W6 wf-stub",
+          "W9 begin, merge, finish",
+          "W10 check, record, audit",
+          "W11 retro",
+          "W12 agent types and schemas",
+          "W12 baseline/levels.json"
+        ],
+        "produces": [
+          "workflows/run.mjs: args {run, plan, scenarios, principles, out_of_scope, commands, levels, level, max_parallel, done} returns {status: done|stop|failed, stop?, notify: {title, body}, phases: [{name, tokens}], retro}",
+          "Runner agent calls carry the exact harness command. All file, git and command work goes through it"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "native",
+      "rung_facts": [
+        "PF4"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          "skills/onboard/SKILL.md",
+          "skills/spec/SKILL.md",
+          "skills/spec/grilling.md",
+          "skills/plan/SKILL.md",
+          "skills/run/SKILL.md"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.2.3/skills/productivity/grilling/SKILL.md"
+          },
+          {
+            "path": "~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.2.3/skills/productivity/writing-for-agents/SKILL.md"
+          }
+        ],
+        "facts": [
+          "PF5",
+          "PF6",
+          "PF10"
+        ],
+        "from_items": [
+          "W6",
+          "W7",
+          "W8",
+          "W13"
+        ]
+      },
+      "tests": [],
+      "checks": [],
+      "id": "W14",
+      "deliverable": "Skills onboard, spec, plan and run: user-invoked flows that call the CLI, the workflows and the gates.",
+      "covers": [
+        "R13",
+        "R19",
+        "R24",
+        "R82",
+        "R133",
+        "R145"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W6",
+        "W7",
+        "W8",
+        "W13"
+      ],
+      "interfaces": {
+        "consumes": [
+          "All CLI commands",
+          "workflows/spec-check.mjs",
+          "workflows/run.mjs"
+        ],
+        "produces": [
+          "skills/<name>/SKILL.md: disable-model-invocation true, argument-hint, level argument. /harness:run sends the workflow notify payload with PushNotification"
+        ]
+      },
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "PF11"
+      ]
+    },
+    {
+      "files": {
+        "create": [
+          ".claude-plugin/plugin.json",
+          "test/s1-install.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "facts": [
+          "PF5",
+          "PF6",
+          "PF7"
+        ],
+        "from_items": [
+          "W12",
+          "W14"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/s1-install.test.mjs",
+          "name": "the plugin installs beside the current stack with no hooks, no settings and no Skill tool",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s1-install.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "claude plugin validate ."
+        }
+      ],
+      "id": "W15",
+      "deliverable": "Plugin manifest and the install acceptance test. Check agentType naming on a live session.",
+      "covers": [
+        "R10"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [
+        "W12",
+        "W14"
+      ],
+      "interfaces": {
+        "consumes": [
+          "W12 agents",
+          "W14 skills"
+        ],
+        "produces": [
+          ".claude-plugin/plugin.json: name harness"
+        ]
+      },
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "native"
+    }
+  ],
+  "final": {
+    "checks": [
+      "npm test"
+    ]
+  },
+  "approved": null
+}
