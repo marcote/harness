@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { lintSpec } from '../lib/lint-spec.mjs';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 
@@ -39,8 +40,10 @@ test('a new spec sees past decisions and fresh facts', () => {
   // then[2]: spec B contradicts D2; gate 1 marks D2 superseded.
   put('harness/specs/b/spec.json', {
     id: 'b', facts: [], requirements: [], approved: null,
-    decisions: [{ id: 'D1', text: 'Use SQLite.', source: { quote: 'q' }, supersedes: ['a:D2'] }],
+    decisions: [{ id: 'D2', text: 'Use SQLite.', source: { quote: 'q' }, supersedes: ['D2'] }],
   });
+  // R130 reachable from a lint-valid spec: lint raises nothing on the supersedes pointer.
+  assert.deepEqual(lintSpec(join(dir, 'harness/specs/b')).failures.filter((f) => /supersedes/.test(f.pointer ?? '')), []);
   const b = cli('approve', 'spec', 'harness/specs/b', '--by', 'R1.Q1');
   assert.deepEqual(b.superseded, a.decisions);
   assert.deepEqual(cli('memory', 'match', 'src/db.ts').decisions, []);
