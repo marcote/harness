@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W19-9da69754",
+  "kind": "concern",
+  "text": "Answer to the user's side question: yes, DONE_WITH_CONCERNS is covered. Concerns are judged by the item reviewer on every status that reaches review, which also includes plain DONE with concerns, because the code reads res.concerns and not the status. The test uses DONE_WITH_CONCERNS.",
+  "evidence": [
+    "workflow wf_87b23a20-0bd",
+    "W19 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "agents/reviewer.md",
+    "schemas/agents/reviewer.schema.json",
+    "test/s5-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W19 implementer"
+  }
+}

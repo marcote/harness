@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W19-e0a7dd16",
+  "kind": "concern",
+  "text": "The reviewer context now carries `concerns`. The schema (and the copy in workflows/run.mjs) requires `concern_verdicts`. The workflow tolerates it missing (`?? []`), so older stubs without it still pass.",
+  "evidence": [
+    "workflow wf_87b23a20-0bd",
+    "W19 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "agents/reviewer.md",
+    "schemas/agents/reviewer.schema.json",
+    "test/s5-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W19 implementer"
+  }
+}

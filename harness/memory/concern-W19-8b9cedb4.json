@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W19-8b9cedb4",
+  "kind": "concern",
+  "text": "Only the main reviewer's verdicts count. The ponytail reviewer and the final reviewer share the schema but get no concerns, and their verdicts are ignored.",
+  "evidence": [
+    "workflow wf_87b23a20-0bd",
+    "W19 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "agents/reviewer.md",
+    "schemas/agents/reviewer.schema.json",
+    "test/s5-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W19 implementer"
+  }
+}

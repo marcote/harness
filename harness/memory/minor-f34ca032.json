@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "Concern 3 is inaccurate: ctx, including concerns, is shared with the ponytail reviewer (line 104 uses the same data(ctx)), so it does get the concerns. Its verdicts are ignored (only rs[0] is read, line 109), so behavior is correct; only the claim is wrong. Cheap fix: build the ponytail prompt without concerns.",
+  "evidence": [
+    "workflows/run.mjs:102",
+    "review of W19"
+  ],
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "origin": {
+    "by": "W19 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-f34ca032"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W19-2d1aed09",
+  "kind": "concern",
+  "text": "Not judged by design: BLOCKED, NEEDS_CONTEXT and stop paths skip review, so all their concerns go to memory unjudged. Concerns the reviewer leaves without a verdict also go to memory.",
+  "evidence": [
+    "workflow wf_87b23a20-0bd",
+    "W19 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "agents/reviewer.md",
+    "schemas/agents/reviewer.schema.json",
+    "test/s5-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W19 implementer"
+  }
+}
