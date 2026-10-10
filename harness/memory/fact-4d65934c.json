@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "fact",
+  "text": "Workflow agentType harness:<role> starts a plugin agent when plugin.json name is harness. Without a manifest the prefix is the directory name (proto:).",
+  "evidence": [
+    "claude --plugin-dir . probe, 2026-10-10, result {ok: true}",
+    "first probe error listed proto:runner"
+  ],
+  "files": [
+    "test/probe/agenttype.mjs",
+    ".claude-plugin/plugin.json"
+  ],
+  "origin": {
+    "by": "W12 probe"
+  },
+  "id": "fact-4d65934c"
+}

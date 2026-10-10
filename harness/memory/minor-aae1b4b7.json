@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "ponytail-reviewer lite and full use rounds: 0 to mean the reviewer does not run, but on every other row rounds: null means 'not applicable'. Grilling ultra uses refuter: 1 to mean 'challenge each must', which is a different meaning from refuter on the reviewer rows (line 5). Both encodings work but are implicit. A one-line note where levels.json is consumed would make them clear.",
+  "evidence": [
+    "baseline/levels.json:38",
+    "review of W12"
+  ],
+  "files": [
+    "baseline/levels.json"
+  ],
+  "origin": {
+    "by": "W12 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-aae1b4b7"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "No additionalProperties:false, while the sibling schemas are closed. A ledger typo field would pass validation. Confirm this is intended.",
+  "evidence": [
+    "schemas/ledger-record.schema.json",
+    "review of W1"
+  ],
+  "files": [
+    "schemas/ledger-record.schema.json"
+  ],
+  "origin": {
+    "by": "W1 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-622219c4"
+}
