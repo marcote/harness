@@ -1067,8 +1067,7 @@
         ],
         "produces": [
           "lib/cmd/retro.mjs: \"harness retro <run> --tokens <json>\" appends harness/lessons.jsonl and returns {signals: [{signal, value, threshold, crossed}], assumptions: [{id, status, evidence}], corrections, needs_proposer}",
-          "lib/cmd/proposal.mjs: \"harness proposal add <json>\", \"accept <id>\", \"reject <id> --reason <text>\". Accept on target project patches the constitution, raises version and logs evidence. Accept on target harness writes harness/retro/<id>.dictation.json",
-          "baseline/retro-patterns.json: the retro patterns table, one entry per signal"
+          "lib/cmd/proposal.mjs: \"harness proposal add <json>\", \"accept <id>\", \"reject <id> --reason <text>\". Accept on target project patches the constitution, raises version and logs evidence. Accept on target harness writes harness/retro/<id>.dictation.json"
         ]
       },
       "model": "sonnet",
