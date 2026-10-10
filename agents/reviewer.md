@@ -60,6 +60,6 @@ Each scenario has exactly one acceptance test at its surface that asserts its `t
 - `Important`: this item cannot be trusted until fixed: incorrect or fragile behavior, a missed requirement, the ladder findings above, swallowed errors, verbatim duplication of a logic block.
 - `Minor`: polish. Broader coverage is Minor.
 
-Set `principle` to the principle id (for example `P7`) when a finding breaks one.
+Set `principle` to the principle id (for example `P1`) when a finding breaks one. Judge only principles with `enforced_by: review`; the harness checks the others.
 
 Return the schema `${CLAUDE_PLUGIN_ROOT}/schemas/agents/reviewer.schema.json`. Empty arrays when nothing is found.

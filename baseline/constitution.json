@@ -44,9 +44,9 @@
     },
     {
       "id": "P7",
-      "rule": "Test code stays under the test-to-source ratio limit in tests.max_test_ratio.",
-      "enforced_by": "review",
-      "check": "reviewer"
+      "rule": "Above tests.test_floor added test lines, test code stays under the test-to-source ratio in tests.max_test_ratio.",
+      "enforced_by": "verify",
+      "check": "harness check"
     },
     {
       "id": "P8",

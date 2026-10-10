@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1"
+    "sha256": "958a8ecd611f1e602fec7fcc655e2dec6f4eae540f49c1c4e522f3d3c9928513"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -1802,6 +1802,68 @@
       "model": "sonnet",
       "tier": "integration",
       "rung": "reuse"
+    },
+    {
+      "id": "W21",
+      "deliverable": "Smoke-run fixes: each agent receives the text of its covered requirements, and harness check enforces the test ratio above the floor.",
+      "covers": [
+        "R162",
+        "R44"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W19",
+        "W14",
+        "W18",
+        "W8"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "skills/run/SKILL.md",
+          "lib/cmd/check.mjs",
+          "baseline/constitution.json",
+          "lib/lint-constitution.mjs",
+          "agents/reviewer.md",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "lib/cmd/check.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W19"
+        ]
+      },
+      "interfaces": {
+        "consumes": [
+          "W19 run workflow"
+        ],
+        "produces": [
+          "workflows/run.mjs: args.requirements [{id, text, priority}]; implementer and reviewer data carry requirements [{id, text}] of item.covers; the final reviewer gets every must",
+          "lib/cmd/check.mjs: an Important finding \"test-to-source ratio <test>:<src> is above <max> (P7)\" when added test lines exceed tests.test_floor"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s5-run.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
     }
   ],
   "final": {
@@ -1810,8 +1872,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-10T20:55:17Z",
-    "sha256": "a95d2aaba3cf831224bd3c4cba4738f2fb7a56e720942e70b6fdc8be9d400bc8",
+    "at": "2026-10-10T22:46:54Z",
+    "sha256": "1559afaf04bc7d93ded616f40739bf4fd248a758d34695c7c19d7e1bead69542",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1842,7 +1904,10 @@
       "R49.Q1",
       "R49.Q2",
       "controller ruling: W18 escalation, P12 hit fixed in W11 produces; R156 covered by W13 and the S6 test; W20 keeps the suite green",
-      "controller: W14 concerns (bin shim, NOTICE) routed to W15"
+      "controller: W14 concerns (bin shim, NOTICE) routed to W15",
+      "R50.Q1",
+      "R50.Q2",
+      "controller: smoke run on a toy repo found R162 and R44; W21 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

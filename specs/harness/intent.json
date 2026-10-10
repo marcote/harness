@@ -607,6 +607,25 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 50,
+      "questions": [
+        {
+          "id": "R50.Q1",
+          "phase": "spec",
+          "q": "Smoke run: agents see only requirement ids, not their text. How do the texts reach the agents?",
+          "recommended": "Slice per item",
+          "answer": "Recorte por item (Recommended)"
+        },
+        {
+          "id": "R50.Q2",
+          "phase": "spec",
+          "q": "Smoke run: the reviewer applied the test ratio without the floor and the fix golfed the tests. How is the ratio enforced?",
+          "recommended": "Deterministic check",
+          "answer": "Check determinístico (Recommended)"
+        }
+      ]
     }
   ]
 }

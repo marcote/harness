@@ -1333,7 +1333,7 @@
     {
       "id": "R44",
       "area": "tests",
-      "text": "A test-to-source ratio above the constitution limit is an Important review finding.",
+      "text": "harness check reports an Important finding when an item adds more test lines than tests.test_floor and its test-to-source ratio is above tests.max_test_ratio.",
       "source": {
         "quote": "no quiero escribir 80% tests 20% implementacion real"
       },
@@ -1343,7 +1343,8 @@
       "serves": [
         "O5"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R50.Q2"
     },
     {
       "id": "R45",
@@ -2642,6 +2643,21 @@
         "O1"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R162",
+      "area": "run",
+      "text": "Each implementer and reviewer receives the text of the requirements its item covers. The final reviewer receives the text of every must requirement.",
+      "source": {
+        "answer": "R50.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -3399,8 +3415,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-10T20:36:25Z",
-    "sha256": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1",
+    "at": "2026-10-10T22:46:39Z",
+    "sha256": "958a8ecd611f1e602fec7fcc655e2dec6f4eae540f49c1c4e522f3d3c9928513",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3418,9 +3434,11 @@
       "R47.Q1",
       "R47.Q2",
       "R48.Q1",
-      "R49.Q2"
+      "R49.Q2",
+      "R50.Q1",
+      "R50.Q2"
     ],
-    "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
+    "previous": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

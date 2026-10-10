@@ -190,3 +190,24 @@ test('each implementer concern gets a reviewer verdict and only unresolved conce
   // Only the concern without a resolved or not_applicable verdict reaches memory.
   assert.deepEqual(memory(dir).filter((e) => e.kind === 'concern').map((e) => e.text), ['timing unverified']);
 });
+
+test('agents see the text of covered requirements, and a test ratio above the floor is a check finding', async () => {
+  const fx = fixture([['W1']]);
+  fx.plan.items[0].covers = ['R1'];
+  const requirements = [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }, { id: 'R2', text: 'W1 caches.', priority: 'later' }];
+  const testFile = (d) => join(d.worktree, 'test/W1.test.mjs');
+  const { calls, stub } = agents(fx.dir, {
+    implement: (d) => {
+      if (d.fix_round) writeFileSync(testFile(d), readFileSync(testFile(d), 'utf8').replace(/(\/\/ pad\n)+/, ''));
+      else { writeItem(d); writeFileSync(testFile(d), readFileSync(testFile(d), 'utf8') + '// pad\n'.repeat(45)); }
+      git(d.worktree, 'commit', '-qam', `W1: ${d.fix_round ? 'trim' : 'pad'}`);
+      return { status: 'DONE', concerns: [], skipped: [] };
+    },
+  });
+  const { result } = await runWorkflow(WF, args(fx, { requirements }), stub);
+  assert.equal(result.status, 'done', result.summary);
+  const seen = (label) => calls.find((c) => c.label === label).d.requirements;
+  for (const label of ['implement:W1', 'review:W1', 'final:review']) assert.deepEqual(seen(label), [{ id: 'R1', text: 'W1 exports 1.' }], label);
+  // 49 test lines against 2 source lines: above the 40-line floor, so check sends it to the fix loop.
+  assert.match(JSON.stringify(calls.find((c) => c.label === 'implement:W1:fix1').d.findings), /ratio 49:2 is above 1/);
+});

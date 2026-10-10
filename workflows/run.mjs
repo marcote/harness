@@ -5,9 +5,9 @@ export const meta = {
 };
 
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
-// The caller passes the approved plan, the spec scenarios, the constitution principles and commands, out_of_scope,
+// The caller passes the approved plan, the spec requirements and scenarios, the constitution principles and commands, out_of_scope,
 // review_focus, baseline/levels.json, the level of this call (R115), run.max_parallel and the ids already merged (resume).
-const { run, plan, scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [] } = args;
+const { run, plan, requirements = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [] } = args;
 const spec = `harness/${plan.spec.id}`;
 
 // Agent output schemas: copies of schemas/agents/*.json, since the script cannot read files.
@@ -83,6 +83,8 @@ let stopped;
 // Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to plan.base.
 let fork;
 const deps = (item) => [...new Set([...(item.depends_on ?? []), ...(item.context?.from_items ?? [])])];
+// R162: each agent sees the text of the requirements its item covers, not only their ids.
+const requirementsOf = (item) => requirements.filter((r) => item.covers?.includes(r.id)).map(({ id, text }) => ({ id, text }));
 const scenariosOf = (item) => {
   const ids = new Set([...(item.scenarios ?? []), ...item.tests.map((t) => t.scenario)]);
   return scenarios.filter((s) => ids.has(s.id));
@@ -91,7 +93,7 @@ const scenariosOf = (item) => {
 function implement(item, wt, extra = {}, model) {
   const o = opts('implementer', `implement:${item.id}${extra.fix_round ? `:fix${extra.fix_round}` : ''}`, IMPL, item);
   return agent(`Implement work item ${item.id} in worktree ${wt.worktree}. Commit with message "${item.id}: <summary>". ${data({
-    item, worktree: wt.worktree, base: wt.base, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
+    item, worktree: wt.worktree, base: wt.base, requirements: requirementsOf(item), scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
     facts: (plan.facts ?? []).filter((f) => item.context?.facts?.includes(f.id)),
     // S6: concerns and load-bearing rulings of the items this one builds on.
     from_items: deps(item).map((id) => ({ id, concerns: concernsOf[id] ?? [], rulings: rulingsOf[id] ?? [] })),
@@ -103,7 +105,7 @@ async function assess(item, wt, res) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   // R33: a failed check or a file outside the fence is a finding before review.
   if (c.exit) return c.out.data?.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
-  const ctx = { item, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
+  const ctx = { item, requirements: requirementsOf(item), scenarios: scenariosOf(item), principles, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
   const reviews = [agent(`Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}. ${data(ctx)}`, opts('reviewer', `review:${item.id}`, REVIEW, item))];
   if (lv('ponytail-reviewer').model) {
     reviews.push(agent(`Review work item ${item.id} for over-engineering only: what to delete, simplify or replace with stdlib or native. ${data(ctx)}`, opts('ponytail-reviewer', `ponytail:${item.id}`, REVIEW, item, 'reviewer')));
@@ -220,7 +222,7 @@ async function fixWave(findings) {
 }
 
 async function finalPhase() {
-  const r = await agent(`Final review of branch ${spec}: git diff ${plan.base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, principles, out_of_scope, review_focus, scenarios })}`,
+  const r = await agent(`Final review of branch ${spec}: git diff ${plan.base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles, out_of_scope, review_focus, scenarios })}`,
     opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
   const fs = await refute(toFindings(r), lv('final-reviewer').refuter, { branch: spec, base: plan.base }, 'final');
   const fix = [...fs.filter(isOpen), ...r.minor.filter((m) => m.to === 'fix').map((m) => ({ severity: 'Minor', text: m.text }))];
