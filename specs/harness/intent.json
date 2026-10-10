@@ -432,7 +432,7 @@
           "q": "Refuters in waves 3 to 7: one per round, one per finding, or none?",
           "recommended": "One per round",
           "answer": "Uno por ronda (Recommended)",
-          "phase": "run"
+          "phase": "plan"
         }
       ]
     },
@@ -444,7 +444,7 @@
           "q": "Where to fix bin/harness.mjs ignoring err.exit?",
           "recommended": "Item W1b before wave 3",
           "answer": "Item W1b antes de la ola 3 (Recommended)",
-          "phase": "run"
+          "phase": "plan"
         }
       ]
     }
