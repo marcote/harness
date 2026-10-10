@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "`findings.push(m.out.finding)` assumes that a merge with exit 1 always carries `finding`. If it is missing, undefined goes into findings and `isOpen(undefined)` throws on the next `.some(isOpen)`/filter. The run then fails with a TypeError instead of an integration finding.",
   "evidence": [

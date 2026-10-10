@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "`r.rulings.find(...) ?? r.rulings[0]` silently gives an unrelated ruling to any finding the adjudicator skipped or mis-ided. Audit then sees a 'ruling' that never addressed the finding. It would be better to fail, or to re-ask for the missing ids.",
   "evidence": [

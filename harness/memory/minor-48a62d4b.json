@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "redAtBase ignores the exit code of worktree.setup. If setup fails, every acceptance test fails at base and is reported as properly red, which hides the setup failure.",
   "evidence": [

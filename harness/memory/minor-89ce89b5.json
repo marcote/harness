@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "counts() counts every open entry, fact entries included. writeEntry defaults status to open, so fact entries show up in the backlog counts. R111 asks for open backlog counts by kind. In my run, counts returned { fact: 1, later: 1 }. The interface text says 'open entries', so this may be intended.",
   "evidence": [
