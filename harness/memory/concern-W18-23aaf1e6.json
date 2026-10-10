@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-23aaf1e6",
+  "kind": "concern",
+  "text": "The other checks pass: the 5 test files (12 pass, 0 fail) and `lint constitution`.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 2"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

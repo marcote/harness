@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-1c97ee94",
+  "kind": "concern",
+  "text": "R156 is only partly met, and the missing part is outside the W18 fence. In workflows/run.mjs (W13), a fix round that returns NEEDS_CONTEXT or BLOCKED already goes straight to adjudicate(), and test/s6-breaker.test.mjs now asserts that. A reviewer finding outside the fence (wt.observed, outside_fence) still goes through the normal fix loop instead of going to the adjudicator at once. This round shows it: the plan.json finding came back as a fix round. Closing that gap means changing workflows/run.mjs, which is not in W18 files.modify, so it needs its own item or a fence amendment.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 4"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

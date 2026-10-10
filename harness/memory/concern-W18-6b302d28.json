@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-6b302d28",
+  "kind": "concern",
+  "text": "P12 was fixed by editing specs/harness/plan.json, which is outside W18's file list. W11's interfaces.produces now names baseline/retro-patterns.json. This was the only fix available because the finding said W18's own files cannot fix it.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 1"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

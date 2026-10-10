@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-9835a272",
+  "kind": "concern",
+  "text": "The new principle is P9 in baseline/constitution.json and P8 in harness/constitution.json. Both constitutions are at version 2. I added no changelog entry, and plan.constitution_version in specs/harness/plan.json still says 1.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

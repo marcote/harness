@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-d90a67bd",
+  "kind": "concern",
+  "text": "THREE TESTS OUTSIDE MY FENCE NOW FAIL (npm test: 35 pass, 4 fail; the 4th, s4, was my own and is fixed). They are consequences of the brief's required behavior, and I did not edit them. (1) test/s12-retro.test.mjs line 65 expects constitution version 2 after proposal accept, because its fixture copies baseline/constitution.json (now version 2); it should expect 3. (2) test/s7-stop.test.mjs line 107 does JSON.parse on the whole of lessons.jsonl and expects one line; merges now append verify-seconds lines before the retro lesson. Parse the last line, or find the line with run 'r1'. (3) test/s11-trunk-moved.test.mjs has a verify command `test -f trunk.txt && ...` that fails when merge now runs verify, because trunk.txt only reaches the spec branch at finish. Its constitution needs merge.verify_max_seconds: 0 with a prior verify-seconds lesson, or a verify that tolerates the pre-rebase state. Whoever owns these tests (W14 or the orchestrator) should fix them.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

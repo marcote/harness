@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-e384607f",
+  "kind": "concern",
+  "text": "P13 only runs once plan.approved is non-null, because `by` is written at `harness approve plan --by`. It is skipped when intent.json is absent. A `by` entry names an answer if it equals the id or starts with `<id> ` (notes after a space are allowed). item.amended_by is read loosely: plan.schema.json has no such field, so it is dormant until the schema gains it.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

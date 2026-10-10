@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-75f7a6a4",
+  "kind": "concern",
+  "text": "`node bin/harness.mjs lint plan specs/harness` now fails P12 at /items/17/files/modify/6. W18 modifies baseline/retro-patterns.json, but W11's interfaces.produces does not name it. The orchestrator or plan owner must re-add this line to W11 produces (the line round 1 added): \"baseline/retro-patterns.json: the retro patterns table, one entry per signal\".",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 2"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

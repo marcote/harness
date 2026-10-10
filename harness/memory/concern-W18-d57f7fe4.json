@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-d57f7fe4",
+  "kind": "concern",
+  "text": "R156 (a NEEDS_CONTEXT/BLOCKED fix round, or a finding outside the fence, goes to the adjudicator at once) has no W18 code change. No file in the W18 fence holds that workflow escalation. It is W13 behaviour, and the s6 test asserts it and passes. Closing the finding needs a decision that R156 is covered by W13, or a fence change.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 2"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

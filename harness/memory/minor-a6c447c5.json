@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "corrections.json at .harness/specs/<slug>/ is deleted as soon as it is copied into the run dir. If the run dir write then fails or the user aborts before the workflow starts, the gate corrections are lost (R89 wants every correction to get a proposal or a verdict). Delete the source after the workflow returns instead.",
+  "evidence": [
+    "skills/run/SKILL.md:15",
+    "review of W14"
+  ],
+  "files": [
+    "skills/run/SKILL.md"
+  ],
+  "origin": {
+    "by": "W14 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-a6c447c5"
+}

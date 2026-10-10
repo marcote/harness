@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "id": "concern-W14-a2f6d461",
+  "kind": "concern",
+  "text": "The proposer schema has no pattern field. /run passes each crossed signal and open correction with a key, and puts the key in evidence when the signal has none. It then sets `pattern` for `harness proposal add` from the key the proposal cites. A no_lesson entry maps to `harness proposal verdict <gate-run-n>`.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W14 implementer first pass"
+  ],
+  "files": [
+    "skills/onboard/SKILL.md",
+    "skills/spec/SKILL.md",
+    "skills/spec/grilling.md",
+    "skills/plan/SKILL.md",
+    "skills/run/SKILL.md",
+    "agents/refuter.md",
+    "schemas/agents/refuter.schema.json",
+    "schemas/agents/judge.schema.json"
+  ],
+  "origin": {
+    "by": "W14 implementer"
+  }
+}

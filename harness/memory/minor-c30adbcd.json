@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "The uncited input is built with a fragile inline `node -e` one-liner that splices <dir> and ${CLAUDE_PLUGIN_ROOT} into JS string literals and filters out plan-phase questions by hand. A path containing a quote breaks it. A CLI subcommand such as `harness coverage uncited <dir>` would be safer, but it is outside this item's fence, so this is polish only.",
+  "evidence": [
+    "skills/spec/SKILL.md:38",
+    "review of W14"
+  ],
+  "files": [
+    "skills/spec/SKILL.md"
+  ],
+  "origin": {
+    "by": "W14 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-c30adbcd"
+}

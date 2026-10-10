@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-a2df4ca6",
+  "kind": "concern",
+  "text": "One required check now fails: `node bin/harness.mjs lint plan specs/harness` reports P12 at /items/17/files/modify/6. The message is: W18 uses baseline/retro-patterns.json created by W11, and W11 interfaces.produces does not name it. This is P12 working as R158 requires, on a real gap in the plan. The fix is a plan amendment outside the W18 fence. Either add \"baseline/retro-patterns.json: the retro patterns table, one entry per signal\" to W11 interfaces.produces, or drop that file from W18 files.modify and move the verify-seconds growth pattern to a later item. The orchestrator or adjudicator has to make that change; W18 cannot.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 4"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

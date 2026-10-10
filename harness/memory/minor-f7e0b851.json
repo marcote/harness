@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "merge.mjs imports `written` from begin.mjs, coupling two commands, and the ponytail comment itself says it should live in git-run.mjs; also begin is tested for dirty skip only via git-run test, merge dirty skip is untested.",
+  "evidence": [
+    "lib/cmd/begin.mjs:8",
+    "review of W18"
+  ],
+  "files": [
+    "lib/cmd/begin.mjs"
+  ],
+  "origin": {
+    "by": "W18 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-f7e0b851"
+}

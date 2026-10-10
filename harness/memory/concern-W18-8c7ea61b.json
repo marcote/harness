@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-8c7ea61b",
+  "kind": "concern",
+  "text": "begin.mjs exports `written(f)` for harness/memory/*, harness/lessons.jsonl and harness/proposals.json. begin and merge both use it to skip these files in their dirty checks. Merge was changed too so a spec branch checked out in the root does not refuse after lessons.jsonl is written.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

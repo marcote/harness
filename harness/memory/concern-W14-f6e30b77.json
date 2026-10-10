@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "id": "concern-W14-f6e30b77",
+  "kind": "concern",
+  "text": "plan.schema.json has no amended_by. Gate 2 approves with `--by` = the approval round id plus every plan-phase round id. W18/P13 must accept that, or add amended_by and update skills/plan/SKILL.md.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W14 implementer first pass"
+  ],
+  "files": [
+    "skills/onboard/SKILL.md",
+    "skills/spec/SKILL.md",
+    "skills/spec/grilling.md",
+    "skills/plan/SKILL.md",
+    "skills/run/SKILL.md",
+    "agents/refuter.md",
+    "schemas/agents/refuter.schema.json",
+    "schemas/agents/judge.schema.json"
+  ],
+  "origin": {
+    "by": "W14 implementer"
+  }
+}

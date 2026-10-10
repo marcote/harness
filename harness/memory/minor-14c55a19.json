@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "Inconsistent 3-space indentation in the new entry.",
+  "evidence": [
+    "baseline/retro-patterns.json:95",
+    "review of W18"
+  ],
+  "files": [
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W18 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-14c55a19"
+}

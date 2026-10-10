@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-b8c9cb92",
+  "kind": "concern",
+  "text": "baseline/retro-patterns.json has a `verify-seconds` pattern (threshold 50). lib/cmd/retro.mjs does not evaluate it yet, and it is outside my fence. Retro should compare each run's verify-seconds mean with the mean of the last 5 runs and raise the pattern on any verify-skipped signal.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

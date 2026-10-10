@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "id": "concern-W14-02fabdd3",
+  "kind": "concern",
+  "text": "Each user reply becomes 1 `harness intent append` call with the reply verbatim, because append creates R<n>.Q1 per call. Requirements cite that id as their answer source.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W14 implementer first pass"
+  ],
+  "files": [
+    "skills/onboard/SKILL.md",
+    "skills/spec/SKILL.md",
+    "skills/spec/grilling.md",
+    "skills/plan/SKILL.md",
+    "skills/run/SKILL.md",
+    "agents/refuter.md",
+    "schemas/agents/refuter.schema.json",
+    "schemas/agents/judge.schema.json"
+  ],
+  "origin": {
+    "by": "W14 implementer"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-ed65f0fb",
+  "kind": "concern",
+  "text": "Reverted specs/harness/plan.json to its round-1 state (W11 produces names baseline/retro-patterns.json again). The net diff of plan.json against the base is now the round-1 change only, not nothing, so the fence finding on plan.json may remain if round 1's edit counts as outside W18's fence. Round 1 added that line to satisfy P12.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 3"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "open",
+  "id": "concern-W18-d30489ed",
+  "kind": "concern",
+  "text": "R156 still has no lib code change. The s6 test asserts it, and lib/cmd/retro.mjs only reads NEEDS_CONTEXT as a signal. W13 behaviour already satisfies it, so the reviewer has to accept that.",
+  "evidence": [
+    "workflow wf_ffce7acf-82a",
+    "W18 implementer fix round 3"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "harness/constitution.json",
+    "schemas/constitution.schema.json",
+    "lib/cmd/merge.mjs",
+    "baseline/retro-patterns.json",
+    "test/s2-onboard.test.mjs",
+    "test/s4-plan.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/begin.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W18 implementer"
+  }
+}
