@@ -72,7 +72,7 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   const agent = async (prompt, o) => {
     const data = JSON.parse(prompt.slice(prompt.indexOf('\n') + 1));
     if (o.agentType === 'harness:fidelity-judge') return { id: data.id, refuted: data.id === 'R2', why: data.id === 'R2' ? 'The assumption names no author.' : 'Source asks about errors.' };
-    return { sentence: data.sentence, label: /historial/.test(data.sentence) ? 'lost_intent' : 'noise', ref: data.ref };
+    return { sentence: data.sentence, label: /historial/.test(data.sentence) ? 'lost_intent' : 'noise', ref: 'ignored' };
   };
   const sources = { R1: 'qué pasa con los errores', R2: s.assumptions[0].text };
   const { result, calls } = await runWorkflow(WF, { requirements: s.requirements, sources, uncited: todo, level: 'full', levels: LEVELS }, { agent });
@@ -81,8 +81,8 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   assert.equal(agents.filter((o) => o.agentType === 'harness:fidelity-judge' && o.model === 'sonnet').length, 2);
   assert.equal(agents.filter((o) => o.agentType === 'harness:coverage-critic').length, 2);
   assert.deepEqual(result.labels, [
-    { from: 'dictation', sentence: 'Hola a todos.', label: 'noise', ref: 'dictation' },
-    { from: 'dictation', sentence: 'Y que guarde un historial.', label: 'lost_intent', ref: 'dictation' },
+    { from: 'dictation', sentence: 'Hola a todos.', label: 'noise' },
+    { from: 'dictation', sentence: 'Y que guarde un historial.', label: 'lost_intent' },
   ]);
 
   // /spec rewrites the refuted requirement and turns lost intent into an out-of-scope item (R120, R123).
@@ -93,13 +93,14 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   writeFileSync(labels, JSON.stringify(result.labels));
   const refused = cli('coverage', 'set', rel, 'labels.json');
   assert.equal(refused.status, 1, 'lost_intent without the item it became is refused');
+  // /spec names the item the sentence became; noise needs no ref.
   assert.equal(refused.json.data[0].pointer, '/1/ref');
   writeFileSync(labels, JSON.stringify(result.labels.map((l) => (l.label === 'lost_intent' ? { ...l, ref: '/out_of_scope/1' } : l))));
   assert.equal(cli('coverage', 'set', rel, 'labels.json').status, 0);
 
   // Then 12: coverage labels persist in spec.coverage.
   s = readSpec();
-  assert.deepEqual(s.coverage.map((c) => [c.sentence, c.label, c.ref]), [['Hola a todos.', 'noise', 'dictation'], ['Y que guarde un historial.', 'lost_intent', '/out_of_scope/1']]);
+  assert.deepEqual(s.coverage.map((c) => [c.sentence, c.label, c.ref]), [['Hola a todos.', 'noise', undefined], ['Y que guarde un historial.', 'lost_intent', '/out_of_scope/1']]);
   // Then 10: each uncited sentence has a coverage label.
   assert.deepEqual(uncited(readIntent(), s), []);
 
@@ -133,12 +134,12 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   assert.equal(readSpec().approved, null);
 
   // Then 2: spec.html shows the source of each requirement.
-  await t.test('spec.html shows the source of each requirement', { todo: 'lib/render.mjs (W5) has no source column for requirements' }, () => {
+  await t.test('spec.html shows the source of each requirement', { todo: 'owner W5: lib/render.mjs has no source column in Requirements and Later. Outside W6 fence.' }, () => {
     assert.match(section('Requirements'), /quote/);
     assert.match(section('Later'), /assumption/);
   });
   // Then 7: a guard requirement has priority must.
-  await t.test('a guard requirement has priority must', { todo: 'L14 is later: spec.schema.json has no guard field' }, () => {
+  await t.test('a guard requirement has priority must', { todo: 'owner: the item that activates L14 (R72) and adds guard to spec.schema.json. Outside W6 fence.' }, () => {
     assert.ok(JSON.parse(readFileSync(new URL('../baseline/lint-rules.json', import.meta.url), 'utf8')).some((r) => r.id === 'L14' && r.status === 'active'));
   });
 
