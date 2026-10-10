@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-8a541faf",
+  "kind": "concern",
+  "text": "The orchestrator needs to choose one of two options. (a) Edit /Users/marcote/Code/proto/.harness/briefs/W6.json so tests[0].asserts lists 0,1,3,4,5,6,8-13, and give assert 2 to W5 (render source column) and assert 7 to the item that activates L14/R72. (b) Widen W6's files.modify to lib/render.mjs, baseline/lint-rules.json and schemas/spec.schema.json, then rerun W6.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer fix round 2"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

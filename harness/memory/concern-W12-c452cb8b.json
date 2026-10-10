@@ -1,0 +1,36 @@
+{
+  "status": "open",
+  "id": "concern-W12-c452cb8b",
+  "kind": "concern",
+  "text": "The Workflow runtime strips only `export const meta`. `export default` gives the error 'Unexpected keyword export'. Scripts return results with a top-level `return`.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W12 implementer first pass"
+  ],
+  "files": [
+    "agents/implementer.md",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "agents/runner.md",
+    "agents/proposer.md",
+    "agents/fidelity-judge.md",
+    "agents/coverage-critic.md",
+    "agents/planner.md",
+    "schemas/agents/implementer.schema.json",
+    "schemas/agents/reviewer.schema.json",
+    "schemas/agents/refuter.schema.json",
+    "schemas/agents/adjudicator.schema.json",
+    "schemas/agents/explorer.schema.json",
+    "schemas/agents/runner.schema.json",
+    "schemas/agents/proposer.schema.json",
+    "schemas/agents/judge.schema.json",
+    "NOTICE",
+    "baseline/levels.json",
+    "test/probe/agenttype.mjs"
+  ],
+  "origin": {
+    "by": "W12 implementer"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-644c32ad",
+  "kind": "concern",
+  "text": "Signal keys: finding-<principle>, needs-context, lint-ignore-<rule>, deviation, refuted, tokens-growth, tokens-per-item (absolute, kept as history), gate-correction, assumption-<id>. Values for needs-context, refuted and tokens-growth are percents.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

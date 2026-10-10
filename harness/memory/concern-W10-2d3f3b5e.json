@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-2d3f3b5e",
+  "kind": "concern",
+  "text": "Debt scan (R107) now counts a line only when a comment marker (// # /* <!-- -- or a leading *) comes right before 'ponytail:'. A string literal written in that exact comment shape still counts as debt. Tests that build such fixtures should assemble the tag at runtime, as test/s13-backlog.test.mjs does with ['ponytail', ':'].join('').",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer fix round 1"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

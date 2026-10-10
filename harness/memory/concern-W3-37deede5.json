@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-37deede5",
+  "kind": "concern",
+  "text": "Round 2's only finding was the R128 `lines` field missing from the schema. That belongs to W1's schemas/, which W3 may not modify, so I made no changes and no commit.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer fix round 2"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

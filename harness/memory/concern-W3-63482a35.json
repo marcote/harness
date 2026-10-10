@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-63482a35",
+  "kind": "concern",
+  "text": "lib/memory.mjs already handles facts with a blob check and has no lines handling.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer fix round 1"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "id": "concern-W9-3844cb0f",
+  "kind": "concern",
+  "text": "merge reads item checks from <root>/harness/specs/<slug>/plan.json (paths(root).specs). The bootstrap plan lives at specs/harness/plan.json, so W13 or the bootstrap run must put a copy there or adapt.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W9 implementer first pass"
+  ],
+  "files": [
+    "lib/git-run.mjs",
+    "lib/cmd/begin.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/finish.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W9 implementer"
+  }
+}

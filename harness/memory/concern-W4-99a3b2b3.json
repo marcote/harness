@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-99a3b2b3",
+  "kind": "concern",
+  "text": "The S15 test now uses supersedes ['D2'] and asserts lintSpec reports no failure on the supersedes pointer. It does not assert the whole spec is lint-clean, since the fixture is minimal.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer fix round 3"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

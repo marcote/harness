@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-b88e2587",
+  "kind": "concern",
+  "text": "R59 marker: plan.html shows an `adds dependency` pill on any item that modifies package.json. Rung installed does not count, because it means already installed.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

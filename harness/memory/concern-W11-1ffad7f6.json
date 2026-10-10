@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-1ffad7f6",
+  "kind": "concern",
+  "text": "The test shows pending proposals through proposals.json only. The report/gate-1 renderer was not touched or tested, since it is not in this item.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-fd74ece0",
+  "kind": "concern",
+  "text": "approve.mjs now resolves every supersedes ref before it writes anything. Resolution order: (1) a ref to another decision in the same spec supersedes that decision. (2) A ref equal to the decision's own Dn is a restated decision. It must match exactly 1 active decision with that ref in another spec. (3) A memory id or '<spec>:<Dn>' is still accepted when it matches exactly 1 active decision. Any unresolved or ambiguous ref makes approval refuse with exit 1, code 'SUPERSEDES', and data [{decision, supersedes, candidates}]. Nothing is approved or written in that case. The written.unresolved field is gone.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer fix round 4"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

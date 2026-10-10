@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-c3565241",
+  "kind": "concern",
+  "text": "The worktree was clean on harness-wt/bootstrap-W3 at HEAD 08ee978 (W3: usage exit 2). The earlier W3 commits stand unchanged.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer fix round 2"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "open",
+  "id": "concern-W12-d24dadbe",
+  "kind": "concern",
+  "text": "baseline/levels.json maps each role to {lite, full, ultra}, and each level to {model, effort, rounds, refuter}. In it: refuter is a count (0, 1, or 3 for final-reviewer ultra); effort null means the agent default; rounds on reviewer is the fix-loop maximum (3/5/5); grilling.rounds is 1 for lite and null for full and ultra, meaning until the frontier is empty. The reviewer at full has one extra key, model_design: 'opus', for tier design. ponytail-reviewer is null at lite and full and runs only at ultra. It reuses agents/reviewer.md with a prompt focused on over-engineering, so it has no agent file of its own. The table does not hold the floor row or the ultra grilling rule 'challenge each must'.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W12 implementer first pass"
+  ],
+  "files": [
+    "agents/implementer.md",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "agents/runner.md",
+    "agents/proposer.md",
+    "agents/fidelity-judge.md",
+    "agents/coverage-critic.md",
+    "agents/planner.md",
+    "schemas/agents/implementer.schema.json",
+    "schemas/agents/reviewer.schema.json",
+    "schemas/agents/refuter.schema.json",
+    "schemas/agents/adjudicator.schema.json",
+    "schemas/agents/explorer.schema.json",
+    "schemas/agents/runner.schema.json",
+    "schemas/agents/proposer.schema.json",
+    "schemas/agents/judge.schema.json",
+    "NOTICE",
+    "baseline/levels.json",
+    "test/probe/agenttype.mjs"
+  ],
+  "origin": {
+    "by": "W12 implementer"
+  }
+}

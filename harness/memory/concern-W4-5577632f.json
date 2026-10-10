@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-5577632f",
+  "kind": "concern",
+  "text": "spec.schema.json allows any non-empty string for supersedes, so the schema needs no change.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer fix round 2"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

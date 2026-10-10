@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-330cd0e1",
+  "kind": "concern",
+  "text": "harness check --final is still not covered by a test.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer fix round 1"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

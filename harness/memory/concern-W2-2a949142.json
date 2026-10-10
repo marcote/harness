@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W2-2a949142",
+  "kind": "concern",
+  "text": "Rule statuses in baseline/lint-rules.json: L8, L9 and P8 are `later` (L8 is not machine-checkable, L9 and P8 are marked Later in the spec). All other rules are active. lintSpec runs only active spec rules that have a CHECKS entry.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W2 implementer first pass"
+  ],
+  "files": [
+    "lib/ste.mjs",
+    "lib/coverage.mjs",
+    "lib/lint-spec.mjs",
+    "lib/cmd/lint.mjs",
+    "test/lint-spec.test.mjs",
+    "baseline/lint-rules.json"
+  ],
+  "origin": {
+    "by": "W2 implementer"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-e1a280a2",
+  "kind": "concern",
+  "text": "Decision for the brief owner. Option A: extend lint-spec.mjs L1 so a supersedes entry that contains ':' skips the same-spec existence check. Optionally lint could check that the spec part is a valid slug. Option B: leave the limit in place and treat cross-spec supersede as unsupported in v1 (the memory-id form also fails lint). If A, the lint change belongs to whichever item owns lint-spec.mjs, or W4's files.modify must be widened. W4 needs no further code change either way.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer fix round 2"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

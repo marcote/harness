@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W8-fe404a08",
+  "kind": "concern",
+  "text": "Finding was an 'extra' note that said acceptable, with no code change requested. I kept answers.disable_plugins and the plugins_kept_enabled result field in lib/cmd/onboard.mjs and added a second test in test/s2-onboard.test.mjs so the extra is covered.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W8 implementer fix round 1"
+  ],
+  "files": [
+    "baseline/constitution.json",
+    "lib/lint-constitution.mjs",
+    "lib/cmd/onboard.mjs",
+    "test/s2-onboard.test.mjs"
+  ],
+  "origin": {
+    "by": "W8 implementer"
+  }
+}

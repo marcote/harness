@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W2-f1d0dd8d",
+  "kind": "concern",
+  "text": "R72 guard check is not implemented: the spec schema has no guard field, so L11 only checks that cut_by sits on a later requirement. L10 treats an assumption-sourced `must` as a failure; promotion by the user must be recorded as an ignore entry.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W2 implementer first pass"
+  ],
+  "files": [
+    "lib/ste.mjs",
+    "lib/coverage.mjs",
+    "lib/lint-spec.mjs",
+    "lib/cmd/lint.mjs",
+    "test/lint-spec.test.mjs",
+    "baseline/lint-rules.json"
+  ],
+  "origin": {
+    "by": "W2 implementer"
+  }
+}

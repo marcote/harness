@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-76c74877",
+  "kind": "concern",
+  "text": "Re-running `approve spec` writes no duplicates: a later or decision entry is skipped when one already points at the same spec and ref.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer first pass"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

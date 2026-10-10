@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-bf6eeded",
+  "kind": "concern",
+  "text": "P4 checks only facts referenced by an item in context.facts or rung_facts. A referenced id that is not in plan.facts is a failure.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

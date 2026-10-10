@@ -1,0 +1,14 @@
+{
+  "status": "open",
+  "id": "concern-W1b-7c18e240",
+  "kind": "concern",
+  "text": "bin/harness.mjs catch block: exitCode = e.exit ?? 1; stdout is {error, code?, data?} (code/data only when defined). Bad usage must set err.exit = 2 itself.",
+  "evidence": [
+    "workflow wf_3aa5d64a-dd1",
+    "W1b implementer first pass"
+  ],
+  "files": [],
+  "origin": {
+    "by": "W1b implementer"
+  }
+}

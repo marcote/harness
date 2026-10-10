@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W2-052f31bf",
+  "kind": "concern",
+  "text": "test/lint-spec.test.mjs now has an L11 fixture (quote-sourced requirement set to later with add_when) that expects a failure at /requirements/0/priority.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W2 implementer fix round 2"
+  ],
+  "files": [
+    "lib/ste.mjs",
+    "lib/coverage.mjs",
+    "lib/lint-spec.mjs",
+    "lib/cmd/lint.mjs",
+    "test/lint-spec.test.mjs",
+    "baseline/lint-rules.json"
+  ],
+  "origin": {
+    "by": "W2 implementer"
+  }
+}

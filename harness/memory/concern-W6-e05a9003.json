@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-e05a9003",
+  "kind": "concern",
+  "text": "Checks were rerun with node --test test/s3-spec.test.mjs test/lint-spec.test.mjs: 9 tests, 7 pass, 0 fail, 2 todo (Then 2 at test/s3-spec.test.mjs:137 and Then 7 at :142), exit 0.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer fix round 2"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

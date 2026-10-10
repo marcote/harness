@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W5-f2322f70",
+  "kind": "concern",
+  "text": "Interfig path is HARNESS_INTERFIG or constitution tools.interfig (a leading ~ is expanded). It is run as `node <path>/scripts/figure-svg.mjs - <tmp.svg>` with the figure JSON on stdin. Any failure becomes a visible 'Figure unavailable' note and render still exits 0. An empty HARNESS_INTERFIG counts as missing, not as a fallback to the constitution value.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W5 implementer first pass"
+  ],
+  "files": [
+    "lib/render.mjs",
+    "lib/cmd/render.mjs",
+    "test/render.test.mjs"
+  ],
+  "origin": {
+    "by": "W5 implementer"
+  }
+}

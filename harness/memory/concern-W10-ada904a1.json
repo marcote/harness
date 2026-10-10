@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-ada904a1",
+  "kind": "concern",
+  "text": "Failures use the W1b convention, not process.exitCode. A failed check throws with exit 1 and code CHECK_FAILED, and data = {...evidence, findings: [{severity: 'Important', text, files}]}. A failed audit throws with code AUDIT_FAILED, and data = {head, fence_outside, scenarios, problems}. The .check.json evidence file is written before check throws.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

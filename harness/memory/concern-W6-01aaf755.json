@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-01aaf755",
+  "kind": "concern",
+  "text": "test/support/wf-stub.mjs is matched by the default `node --test` glob (**/test/**/*.mjs). It exports only, so it adds no tests. runWorkflow returns its result after a JSON round trip, which strips the vm realm's prototypes.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer first pass"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

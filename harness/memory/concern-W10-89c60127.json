@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-89c60127",
+  "kind": "concern",
+  "text": "check --final writes .harness/runs/<run>/final.check.json. Its checks are commands.verify plus plan.final.checks, and its fence is the union of every item's files.create, files.modify and test paths.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

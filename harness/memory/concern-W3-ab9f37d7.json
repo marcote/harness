@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-ab9f37d7",
+  "kind": "concern",
+  "text": "W3 has no tests and no checks, so I only smoke-tested it by hand in a temp git repo: writeEntry, match, counts, show and the usage exit code.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer first pass"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

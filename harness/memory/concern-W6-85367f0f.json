@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-85367f0f",
+  "kind": "concern",
+  "text": "S3 Then 7 (a guard requirement has priority must) cannot pass yet. It needs L14 (R72) to be active and a guard field in spec.schema.json. Neither is in the W6 fence. The test keeps it as a {todo} subtest named for that owner. So W6 proves 12 of the 14 S3 asserts, not 14. Asserts 2 and 7 are open.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

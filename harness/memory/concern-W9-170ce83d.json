@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "id": "concern-W9-170ce83d",
+  "kind": "concern",
+  "text": "A failing check is undone with git reset --hard to the head from before the merge, not with git revert, so no revert commits appear on the spec branch. A passing merge removes the item's worktree and deletes its branch (R63). A failed merge keeps both for the fix loop.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W9 implementer first pass"
+  ],
+  "files": [
+    "lib/git-run.mjs",
+    "lib/cmd/begin.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/finish.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "W9 implementer"
+  }
+}

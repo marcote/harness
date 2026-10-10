@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-4b6c8ef3",
+  "kind": "concern",
+  "text": "lintPlan(path) accepts the spec dir or a path to plan.json. It needs spec.json beside plan.json. Repo root is git toplevel of that dir, falling back to the dir. P4 resolves modify and read paths against that root, expands ~/, and accepts a path that an item in the plan creates.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

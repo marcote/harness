@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-137662bb",
+  "kind": "concern",
+  "text": "Anything that needs a per-fact `lines` field (R128 says fact entries carry file, lines and blob) needs a schema change by the item that owns the schema. Until then lines can only go in evidence.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer fix round 1"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

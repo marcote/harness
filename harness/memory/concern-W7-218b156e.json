@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-218b156e",
+  "kind": "concern",
+  "text": "P3 reports a cycle on every item inside it, and any pair of items that touch the same file in files.create or files.modify with no transitive dependency path.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

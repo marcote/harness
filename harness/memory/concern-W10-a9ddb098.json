@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-a9ddb098",
+  "kind": "concern",
+  "text": "check runs in .harness/wt/<item>, or in the spec worktree with --final. It refuses with exit 1 when that worktree has uncommitted non-harness files, so the implementer must commit before check runs. Diffs use base...HEAD (three dots).",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

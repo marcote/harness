@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-9b2ee29e",
+  "kind": "concern",
+  "text": "Someone owning W1 needs to add `lines` to the schema, in W1's own fix round.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer fix round 2"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

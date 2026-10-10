@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-1f8406ea",
+  "kind": "concern",
+  "text": "record --outcome is a flat object with these keys: level, status, commit?, stop?, findings? (ledger-record finding shape, carrying refuted/refutation/ruling), concerns? (unresolved strings), skipped? (implementer shape), outside_fence? (reviewer shape), parked? [{text, files, add_when}], deviations? [{text, files, ref?}] and facts? [{text, file, lines?, blob?}]. An unknown key or a schema-invalid value exits 2 and writes nothing. Each non-refuted Minor finding also becomes a minor entry. A fact's blob defaults to git hash-object of the file at root. W13 must build outcomes in this shape.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

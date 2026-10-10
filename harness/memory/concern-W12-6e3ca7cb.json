@@ -1,0 +1,36 @@
+{
+  "status": "open",
+  "id": "concern-W12-6e3ca7cb",
+  "kind": "concern",
+  "text": "baseline/levels.json now strictly role -> {lite,full,ultra} -> {model,effort,rounds,refuter}, verified for every cell. Conventions consumers must know: (1) reviewer.full.model is an object {default:'sonnet', design:'opus'} keyed by item.tier, and every other model is a string or null. 'item.model' means the item's own model. null model means the main session or no agent. (2) Fix-loop max rounds moved to a new 'fix-loop' row (3/5/5), and reviewer rounds are now null. (3) ponytail-reviewer rounds 0 means it does not run (lite, full). (4) grilling ultra refuter 1 stands for 'also challenges each must'. grilling full rounds null means until the frontier is empty. (5) A refuter count is per finding: 1 on each Important for reviewer and ponytail-reviewer, 3 per finding for final-reviewer.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W12 implementer fix round 1"
+  ],
+  "files": [
+    "agents/implementer.md",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "agents/runner.md",
+    "agents/proposer.md",
+    "agents/fidelity-judge.md",
+    "agents/coverage-critic.md",
+    "agents/planner.md",
+    "schemas/agents/implementer.schema.json",
+    "schemas/agents/reviewer.schema.json",
+    "schemas/agents/refuter.schema.json",
+    "schemas/agents/adjudicator.schema.json",
+    "schemas/agents/explorer.schema.json",
+    "schemas/agents/runner.schema.json",
+    "schemas/agents/proposer.schema.json",
+    "schemas/agents/judge.schema.json",
+    "NOTICE",
+    "baseline/levels.json",
+    "test/probe/agenttype.mjs"
+  ],
+  "origin": {
+    "by": "W12 implementer"
+  }
+}

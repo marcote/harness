@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-d241ce2d",
+  "kind": "concern",
+  "text": "P10 for rung installed requires non-empty rung_facts, since the schema has no package field.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

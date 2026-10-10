@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-2f4c1625",
+  "kind": "concern",
+  "text": "Both required test files pass. Committed as 3d32c04 on harness-wt/bootstrap-W4.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer first pass"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

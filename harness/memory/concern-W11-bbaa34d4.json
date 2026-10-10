@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-bbaa34d4",
+  "kind": "concern",
+  "text": "The proposal accept command applies a project change in the form 'set <dotted.path> = <json>', with several edits joined by ' ; '. A path segment matches an array element by id, e.g. 'set principles.P3.enforced_by = \"lint\"'. The proposer must write `change` in this form for target project. An unparseable change exits 2 and leaves everything unchanged. Accept also validates the result against the constitution schema.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

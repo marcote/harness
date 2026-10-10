@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-b4900fe4",
+  "kind": "concern",
+  "text": "lint-spec changes: supersedes accepts a same-spec Dn, or slug:Dn where the slug matches /^[a-z0-9]+(-[a-z0-9]+)*$/. Any other value with a colon fails L1. L11 now skips requirements that carry cut_by. L12 ignores questions with phase plan.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer first pass"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-b4579925",
+  "kind": "concern",
+  "text": "counts() returns only kinds with at least one open entry. show returns {dictation, evidence}. setStatus validates against the schema and exits 2 on a bad status.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer first pass"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

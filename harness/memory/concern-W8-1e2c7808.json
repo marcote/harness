@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W8-1e2c7808",
+  "kind": "concern",
+  "text": "onboard apply refuses (exit 2) if harness/constitution.json already exists. It also exits 2 if package.json has no test script and answers.commands.test is not given. detect returns {scripts, recommended:{commands,trunk,level,max_parallel,worktree_setup}, claude_md, settings, plugins}.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W8 implementer first pass"
+  ],
+  "files": [
+    "baseline/constitution.json",
+    "lib/lint-constitution.mjs",
+    "lib/cmd/onboard.mjs",
+    "test/s2-onboard.test.mjs"
+  ],
+  "origin": {
+    "by": "W8 implementer"
+  }
+}

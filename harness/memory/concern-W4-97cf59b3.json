@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-97cf59b3",
+  "kind": "concern",
+  "text": "The S15 test uses the lint-invalid 'a:D2'. It exercises the approve path but not a spec that passes lint.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer fix round 2"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

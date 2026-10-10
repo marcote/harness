@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-91710ffe",
+  "kind": "concern",
+  "text": "I did not rerun the checks. The task said to run none, and nothing changed.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer fix round 2"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

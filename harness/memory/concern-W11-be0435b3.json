@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-be0435b3",
+  "kind": "concern",
+  "text": "Gate corrections come from <runDir>/corrections.json, an array of strings. The /run workflow must write it before calling retro. Retro reads corrections only from there.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-78e9ccc5",
+  "kind": "concern",
+  "text": "Interface change in workflows/spec-check.mjs: labels are now [{from, sentence, label}] with no ref. In `harness coverage set`, ref means only one thing: the requirement id or /out_of_scope/<i> that a lost_intent sentence became (R123). The workflow runs before that item exists, so it cannot fill ref. /spec adds ref to each lost_intent label after it writes the item, then runs `harness coverage set`. Noise labels need no ref.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

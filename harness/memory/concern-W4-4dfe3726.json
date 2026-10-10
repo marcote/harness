@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-4dfe3726",
+  "kind": "concern",
+  "text": "Supersedes: a spec decision's supersedes entries are matched either as a memory entry id or as '<specSlug>:<Dn>' against active decision entries.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer first pass"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

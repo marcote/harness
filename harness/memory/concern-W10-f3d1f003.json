@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W10-f3d1f003",
+  "kind": "concern",
+  "text": "audit reads each item's LAST ledger record. Every Critical or Important finding in that record that is not refuted must carry a ruling. So W13 must record each item's final state after its fix loop.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W10 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/audit.mjs",
+    "test/s13-backlog.test.mjs",
+    "schemas/memory-entry.schema.json"
+  ],
+  "origin": {
+    "by": "W10 implementer"
+  }
+}

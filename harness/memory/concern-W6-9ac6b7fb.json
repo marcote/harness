@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-9ac6b7fb",
+  "kind": "concern",
+  "text": "Both round-2 findings say the fix is outside W6's fence, and the code confirms it. lib/render.mjs (W5) shows a source column only for Decisions. Requirements and Later have none, so S3 Then 2 cannot pass. Then 7 needs L14 to be active in baseline/lint-rules.json and a guard field in schemas/spec.schema.json. Neither file is in W6's files.modify.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer fix round 2"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

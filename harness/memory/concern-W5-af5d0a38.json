@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W5-af5d0a38",
+  "kind": "concern",
+  "text": "spec.figures entries are treated as JSON file paths relative to the spec dir. The spec schema only says 'array of strings', so this is an assumption.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W5 implementer first pass"
+  ],
+  "files": [
+    "lib/render.mjs",
+    "lib/cmd/render.mjs",
+    "test/render.test.mjs"
+  ],
+  "origin": {
+    "by": "W5 implementer"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-46046aef",
+  "kind": "concern",
+  "text": "Retro returns needs_proposer true when there is a gate correction, or a crossed signal with no pending proposal. A rejected pattern needs 2x its threshold to cross again, and the reported threshold is the doubled one.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

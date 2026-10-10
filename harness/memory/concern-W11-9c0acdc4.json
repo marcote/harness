@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-9c0acdc4",
+  "kind": "concern",
+  "text": "Inputs the workflow must supply for the 5 new patterns. fix-rounds needs plan.json item tiers and a run git.json slug. merge-fail counts ledger findings whose text starts 'integration:'. lite-failures counts runs at level lite with corrections or integration findings. backlog-open counts later specs for open later/minor/parked memory entries with origin.run, one signal backlog-open-<memory id> each. fidelity reads optional .harness/runs/<run>/fidelity.json as an array of judge results {id, refuted, why}, one signal fidelity-<slug> each.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer fix round 1"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-bf29abd7",
+  "kind": "concern",
+  "text": "Spec pointer: spec.id is the slug under harness/specs/<id>/spec.json and spec.ref is the id of an object in any top-level array of that file. resolve() returns its text, or its claim for facts. If the entry has its own text, resolve() returns that.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer first pass"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

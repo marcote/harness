@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-cedd045e",
+  "kind": "concern",
+  "text": "agents/coverage-critic.md (owned by W12, outside the W6 fence) still says to copy `ref` verbatim and to return {sentence, label, ref}. The workflow prompt now sends `from` instead of `ref`. The critic schema makes ref optional, and the workflow ignores it. W12's owner should change the agent's output to {sentence, label}.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

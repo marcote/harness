@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-f9a0f8e2",
+  "kind": "concern",
+  "text": "baseline/retro-patterns.json no longer has 'computed' or 'note'. All 13 patterns are now computed.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer fix round 1"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

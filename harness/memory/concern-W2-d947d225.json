@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W2-d947d225",
+  "kind": "concern",
+  "text": "L11 guard check reads r.guard === true; spec.schema has no guard field, so it only fires if a spec carries one. Rule text in baseline/lint-rules.json unchanged.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W2 implementer fix round 1"
+  ],
+  "files": [
+    "lib/ste.mjs",
+    "lib/coverage.mjs",
+    "lib/lint-spec.mjs",
+    "lib/cmd/lint.mjs",
+    "test/lint-spec.test.mjs",
+    "baseline/lint-rules.json"
+  ],
+  "origin": {
+    "by": "W2 implementer"
+  }
+}

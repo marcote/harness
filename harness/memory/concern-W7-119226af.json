@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-119226af",
+  "kind": "concern",
+  "text": "waves(plan).criticalPath is the array of item ids on the longest dependency chain. Its length is the critical path length. maxWidth is the largest wave size. Wave k holds items whose longest chain has k items.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

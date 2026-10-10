@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-5dd8f2b2",
+  "kind": "concern",
+  "text": "Refusal output: `harness gate check` throws with exit 1. The dispatcher prints {error, code: UNAPPROVED|CHANGED, data: {approved, current}}, so the hashes sit under `data`, not top level. assertApproved also puts `approved` and `current` on the error object itself.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer first pass"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

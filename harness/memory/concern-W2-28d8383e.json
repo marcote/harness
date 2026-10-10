@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W2-28d8383e",
+  "kind": "concern",
+  "text": "L11 now flags a later requirement whose source has quote or answer (ignore entry records user-chosen later, same as L10 assumption rule).",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W2 implementer fix round 1"
+  ],
+  "files": [
+    "lib/ste.mjs",
+    "lib/coverage.mjs",
+    "lib/lint-spec.mjs",
+    "lib/cmd/lint.mjs",
+    "test/lint-spec.test.mjs",
+    "baseline/lint-rules.json"
+  ],
+  "origin": {
+    "by": "W2 implementer"
+  }
+}

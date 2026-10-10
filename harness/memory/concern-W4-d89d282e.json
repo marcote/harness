@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-d89d282e",
+  "kind": "concern",
+  "text": "Hashes: on success `gate check` returns {ok, approved, current}, and `approve spec` and `approve plan` both return `approved` as the sha256 string. For a spec, `approve` also returns the written ids and the superseded ids as `later`, `decisions` and `superseded`.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer first pass"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}

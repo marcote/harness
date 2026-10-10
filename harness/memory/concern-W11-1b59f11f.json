@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-1b59f11f",
+  "kind": "concern",
+  "text": "Broken assumptions come from <runDir>/assumptions-seen.json, shaped {id: [evidence]}. The workflow must write it. An assumption is held when the run has ledger records and no seen entry, and unseen when the run has no ledger records. Crude: 'held' means only that no signal was reported.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

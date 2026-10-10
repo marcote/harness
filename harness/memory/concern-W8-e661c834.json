@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W8-e661c834",
+  "kind": "concern",
+  "text": "lintConstitution(objOrPath, {root}) accepts an object or a path, because lib/cmd/lint.mjs passes a path. When given a path, root is dirname(dirname(path)), so a constitution outside harness/ resolves test-path checks against the wrong root.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W8 implementer first pass"
+  ],
+  "files": [
+    "baseline/constitution.json",
+    "lib/lint-constitution.mjs",
+    "lib/cmd/onboard.mjs",
+    "test/s2-onboard.test.mjs"
+  ],
+  "origin": {
+    "by": "W8 implementer"
+  }
+}

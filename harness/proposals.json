@@ -1,0 +1,65 @@
+[
+  {
+    "target": "harness",
+    "change": "R126: one refuter agent per round judges all open Important findings together and returns a verdict per finding.",
+    "evidence": [
+      "workflow wf_5c18ca19-70e: 15 refuter agents for 4 items",
+      "workflow wf_ae8f3332-edf: 1 refuter per round",
+      "R37.Q1"
+    ],
+    "expected_effect": "About 20% fewer subagent tokens per wave with the same refutation coverage.",
+    "id": "process-refuter.1",
+    "status": "pending",
+    "at": "2026-10-10T21:29:04.904Z"
+  },
+  {
+    "target": "harness",
+    "change": "A fix round that returns NEEDS_CONTEXT or BLOCKED, or a finding that needs files outside the item fence, goes to the adjudicator at once instead of the next fix round.",
+    "evidence": [
+      "workflow wf_64e16752-b65: W4 ran 5 fix rounds on an out-of-fence format conflict",
+      "workflow wf_ae8f3332-edf: W6 escalated at round 2, wave cost 0.93M vs 1.56M"
+    ],
+    "expected_effect": "No fix rounds spent on findings the implementer cannot fix inside its fence.",
+    "id": "process-escalate.1",
+    "status": "pending",
+    "at": "2026-10-10T21:29:04.959Z"
+  },
+  {
+    "target": "harness",
+    "change": "Planner rule: item interfaces name every cross-item data format: file locations, JSON shapes and id formats that another item reads or writes.",
+    "evidence": [
+      "W2 vs W4 supersedes format conflict",
+      "lint-ignore.json location and proposals.json shape decided by implementers",
+      "concern entries for W2, W4, W11"
+    ],
+    "expected_effect": "Fewer integration findings and fix rounds caused by formats that 2 items guess differently.",
+    "id": "process-interfaces.1",
+    "status": "pending",
+    "at": "2026-10-10T21:29:05.014Z"
+  },
+  {
+    "target": "harness",
+    "change": "R48: harness merge runs constitution verify (the full suite) on the spec branch, not only the item checks.",
+    "evidence": [
+      "W7 merge broke test/lint-spec.test.mjs of W2; item checks passed",
+      "validate test caught intent phase and item id data errors only in the full suite"
+    ],
+    "expected_effect": "Cross-item regressions fail at merge time instead of after the wave.",
+    "id": "process-merge-verify.1",
+    "status": "pending",
+    "at": "2026-10-10T21:29:05.069Z"
+  },
+  {
+    "target": "harness",
+    "change": "Spec reference: L11 accepts a later requirement with cut_by; L12 considers only intent rounds with phase spec or no phase.",
+    "evidence": [
+      "harness lint spec on specs/harness flagged R28 and R39 (cut_by R19.Q2)",
+      "L12 flagged plan-phase answers R37.Q1 and R38.Q1",
+      "W6 implemented both"
+    ],
+    "expected_effect": "The spec text matches the lint that W6 shipped; no false L11 or L12 failures.",
+    "id": "lint-scope.1",
+    "status": "pending",
+    "at": "2026-10-10T21:29:05.126Z"
+  }
+]

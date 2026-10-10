@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W7-cf1a7dc3",
+  "kind": "concern",
+  "text": "Linting the real specs/harness/plan.json currently fails P11 for W16. It is a regression item with empty context.facts, but R76 needs a caller fact. It also fails P4 for ~/.claude/plugins cache read paths on this machine. Fix the W16 facts in the plan (plan data, not code).",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W7 implementer first pass"
+  ],
+  "files": [
+    "lib/lint-plan.mjs",
+    "test/s4-plan.test.mjs",
+    "lib/render.mjs"
+  ],
+  "origin": {
+    "by": "W7 implementer"
+  }
+}

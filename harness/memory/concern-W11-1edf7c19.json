@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-1edf7c19",
+  "kind": "concern",
+  "text": "Gate correction n of run R has key gate-R-n. A proposal added with pattern gate-R-n (id gate-R-n.1) or 'harness proposal verdict gate-R-n --reason <text>' closes it. The verdict is appended to harness/lessons.jsonl as signal no-lesson-gate-R-n with the reason as evidence, because proposal.schema.json has additionalProperties false and is not mine to change.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer fix round 1"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

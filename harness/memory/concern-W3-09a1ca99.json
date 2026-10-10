@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-09a1ca99",
+  "kind": "concern",
+  "text": "writeEntry validates against the memory-entry schema, defaults status to open and generates the id as <kind>-<8 hex> when none is given. It refuses to overwrite an existing id. Ids must match /^[A-Za-z0-9][A-Za-z0-9._-]*$/ because they become file names.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer first pass"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

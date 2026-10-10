@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W11-c8850d77",
+  "kind": "concern",
+  "text": "The baseline file lists all 13 reference rows. The computed flag marks which ones retro computes.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W11 implementer first pass"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "lib/cmd/proposal.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json"
+  ],
+  "origin": {
+    "by": "W11 implementer"
+  }
+}

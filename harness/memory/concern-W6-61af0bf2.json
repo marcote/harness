@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-61af0bf2",
+  "kind": "concern",
+  "text": "S3 then[7] (a guard requirement has priority must) cannot be enforced. L14 is still later and spec.schema.json has no guard field. This is also a todo subtest.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer first pass"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

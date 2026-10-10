@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-78a2bfc1",
+  "kind": "concern",
+  "text": "match() returns open as status-open entries that are not facts, decisions as kind decision with status active, and facts as non-superseded fact entries. A fact stays only if every file in its files list hashes to entry.blob. The hash is taken with git hash-object, run in root, so paths are relative to root. A missing file or blob counts as stale.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer first pass"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

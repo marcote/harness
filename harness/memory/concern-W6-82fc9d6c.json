@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W6-82fc9d6c",
+  "kind": "concern",
+  "text": "`harness intent append` makes 1 round per call, with id R<n>.Q1 where n is the highest existing n plus 1, and prints {id}. `intent init` refuses (exit 1) when intent.json already exists. Values that start with '-' must be passed as --answer=<text>.",
+  "evidence": [
+    "workflow wf_ae8f3332-edf",
+    "W6 implementer first pass"
+  ],
+  "files": [
+    "workflows/spec-check.mjs",
+    "lib/cmd/intent.mjs",
+    "lib/cmd/coverage.mjs",
+    "test/support/wf-stub.mjs",
+    "test/s3-spec.test.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "origin": {
+    "by": "W6 implementer"
+  }
+}

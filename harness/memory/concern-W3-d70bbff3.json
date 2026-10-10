@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "id": "concern-W3-d70bbff3",
+  "kind": "concern",
+  "text": "bin/harness.mjs catch overwrites process.exitCode with 1 and ignores err.exit, so thrown usage errors exit 1. lib/cmd/memory.mjs returns {error} with process.exitCode=2 for bad usage. Later commands should do the same, or bin should honor err.exit.",
+  "evidence": [
+    "workflow wf_5c18ca19-70e",
+    "W3 implementer first pass"
+  ],
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/memory.mjs"
+  ],
+  "origin": {
+    "by": "W3 implementer"
+  }
+}

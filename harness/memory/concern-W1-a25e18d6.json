@@ -1,0 +1,29 @@
+{
+  "status": "open",
+  "id": "concern-W1-a25e18d6",
+  "kind": "concern",
+  "text": "ledger-record, check-evidence, proposal and lesson fields are taken from R104/R105/R91/R87/R141/R146 and the W10/W11 interface lines. Ledger records and findings stay open to extra properties so W10 can add to them. W10/W11 may need to adjust field names (for example ledger `status` values, lesson `budget`).",
+  "evidence": [
+    "workflow wf_29bc377d-28d",
+    "W1 implementer first pass"
+  ],
+  "files": [
+    "package.json",
+    "bin/harness.mjs",
+    "lib/io.mjs",
+    "lib/validate.mjs",
+    "schemas/intent.schema.json",
+    "schemas/spec.schema.json",
+    "schemas/plan.schema.json",
+    "schemas/constitution.schema.json",
+    "schemas/memory-entry.schema.json",
+    "schemas/ledger-record.schema.json",
+    "schemas/check-evidence.schema.json",
+    "schemas/proposal.schema.json",
+    "schemas/lesson.schema.json",
+    "test/validate.test.mjs"
+  ],
+  "origin": {
+    "by": "W1 implementer"
+  }
+}

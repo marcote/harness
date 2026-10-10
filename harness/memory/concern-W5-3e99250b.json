@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "id": "concern-W5-3e99250b",
+  "kind": "concern",
+  "text": "test/render.test.mjs now has a second test for renderPlan, renderReport and renderConstitution. It sits in the same file as the single brief-listed test and is not in item.tests.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W5 implementer fix round 1"
+  ],
+  "files": [
+    "lib/render.mjs",
+    "lib/cmd/render.mjs",
+    "test/render.test.mjs"
+  ],
+  "origin": {
+    "by": "W5 implementer"
+  }
+}

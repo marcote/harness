@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "id": "concern-W4-4e1935f3",
+  "kind": "concern",
+  "text": "The owner needs to confirm R130. Lint only accepts supersedes ids from the same spec. So to supersede a decision from an earlier spec, a decision lists its own Dn in supersedes. /Users/marcote/Code/proto/.harness/wt/W4/lib/cmd/approve.mjs (line 30) then matches it to the single active decision from another spec with that same ref. If 0 or 2+ decisions match, gate 1 refuses with exit 1 (SUPERSEDES). The limit is noted in the ponytail comment at approve.mjs:25.",
+  "evidence": [
+    "workflow wf_64e16752-b65",
+    "W4 implementer fix round 5"
+  ],
+  "files": [
+    "lib/gate.mjs",
+    "lib/cmd/approve.mjs",
+    "lib/cmd/gate.mjs",
+    "test/s8-drift.test.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "origin": {
+    "by": "W4 implementer"
+  }
+}
