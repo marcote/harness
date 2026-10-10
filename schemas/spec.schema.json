@@ -362,6 +362,13 @@
           "cut_by": {
             "type": "string",
             "minLength": 1
+          },
+          "guard": {
+            "type": "boolean"
+          },
+          "amendment": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "additionalProperties": false,
@@ -486,7 +493,55 @@
     "amendments": {
       "type": "array",
       "items": {
-        "type": "object"
+        "type": "object",
+        "required": [
+          "id",
+          "principle",
+          "change",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assumption": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fact": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
       }
     },
     "coverage": {
