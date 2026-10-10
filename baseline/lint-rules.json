@@ -50,8 +50,8 @@
   {
     "id": "L9",
     "scope": "spec",
-    "rule": "Later (R23): an amendment names the principle it breaks.",
-    "status": "later"
+    "rule": "Each amendment names an existing principle id of harness/constitution.json. Each requirement with amendment points to an existing amendment (R23).",
+    "status": "active"
   },
   {
     "id": "L10",
@@ -146,8 +146,8 @@
   {
     "id": "L14",
     "scope": "spec",
-    "rule": "Later (R72): a guard requirement is must. Needs a guard field in spec.schema.json.",
-    "status": "later"
+    "rule": "A guard requirement is must (R72).",
+    "status": "active"
   },
   {
     "id": "C1",

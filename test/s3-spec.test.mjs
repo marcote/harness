@@ -134,13 +134,17 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   assert.equal(readSpec().approved, null);
 
   // Then 2: spec.html shows the source of each requirement.
-  await t.test('spec.html shows the source of each requirement', { todo: 'owner W5: lib/render.mjs has no source column in Requirements and Later. Outside W6 fence.' }, () => {
+  await t.test('spec.html shows the source of each requirement', () => {
     assert.match(section('Requirements'), /quote/);
     assert.match(section('Later'), /assumption/);
   });
   // Then 7: a guard requirement has priority must.
-  await t.test('a guard requirement has priority must', { todo: 'owner: the item that activates L14 (R72) and adds guard to spec.schema.json. Outside W6 fence.' }, () => {
-    assert.ok(JSON.parse(readFileSync(new URL('../baseline/lint-rules.json', import.meta.url), 'utf8')).some((r) => r.id === 'L14' && r.status === 'active'));
+  await t.test('a guard requirement has priority must', () => {
+    writeSpec({ ...s, requirements: [{ ...s.requirements[0], guard: true, priority: 'later', add_when: 'A user asks' }, s.requirements[1]] });
+    assert.ok(lintSpec(dir).failures.some((f) => f.rule === 'L14' && f.pointer === '/requirements/0/priority'));
+    writeSpec({ ...s, requirements: [{ ...s.requirements[0], guard: true }, s.requirements[1]] });
+    assert.ok(!lintSpec(dir).failures.some((f) => f.rule === 'L14'));
+    writeSpec(s);
   });
 
   // Then 13 and 8: after the user confirms, approve writes the sha256 and each later requirement to the backlog.
