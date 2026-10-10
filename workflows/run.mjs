@@ -249,7 +249,7 @@ try {
 // R85: the retro phase runs on each exit. Its failure never hides the run result.
 // ponytail: PF4 leaves the script no fs and no harness command writes run inputs or rulings.json.
 // The workflow renders report.html on each exit; deviation rulings reach it through `record --outcome {deviations}`.
-// The caller (/harness:run, W14) owns the rest: before the run, <runDir>/corrections.json and assumptions-seen.json
+// The caller (/harness:run, W14 skills/run/SKILL.md) owns the rest: before the run, <runDir>/corrections.json and assumptions-seen.json
 // (retro reads them); after it, <runDir>/rulings.json = {rulings} from this result, then `harness render report <runDir>` again.
 // Ceiling: without that caller step the report's Rulings table is empty. Upgrade: a `harness record --rulings` command, then render here only.
 phase('retro');
