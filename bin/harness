@@ -1,3 +1,10 @@
 #!/bin/sh
-# Bare `harness` on the plugin PATH (PF5); symlink-safe via $0 dirname.
-exec node "$(dirname "$0")/harness.mjs" "$@"
+# Bare `harness` on the plugin PATH (PF5); resolves symlinks with a readlink loop.
+# ponytail: readlink loop handles relative targets via cd/dirname; upgrade to realpath if every target OS has it.
+s=$0
+while [ -L "$s" ]; do
+  d=$(cd "$(dirname "$s")" && pwd)
+  t=$(readlink "$s")
+  case $t in /*) s=$t ;; *) s=$d/$t ;; esac
+done
+exec node "$(cd "$(dirname "$s")" && pwd)/harness.mjs" "$@"
