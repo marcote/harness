@@ -3,7 +3,7 @@
     "id": "harness",
     "sha256": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1"
   },
-  "constitution_version": 1,
+  "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
   "level": "full",
   "facts": [
@@ -86,6 +86,11 @@
       "id": "PF14",
       "claim": "Callers of bin/harness.mjs: every harness <cmd> run, each lib/cmd/*.mjs through run(), and the CLI tests that spawn it. They rely on its exit-code mapping.",
       "ref": "git grep bin/harness.mjs at W16 merge"
+    },
+    {
+      "id": "PF15",
+      "claim": "Callers of harness finish: workflows/run.mjs, lib/git-run.mjs and skills via /harness:run; tests s5 and s11. Readers of harness/lessons.jsonl: lib/cmd/retro.mjs, lib/cmd/proposal.mjs, and tests s5, s6, s7, s9, s12, s14, render.",
+      "ref": "git grep at W18 head"
     }
   ],
   "review_focus": [
@@ -1067,7 +1072,8 @@
         ],
         "produces": [
           "lib/cmd/retro.mjs: \"harness retro <run> --tokens <json>\" appends harness/lessons.jsonl and returns {signals: [{signal, value, threshold, crossed}], assumptions: [{id, status, evidence}], corrections, needs_proposer}",
-          "lib/cmd/proposal.mjs: \"harness proposal add <json>\", \"accept <id>\", \"reject <id> --reason <text>\". Accept on target project patches the constitution, raises version and logs evidence. Accept on target harness writes harness/retro/<id>.dictation.json"
+          "lib/cmd/proposal.mjs: \"harness proposal add <json>\", \"accept <id>\", \"reject <id> --reason <text>\". Accept on target project patches the constitution, raises version and logs evidence. Accept on target harness writes harness/retro/<id>.dictation.json",
+          "baseline/retro-patterns.json: patterns [{id, signal, threshold_text, threshold, proposal}] read by harness retro"
         ]
       },
       "model": "sonnet",
@@ -1704,6 +1710,84 @@
       "model": "sonnet",
       "tier": "integration",
       "rung": "reuse"
+    },
+    {
+      "id": "W20",
+      "deliverable": "Keep the suite green after W18: adapt S7, S11 and S12 tests or fix a real regression, and evaluate the verify-seconds retro pattern.",
+      "covers": [
+        "R159",
+        "R87"
+      ],
+      "scenarios": [
+        "S7",
+        "S11",
+        "S12"
+      ],
+      "depends_on": [
+        "W18",
+        "W9",
+        "W11",
+        "W13"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "test/s7-stop.test.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/s12-retro.test.mjs",
+          "lib/cmd/retro.mjs",
+          "lib/cmd/finish.mjs",
+          "lib/cmd/merge.mjs",
+          "lib/cmd/begin.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs"
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          }
+        ],
+        "facts": [
+          "PF15"
+        ],
+        "from_items": [
+          "W18",
+          "W9",
+          "W11",
+          "W13"
+        ]
+      },
+      "interfaces": {
+        "consumes": [
+          "W18 merge verify lessons and begin written()"
+        ],
+        "produces": [
+          "lib/cmd/retro.mjs: evaluates the verify-seconds pattern of baseline/retro-patterns.json",
+          "test/s7, s11, s12: assert the W18 behavior: lessons.jsonl is JSON lines; finish still verifies before fast-forward"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "regression",
+          "path": "test/s11-trunk-moved.test.mjs",
+          "name": "finish still rebases and verifies before fast-forward after the W18 merge and begin changes"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
     }
   ],
   "final": {
@@ -1713,7 +1797,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "7bc7b87f4f181d750f49e2e0c556b2b14f439ce0eafa39385500b385c94e7fd4",
+    "sha256": "639d4e961d903a6aa586af2c334edef7f7f0341171d34553989016fdb0f01e0b",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1742,7 +1826,8 @@
       "R48.Q1",
       "controller ruling: W13 breaker findings to W14; W13 found W9 begin blocker, to W18",
       "R49.Q1",
-      "R49.Q2"
+      "R49.Q2",
+      "controller ruling: W18 escalation, P12 hit fixed in W11 produces; R156 covered by W13 and the S6 test; W20 keeps the suite green"
     ],
     "hashed": "plan.json with approved = null"
   }
