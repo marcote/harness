@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "[lite|full|ultra]"
 ---
 
-Onboard this project to the harness. `harness` below means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`, run from the project root. Each command prints 1 JSON object. Chat with the user in their language; every file you write is in English.
+Onboard this project to the harness. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language; every file you write is in English.
 
 Arguments: `$ARGUMENTS`. A word `lite`, `full` or `ultra` there is the user's answer for the default level.
 

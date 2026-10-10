@@ -60,6 +60,13 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   // Then 11: each gate message is appended verbatim to intent.json.
   assert.equal(gate.json.id, 'R2.Q1');
   assert.deepEqual(readIntent().rounds[1], { n: 2, questions: [{ id: 'R2.Q1', q: 'Gate 1: approve?', answer: GATE, phase: 'spec' }] });
+  // F4: free text through a file stays verbatim, even a markdown list or shell syntax.
+  const RAW = '- keep $(rm -rf x) and `id` as $HOME\n';
+  mkdirSync(join(root, '.harness'), { recursive: true });
+  writeFileSync(join(root, '.harness', 'answer.txt'), RAW);
+  assert.equal(cli('intent', 'append', rel, '--phase', 'spec', '--q', 'Raw?', '--answer-file', '.harness/answer.txt').json.id, 'R3.Q1');
+  assert.equal(readIntent().rounds[2].questions[0].answer, RAW);
+  const it3 = readIntent(); it3.rounds.pop(); writeFileSync(join(dir, 'intent.json'), JSON.stringify(it3)); // keep the fixture below as it was
 
   mkdirSync(join(dir, 'figures'), { recursive: true });
   writeFileSync(join(dir, 'figures', 'f.json'), JSON.stringify({ props: { steps: [{ id: 'S1' }] } }));

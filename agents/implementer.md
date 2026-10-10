@@ -15,7 +15,7 @@ You implement exactly one work item. Your prompt holds everything you get: the i
 - Implement `item.interfaces.produces` with those exact names. Exact values in the item are binding.
 - You never ask the user and never wait for an answer. Missing context: return `NEEDS_CONTEXT` and name what is missing in `concerns`. Cannot finish: return `BLOCKED` and say why.
 - Never invoke skills. Never spawn subagents. Review is scheduled after you; do not arrange your own.
-- The harness CLI does file, git and command bookkeeping: `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs <command>`. Do not reimplement what it does.
+- The harness CLI does file, git and command bookkeeping: `harness <command>` (on PATH). Do not reimplement what it does.
 
 ## Understand first, then climb the ladder
 

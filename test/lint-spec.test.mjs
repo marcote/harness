@@ -72,8 +72,16 @@ test('each L rule fails on its bad fixture and passes on the good one, including
   assert.ok(fails((s) => { s.requirements[0].text = 'The CLI rejects a checkpoint.'; }, gl).some((x) => x.rule === 'L7'));
   assert.deepEqual(fails((s) => { s.requirements[0].text = 'The CLI rejects a "checkpoint" and a pre-checkpoint.'; }, gl), []);
   // L4 stale blob.
-  const f4 = fixture((s) => { s.facts = [{ id: 'F1', claim: 'c', file: 'spec.json', blob: '0'.repeat(40) }]; });
+  // Fact files are repo-relative (F1): resolved against the git toplevel, not the spec dir.
+  const f4 = fixture((s) => { s.facts = [{ id: 'F1', claim: 'c', file: 'src/a.js', blob: '0'.repeat(40) }]; });
+  spawnSync('git', ['init', '-q'], { cwd: f4.root });
+  mkdirSync(join(f4.root, 'src'));
+  writeFileSync(join(f4.root, 'src', 'a.js'), 'export {};\n');
   assert.ok(lintSpec(f4.dir).failures.some((x) => x.rule === 'L4' && x.pointer === '/facts/0/blob'));
+  const spec4 = JSON.parse(readFileSync(join(f4.dir, 'spec.json'), 'utf8'));
+  spec4.facts[0].blob = spawnSync('git', ['hash-object', 'src/a.js'], { cwd: f4.root, encoding: 'utf8' }).stdout.trim();
+  writeFileSync(join(f4.dir, 'spec.json'), JSON.stringify(spec4));
+  assert.ok(!lintSpec(f4.dir).failures.some((x) => x.rule === 'L4'));
 });
 
 test('STE helpers: quoted terms and hyphen compounds are exempt, a number clears vague words', () => {
