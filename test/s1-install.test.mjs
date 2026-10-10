@@ -49,13 +49,22 @@ test('the plugin installs beside the current stack with no hooks, no settings an
   }
 
   // 3: workflows start only harness:* agents, so no other plugin's skills load.
-  // ponytail: UNRUN live check. This asserts the agentType strings statically; nobody has confirmed on a live
-  // session that the installed plugin registers its agents as harness:<role> (W15 deliverable). Ceiling: a
-  // runtime naming change (e.g. bare <role> or plugin-dir prefix) passes this test. Upgrade: install the plugin,
-  // start one workflow agent, read its agentType from the transcript, and assert it here.
+  // Live check run 2026-10-10 (claude --plugin-dir . -p, stream-json init): the session registered every
+  // agents/<role>.md as harness:<role>. The static check below pins each workflow agentType to such a file.
+  // ponytail: the live check is opt-in (HARNESS_LIVE=1) since it needs the claude CLI and an API call;
+  // ceiling: a runtime naming change goes unseen in plain npm test. Upgrade: run it in CI with credentials.
+  const roles = new Set(agents.map((a) => `harness:${a.replace(/\.md$/, '')}`));
+  if (process.env.HARNESS_LIVE) {
+    const live = spawnSync('claude', ['--plugin-dir', ROOT, '-p', 'Reply OK', '--output-format', 'stream-json', '--verbose', '--max-turns', '1'], { cwd: home, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const init = live.stdout.split('\n').filter(Boolean).map((l) => JSON.parse(l)).find((e) => e.subtype === 'init');
+    for (const r of roles) assert.ok(init.agents.includes(r), `live session registers ${r}`);
+  }
   for (const w of readdirSync(join(ROOT, 'workflows'))) {
     const src = read(`workflows/${w}`);
-    for (const m of src.matchAll(/agentType:\s*['"`]([^'"`$]*)/g)) assert.match(m[1], /^harness:/, w);
+    for (const m of src.matchAll(/agentType:\s*['"`]([^'"`$]*)/g)) {
+      assert.match(m[1], /^harness:/, w);
+      if (!m[1].endsWith(':')) assert.ok(roles.has(m[1]), `${w}: ${m[1]} names an agents/*.md role`);
+    }
     assert.doesNotMatch(src, /\bSkill\b/, w);
   }
 });
