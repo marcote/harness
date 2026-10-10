@@ -88,7 +88,6 @@ const memory = (dir) => readdirSync(join(dir, 'harness/memory')).map((f) => JSON
 test('an approved plan runs to an audited report with 1 notification', async () => {
   const fx = fixture([['W1'], ['W2', ['W1']]]);
   const { dir } = fx;
-  let w1Reviews = 0;
   const vague = { severity: 'Important', file: 'W1.mjs', line: 2, what: 'export name W1 says nothing' };
   const wording = { severity: 'Minor', file: 'W1.mjs', line: 1, what: 'comment wording' };
   const { log, calls, stub } = agents(dir, {
@@ -97,13 +96,21 @@ test('an approved plan runs to an audited report with 1 notification', async () 
       writeItem(d);
       return { status: 'DONE', concerns: [], skipped: [{ what: 'W1 caching', add_when: 'W1 runs in a hot loop' }] };
     },
-    review: (d) => (d.item.id === 'W1' ? { issues: ++w1Reviews === 1 ? [vague, wording] : [wording] } : {}),
+    // The vague name survives 5 fix rounds, so the breaker rules on it (R35) and the report must list the ruling.
+    review: (d) => (d.item.id === 'W1' ? { issues: [vague, wording] } : {}),
+    adjudicate: (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'keep the name W1', why: 'the plan names the export W1', cost_if_wrong: 'callers read a vague name', deviation: true })) }),
     final: { minor: [{ text: 'W1.mjs:1 comment wording', to: 'backlog' }] },
   });
 
+  // The caller (/harness:run) writes the retro inputs before the run: 1 gate correction.
+  const run = join(dir, '.harness/runs/r1');
+  mkdirSync(run, { recursive: true });
+  writeFileSync(join(run, 'corrections.json'), JSON.stringify(['plan gate: split W1']));
   const { result } = await runWorkflow(WF, args(fx), stub);
   assert.equal(result.status, 'done', result.summary);
-  const run = join(dir, '.harness/runs/r1');
+  // After the run, the caller writes rulings.json from the result and renders the report.
+  writeFileSync(join(run, 'rulings.json'), JSON.stringify({ rulings: result.rulings }));
+  execFileSync(process.execPath, [BIN, 'render', 'report', '.harness/runs/r1'], { cwd: dir });
 
   for (const id of ['W1', 'W2']) {
     const ev = JSON.parse(readFileSync(join(run, `${id}.check.json`), 'utf8'));
@@ -138,17 +145,20 @@ test('an approved plan runs to an audited report with 1 notification', async () 
 
   // then 3, 8, 9, 10: the report lists rulings, deferred findings, debt, skipped with add_when, signals and backlog counts.
   const report = readFileSync(join(run, 'report.html'), 'utf8');
-  for (const s of ['Rulings', 'W1 caching', 'W1 runs in a hot loop', 'Retro signals', 'Open backlog']) assert.ok(report.includes(s), s);
+  const section = (h) => report.split(`<h2>${h}</h2>`)[1].split('<h2>')[0];
+  for (const s of ['W1-F1', 'keep the name W1', 'callers read a vague name']) assert.ok(section('Rulings').includes(s), s);
+  assert.ok(section('Deviations').includes('the plan names the export W1'));
+  for (const s of ['W1 caching', 'W1 runs in a hot loop', 'Retro signals', 'Open backlog']) assert.ok(report.includes(s), s);
   assert.match(report, /[1-9]\d* minor/);
   assert.match(report, /2 debt/);
   const lesson = JSON.parse(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim().split('\n').at(-1));
-  assert.ok(lesson.signals.length);
+  assert.equal(lesson.signals.find((s) => s.signal === 'gate-correction').value, 1);
   for (const s of lesson.signals) assert.ok(report.includes(s.signal) && report.includes(String(s.threshold)), s.signal);
 
   // then 13: lessons.jsonl has output tokens per phase.
   assert.deepEqual(lesson.budget, { items: 100, final: 100 });
 
   // then 4: the final message summarizes the run (R82: result, signals, max 3 skipped lines).
-  assert.match(result.summary, /^run r1 \(full\): done\nmerged: W1, W2\ntrunk main at [0-9a-f]{40}\nsignals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
+  assert.match(result.summary, /^run r1 \(full\): done\nmerged: W1, W2\ntrunk main at [0-9a-f]{40}\nrulings: 1 \(1 deviation\)\nsignals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
   assert.deepEqual(result.phases.map((p) => p.name), ['items', 'final', 'retro']);
 });

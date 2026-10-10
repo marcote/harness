@@ -1,7 +1,7 @@
 export const meta = {
   name: 'harness-run',
   description: 'Runs an approved plan: items in parallel worktrees, check, review, refuter, fix loop, breaker, merges, final review, audit, finish, then retro on each exit.',
-  whenToUse: 'Started by /harness:run after gate 2. Returns {status, stop?, summary, phases, retro, rulings}.',
+  whenToUse: 'Started by /harness:run after gate 2. Returns {status, stop?, summary, phases, retro, rulings}. The caller writes the run inputs and renders the report (see the end of the script).',
 };
 
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
@@ -247,11 +247,14 @@ try {
 }
 
 // R85: the retro phase runs on each exit. Its failure never hides the run result.
+// ponytail: PF4 leaves the script no fs and no harness command writes run inputs, so the caller does it:
+// before the run, <runDir>/corrections.json and assumptions-seen.json (retro reads them);
+// after it, <runDir>/rulings.json = {rulings} from this result, then `harness render report <runDir>`.
+// Ceiling: a report rendered without that step lists no rulings. Upgrade: a `harness record --rulings` command, then render here.
 phase('retro');
 let retro;
 try {
   retro = (await harness('retro', run, '--tokens', JSON.stringify(Object.fromEntries(phases.map((p) => [p.name, p.tokens]))))).out;
-  await harness('render', 'report', `.harness/runs/${run}`);
 } catch (e) {
   retro = { error: e.message };
 }
