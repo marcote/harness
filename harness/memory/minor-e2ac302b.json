@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "recordDebt only reads the line that carries the tag, so a ponytail comment that runs onto a second line is cut off. The new comment at check.mjs:111-112 shows this. Its debt text ends at 'so a string literal', and because 'Upgrade:' is on line 112, add_when (line 131) falls back to the cut-off text. audit.mjs has the same problem: its debt text holds no upgrade. Either keep each ponytail comment on one line or append the comment lines that follow.",
+  "evidence": [
+    "lib/cmd/check.mjs:124",
+    "review of W10"
+  ],
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "origin": {
+    "by": "W10 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-e2ac302b"
+}

@@ -2176,7 +2176,7 @@
     {
       "id": "R130",
       "area": "memory",
-      "text": "A new decision that contradicts an active decision marks it superseded at gate 1.",
+      "text": "A new decision that names an active decision as <spec>:<Dn> in supersedes marks it superseded at gate 1.",
       "source": {
         "decision": "D22"
       },
@@ -2186,7 +2186,8 @@
       "serves": [
         "O1"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R39.Q1"
     },
     {
       "id": "R131",
@@ -3297,14 +3298,15 @@
   "amendments": [],
   "approved": {
     "at": "2026-10-10T20:36:25Z",
-    "sha256": "a65002160e14a4f615793d867e8b51cd560dd966f0184d93ab87c9e0d6bcc801",
+    "sha256": "dd1da0420e1db17ce0ef75134d6f643a2025e137cca161e3093a8605e4f61323",
     "by": [
       "R30.Q1",
       "R32.Q1",
       "R33.Q1",
       "R34.Q2",
       "R35.Q1",
-      "R36.Q1"
+      "R36.Q1",
+      "R39.Q1"
     ],
     "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
     "hashed": "spec.json with approved = null"

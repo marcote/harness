@@ -447,6 +447,18 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 39,
+      "questions": [
+        {
+          "id": "R39.Q1",
+          "q": "How does a new decision reference a decision of another spec?",
+          "recommended": "Format <spec>:<Dn>",
+          "answer": "Formato <spec>:<Dn> (Recommended)",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

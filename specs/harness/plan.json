@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "a65002160e14a4f615793d867e8b51cd560dd966f0184d93ab87c9e0d6bcc801"
+    "sha256": "dd1da0420e1db17ce0ef75134d6f643a2025e137cca161e3093a8605e4f61323"
   },
   "constitution_version": 1,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -561,7 +561,9 @@
           "test/support/wf-stub.mjs",
           "test/s3-spec.test.mjs"
         ],
-        "modify": []
+        "modify": [
+          "lib/lint-spec.mjs"
+        ]
       },
       "context": {
         "read": [],
@@ -611,7 +613,8 @@
         "R120",
         "R122",
         "R123",
-        "R143"
+        "R143",
+        "R130"
       ],
       "scenarios": [
         "S3"
@@ -631,7 +634,8 @@
           "workflows/spec-check.mjs: args {requirements, sources, uncited, level, levels} returns {refuted: [{id, why}], labels: [{from, sentence, label, ref}]}",
           "test/support/wf-stub.mjs: runWorkflow(path, args, stub) runs the script in node:vm with stubbed agent, parallel, pipeline, phase, log and budget. Returns {result, calls}",
           "lib/cmd/intent.mjs: \"harness intent init <dir> --dictation <text>\", \"harness intent append <dir> --phase spec|plan --q <text> --answer <text>\"",
-          "lib/cmd/coverage.mjs: \"harness coverage set <dir> <labels.json>\" writes spec.coverage"
+          "lib/cmd/coverage.mjs: \"harness coverage set <dir> <labels.json>\" writes spec.coverage",
+          "lib/lint-spec.mjs: decisions[].supersedes accepts a same-spec Dn or <spec>:<Dn>, where <spec> is a slug"
         ]
       },
       "model": "opus",
@@ -1461,7 +1465,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "77fb85b70317dfa1134f9f8cb45dec7c5b09a6432d14853e38c6e41d7849f70b",
+    "sha256": "cb3147503643bc471e87ca6a61d6fb075c36a6183e63414aa80d3d98c3b9f8b4",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1469,7 +1473,8 @@
       "R35.Q1",
       "R36.Q1",
       "R38.Q1",
-      "R39 (W3 concern: R128 lines field routed to W10)"
+      "W3 concern routed: R128 lines field to W10",
+      "R39.Q1"
     ],
     "hashed": "plan.json with approved = null"
   }

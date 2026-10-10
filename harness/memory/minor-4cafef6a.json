@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "The first spawnSync (HARNESS_INTERFIG empty) is checked in the same loop as the broken-path run. The comment on line 24 reads like leftover scratch. It does exercise the 'no interfig path' branch, so it is harmless, but the comment could be cleaned up.",
+  "evidence": [
+    "test/render.test.mjs:23",
+    "review of W5"
+  ],
+  "files": [
+    "test/render.test.mjs"
+  ],
+  "origin": {
+    "by": "W5 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-4cafef6a"
+}

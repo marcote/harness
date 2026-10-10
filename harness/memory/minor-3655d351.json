@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "Finding 3 is addressed. An unresolved or ambiguous ref throws with exit 1 and code SUPERSEDES before any write (line 34 runs before writeJson at line 38). bin/harness.mjs:21 prints code and data. The test at s15-memory.test.mjs lines 51-56 asserts the refusal. This is not a regression.",
+  "evidence": [
+    "lib/cmd/approve.mjs:34",
+    "review of W4"
+  ],
+  "files": [
+    "lib/cmd/approve.mjs"
+  ],
+  "origin": {
+    "by": "W4 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-3655d351"
+}

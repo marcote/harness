@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "debt",
+  "text": "approve.mjs resolves a restated same Dn as a cross-spec supersede. Remove that rule once lint accepts <spec>:<Dn> (R39.Q1).",
+  "evidence": [
+    "lib/cmd/approve.mjs ponytail comment",
+    "W4 fix rounds 3-4"
+  ],
+  "files": [
+    "lib/cmd/approve.mjs"
+  ],
+  "origin": {
+    "by": "W4 review"
+  },
+  "add_when": "W6 merges the <spec>:<Dn> lint form.",
+  "id": "debt-b707eb40"
+}
