@@ -55,6 +55,7 @@ test('each L rule fails on its bad fixture and passes on the good one, including
     L3: [(s) => { s.scenarios.push({ id: 'S2', title: 't', given: ['g'], when: 'w', then: ['t 1'] }); }, '/scenarios/1'],
     L6: [(s) => { s.requirements[0].text = 'The CLI should reject bad input.'; }, '/requirements/0/text'],
     L10: [(s) => { s.requirements[0].priority = 'later'; }, '/requirements/0/add_when'],
+    L11: [(s) => { s.requirements[0].priority = 'later'; s.requirements[0].add_when = 'After launch'; }, '/requirements/0/priority'],
     L12: [(s, i) => { i.dictation += ' Esta frase nadie la cita.'; }, '/coverage'],
     L13: [(s) => { s.assumptions[0].signal = ''; }, '/assumptions/0/signal'],
   };

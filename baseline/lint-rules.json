@@ -62,7 +62,7 @@
   {
     "id": "L11",
     "scope": "spec",
-    "rule": "A quote- or answer-sourced requirement is must unless the user set later. A guard requirement is must. A later requirement with cut_by names the user answer that cut it.",
+    "rule": "A quote- or answer-sourced requirement is must unless the user set later. A later requirement with cut_by names the user answer that cut it.",
     "status": "active"
   },
   {
@@ -142,6 +142,12 @@
     "scope": "plan",
     "rule": "Rung new code needs 1 or more facts that rule out reuse. A regression item lists caller facts.",
     "status": "active"
+  },
+  {
+    "id": "L14",
+    "scope": "spec",
+    "rule": "Later (R72): a guard requirement is must. Needs a guard field in spec.schema.json.",
+    "status": "later"
   },
   {
     "id": "C1",
