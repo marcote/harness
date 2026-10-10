@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "Accepted-proposal memory needs evidence ids. Signals with empty evidence (tokens-growth) are never 'done' after acceptance, so the proposer re-triggers while the signal stays crossed. It is relative to history, so it usually clears itself.",
+  "evidence": [
+    "lib/cmd/retro.mjs:162",
+    "review of W11"
+  ],
+  "files": [
+    "lib/cmd/retro.mjs"
+  ],
+  "origin": {
+    "by": "W11 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-113fd47d"
+}

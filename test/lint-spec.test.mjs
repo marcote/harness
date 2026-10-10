@@ -118,5 +118,5 @@ test('harness lint spec prints JSON, appends to .harness/lint.jsonl and exits 1 
   assert.equal(log[0].ok, false);
   assert.equal(log[0].scope, 'spec');
   assert.equal(run(ok.root, 'bogus', 'x').status, 2);
-  assert.equal(run(ok.root, 'plan', 'harness/specs/demo').status, 2);
+  assert.equal(run(ok.root, 'spec').status, 2); // bad usage: no path (lint plan exists since W7)
 });

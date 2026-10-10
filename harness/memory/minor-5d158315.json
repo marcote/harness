@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "judged[i].refuted and critiqued[i].label are read without a guard. If agent() returns null for a failed or cancelled agent, the whole workflow throws a TypeError instead of reporting which requirement went unjudged.",
+  "evidence": [
+    "workflows/spec-check.mjs:33",
+    "review of W6"
+  ],
+  "files": [
+    "workflows/spec-check.mjs"
+  ],
+  "origin": {
+    "by": "W6 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-5d158315"
+}

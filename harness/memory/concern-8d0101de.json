@@ -1,0 +1,16 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Controller fix without review: test/lint-spec.test.mjs asserted that lint plan exits 2 because lib/lint-plan.mjs was absent. W7 added it; the bad-usage case now uses lint spec without a path. Cost if wrong: one weaker assertion.",
+  "evidence": [
+    "test/lint-spec.test.mjs:121",
+    "W7 concern"
+  ],
+  "files": [
+    "test/lint-spec.test.mjs"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-8d0101de"
+}

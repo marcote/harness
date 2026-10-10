@@ -81,6 +81,11 @@
       "id": "PF13",
       "claim": "claude --plugin-dir <path> loads a plugin for 1 session without install.",
       "ref": "claude --help, version 2.1.296"
+    },
+    {
+      "id": "PF14",
+      "claim": "Callers of bin/harness.mjs: every harness <cmd> run, each lib/cmd/*.mjs through run(), and the CLI tests that spawn it. They rely on its exit-code mapping.",
+      "ref": "git grep bin/harness.mjs at W16 merge"
     }
   ],
   "review_focus": [
@@ -215,7 +220,9 @@
             "path": "lib/cmd/lint.mjs"
           }
         ],
-        "facts": [],
+        "facts": [
+          "PF14"
+        ],
         "from_items": [
           "W1",
           "W2"
@@ -1459,9 +1466,10 @@
     },
     {
       "id": "W17",
-      "deliverable": "Spec amendments: schema field, active L9, gate-1 display, and approve applies each amendment to the constitution with a version bump.",
+      "deliverable": "Spec amendments and guards: schema fields, active L9 and L14, gate-1 display with requirement sources, approve applies amendments.",
       "covers": [
-        "R23"
+        "R23",
+        "R72"
       ],
       "scenarios": [],
       "depends_on": [
@@ -1478,7 +1486,9 @@
           "baseline/lint-rules.json",
           "lib/lint-spec.mjs",
           "lib/render.mjs",
-          "lib/cmd/approve.mjs"
+          "lib/cmd/approve.mjs",
+          "test/s3-spec.test.mjs",
+          "agents/coverage-critic.md"
         ]
       },
       "context": {
@@ -1507,7 +1517,11 @@
           "spec.json: amendments [{id, principle, change, source}]; requirements cite one with amendment: <id>",
           "lib/lint-spec.mjs: L9 active: each amendment names an existing principle id of harness/constitution.json; each citing requirement points to an existing amendment",
           "lib/render.mjs: gate 1 shows each amendment as \"This spec breaks <principle>\" in a highlighted block",
-          "lib/cmd/approve.mjs: approve spec applies each amendment to harness/constitution.json: replaces the principle rule, raises version, appends {amendment, spec, at} to changelog"
+          "lib/cmd/approve.mjs: approve spec applies each amendment to harness/constitution.json: replaces the principle rule, raises version, appends {amendment, spec, at} to changelog",
+          "schemas/spec.schema.json: requirements[].guard boolean; L14 active: a guard requirement is must (R72)",
+          "lib/render.mjs: spec.html shows the source of each requirement in the Requirements and Later tables (S3 then 2)",
+          "test/s3-spec.test.mjs: drop the todo option on S3 then 2 and then 7 so they assert",
+          "agents/coverage-critic.md: return {sentence, label} only; the workflow sends from, /spec fills ref"
         ]
       },
       "tests": [
@@ -1535,7 +1549,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "5df1144583515d622dd66ed5f4156ff265c84e63827201ef5117639f09dc9161",
+    "sha256": "87d6e2e0b55cfd3b207c919c3687f00860409ce38a93c47026aa42e1a2f4eb42",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1546,7 +1560,8 @@
       "W3 concern routed: R128 lines field to W10",
       "R39.Q1",
       "R40.Q1",
-      "R41.Q1"
+      "R41.Q1",
+      "controller ruling: W6 escalation, out-of-fence S3 asserts and R72 to W17"
     ],
     "hashed": "plan.json with approved = null"
   }
