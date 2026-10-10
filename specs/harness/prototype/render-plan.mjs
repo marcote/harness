@@ -1,6 +1,6 @@
 // throwaway prototype of `harness render plan`
 import { readFileSync, writeFileSync } from 'node:fs';
-const spec = JSON.parse(readFileSync('specs/harness/spec.json', 'utf8')), plan = JSON.parse(readFileSync('specs/harness/plan.json', 'utf8'));
+const con = JSON.parse(readFileSync('harness/constitution.json', 'utf8')), spec = JSON.parse(readFileSync('specs/harness/spec.json', 'utf8')), plan = JSON.parse(readFileSync('specs/harness/plan.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const items = Object.fromEntries(plan.items.map(i => [i.id, i]));
 const level = {}; const lv = id => level[id] ??= 1 + Math.max(0, ...items[id].depends_on.map(lv)); plan.items.forEach(i => lv(i.id));
@@ -40,10 +40,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:12.5px;margin-top:8p
 <p class="meta">plan · spec <span class="mono">${plan.spec.id}</span> sha256 <span class="mono">${plan.spec.sha256.slice(0, 12)}…</span> · base <span class="mono">${plan.base.slice(0, 7)}</span> · level ${plan.level} · <b>${plan.approved ? 'approved' : 'not approved'}</b></p>
 <h1>Harness Implementation Plan</h1>
 <div class="stats"><div class="stat"><b>${plan.items.length}</b>items</div><div class="stat"><b>${waves.length}</b>critical path (waves)</div><div class="stat"><b>${Math.max(...waves.map(w => w.length))}</b>max parallel width</div><div class="stat"><b>${new Set(plan.items.flatMap(i => i.covers)).size}/${spec.requirements.filter(r => r.priority === 'must').length}</b>must requirements covered</div><div class="stat"><b>${plan.items.filter(i => i.tier === 'design').length}</b>design items (review first)</div><div class="stat"><b>0</b>new dependencies</div></div>
-<h2>Spec deltas for your decision</h2><div class="asmbox">${table(plan.deltas.map(d => ({ field: `<span class="mono">${esc(d.field)}</span>`, why: esc(d.why) })), ['field', 'why'])}</div>
 <h2>Parallel waves</h2><p class="meta">Items in one wave have no dependency path. They run at the same time, up to run.max_parallel. Purple border: tier design.</p>
 ${waves.map((w, k) => `<div class="wave"><div class="wl">wave ${k + 1}</div><div class="wi">${w.map(id => card(items[id])).join('')}</div></div>`).join('')}
-<h2>Global constraints</h2><ul>${plan.constraints.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+<h2>Constitution principles</h2><p class="meta">harness/constitution.json v${con.version}</p>${table(con.principles.map(c => ({ id: c.id, rule: esc(c.rule), 'enforced by': esc(c.enforced_by + ': ' + c.check) })), ['id', 'rule', 'enforced by'])}
 <h2>Review focus</h2>${table(plan.review_focus.map(r => ({ input: esc(r.input), expect: esc(r.expect), 'test in': r.test_in })), ['input', 'expect', 'test in'])}
 <h2>Facts</h2>${table(plan.facts.map(f => ({ id: f.id, claim: esc(f.claim), where: `<span class="mono small">${esc(f.file ? `${f.file}:${f.lines.join('-')}` : f.ref)}</span>` })), ['id', 'claim', 'where'])}
 <h2>Final checks</h2><p class="mono">${plan.final.checks.join(', ')}</p>

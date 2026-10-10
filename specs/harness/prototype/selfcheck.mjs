@@ -41,7 +41,7 @@ spec.assumptions.forEach((a, i) => { if (!a.signal) errs.push(`/assumptions/${i}
 // L12: each sentence is cited, cut_by-cited, answer-cited or labeled
 { const all = [spec.goal, ...spec.decisions, ...spec.requirements, ...spec.out_of_scope, ...spec.outcomes];
   const qs = all.map(x => x.source?.quote).filter(Boolean).map(norm);
-  const cited = new Set([...all.map(x => x.source?.answer), ...spec.requirements.map(r => r.cut_by)].filter(Boolean));
+  const cited = new Set([...all.map(x => x.source?.answer), ...spec.requirements.map(r => r.cut_by), ...spec.requirements.map(r => r.amended_by)].filter(Boolean));
   const labeled = new Set((spec.coverage ?? []).map(c => norm(c.sentence)));
   const texts = [['dictation', intent.dictation], ...intent.rounds.flatMap(r => r.questions.map(q => [q.id, q.answer]))];
   for (const [id, t] of texts) { if (cited.has(id)) continue;

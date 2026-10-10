@@ -245,6 +245,12 @@
       "text": "Project settings can disable a plugin that user settings enable.",
       "risk": "If wrong, isolation relies on namespace, agent tool lists and explicit invocation only.",
       "signal": "/harness:onboard cannot disable a plugin in project settings"
+    },
+    {
+      "id": "A12",
+      "text": "A Workflow agentType accepts the scoped name harness:<role>.",
+      "risk": "If wrong, W13 needs another way to start plugin agents without the Skill tool.",
+      "signal": "The W12 probe fails to start harness:runner"
     }
   ],
   "facts": [
@@ -611,7 +617,7 @@
     {
       "id": "R21",
       "area": "spec",
-      "text": "Spec lint runs checks L1 to L9 and returns each failure with a JSON pointer.",
+      "text": "Spec lint runs each active spec rule in lint-rules.json and returns each failure with a JSON pointer.",
       "source": {
         "answer": "R13.Q1"
       },
@@ -621,7 +627,8 @@
       "serves": [
         "O1"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R34.Q2"
     },
     {
       "id": "R22",
@@ -762,7 +769,7 @@
     {
       "id": "R26",
       "area": "plan",
-      "text": "Each work item declares covers, scenarios, depends_on, files, context, tests, checks, model and tier.",
+      "text": "Each work item declares covers, scenarios, depends_on, files, context, interfaces, tests, checks, model and tier.",
       "source": {
         "answer": "R14.Q1"
       },
@@ -772,12 +779,13 @@
       "serves": [
         "O1"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R32.Q1"
     },
     {
       "id": "R27",
       "area": "plan",
-      "text": "Plan lint runs checks P1 to P9 and returns each failure with a JSON pointer.",
+      "text": "Plan lint runs each active plan rule in lint-rules.json and returns each failure with a JSON pointer.",
       "source": {
         "answer": "R14.Q1"
       },
@@ -787,7 +795,8 @@
       "serves": [
         "O1"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R34.Q2"
     },
     {
       "id": "R28",
@@ -2524,6 +2533,37 @@
         "O3"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R154",
+      "area": "plan",
+      "text": "The plan lists review_focus: each untested input, its expected behavior and the item whose test pins it.",
+      "source": {
+        "answer": "R33.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R155",
+      "area": "core",
+      "text": "baseline/lint-rules.json lists each lint rule with id, scope, rule text and status.",
+      "source": {
+        "answer": "R34.Q2"
+      },
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -2574,7 +2614,7 @@
       "when": "The user runs /spec with a dictation.",
       "then": [
         "intent.json contains the dictation verbatim.",
-        "spec.json passes L1 to L9.",
+        "spec.json passes each active spec rule in lint-rules.json.",
         "spec.html shows the source of each requirement.",
         "spec.html shows assumptions before requirements.",
         "spec.approved stays null until the user approves.",
@@ -2598,7 +2638,7 @@
       ],
       "when": "The user runs /plan.",
       "then": [
-        "plan.json passes P1 to P9.",
+        "plan.json passes each active plan rule in lint-rules.json.",
         "Each requirement has at least one covering item.",
         "plan.html shows items in parallel waves.",
         "A fact with a changed blob makes P4 fail.",
@@ -2606,7 +2646,8 @@
         "Each item has a ladder rung.",
         "plan.json has 0 items for later requirements.",
         "Each item with rung new code lists facts that rule out the higher rungs.",
-        "Each then item has 1 or more acceptance tests that assert it."
+        "Each then item has 1 or more acceptance tests that assert it.",
+        "Each review_focus entry names an item with a test for it."
       ]
     },
     {
@@ -2623,7 +2664,7 @@
         "Each scenario has one green acceptance test.",
         "harness audit exits 0.",
         "report.html lists rulings, deferred findings and ponytail debt.",
-        "The user gets 1 notification.",
+        "The final /run message summarizes the run.",
         "trunk points to the rebased spec branch head.",
         "The spec branch and worktrees no longer exist.",
         "Each ponytail comment in the diff names a ceiling and an upgrade path.",
@@ -2660,7 +2701,7 @@
       "when": "The worker returns stop with class irreversible.",
       "then": [
         "The workflow ends and ledger.jsonl marks W1 and W2 complete.",
-        "The user gets 1 notification with class irreversible.",
+        "The final /run message names class irreversible.",
         "The next /run in the same session starts at W3.",
         "The retro phase runs after the stop."
       ]
@@ -2939,7 +2980,7 @@
       },
       {
         "id": "L12",
-        "rule": "List each sentence of dictation and answers with no quote, answer or cut_by citation and no coverage label."
+        "rule": "List each sentence of dictation and answers with no quote, answer, cut_by or amended_by citation and no coverage label."
       },
       {
         "id": "L13",
@@ -3255,9 +3296,17 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-10T20:18:16Z",
-    "sha256": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
-    "by": "R30.Q1",
+    "at": "2026-10-10T20:36:25Z",
+    "sha256": "a65002160e14a4f615793d867e8b51cd560dd966f0184d93ab87c9e0d6bcc801",
+    "by": [
+      "R30.Q1",
+      "R32.Q1",
+      "R33.Q1",
+      "R34.Q2",
+      "R35.Q1",
+      "R36.Q1"
+    ],
+    "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
@@ -3437,6 +3486,70 @@
       "from": "R30.Q1",
       "sentence": "si. vamos",
       "label": "noise"
+    },
+    {
+      "from": "R31.Q1",
+      "sentence": "es que siempre me tenes que dar alternativas.",
+      "label": "covered",
+      "ref": "memory: decisions-with-alternatives"
+    },
+    {
+      "from": "R31.Q1",
+      "sentence": "aca nos las veo.",
+      "label": "noise"
+    },
+    {
+      "from": "R31.Q1",
+      "sentence": "vamos 1 por 1",
+      "label": "covered",
+      "ref": "R32-R36"
+    },
+    {
+      "from": "R31.Q2",
+      "sentence": "no son muchos 45 agentes?",
+      "label": "lost_intent",
+      "ref": "open: execution cost decision after gate 2"
+    },
+    {
+      "from": "R31.Q2",
+      "sentence": "no se traduce a costos de token?",
+      "label": "lost_intent",
+      "ref": "open: execution cost decision after gate 2"
+    },
+    {
+      "from": "R31.Q2",
+      "sentence": "tiene que ser costo-effectivo esto",
+      "label": "lost_intent",
+      "ref": "open: execution cost decision after gate 2"
+    },
+    {
+      "from": "R34.Q1",
+      "sentence": "habiamos quedado que la ide era evitar grep o parsing innecesario.",
+      "label": "covered",
+      "ref": "R155"
+    },
+    {
+      "from": "R34.Q1",
+      "sentence": "porque es una tabla y no un json?",
+      "label": "covered",
+      "ref": "R155"
+    },
+    {
+      "from": "R35.Q1",
+      "sentence": "vamos con 3.",
+      "label": "covered",
+      "ref": "S5, S7"
+    },
+    {
+      "from": "R35.Q1",
+      "sentence": "despues ajustamos",
+      "label": "noise"
+    },
+    {
+      "from": "R36.Q1",
+      "sentence": "Temprano, en W12 (Recommended)",
+      "label": "covered",
+      "ref": "A12, plan W12 probe"
     }
   ]
 }

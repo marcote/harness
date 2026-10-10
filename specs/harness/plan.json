@@ -1,9 +1,9 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0"
+    "sha256": "a65002160e14a4f615793d867e8b51cd560dd966f0184d93ab87c9e0d6bcc801"
   },
-  "constitution_version": null,
+  "constitution_version": 1,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
   "level": "full",
   "facts": [
@@ -68,11 +68,6 @@
       "ref": "code.claude.com/docs/en/memory"
     },
     {
-      "id": "PF10",
-      "claim": "This Claude Code session lists a PushNotification tool.",
-      "ref": "session 2026-10-10 deferred tool list"
-    },
-    {
       "id": "PF11",
       "claim": "The repo has no package.json, no lib/ and no dependencies.",
       "ref": "git ls-files at base"
@@ -81,16 +76,12 @@
       "id": "PF12",
       "claim": "Node stdlib has no JSON Schema validator. node:test and node:vm exist.",
       "ref": "Node 25.4.0 docs"
+    },
+    {
+      "id": "PF13",
+      "claim": "claude --plugin-dir <path> loads a plugin for 1 session without install.",
+      "ref": "claude --help, version 2.1.296"
     }
-  ],
-  "constraints": [
-    "Node 22 or later. Stdlib only. 0 npm dependencies.",
-    "ES modules, .mjs files. Tests use node:test and run with npm test.",
-    "Each CLI command prints 1 JSON object on stdout. Exit 0 on pass, 1 on a failed check, 2 on bad usage.",
-    "Code, schemas, prompts and artifacts are in English.",
-    "Harness files in a target project live only under harness/ and .harness/.",
-    "Each subcommand lives in lib/cmd/<name>.mjs. bin/harness.mjs loads it by name.",
-    "ponytail ladder applies. Mark each deliberate corner with a ponytail: comment that names ceiling and upgrade."
   ],
   "review_focus": [
     {
@@ -117,28 +108,6 @@
       "input": "interfig path missing or broken",
       "expect": "render writes the HTML with a visible figure-unavailable note and exits 0",
       "test_in": "W5"
-    }
-  ],
-  "deltas": [
-    {
-      "field": "item.interfaces",
-      "why": "Parallel implementers need exact names from other items. R26 does not list this field."
-    },
-    {
-      "field": "plan.constraints and plan.review_focus",
-      "why": "Bootstrap has no constitution. The reviewer needs a lens for untested inputs."
-    },
-    {
-      "field": "R21, R27, S3, S4 text",
-      "why": "They say L1 to L9 and P1 to P9. L9 and P8 are later. L10 to L13, P10 and P11 exist."
-    },
-    {
-      "field": "S5 notification",
-      "why": "The workflow returns 1 notify payload. /harness:run sends it with PushNotification. No hook, per R70."
-    },
-    {
-      "field": "Assumption PA1",
-      "why": "Docs do not confirm agentType \"harness:implementer\" in Workflow. W15 checks it on a live session."
     }
   ],
   "items": [
@@ -226,7 +195,8 @@
           "lib/coverage.mjs",
           "lib/lint-spec.mjs",
           "lib/cmd/lint.mjs",
-          "test/lint-spec.test.mjs"
+          "test/lint-spec.test.mjs",
+          "baseline/lint-rules.json"
         ],
         "modify": []
       },
@@ -264,7 +234,7 @@
         }
       ],
       "id": "W2",
-      "deliverable": "harness lint spec: L1 to L8 and L10 to L13 with JSON pointers, ignore entries and lint.jsonl logging.",
+      "deliverable": "harness lint spec driven by baseline/lint-rules.json, with JSON pointers, ignore entries and lint.jsonl logging.",
       "covers": [
         "R8",
         "R20",
@@ -281,7 +251,8 @@
         "R96",
         "R121",
         "R140",
-        "R144"
+        "R144",
+        "R155"
       ],
       "scenarios": [
         "S3"
@@ -296,8 +267,9 @@
         "produces": [
           "lib/ste.mjs: vague(text), weakModal(text), sentenceWarnings(text). Quoted terms and hyphenated compounds are exempt",
           "lib/coverage.mjs: sentences(text) and uncited(intent, spec) returns [{from, sentence}]",
-          "lib/lint-spec.mjs: lintSpec(dir) returns {ok, failures: [{rule, pointer, message}], warnings: []}. Export LINT_SPEC_IDS",
-          "lib/cmd/lint.mjs: \"harness lint spec|plan|constitution <path>\". plan and constitution import lib/lint-plan.mjs and lib/lint-constitution.mjs when present. Each result appends to .harness/lint.jsonl"
+          "lib/lint-spec.mjs: lintSpec(dir) returns {ok, failures: [{rule, pointer, message}], warnings: []}",
+          "lib/cmd/lint.mjs: \"harness lint spec|plan|constitution <path>\". plan and constitution import lib/lint-plan.mjs and lib/lint-constitution.mjs when present. Each result appends to .harness/lint.jsonl",
+          "baseline/lint-rules.json: [{id, scope: spec|plan|constitution, rule, status: active|later}] from spec.reference lint tables. Each lint module runs only active rules of its scope"
         ]
       },
       "model": "sonnet",
@@ -646,7 +618,8 @@
             5,
             6,
             7,
-            8
+            8,
+            9
           ]
         }
       ],
@@ -657,7 +630,7 @@
         }
       ],
       "id": "W7",
-      "deliverable": "harness lint plan: P1 to P7 and P9 to P11, plus parallel waves, critical path and width in plan.html.",
+      "deliverable": "harness lint plan driven by lint-rules.json, plus parallel waves, critical path and width in plan.html.",
       "covers": [
         "R26",
         "R27",
@@ -668,7 +641,8 @@
         "R60",
         "R74",
         "R76",
-        "R125"
+        "R125",
+        "R154"
       ],
       "scenarios": [
         "S4"
@@ -685,7 +659,7 @@
           "W5 renderPlan"
         ],
         "produces": [
-          "lib/lint-plan.mjs: lintPlan(dir) returns {ok, failures, warnings}. Export LINT_PLAN_IDS",
+          "lib/lint-plan.mjs: lintPlan(dir) returns {ok, failures, warnings}",
           "lib/lint-plan.mjs: waves(plan) returns {waves: [[ids]], criticalPath, maxWidth}"
         ]
       },
@@ -717,8 +691,7 @@
           "PF9"
         ],
         "from_items": [
-          "W2",
-          "W7"
+          "W2"
         ]
       },
       "tests": [
@@ -767,13 +740,11 @@
         "S2"
       ],
       "depends_on": [
-        "W2",
-        "W7"
+        "W2"
       ],
       "interfaces": {
         "consumes": [
-          "W2 LINT_SPEC_IDS",
-          "W7 LINT_PLAN_IDS"
+          "W2 baseline/lint-rules.json"
         ],
         "produces": [
           "baseline/constitution.json: principles with enforced_by and check, defaults: max_test_ratio 1.0, test_floor 40, run.max_parallel 4, worktree.setup, branching.trunk main, level full",
@@ -1050,7 +1021,8 @@
           "schemas/agents/proposer.schema.json",
           "schemas/agents/judge.schema.json",
           "NOTICE",
-          "baseline/levels.json"
+          "baseline/levels.json",
+          "test/probe/agenttype.mjs"
         ],
         "modify": []
       },
@@ -1071,14 +1043,20 @@
         ],
         "facts": [
           "PF5",
-          "PF7"
+          "PF7",
+          "PF13"
         ],
         "from_items": [
           "W1"
         ]
       },
       "tests": [],
-      "checks": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "claude --plugin-dir . -p 'Run the workflow script test/probe/agenttype.mjs with the Workflow tool and print its JSON result.'"
+        }
+      ],
       "id": "W12",
       "deliverable": "Plugin agent types with prompts, output schemas and no Skill tool, plus NOTICE attribution.",
       "covers": [
@@ -1100,7 +1078,8 @@
         "R142",
         "R152",
         "R153",
-        "R116"
+        "R116",
+        "R26"
       ],
       "scenarios": [],
       "depends_on": [
@@ -1115,7 +1094,8 @@
           "schemas/agents/implementer.schema.json: {status: DONE|DONE_WITH_CONCERNS|NEEDS_CONTEXT|BLOCKED, concerns, skipped: [{what, add_when}], stop: {class, why}?}",
           "schemas/agents/reviewer.schema.json: {spec: {missing, extra, misunderstood}, issues: [{severity, file, line, principle?, what}], cannot_verify, outside_fence: [{file, what}]}",
           "schemas/agents/refuter.schema.json: {refuted, why}. judge.schema.json: {id, refuted, why} or {sentence, label, ref}",
-          "baseline/levels.json: the levels table of the spec reference, as role -> {lite, full, ultra} -> {model, effort, rounds, refuter}"
+          "baseline/levels.json: the levels table of the spec reference, as role -> {lite, full, ultra} -> {model, effort, rounds, refuter}",
+          "test/probe/agenttype.mjs: 1 agent() call with agentType harness:runner and schema {ok}. Exit evidence for assumption A12"
         ]
       },
       "model": "opus",
@@ -1263,7 +1243,7 @@
           "W12 baseline/levels.json"
         ],
         "produces": [
-          "workflows/run.mjs: args {run, plan, scenarios, principles, out_of_scope, commands, levels, level, max_parallel, done} returns {status: done|stop|failed, stop?, notify: {title, body}, phases: [{name, tokens}], retro}",
+          "workflows/run.mjs: args {run, plan, scenarios, principles, out_of_scope, review_focus, commands, levels, level, max_parallel, done} returns {status: done|stop|failed, stop?, summary, phases: [{name, tokens}], retro}",
           "Runner agent calls carry the exact harness command. All file, git and command work goes through it"
         ]
       },
@@ -1296,8 +1276,7 @@
         ],
         "facts": [
           "PF5",
-          "PF6",
-          "PF10"
+          "PF6"
         ],
         "from_items": [
           "W6",
@@ -1332,7 +1311,7 @@
           "workflows/run.mjs"
         ],
         "produces": [
-          "skills/<name>/SKILL.md: disable-model-invocation true, argument-hint, level argument. /harness:run sends the workflow notify payload with PushNotification"
+          "skills/<name>/SKILL.md: disable-model-invocation true, argument-hint, level argument. /harness:run ends with the workflow summary as its final message"
         ]
       },
       "model": "opus",

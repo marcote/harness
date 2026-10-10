@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "source": "hand-written bootstrap (R33.Q1); /harness:onboard replaces it",
+  "commands": {
+    "test": "npm test",
+    "verify": "npm test",
+    "deps_zero": "node -e \"process.exit(Object.keys(require('./package.json').dependencies ?? {}).length)\""
+  },
+  "principles": [
+    {
+      "id": "P1",
+      "rule": "Node 22 or later. Stdlib only. 0 npm dependencies.",
+      "enforced_by": "verify",
+      "check": "commands.deps_zero"
+    },
+    {
+      "id": "P2",
+      "rule": "ES modules in .mjs files. Tests use node:test and run with npm test.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P3",
+      "rule": "Each CLI command prints 1 JSON object on stdout. Exit 0 pass, 1 failed check, 2 bad usage.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P4",
+      "rule": "Code, schemas, prompts and artifacts are in English.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P5",
+      "rule": "In a target project, harness files live only under harness/ and .harness/.",
+      "enforced_by": "verify",
+      "check": "test/s2-onboard.test.mjs"
+    },
+    {
+      "id": "P6",
+      "rule": "Each subcommand lives in lib/cmd/<name>.mjs. bin/harness.mjs loads it by name.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    },
+    {
+      "id": "P7",
+      "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade.",
+      "enforced_by": "review",
+      "check": "reviewer"
+    }
+  ],
+  "branching": {
+    "trunk": "main"
+  },
+  "run": {
+    "max_parallel": 4
+  },
+  "worktree": {
+    "setup": ""
+  },
+  "tests": {
+    "max_test_ratio": 1,
+    "test_floor": 40
+  },
+  "level": "full",
+  "tools": {
+    "interfig": "~/Code/interfig"
+  }
+}

@@ -337,6 +337,92 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 31,
+      "questions": [
+        {
+          "id": "R31.Q1",
+          "q": "Gate 2: approve the plan with 5 deltas?",
+          "recommended": "",
+          "answer": "es que siempre me tenes que dar alternativas. aca nos las veo. vamos 1 por 1",
+          "phase": "plan"
+        },
+        {
+          "id": "R31.Q2",
+          "q": "How to execute the plan: workflow per wave, subagent-driven or native?",
+          "recommended": "",
+          "answer": "no son muchos 45 agentes? no se traduce a costos de token? tiene que ser costo-effectivo esto",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "questions": [
+        {
+          "id": "R32.Q1",
+          "q": "Delta 1: how to fix contracts between items?",
+          "recommended": "",
+          "answer": "Campo interfaces (Recommended)",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "questions": [
+        {
+          "id": "R33.Q1",
+          "q": "Delta 2: where do constraints and review_focus live?",
+          "recommended": "",
+          "answer": "Constitution + review_focus (Recommended)",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "questions": [
+        {
+          "id": "R34.Q1",
+          "q": "Delta 3: how to fix the check range in R21, R27, S3 and S4?",
+          "recommended": "",
+          "answer": "habiamos quedado que la ide era evitar grep o parsing innecesario. porque es una tabla y no un json?",
+          "phase": "plan"
+        },
+        {
+          "id": "R34.Q2",
+          "q": "Delta 3: where does the list of active checks live?",
+          "recommended": "",
+          "answer": "Registro JSON (Recommended)",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "questions": [
+        {
+          "id": "R35.Q1",
+          "q": "Delta 4: how does the harness signal the end of a run?",
+          "recommended": "",
+          "answer": "vamos con 3. despues ajustamos ",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "questions": [
+        {
+          "id": "R36.Q1",
+          "q": "Delta 5: when to verify agentType harness:<role> in a Workflow?",
+          "recommended": "",
+          "answer": "Temprano, en W12 (Recommended)",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
