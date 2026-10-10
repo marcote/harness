@@ -1,0 +1,152 @@
+[
+  {
+    "id": "L1",
+    "scope": "spec",
+    "rule": "Schema is valid. Ids are unique. Each referenced id exists.",
+    "status": "active"
+  },
+  {
+    "id": "L2",
+    "scope": "spec",
+    "rule": "Each quote is a substring of the dictation or of an answer, after case and space normalization. Each answer id exists.",
+    "status": "active"
+  },
+  {
+    "id": "L3",
+    "scope": "spec",
+    "rule": "Each requirement has 1 or more scenarios. Each scenario has a requirement and a figure step with its id.",
+    "status": "active"
+  },
+  {
+    "id": "L4",
+    "scope": "spec",
+    "rule": "Each fact blob equals git hash-object of its file.",
+    "status": "active"
+  },
+  {
+    "id": "L5",
+    "scope": "spec",
+    "rule": "Warnings only: more than 25 words, more than 1 sentence per field, passive voice.",
+    "status": "active"
+  },
+  {
+    "id": "L6",
+    "scope": "spec",
+    "rule": "Failure: a vague word without a number, or a weak modal in a requirement or then item. Quoted terms are exempt. Hyphenated compounds are exempt.",
+    "status": "active"
+  },
+  {
+    "id": "L7",
+    "scope": "spec",
+    "rule": "Failure: a glossary avoid term. Warning: a capitalized domain term missing from the glossary.",
+    "status": "active"
+  },
+  {
+    "id": "L8",
+    "scope": "spec",
+    "rule": "Each then item names a value, a state or an output of the surface.",
+    "status": "later"
+  },
+  {
+    "id": "L9",
+    "scope": "spec",
+    "rule": "Later (R23): an amendment names the principle it breaks.",
+    "status": "later"
+  },
+  {
+    "id": "L10",
+    "scope": "spec",
+    "rule": "Each requirement serves 1 or more outcomes. Each later requirement has add_when. Assumption-sourced requirements are later unless the user promotes them.",
+    "status": "active"
+  },
+  {
+    "id": "L11",
+    "scope": "spec",
+    "rule": "A quote- or answer-sourced requirement is must unless the user set later. A guard requirement is must. A later requirement with cut_by names the user answer that cut it.",
+    "status": "active"
+  },
+  {
+    "id": "L12",
+    "scope": "spec",
+    "rule": "List each sentence of dictation and answers with no quote, answer, cut_by or amended_by citation and no coverage label.",
+    "status": "active"
+  },
+  {
+    "id": "L13",
+    "scope": "spec",
+    "rule": "Each assumption names a retro signal.",
+    "status": "active"
+  },
+  {
+    "id": "P1",
+    "scope": "plan",
+    "rule": "The spec is approved. plan.spec.sha256 equals the current spec sha256.",
+    "status": "active"
+  },
+  {
+    "id": "P2",
+    "scope": "plan",
+    "rule": "Each requirement has a covering item. Each scenario has an acceptance test. Each item covers 1 or more requirements.",
+    "status": "active"
+  },
+  {
+    "id": "P3",
+    "scope": "plan",
+    "rule": "depends_on is acyclic. Two items that touch one file have a dependency path.",
+    "status": "active"
+  },
+  {
+    "id": "P4",
+    "scope": "plan",
+    "rule": "Each modify and read path exists. No referenced fact is stale.",
+    "status": "active"
+  },
+  {
+    "id": "P5",
+    "scope": "plan",
+    "rule": "Each acceptance test names a scenario whose surface exists, and the then items it asserts. Each then item has 1 or more tests.",
+    "status": "active"
+  },
+  {
+    "id": "P6",
+    "scope": "plan",
+    "rule": "Each item has model and tier. Model top requires tier design.",
+    "status": "active"
+  },
+  {
+    "id": "P7",
+    "scope": "plan",
+    "rule": "Each deliverable follows L5. More than 5 modified files is a warning.",
+    "status": "active"
+  },
+  {
+    "id": "P8",
+    "scope": "plan",
+    "rule": "Later (R28): plan figure step ids equal item ids in topological order.",
+    "status": "later"
+  },
+  {
+    "id": "P9",
+    "scope": "plan",
+    "rule": "Each test has a scenario, or a reason of non_trivial_logic or regression.",
+    "status": "active"
+  },
+  {
+    "id": "P10",
+    "scope": "plan",
+    "rule": "No item covers a later requirement. Each item has a rung. Rung installed dependency names the package.",
+    "status": "active"
+  },
+  {
+    "id": "P11",
+    "scope": "plan",
+    "rule": "Rung new code needs 1 or more facts that rule out reuse. A regression item lists caller facts.",
+    "status": "active"
+  },
+  {
+    "id": "C1",
+    "scope": "constitution",
+    "rule": "Each principle names an existing check: a lint id, a verify command or a hook.",
+    "status": "active"
+  }
+]

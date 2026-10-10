@@ -1,0 +1,121 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { lintSpec } from '../lib/lint-spec.mjs';
+import { vague, weakModal, sentenceWarnings } from '../lib/ste.mjs';
+import { sentences, uncited } from '../lib/coverage.mjs';
+
+const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
+const DICT = 'El sistema debe validar la entrada. ¿Qué pasa con los errores? ¡Quiero algo rápido! Ahí va la última frase.';
+
+const good = () => ({
+  id: 'demo', profile: 'code', constitution_version: null,
+  goal: { text: 'Validate input.', source: { quote: 'validar la entrada' } },
+  outcomes: [{ id: 'O1', text: 'Input errors drop to 0.', source: { quote: 'validar la entrada' } }],
+  decisions: [{ id: 'D1', text: 'The CLI prints JSON.', source: { answer: 'R1.Q1' } }],
+  assumptions: [{ id: 'A1', text: 'One user.', risk: 'Approvals need identity.', signal: 'A second author commits' }],
+  facts: [], surfaces: [{ id: 'U1', name: 'cli' }],
+  requirements: [{ id: 'R1', area: 'core', text: 'The CLI rejects bad input with exit 2.', source: { quote: '¿QUÉ  pasa con los errores?' }, scenarios: ['S1'], serves: ['O1'], priority: 'must' }],
+  scenarios: [{ id: 'S1', title: 'Bad input', surface: 'U1', given: ['A bad file.'], when: 'The user runs the CLI.', then: ['Exit code is 2.'] }],
+  out_of_scope: [{ text: 'A GUI.', source: { quote: 'algo rápido' } }],
+  figures: ['figures/f.json'], approved: null,
+  coverage: [{ from: 'dictation', sentence: 'Ahí va la última frase.', label: 'noise' }],
+});
+const intent = () => ({ dictation: DICT, rounds: [{ n: 1, questions: [{ id: 'R1.Q1', q: 'Output?', answer: 'JSON por stdout' }] }] });
+
+function fixture(mut = () => {}, { glossary, ignore } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'lint-'));
+  const dir = join(root, 'harness', 'specs', 'demo');
+  mkdirSync(join(dir, 'figures'), { recursive: true });
+  const spec = good(), it = intent();
+  mut(spec, it);
+  writeFileSync(join(dir, 'spec.json'), JSON.stringify(spec));
+  writeFileSync(join(dir, 'intent.json'), JSON.stringify(it));
+  writeFileSync(join(dir, 'figures', 'f.json'), JSON.stringify({ props: { steps: [{ id: 'S1' }] } }));
+  if (glossary) writeFileSync(join(root, 'harness', 'glossary.json'), JSON.stringify(glossary));
+  if (ignore) writeFileSync(join(dir, 'lint-ignore.json'), JSON.stringify(ignore));
+  return { root, dir };
+}
+const fails = (mut, o) => lintSpec(fixture(mut, o).dir).failures;
+
+test('good fixture passes and Spanish accents, quotes with odd spacing and case match', () => {
+  const r = lintSpec(fixture().dir);
+  assert.deepEqual(r.failures, []);
+  assert.equal(r.ok, true);
+});
+
+test('each L rule fails on its bad fixture and passes on the good one, including quoted modals, hyphen compounds and Spanish accents', () => {
+  const bad = {
+    L1: [(s) => { s.requirements[0].serves = ['O9']; }, '/requirements/0/serves/0'],
+    L2: [(s) => { s.requirements[0].source = { quote: 'no existe en el dictado' }; }, '/requirements/0/source/quote'],
+    L3: [(s) => { s.scenarios.push({ id: 'S2', title: 't', given: ['g'], when: 'w', then: ['t 1'] }); }, '/scenarios/1'],
+    L6: [(s) => { s.requirements[0].text = 'The CLI should reject bad input.'; }, '/requirements/0/text'],
+    L10: [(s) => { s.requirements[0].priority = 'later'; }, '/requirements/0/add_when'],
+    L12: [(s, i) => { i.dictation += ' Esta frase nadie la cita.'; }, '/coverage'],
+    L13: [(s) => { s.assumptions[0].signal = ''; }, '/assumptions/0/signal'],
+  };
+  for (const [rule, [mut, pointer]] of Object.entries(bad)) {
+    const f = fails(mut);
+    assert.ok(f.some((x) => x.rule === rule && x.pointer.startsWith(pointer)), `${rule}: ${JSON.stringify(f)}`);
+  }
+  // L2 also: a second source key breaks "one source".
+  assert.ok(fails((s) => { s.decisions[0].source = { answer: 'R1.Q1', quote: 'validar' }; }).some((x) => x.rule === 'L2'));
+  // L10 assumption source must be later.
+  assert.ok(fails((s) => { s.requirements[0].source = { assumption: 'A1' }; }).some((x) => x.rule === 'L10' && x.pointer === '/requirements/0/priority'));
+  // L7 avoid term fails; same term quoted or inside a hyphenated compound passes.
+  const gl = { glossary: [{ term: 'Gate', avoid: ['checkpoint'] }] };
+  assert.ok(fails((s) => { s.requirements[0].text = 'The CLI rejects a checkpoint.'; }, gl).some((x) => x.rule === 'L7'));
+  assert.deepEqual(fails((s) => { s.requirements[0].text = 'The CLI rejects a "checkpoint" and a pre-checkpoint.'; }, gl), []);
+  // L4 stale blob.
+  const f4 = fixture((s) => { s.facts = [{ id: 'F1', claim: 'c', file: 'spec.json', blob: '0'.repeat(40) }]; });
+  assert.ok(lintSpec(f4.dir).failures.some((x) => x.rule === 'L4' && x.pointer === '/facts/0/blob'));
+});
+
+test('STE helpers: quoted terms and hyphen compounds are exempt, a number clears vague words', () => {
+  assert.deepEqual(weakModal('It should stop'), ['should']);
+  assert.deepEqual(weakModal('The word "should" is banned. A may-fly and a could-be-name.'), []);
+  assert.deepEqual(vague('A fast cache'), ['fast']);
+  assert.deepEqual(vague('A fast cache under 5 ms'), []);
+  assert.deepEqual(vague('A fast-path and a "robust" term'), []);
+  const w = sentenceWarnings('Files are written to disk. Second sentence here.');
+  assert.ok(w.some((x) => /passive/.test(x)) && w.some((x) => /2 sentences/.test(x)));
+  assert.ok(sentenceWarnings(Array(30).fill('word').join(' ') + '.').some((x) => /25 words/.test(x)));
+});
+
+test('Spanish dictation splits at ¿ ¡ marks and uncited() reports unlabeled sentences', () => {
+  assert.deepEqual(sentences(DICT), ['El sistema debe validar la entrada.', '¿Qué pasa con los errores?', '¡Quiero algo rápido!', 'Ahí va la última frase.']);
+  const u = uncited(intent(), good());
+  assert.ok(!u.some((x) => /errores|rápido|última|entrada/.test(x.sentence)), JSON.stringify(u));
+  const s = good(); s.coverage = [];
+  assert.deepEqual(uncited(intent(), s).map((x) => x.sentence), ['Ahí va la última frase.']);
+});
+
+test('ignore entry with rule, pointer and reason silences one failure; no reason fails', () => {
+  const mut = (s) => { s.requirements[0].text = 'The CLI should reject bad input.'; };
+  const ign = { rule: 'L6', pointer: '/requirements/0/text', reason: 'quoted from the user' };
+  const r = lintSpec(fixture(mut, { ignore: [ign] }).dir);
+  assert.equal(r.ok, true);
+  assert.equal(r.ignored.length, 1);
+  assert.equal(lintSpec(fixture(mut, { ignore: [{ ...ign, reason: '' }] }).dir).ok, false);
+});
+
+test('harness lint spec prints JSON, appends to .harness/lint.jsonl and exits 1 on failure, 2 on bad usage', () => {
+  const run = (cwd, ...a) => spawnSync('node', [BIN, 'lint', ...a], { cwd, encoding: 'utf8' });
+  const ok = fixture();
+  const r = run(ok.root, 'spec', 'harness/specs/demo');
+  assert.equal(r.status, 0);
+  assert.equal(JSON.parse(r.stdout).ok, true);
+  const bad = fixture((s) => { s.requirements[0].serves = []; });
+  const r2 = run(bad.root, 'spec', 'harness/specs/demo/spec.json');
+  assert.equal(r2.status, 1);
+  const log = readFileSync(join(bad.root, '.harness', 'lint.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(log.length, 1);
+  assert.equal(log[0].ok, false);
+  assert.equal(log[0].scope, 'spec');
+  assert.equal(run(ok.root, 'bogus', 'x').status, 2);
+  assert.equal(run(ok.root, 'plan', 'harness/specs/demo').status, 2);
+});
