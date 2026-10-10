@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-cf1a7dc3",
   "kind": "concern",
   "text": "Linting the real specs/harness/plan.json currently fails P11 for W16. It is a regression item with empty context.facts, but R76 needs a caller fact. It also fails P4 for ~/.claude/plugins cache read paths on this machine. Fix the W16 facts in the plan (plan data, not code).",

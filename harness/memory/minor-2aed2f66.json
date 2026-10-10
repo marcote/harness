@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "'held' means only that the run has any ledger record and the signal was not seen. Evidence is every record id of the run, so the evidence is weak. This is acknowledged with a ponytail comment at line 102.",
   "evidence": [

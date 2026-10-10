@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The L7 capitalized-term regex only matches words of 4 or more letters after a lowercase letter and a space. It is a narrow heuristic, which is acceptable for a warning.",
   "evidence": [

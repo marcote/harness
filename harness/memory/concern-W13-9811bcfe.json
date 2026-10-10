@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-9811bcfe",
   "kind": "concern",
   "text": "Resume contract for W14: pass `done` as the item ids whose ledger record has a `commit` (the merge record), and reuse the same run id. The workflow treats each done item as merged.",

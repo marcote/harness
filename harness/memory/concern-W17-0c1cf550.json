@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W17-0c1cf550",
   "kind": "concern",
   "text": "approve validates every amendment before any write. An unknown principle throws exit 1 with code AMENDMENT and writes nothing, not even `approved`.",

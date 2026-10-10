@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W12-c6924931",
   "kind": "concern",
   "text": "`npm test` runs `node --test`, which loads every .mjs under test/, test/probe/ included, and a top-level `return` is a SyntaxError in Node. So the probe has no top-level return: it is guarded with `typeof agent === 'function'` and reports its result through log(). The Workflow result value is empty. W13 or later: if workflow scripts end up under test/, they hit the same problem. Narrowing the test glob would fix it.",

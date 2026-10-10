@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-5a5b5c4d",
   "kind": "concern",
   "text": "memory-entry.schema.json: which kinds count as backlog is my reading. later, minor, parked, skipped, debt and observation need add_when. decision, deviation, concern and fact do not. An entry needs either `text` or a `spec: {id, ref}` pointer (R151). Status enum is open|active|done|superseded.",

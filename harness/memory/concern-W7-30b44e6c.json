@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-30b44e6c",
   "kind": "concern",
   "text": "P5 also covers R154: each review_focus.test_in must name an existing item with at least 1 test.",

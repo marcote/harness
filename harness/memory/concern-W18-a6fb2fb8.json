@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-a6fb2fb8",
   "kind": "concern",
   "text": "R156 needed no code change. The W13 run workflow already sends NEEDS_CONTEXT, BLOCKED and out-of-fence results to the adjudicator, and the existing s6-breaker test asserts it.",

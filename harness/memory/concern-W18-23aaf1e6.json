@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-23aaf1e6",
   "kind": "concern",
   "text": "The other checks pass: the 5 test files (12 pass, 0 fail) and `lint constitution`.",

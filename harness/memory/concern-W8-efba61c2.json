@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-efba61c2",
   "kind": "concern",
   "text": "Behaviour of disable_plugins: it sets enabledPlugins[name]=false in project .claude/settings.json only. An existing entry that is not already false is left enabled and reported in plugins_kept_enabled.",

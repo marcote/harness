@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-a9ddb098",
   "kind": "concern",
   "text": "check runs in .harness/wt/<item>, or in the spec worktree with --final. It refuses with exit 1 when that worktree has uncommitted non-harness files, so the implementer must commit before check runs. Diffs use base...HEAD (three dots).",

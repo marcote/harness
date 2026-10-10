@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W12-56fe5e27",
   "kind": "concern",
   "text": "The agent bodies call the CLI as `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs <cmd>`, and the planner runs `harness lint plan <path>`. Agent frontmatter sets default models (implementer sonnet, adjudicator and planner opus, the rest sonnet, runner haiku). W13 should override model and effort per agent() call from levels.json, including item.model.",

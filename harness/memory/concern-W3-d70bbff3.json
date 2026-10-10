@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W3-d70bbff3",
   "kind": "concern",
   "text": "bin/harness.mjs catch overwrites process.exitCode with 1 and ignores err.exit, so thrown usage errors exit 1. lib/cmd/memory.mjs returns {error} with process.exitCode=2 for bad usage. Later commands should do the same, or bin should honor err.exit.",

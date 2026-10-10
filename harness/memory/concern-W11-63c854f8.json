@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-63c854f8",
   "kind": "concern",
   "text": "Proposal reject without --reason exits 2.",

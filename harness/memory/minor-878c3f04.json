@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "A malformed labels.json (labels that fail schema validation) exits 1. P3 treats bad input as bad usage, so exit 2 would fit better. The `ref` check that follows is a real failed check, so exit 1 is right there.",
   "evidence": [

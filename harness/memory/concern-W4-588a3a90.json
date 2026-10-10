@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-588a3a90",
   "kind": "concern",
   "text": "R130 cross-spec supersede is now reachable from a lint-valid spec only by restating the same decision id: a decision 'Dn' in spec B with supersedes ['Dn'] supersedes every non-superseded decision entry with ref 'Dn' in other specs. This is a workaround, because lint-spec.mjs:76 (outside W4's fence) accepts only same-spec decision ids. The brief owner should make lint accept '<spec>:<Dn>' (approve.mjs already resolves it), then drop the bare-id rule.",

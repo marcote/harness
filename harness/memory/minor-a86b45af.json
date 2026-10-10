@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Stray double blank line after the import.",
   "evidence": [

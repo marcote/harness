@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-5bd163f9",
   "kind": "concern",
   "text": "Inside the skills, `harness` means `node ${CLAUDE_PLUGIN_ROOT}/bin/harness.mjs`, the same convention as agents/runner.md. The repo has no `bin/harness` shim without an extension, so a bare `harness` call and onboard's `Bash(harness:*)` allow entry do not resolve through PF5 PATH. A later item should add the shim or change the allow entry.",

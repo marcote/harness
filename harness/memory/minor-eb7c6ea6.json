@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "`git rebase <trunk>` without --rebase-merges flattens the --no-ff item merge commits into a linear history. The S11 test asserts this (main subject is 'W1'), so it looks intended. Flattening replays every item commit one at a time, and that can raise conflicts the merge commits had already resolved. Add a ponytail: comment saying this is deliberate.",
   "evidence": [

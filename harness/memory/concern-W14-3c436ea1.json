@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-3c436ea1",
   "kind": "concern",
   "text": "On resume the existing run inputs (assumptions-seen.json, fidelity.json) are kept; new gate corrections are appended to the existing corrections.json.",

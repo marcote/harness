@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-c8850d77",
   "kind": "concern",
   "text": "The baseline file lists all 13 reference rows. The computed flag marks which ones retro computes.",

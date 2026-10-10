@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Both round 1 findings are fixed. Step 4 now has a resume branch: it keeps the same run id, sets done to the ids whose ledger record has a commit (run.mjs:178 sets commit only on a clean merge), and removes .harness/wt/<id> and harness-wt/<slug>-<id> for the other items. Step 5 passes done from step 4. These names match git-run.mjs:10,16,17, and begin.mjs reuses an existing harness/<slug> branch. One small problem remains: the glob `.harness/runs/<slug>-*` with 'newest dir name' also matches runs of another slug that starts with this one plus a dash. For example, for slug `auth`, `auth-v2-202610101200` sorts after `auth-202610111200`, so the wrong run id could be resumed. Fix: match `<slug>-` followed by exactly 12 digits.",
   "evidence": [

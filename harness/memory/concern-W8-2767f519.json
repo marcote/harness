@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-2767f519",
   "kind": "concern",
   "text": "Root CLAUDE.md gets the line '@harness/CLAUDE.md', and the file is created if absent. harness/CLAUDE.md has 12 to 20 lines. The baseline holds 8 principles: P1-P5 and P7 are review/reviewer, P6 is verify/commands.test, P8 is lint/C1. The repo's own harness/constitution.json is unchanged.",

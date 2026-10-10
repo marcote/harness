@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-298193d7",
   "kind": "concern",
   "text": "S7 now asserts that the last two runner commands are `harness retro r1` and then `harness render report .harness/runs/r1`, both exiting 0. S5 asserts that the report the workflow rendered lists the deviation ruling before the caller step runs.",

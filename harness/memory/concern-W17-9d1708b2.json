@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W17-9d1708b2",
   "kind": "concern",
   "text": "Rules L9 and L14 are now status active in baseline/lint-rules.json, and their rule text was rewritten to match.",

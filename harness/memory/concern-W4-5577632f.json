@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-5577632f",
   "kind": "concern",
   "text": "spec.schema.json allows any non-empty string for supersedes, so the schema needs no change.",

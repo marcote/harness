@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W19-2d1aed09",
   "kind": "concern",
   "text": "Not judged by design: BLOCKED, NEEDS_CONTEXT and stop paths skip review, so all their concerns go to memory unjudged. Concerns the reviewer leaves without a verdict also go to memory.",

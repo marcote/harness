@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W17-cffef54f",
   "kind": "concern",
   "text": "schemas/agents/judge.schema.json still requires `ref` for the coverage-critic result. It is outside W17's fence. coverage-critic.md now says to return {sentence, label}. A later item must drop `ref` from the judge schema's critic branch, or the critic output may fail validation.",

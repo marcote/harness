@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "new RegExp(schema.pattern, 'u') is rebuilt on each call and throws on an invalid pattern. The throw is uncaught and no pointer is reported. Schemas are trusted, so this is low risk.",
   "evidence": [

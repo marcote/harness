@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-218b156e",
   "kind": "concern",
   "text": "P3 reports a cycle on every item inside it, and any pair of items that touch the same file in files.create or files.modify with no transitive dependency path.",

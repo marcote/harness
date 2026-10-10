@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W19-749e4503",
   "kind": "concern",
   "text": "`node --test test/s5-run.test.mjs` and the full `npm test` pass (37 tests). Commit 1ac8cb5 in the W19 worktree.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-d416212e",
   "kind": "concern",
   "text": "NOTICE does not name skills/spec/grilling.md. That file is adapted from mattpocock-skills grilling and carries its own MIT attribution header, but NOTICE was outside my fence. For R153, NOTICE should list it.",

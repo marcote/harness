@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Concern 3 is inaccurate: ctx, including concerns, is shared with the ponytail reviewer (line 104 uses the same data(ctx)), so it does get the concerns. Its verdicts are ignored (only rs[0] is read, line 109), so behavior is correct; only the claim is wrong. Cheap fix: build the ponytail prompt without concerns.",
   "evidence": [

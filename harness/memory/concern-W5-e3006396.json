@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-e3006396",
   "kind": "concern",
   "text": "renderReport reads three inputs that no earlier item defines. The ledger is <runDir>/ledger.jsonl. Rulings (id, ruling, why, cost_if_wrong, deviation) come from <runDir>/rulings.json as {rulings:[...]}, which the run workflow or adjudicator step must write. Retro signals come from the harness/lessons.jsonl record whose run equals the run dir's basename.",

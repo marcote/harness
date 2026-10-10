@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The ponytail comment says a readlink loop is used 'if every target OS has realpath' as the upgrade path, which is vague. No bug.",
   "evidence": [

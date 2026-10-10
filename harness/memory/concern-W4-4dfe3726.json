@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-4dfe3726",
   "kind": "concern",
   "text": "Supersedes: a spec decision's supersedes entries are matched either as a memory entry id or as '<specSlug>:<Dn>' against active decision entries.",

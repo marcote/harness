@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-974a3ee3",
   "kind": "concern",
   "text": "The only open finding needs the brief owner to sign off. It cannot be fixed in code, so the code is unchanged. Commit c29b07d ('W4: fix round 5') is empty and records only this round. Both checks pass: node --test test/s8-drift.test.mjs test/s15-memory.test.mjs gives 2 passed, 0 failed.",

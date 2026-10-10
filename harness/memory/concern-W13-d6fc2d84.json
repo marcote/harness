@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-d6fc2d84",
   "kind": "concern",
   "text": "workflows/run.mjs returns {status, stop?, summary, phases, retro, rulings}. The rulings field is beyond the brief's interface, and W14 should read it from there.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-e70bf1f1",
   "kind": "concern",
   "text": "S3 Then 2 (the source of each requirement in spec.html) cannot pass yet. lib/render.mjs (W5) has no source column in the Requirements and Later tables. The test keeps it as a {todo} subtest named for owner W5.",

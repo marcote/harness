@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-a9ec7307",
   "kind": "concern",
   "text": "answers.json keys are all optional and default to detect's recommended values: commands, trunk, level, max_parallel, worktree_setup, disable_plugins. Disabling a plugin sets enabledPlugins[name]=false in project settings only. An entry that already exists and is not false is left alone and reported in plugins_kept_enabled.",

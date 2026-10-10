@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-38a04027",
   "kind": "concern",
   "text": "The W13 side of the handoff is documented at /Users/marcote/Code/proto/.harness/wt/W13/workflows/run.mjs lines 249-254. No code changed in round 5: commit 1ac057d is an empty commit. All 5 checks pass (s5, s6, s7, s9, s14).",

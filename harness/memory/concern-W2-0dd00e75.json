@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-0dd00e75",
   "kind": "concern",
   "text": "Dead r.guard branch removed from lib/lint-spec.mjs L11. When a later item adds guard to the schema, flip L14 to active and add the check back.",

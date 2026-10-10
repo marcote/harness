@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1b-7c18e240",
   "kind": "concern",
   "text": "bin/harness.mjs catch block: exitCode = e.exit ?? 1; stdout is {error, code?, data?} (code/data only when defined). Bad usage must set err.exit = 2 itself.",

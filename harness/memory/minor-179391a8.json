@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The verify-seconds lesson always writes crossed:false and a skipped verify takes no new measure. The ponytail comment documents this ceiling. Not a blocker.",
   "evidence": [

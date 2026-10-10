@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "resolve() throws when the spec item is missing, and show only returns text for a spec pointer if the pointed item has a text or claim field. A hit without either returns null silently. This is an edge case.",
   "evidence": [

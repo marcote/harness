@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-e384607f",
   "kind": "concern",
   "text": "P13 only runs once plan.approved is non-null, because `by` is written at `harness approve plan --by`. It is skipped when intent.json is absent. A `by` entry names an answer if it equals the id or starts with `<id> ` (notes after a space are allowed). item.amended_by is read loosely: plan.schema.json has no such field, so it is dormant until the schema gains it.",

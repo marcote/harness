@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-170ce83d",
   "kind": "concern",
   "text": "A failing check is undone with git reset --hard to the head from before the merge, not with git revert, so no revert commits appear on the spec branch. A passing merge removes the item's worktree and deletes its branch (R63). A failed merge keeps both for the fix loop.",

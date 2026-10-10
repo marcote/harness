@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-e05a9003",
   "kind": "concern",
   "text": "Checks were rerun with node --test test/s3-spec.test.mjs test/lint-spec.test.mjs: 9 tests, 7 pass, 0 fail, 2 todo (Then 2 at test/s3-spec.test.mjs:137 and Then 7 at :142), exit 0.",

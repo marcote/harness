@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Bad usage sets process.exitCode = 2 and returns {error}. The brief says to set err.exit = 2 on a thrown error. The comment claims bin/harness.mjs resets exitCode in its catch, and bin/ is not in this worktree, so I could not check that claim. Throwing an error with exit = 2 would follow the convention. Lines 2-3 are a stray blank pair.",
   "evidence": [

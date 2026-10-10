@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-01aaf755",
   "kind": "concern",
   "text": "test/support/wf-stub.mjs is matched by the default `node --test` glob (**/test/**/*.mjs). It exports only, so it adds no tests. runWorkflow returns its result after a JSON round trip, which strips the vm realm's prototypes.",

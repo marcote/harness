@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-a6de5236",
   "kind": "concern",
   "text": "Argument shapes: <dir> is relative to the project root and holds spec.json or plan.json, and its basename is the spec pointer id (harness/specs/<slug>). --by takes comma-separated round ids and is stored as the approved.by array. approved.previous is set when the artifact was approved before.",

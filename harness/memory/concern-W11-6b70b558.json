@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-6b70b558",
   "kind": "concern",
   "text": "Accepting a project proposal logs the evidence by appending a lesson to lessons.jsonl with run 'proposal-<id>' and a signal 'accepted-<id>'. Retro's token history ignores these lines.",

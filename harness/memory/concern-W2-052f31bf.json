@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-052f31bf",
   "kind": "concern",
   "text": "test/lint-spec.test.mjs now has an L11 fixture (quote-sourced requirement set to later with add_when) that expects a failure at /requirements/0/priority.",

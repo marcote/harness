@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-99a3b2b3",
   "kind": "concern",
   "text": "The S15 test now uses supersedes ['D2'] and asserts lintSpec reports no failure on the supersedes pointer. It does not assert the whole spec is lint-clean, since the fixture is minimal.",

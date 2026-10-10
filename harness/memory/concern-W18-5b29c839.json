@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-5b29c839",
   "kind": "concern",
   "text": "P12 name matching accepts a path if a producer's produces string contains the full path or the basename, or if the string's leading token (before ':' or whitespace) is a glob that matches it. `*` and `<role>` count as wildcards. It also accepts a path equal to a tests[].path of the producer. Without this, 12 more of the approved plan's items failed (schemas/*.schema.json, agents/<role>.md and similar).",

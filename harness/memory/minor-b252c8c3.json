@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The extra key model_design and the null level entries for ponytail-reviewer (lines 33-34) mean consumers need special cases beyond {model, effort, rounds, refuter}. Fix-loop rounds are stored on reviewer, not in a row of their own, and grilling ultra semantics are lost.",
   "evidence": [

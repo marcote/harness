@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-cdd444f3",
   "kind": "concern",
   "text": "test/s1-install.test.mjs no longer has the UNRUN note. The test now records the live result. It also checks that each literal workflow agentType matches an existing agents/<role>.md, and with HARNESS_LIVE=1 it runs the live check again. That run passed in about 2.7s.",

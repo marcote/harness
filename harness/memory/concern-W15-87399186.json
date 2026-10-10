@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-87399186",
   "kind": "concern",
   "text": "bin/harness is a /bin/sh shim that runs `exec node \"$(dirname \"$0\")/harness.mjs\"`. It resolves through the plugin PATH entry directly but not through a symlink to bin/harness; no test covers that.",

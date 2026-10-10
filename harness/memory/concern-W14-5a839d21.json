@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-5a839d21",
   "kind": "concern",
   "text": "skills/run/SKILL.md tells the session to read the YAML front matter of these files: /harness:run passes each file argument (plan, levels, spec fields, constitution fields) to the Workflow tool as parsed JSON.",

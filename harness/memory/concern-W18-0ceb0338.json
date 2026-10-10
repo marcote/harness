@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-0ceb0338",
   "kind": "concern",
   "text": "lint plan passes (ok:true) with P7 warnings only. The 5 test files pass 12 of 12. lint constitution is ok.",

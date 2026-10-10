@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-17bf9508",
   "kind": "concern",
   "text": "The check and audit coverage is a second test in test/s13-backlog.test.mjs, because the item fence allows only that test file. It covers the fence finding (exit 1), red at base, line counts, debt from a comment but not from a string literal, audit exit 1 for an unmerged commit and a missing ledger record, and audit exit 0 after merge and record.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-f23ac254",
   "kind": "concern",
   "text": "The workflow script cannot write files (PF4), and no harness command writes <runDir>/rulings.json, corrections.json or assumptions-seen.json. Adding one would mean a new lib/cmd file, which W13's file list does not allow. So workflows/run.mjs no longer runs `harness render report`, and the caller now does that step. The contract is in the ponytail comment near the end of workflows/run.mjs.",

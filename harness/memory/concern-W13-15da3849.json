@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-15da3849",
   "kind": "concern",
   "text": "The run result's rulings entries carry an extra `item` field next to {id, ruling, why, cost_if_wrong, deviation}. renderReport ignores it.",

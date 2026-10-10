@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-09be7472",
   "kind": "concern",
   "text": "ste.mjs also exports find, unquote and split. Quoted spans are \"...\", curly quotes, guillemets and backticks. Single quotes are not treated as quotes.",

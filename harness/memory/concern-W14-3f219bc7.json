@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-3f219bc7",
   "kind": "concern",
   "text": "skills/run/SKILL.md step 4 now picks resume vs new run: a run is unfinished when a dir .harness/runs/<slug>-* exists and branch harness/<slug> still exists (harness finish deletes it). On resume the run id is the newest such dir, done = item ids with a ledger.jsonl record that has a commit, and each other plan item has its .harness/wt/<id> worktree force-removed and its harness-wt/<slug>-<id> branch deleted before the workflow starts. Step 5 passes done from step 4.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W12-1caf7e16",
   "kind": "concern",
   "text": "A12 is confirmed. I ran the probe against a scratch copy of the plugin with a temporary .claude-plugin/plugin.json ({name: harness}) and `--allowedTools Workflow`. agentType 'harness:runner' started on haiku, so the model in the agent frontmatter is used, and it returned {ok:true}. The check fails in the worktree as written for two reasons. First, there is no plugin.json until W15, so the plugin name falls back to the directory name 'W12'. Second, without --allowedTools Workflow, `claude -p` stops at 'Review dynamic workflow before running'.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-fe404a08",
   "kind": "concern",
   "text": "Finding was an 'extra' note that said acceptable, with no code change requested. I kept answers.disable_plugins and the plugins_kept_enabled result field in lib/cmd/onboard.mjs and added a second test in test/s2-onboard.test.mjs so the extra is covered.",

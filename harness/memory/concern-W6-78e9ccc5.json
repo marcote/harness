@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-78e9ccc5",
   "kind": "concern",
   "text": "Interface change in workflows/spec-check.mjs: labels are now [{from, sentence, label}] with no ref. In `harness coverage set`, ref means only one thing: the requirement id or /out_of_scope/<i> that a lost_intent sentence became (R123). The workflow runs before that item exists, so it cannot fill ref. /spec adds ref to each lost_intent label after it writes the item, then runs `harness coverage set`. Noise labels need no ref.",

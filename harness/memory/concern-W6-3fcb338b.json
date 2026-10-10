@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-3fcb338b",
   "kind": "concern",
   "text": "No code changed and no 'W6: fix round 2' commit was made, because there is nothing to commit inside the fence. HEAD stays at 0084b56 (W6: fix round 1).",

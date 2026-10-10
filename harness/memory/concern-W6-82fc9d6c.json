@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-82fc9d6c",
   "kind": "concern",
   "text": "`harness intent append` makes 1 round per call, with id R<n>.Q1 where n is the highest existing n plus 1, and prints {id}. `intent init` refuses (exit 1) when intent.json already exists. Values that start with '-' must be passed as --answer=<text>.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W3-3f4dcfd4",
   "kind": "concern",
   "text": "Other memory failures (missing entry, invalid entry, duplicate id, missing spec) throw and exit 1 with {error}.",

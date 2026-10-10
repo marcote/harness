@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-3e99250b",
   "kind": "concern",
   "text": "test/render.test.mjs now has a second test for renderPlan, renderReport and renderConstitution. It sits in the same file as the single brief-listed test and is not in item.tests.",

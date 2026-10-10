@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-bf488efc",
   "kind": "concern",
   "text": "L12 failures use pointer /coverage and a message starting with 'uncited sentence in <from>'. A sentence is cited when a normalized quote contains it or is contained in it, when its answer id is used as a source, cut_by or amended_by, or when a coverage label has the same normalized sentence. Normalization is NFC, lowercase and collapsed whitespace; accents are kept.",

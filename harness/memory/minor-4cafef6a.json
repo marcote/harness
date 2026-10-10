@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The first spawnSync (HARNESS_INTERFIG empty) is checked in the same loop as the broken-path run. The comment on line 24 reads like leftover scratch. It does exercise the 'no interfig path' branch, so it is harmless, but the comment could be cleaned up.",
   "evidence": [

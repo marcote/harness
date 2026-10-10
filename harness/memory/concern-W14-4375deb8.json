@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-4375deb8",
   "kind": "concern",
   "text": "The run id is `<slug>-<UTC YYYYMMDDHHmm>`. Before it begins, /run commits pending `harness/` changes on the trunk with message `harness: approve <slug>`, because `harness begin` refuses a dirty tree and branches from the trunk.",

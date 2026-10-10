@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W17-4efa2eaf",
   "kind": "concern",
   "text": "Re-approving does not double-apply: an amendment already in the changelog with the same id and spec slug is skipped.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-97227f55",
   "kind": "concern",
   "text": "/spec has no CLI for the uncited list. The test calls uncited() from lib/coverage.mjs directly, and L12 now drops questions with phase plan before it calls uncited(). A later skill item needs a surface that applies the same filter, or it must parse the L12 messages from lint.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-3af4b4f1",
   "kind": "concern",
   "text": "The brief owner has not confirmed one limit: lint-spec.mjs:76 only accepts same-spec ids, so a cross-spec supersede is lint-valid only as a restated same Dn. When 2 or more earlier specs hold an active decision with that Dn, lint offers no valid way to disambiguate, so approve refuses. A later item that owns lint-spec should accept '<spec>:<Dn>'. approve already resolves that form. This is marked with a ponytail comment in approve.mjs.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-02fabdd3",
   "kind": "concern",
   "text": "Each user reply becomes 1 `harness intent append` call with the reply verbatim, because append creates R<n>.Q1 per call. Requirements cite that id as their answer source.",

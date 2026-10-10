@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "'Only the user moves it to later' is modelled as an ignore entry. This works, but a legitimate later requirement with a quote source needs a lint-ignore.json entry per requirement. The comment documents the trade-off.",
   "evidence": [

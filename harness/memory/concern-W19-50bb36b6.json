@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W19-50bb36b6",
   "kind": "concern",
   "text": "A `finding` verdict becomes an Important finding with text `concern: <concern>: <why>`. The concern also stays in record's concerns unless a later round marks it resolved or not_applicable. The latest verdict per concern wins across fix rounds. Verdicts match by exact concern text, and the reviewer prompt says to copy it verbatim.",

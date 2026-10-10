@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-d947d225",
   "kind": "concern",
   "text": "L11 guard check reads r.guard === true; spec.schema has no guard field, so it only fires if a spec carries one. Rule text in baseline/lint-rules.json unchanged.",

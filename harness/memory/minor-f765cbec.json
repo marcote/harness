@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Finding 2 is addressed. A bare ref now needs s === d.id and exactly 1 active match (line 31). Zero or several matches refuse gate 1 with SUPERSEDES. The remaining limit is that a restated Dn pointing at several specs has no lint-valid fix. The ponytail comment at line 25 records this with the upgrade path.",
   "evidence": [

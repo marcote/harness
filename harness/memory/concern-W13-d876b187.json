@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-d876b187",
   "kind": "concern",
   "text": "workflows/run.mjs renders report.html itself on each exit again (done, stop, failed), right after retro, so a production /run always produces a report. Deviation rulings reach the report's Deviations section through `harness record --outcome {deviations}`. Only the full Rulings table, including non-deviation rulings, depends on the caller step.",

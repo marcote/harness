@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "waves() on a cyclic plan cuts the cycle arbitrarily, so the waves and critical path are only approximate. P3 reports the cycle, so this is acceptable.",
   "evidence": [

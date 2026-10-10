@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-29a802cd",
   "kind": "concern",
   "text": "Glossary is read from <specdir>/../../glossary.json (harness/glossary.json). Accepted shapes: [{term, avoid[]}] or {terms: [...]}. L7 is skipped if the file is absent. The glossary writer in /spec must produce one of these shapes.",

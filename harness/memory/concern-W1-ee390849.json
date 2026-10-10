@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-ee390849",
   "kind": "concern",
   "text": "io.git() trims trailing whitespace from stdout (trimEnd), so a diff's trailing newline is dropped.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-ee305287",
   "kind": "concern",
   "text": "Proposal ids carry the pattern. `proposal add` accepts an optional `pattern` key (not in proposal.schema.json, which forbids extra fields) and turns it into the id <pattern>.<n>. Retro matches rejected and pending proposals by that id prefix. The proposer or workflow must pass `pattern` equal to the signal key, e.g. finding-P3, lint-ignore-L7, needs-context. A proposal added without `pattern` is invisible to rejection memory and to the pending-dedupe.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Round 2 changed no files (empty commit). The live-session check stays undone and is disclosed only in the commit message. Acceptable because the check cannot run in a worktree and plugin.json name is harness (the precondition per A12). The orchestrator should carry it as an open manual check.",
   "evidence": [

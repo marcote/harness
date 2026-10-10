@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-caf82c86",
   "kind": "concern",
   "text": "claude plugin validate . passes with one warning: no author field in plugin.json. I did not invent author details.",

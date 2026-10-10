@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-83ee11ad",
   "kind": "concern",
   "text": "Lint and approve disagree on the supersedes format, and this round did not resolve that. lib/lint-spec.mjs:76 (not in W4's file list) requires every supersedes entry to be a decision id in the same spec. approve accepts a memory id or '<spec>:<Dn>'. A lint-valid spec therefore supersedes nothing in memory, and the S15 test's 'a:D2' would fail lint. The brief does not define the format. The owner of lint-spec should accept a '<spec>:<Dn>' form, or the format should be decided for the whole harness.",

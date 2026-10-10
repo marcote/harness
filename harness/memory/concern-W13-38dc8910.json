@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-38dc8910",
   "kind": "concern",
   "text": "retro returns needs_proposer, but the workflow does not run a proposer. That is still a gap for R89 and R90, which are not W13's requirements.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W17-eb01e8f5",
   "kind": "concern",
   "text": "approve applies amendments only when kind is spec. It sets the principle rule to amendment.change, raises version by 1 once per approve (not per amendment), and appends {amendment, spec, at} to constitution.changelog.",

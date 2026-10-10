@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-7ce6f6e3",
   "kind": "concern",
   "text": "When W5 or the L14 item lands, its owner should drop the { todo } option from the matching subtest in test/s3-spec.test.mjs so the assert counts as real coverage.",

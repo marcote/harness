@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-4537c853",
   "kind": "concern",
   "text": "test/s7-stop.test.mjs now finds the retro command at log.at(-1), because the render call is gone from the workflow.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W3-63482a35",
   "kind": "concern",
   "text": "lib/memory.mjs already handles facts with a blob check and has no lines handling.",

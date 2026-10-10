@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-6c7a8a20",
   "kind": "concern",
   "text": "Trunk is moved by merge --ff-only in the worktree that has trunk checked out, or by update-ref with the old value as a guard. If the fast-forward fails, finish resets the spec branch and returns a finding.",

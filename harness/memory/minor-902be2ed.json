@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "F17: Step 11 computes the uncited sentences with an inline `node --input-type=module -e` that re-creates lint L12's filtering. This is a file operation outside the CLI (R31). It also prompts for permission and duplicates logic already in lint-spec.mjs:204-209.",
+  "evidence": [
+    "skills/spec/SKILL.md:40",
+    "final whole-branch review"
+  ],
+  "files": [
+    "skills/spec/SKILL.md"
+  ],
+  "origin": {
+    "by": "final review"
+  },
+  "add_when": "When touching skills/spec/SKILL.md. Fix: Have `harness lint spec` return `uncited: [{from, sentence}]` in its JSON, and let the skill pass that through.",
+  "id": "minor-902be2ed"
+}

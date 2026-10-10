@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-70bfd863",
   "kind": "concern",
   "text": "Runner prompt format: the last line is the exact command `harness <args>`, with single-quote shell quoting where needed. A runner exit of 1 counts as a failed check only for check, merge, audit and finish; any other non-zero exit, or stdout that is not JSON, fails the run. The retro phase still runs after a failure.",

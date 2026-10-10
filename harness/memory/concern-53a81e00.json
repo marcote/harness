@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Controller ruling at W18 escalation: P12 found W11 interfaces did not name baseline/retro-patterns.json; the plan owner fixed W11 produces. R156 is covered by W13 run.mjs plus the S6 test W18 added. Three tests outside the W18 fence broke from required behavior; W20 adapts them on the W18 branch. Cost if wrong: W18 merges only together with W20.",
   "evidence": [

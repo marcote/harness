@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-a2f6d461",
   "kind": "concern",
   "text": "The proposer schema has no pattern field. /run passes each crossed signal and open correction with a key, and puts the key in evidence when the signal has none. It then sets `pattern` for `harness proposal add` from the key the proposal cites. A no_lesson entry maps to `harness proposal verdict <gate-run-n>`.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "A thrown error without err.exit exits 1 (failed check), not 2. A bad-usage error from a command must set err.exit = 2 itself. This is documented in the header comment but not enforced.",
   "evidence": [

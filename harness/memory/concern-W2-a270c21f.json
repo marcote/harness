@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-a270c21f",
   "kind": "concern",
   "text": "No new tests added (item.tests limits); existing lint-spec tests pass.",

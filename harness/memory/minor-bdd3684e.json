@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "bad(msg, 2) sets err.exit, but bin/harness.mjs catch ignores err.exit and sets exitCode 1. So an invalid id (lines 11, 74) exits 1, not 2. The dispatcher is outside W3's fence, so this is not blocking.",
   "evidence": [

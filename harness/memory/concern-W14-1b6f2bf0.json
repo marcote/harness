@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-1b6f2bf0",
   "kind": "concern",
   "text": "Gate corrections from /spec and /plan collect in `.harness/specs/<slug>/corrections.json`. /run copies them into `.harness/runs/<run>/corrections.json` and deletes the source, so each correction counts in 1 run. Fidelity refutations collect in `.harness/specs/<slug>/fidelity.json` as [{id, refuted: true, why}], and /run copies that file to the run dir, where retro reads it.",

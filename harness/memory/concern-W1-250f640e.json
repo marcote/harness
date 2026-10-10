@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-250f640e",
   "kind": "concern",
   "text": "spec.schema.json: `level` is optional. R118 says spec.json records the level, but the repo's own specs/harness/spec.json has no level field and still had to validate. plan.schema.json requires `level`; ledger-record requires it too.",

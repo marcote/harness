@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-dfbcdc97",
   "kind": "concern",
   "text": "check and record write memory entries (debt, observation and the others) to <root>/harness/memory, where root is the cwd the runner uses. These files are left uncommitted. The fence and the dirty-tree check skip harness/ paths, except harness/constitution.json. W13 or finish must commit them.",

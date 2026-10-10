@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The script returns nothing, so the Workflow result is empty. The item check asks to 'print its JSON result', but the A12 evidence exists only in a log() line. The ponytail comment (lines 3-6) gives the ceiling and the upgrade path, so this is a documented corner. Note that node --test does pick up test/**/*.mjs, which justifies the typeof guard. npm test passes (3/3).",
   "evidence": [

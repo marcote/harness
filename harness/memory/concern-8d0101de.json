@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Controller fix without review: test/lint-spec.test.mjs asserted that lint plan exits 2 because lib/lint-plan.mjs was absent. W7 added it; the bad-usage case now uses lint spec without a path. Cost if wrong: one weaker assertion.",
   "evidence": [

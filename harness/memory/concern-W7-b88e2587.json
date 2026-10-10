@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-b88e2587",
   "kind": "concern",
   "text": "R59 marker: plan.html shows an `adds dependency` pill on any item that modifies package.json. Rung installed does not count, because it means already installed.",

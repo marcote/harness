@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-c712787c",
   "kind": "concern",
   "text": "Contract for W14 (skills/run/SKILL.md). Before starting the workflow, write .harness/runs/<run>/corrections.json (an array of gate correction strings) and assumptions-seen.json ({id: [evidence]}). After the workflow returns, write .harness/runs/<run>/rulings.json as {rulings: result.rulings}, then run `harness render report .harness/runs/<run>`. The summary's 'report:' line names the file that this step produces.",

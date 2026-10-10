@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-934d15ba",
   "kind": "concern",
   "text": "test/lint-spec.test.mjs:121 asserts `harness lint plan` exits 2 (lint-plan.mjs not installed). It now fails because lib/lint-plan.mjs exists. Not in W7's modify list, so I left it. The owner of that test (W2 or the merge) must drop or update that line.",

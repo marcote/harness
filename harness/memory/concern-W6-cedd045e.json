@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-cedd045e",
   "kind": "concern",
   "text": "agents/coverage-critic.md (owned by W12, outside the W6 fence) still says to copy `ref` verbatim and to return {sentence, label, ref}. The workflow prompt now sends `from` instead of `ref`. The critic schema makes ref optional, and the workflow ignores it. W12's owner should change the agent's output to {sentence, label}.",

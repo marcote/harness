@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-f759aa63",
   "kind": "concern",
   "text": "Every git diff call pins --no-color, --no-ext-diff, explicit a/ and b/ prefixes, and core.quotePath=false. The user's global git config forces color, and before this fix that broke diff parsing.",

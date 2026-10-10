@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "apply writes harness/constitution.json and harness/CLAUDE.md before it checks for an invalid .claude/settings.json. detect() runs first and already reads settings, so a bad file throws before any write; the later readSettings call is therefore redundant.",
   "evidence": [

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "A failed render is recorded by setting `retro.report_error` on the retro CLI output, and that object is then returned to the caller as `retro`. This mixes report state into the retro result. A local `reportError` variable would keep them separate. Cosmetic only, because the summary line 279 already shows the error.",
   "evidence": [

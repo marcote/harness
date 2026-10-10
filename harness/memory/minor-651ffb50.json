@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "git() applies trimEnd to all stdout. For commands whose output has meaningful trailing whitespace, such as diff or status -z, it alters the output. This is a deliberate choice and has no ponytail: comment.",
   "evidence": [

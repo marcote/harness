@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W20-068dda83",
   "kind": "concern",
   "text": "lib/cmd/retro.mjs groups merge lessons by run id, parsed from the lesson run field 'merge-<run>-<item>' (regex ^merge-(.+)-[^-]+$). An item id with a hyphen would mis-group; this is marked with a ponytail: comment.",

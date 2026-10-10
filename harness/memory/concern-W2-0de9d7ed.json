@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-0de9d7ed",
   "kind": "concern",
   "text": "The guard clause of R72/L11 moved to a new rule L14 with status later in baseline/lint-rules.json, because spec.schema.json has no guard field. L11 now covers only the quote/answer-must and cut_by clauses.",

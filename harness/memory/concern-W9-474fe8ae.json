@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-474fe8ae",
   "kind": "concern",
   "text": "finish runs a plain git rebase, which flattens the 'harness: merge <item>' merge commits into a straight history on trunk. Commit SHAs change after finish, so harness audit must run before finish.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-cce7a41b",
   "kind": "concern",
   "text": "approve.mjs already accepts the form '<spec>:<Dn>'. Once lint-spec.mjs accepts that form too, an ambiguous restated Dn can be fixed in a lint-valid spec.",

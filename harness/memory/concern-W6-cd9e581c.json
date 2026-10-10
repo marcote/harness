@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-cd9e581c",
   "kind": "concern",
   "text": "S3 then[2] (spec.html shows the source of each requirement) is not met. renderSpec in lib/render.mjs (W5) has no source column in the Requirements or Later tables, and W6 may not modify render.mjs. The test keeps it as a node:test todo subtest. The fix is to add `source: src(r.source)` to both tables.",

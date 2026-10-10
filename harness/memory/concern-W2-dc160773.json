@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-dc160773",
   "kind": "concern",
   "text": "Ignore entries live in <specdir>/lint-ignore.json as [{rule, pointer, reason}], because spec.schema.json has no ignore field and W1 files stay unchanged. An entry without a reason is itself an L1 failure. lintSpec also returns an `ignored` array. R96 and gate 1 display need to read that file.",

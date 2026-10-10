@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-bb2dff27",
   "kind": "concern",
   "text": "Retro output gains open_corrections [{key,text}]. needs_proposer is true when a correction is open, or when a crossed signal has no pending proposal and no accepted proposal whose evidence covers all of its evidence. Signals with no evidence are never suppressed by acceptance.",

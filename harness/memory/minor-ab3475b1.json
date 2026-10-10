@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The P12 failure was fixed by editing the W11 produces list in plan.json. That is the fix the previous review asked for, and the P12 lint now passes. The file is outside W18's fence.",
   "evidence": [

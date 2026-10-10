@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W19-e0a7dd16",
   "kind": "concern",
   "text": "The reviewer context now carries `concerns`. The schema (and the copy in workflows/run.mjs) requires `concern_verdicts`. The workflow tolerates it missing (`?? []`), so older stubs without it still pass.",

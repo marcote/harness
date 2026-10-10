@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-2646c065",
   "kind": "concern",
   "text": "renderPlan(dir, {waves}) uses the caller's waves if given. Otherwise it derives them with waves(plan). It always shows `critical path N` and `max parallel width N` pills.",

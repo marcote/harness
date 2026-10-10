@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The critic is told to copy ref verbatim, so ref always equals `from` and adds nothing to the workflow output. lib/cmd/coverage.mjs then refuses lost_intent labels unless ref names the new item. Either drop ref from the CRITIC output or have the critic propose the target item.",
   "evidence": [

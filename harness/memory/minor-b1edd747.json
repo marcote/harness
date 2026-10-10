@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The '#' and '--' alternatives also match outside comments, for example a Markdown heading '# ponytail: x' or 'a--ponytail:'. The ponytail comment at lines 111-112 records this ceiling, so it is acceptable.",
   "evidence": [

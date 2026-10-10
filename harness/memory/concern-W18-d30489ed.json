@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-d30489ed",
   "kind": "concern",
   "text": "R156 still has no lib code change. The s6 test asserts it, and lib/cmd/retro.mjs only reads NEEDS_CONTEXT as a signal. W13 behaviour already satisfies it, so the reviewer has to accept that.",

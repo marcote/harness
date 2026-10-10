@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-e492e829",
   "kind": "concern",
   "text": "Verified: sha256Artifact(spec.json) equals spec.approved.sha256 (a6500216...).",

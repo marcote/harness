@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-bf563bc2",
   "kind": "concern",
   "text": "begin's dirty check counts untracked files outside .harness/. An uncommitted harness/specs/<slug>/plan.json makes begin refuse, so the plan must be committed before /run.",

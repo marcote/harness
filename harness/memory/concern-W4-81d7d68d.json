@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-81d7d68d",
   "kind": "concern",
   "text": "Current mismatch: lint accepts only same-spec ids, such as 'D1', and rejects 'a:D2'. approve (lib/cmd/approve.mjs:42-47) resolves only a memory id or '<spec>:<Dn>'. So no lint-valid spec can supersede another spec's decision through approve.",

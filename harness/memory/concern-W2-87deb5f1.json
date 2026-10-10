@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-87deb5f1",
   "kind": "concern",
   "text": "lib/cmd/lint.mjs expects lib/lint-plan.mjs to export lintPlan(path) and lib/lint-constitution.mjs to export lintConstitution(path), each returning {ok, failures, warnings}. Until those files exist, `harness lint plan|constitution` exits 2.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-9a8257c7",
   "kind": "concern",
   "text": "Single-test runs use `<constitution commands.test> '<path>'`. red_at_base runs only acceptance tests that the item adds (tests with a scenario, diff-filter=A). It runs them in a temporary detached worktree at base, after running worktree.setup there.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-8917542c",
   "kind": "concern",
   "text": "workflows/spec-check.mjs cannot read files (PF4), so the caller must pass everything: args {requirements, sources: {<reqId>: source text}, uncited: [{from, sentence}], level, levels: the contents of baseline/levels.json}. It fans out with Promise.all rather than parallel(), because the shape of the runtime's parallel() is not documented here. The agents use agentType harness:fidelity-judge and harness:coverage-critic. Model and effort come from levels[role][level], and null values are left out.",

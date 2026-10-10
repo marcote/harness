@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "const and enum compare with JSON.stringify, so they depend on object key order. Objects with the same keys in a different order are rejected. Fine for the scalar uses in the current schemas, and it has no ponytail: comment.",
   "evidence": [

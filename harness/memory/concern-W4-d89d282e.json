@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-d89d282e",
   "kind": "concern",
   "text": "Hashes: on success `gate check` returns {ok, approved, current}, and `approve spec` and `approve plan` both return `approved` as the sha256 string. For a spec, `approve` also returns the written ids and the superseded ids as `later`, `decisions` and `superseded`.",

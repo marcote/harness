@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-c02ce8da",
   "kind": "concern",
   "text": "renderPlan(dir, {waves}) no longer computes waves. Without waves, all items render as one wave. bin/harness render plan (lib/cmd/render.mjs) passes none, so the CLI shows a single wave until a caller computes and passes waves.",

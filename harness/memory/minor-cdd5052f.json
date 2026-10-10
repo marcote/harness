@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "constitution(root) is called twice (verify and max). Read it once. The lessons record carries both max and threshold with the same value, which is redundant but matches the interface text and the retro shape.",
   "evidence": [

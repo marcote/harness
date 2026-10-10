@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-b8c9cb92",
   "kind": "concern",
   "text": "baseline/retro-patterns.json has a `verify-seconds` pattern (threshold 50). lib/cmd/retro.mjs does not evaluate it yet, and it is outside my fence. Retro should compare each run's verify-seconds mean with the mean of the last 5 runs and raise the pattern on any verify-skipped signal.",

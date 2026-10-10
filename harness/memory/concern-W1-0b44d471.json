@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-0b44d471",
   "kind": "concern",
   "text": "Schemas are generated from a scratchpad script that is not in the repo (it was not in files.create). The schemas/*.schema.json files are now the source of truth and are edited by hand.",

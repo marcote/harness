@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "renderPlan calls planWaves(plan) even when the caller passes waves. Harmless, but it does extra work and the criticalPath/maxWidth shown may disagree with the caller's waves.",
   "evidence": [

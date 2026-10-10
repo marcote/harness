@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-54bce808",
   "kind": "concern",
   "text": "Fix round 3 is an empty commit (12ef602); no files changed, since the finding was about where the disclosure lived.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W3-36fdfe6a",
   "kind": "concern",
   "text": "The finding is a schema matter outside W3. W3's files do not own it and the schemas are earlier items' work, so I made no change and no commit. The worktree is clean at 08ee978.",

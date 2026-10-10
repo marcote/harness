@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "One 60-line test mixes retro, add, accept and reject. It does not cover the lint-ignore, needs-context, deviation, refuted or tokens-growth signals. A failure will not say which requirement broke.",
   "evidence": [

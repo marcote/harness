@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W20-1d7da64a",
   "kind": "concern",
   "text": "needs_proposer can be true from a crossed verify-seconds or verify-skipped-merges signal. Proposals for it use pattern keys 'verify-seconds' and 'verify-skipped-merges' (key.N ids).",

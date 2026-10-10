@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-8316d1d9",
   "kind": "concern",
   "text": "W14 obligation (skills/run/SKILL.md): before starting the workflow, write <runDir>/corrections.json and <runDir>/assumptions-seen.json, which retro reads. After the workflow returns, write <runDir>/rulings.json = {rulings: result.rulings}, then run `harness render report .harness/runs/<run>` again. Without that step the report's Rulings table is empty. W14's interface must be amended to say this.",

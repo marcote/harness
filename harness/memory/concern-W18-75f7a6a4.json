@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-75f7a6a4",
   "kind": "concern",
   "text": "`node bin/harness.mjs lint plan specs/harness` now fails P12 at /items/17/files/modify/6. W18 modifies baseline/retro-patterns.json, but W11's interfaces.produces does not name it. The orchestrator or plan owner must re-add this line to W11 produces (the line round 1 added): \"baseline/retro-patterns.json: the retro patterns table, one entry per signal\".",

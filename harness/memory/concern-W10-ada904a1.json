@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-ada904a1",
   "kind": "concern",
   "text": "Failures use the W1b convention, not process.exitCode. A failed check throws with exit 1 and code CHECK_FAILED, and data = {...evidence, findings: [{severity: 'Important', text, files}]}. A failed audit throws with code AUDIT_FAILED, and data = {head, fence_outside, scenarios, problems}. The .check.json evidence file is written before check throws.",

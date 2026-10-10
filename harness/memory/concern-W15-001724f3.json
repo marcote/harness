@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-001724f3",
   "kind": "concern",
   "text": "Fix round 2 is an empty commit (c829104) that only records the above. No files changed.",

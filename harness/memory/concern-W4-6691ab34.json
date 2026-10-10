@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-6691ab34",
   "kind": "concern",
   "text": "approve.mjs also still resolves a memory id and '<spec>:<Dn>'. Unresolvable ids go to written.unresolved and approve exits 0.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W12-68f57eae",
   "kind": "concern",
   "text": "agents/refuter.md: the validation/data-loss/security/accessibility exemption now refutes only extra or over-engineering findings. Correctness and security defects in that code stand.",

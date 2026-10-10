@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-a39b6ce1",
   "kind": "concern",
   "text": "Lint ignores come from <specdir>/lint-ignore.json and appear in a highlighted block (R124).",

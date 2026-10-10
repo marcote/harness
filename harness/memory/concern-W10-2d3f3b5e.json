@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-2d3f3b5e",
   "kind": "concern",
   "text": "Debt scan (R107) now counts a line only when a comment marker (// # /* <!-- -- or a leading *) comes right before 'ponytail:'. A string literal written in that exact comment shape still counts as debt. Tests that build such fixtures should assemble the tag at runtime, as test/s13-backlog.test.mjs does with ['ponytail', ':'].join('').",

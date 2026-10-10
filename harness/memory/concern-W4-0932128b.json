@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-0932128b",
   "kind": "concern",
   "text": "Both findings are one issue. The only fix is for lib/lint-spec.mjs:76 to accept '<spec>:<Dn>' in decisions[].supersedes, in addition to local ids. That file is outside W4's fence (files.modify is empty), and the brief says nothing about cross-spec supersede format. I changed nothing and made no commit.",

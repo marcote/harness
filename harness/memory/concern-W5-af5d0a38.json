@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-af5d0a38",
   "kind": "concern",
   "text": "spec.figures entries are treated as JSON file paths relative to the spec dir. The spec schema only says 'array of strings', so this is an assumption.",

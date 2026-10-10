@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-5dd8f2b2",
   "kind": "concern",
   "text": "Refusal output: `harness gate check` throws with exit 1. The dispatcher prints {error, code: UNAPPROVED|CHANGED, data: {approved, current}}, so the hashes sit under `data`, not top level. assertApproved also puts `approved` and `current` on the error object itself.",

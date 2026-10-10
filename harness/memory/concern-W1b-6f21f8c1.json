@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1b-6f21f8c1",
   "kind": "concern",
   "text": "test/dispatcher.test.mjs copies bin/harness.mjs into a temp dir with throwaway lib/cmd commands, since the real lib/cmd has no command that throws exit 2 on demand.",

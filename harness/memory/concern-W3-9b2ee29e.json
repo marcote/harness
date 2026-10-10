@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W3-9b2ee29e",
   "kind": "concern",
   "text": "Someone owning W1 needs to add `lines` to the schema, in W1's own fix round.",

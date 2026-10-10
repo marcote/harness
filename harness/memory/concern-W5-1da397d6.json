@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-1da397d6",
   "kind": "concern",
   "text": "CLI is `harness render spec|plan|report <dir>` and `harness render constitution` (no path, uses cwd root). It prints {path}. Bad usage throws with exit=2.",

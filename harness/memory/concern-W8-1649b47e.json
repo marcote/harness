@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-1649b47e",
   "kind": "concern",
   "text": "C1 accepts these checks: 'reviewer', an active rule id from baseline/lint-rules.json, commands.<key> or a bare key with a non-empty value, or an existing file path relative to root. A hook declared only in settings.json is not found.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-b2e5514f",
   "kind": "concern",
   "text": "The spec branch is checked out in whichever worktree already holds it. If none does, begin creates it at .harness/wt/spec-<slug>. Merges, checks and verify run in that worktree, so the root checkout can stay on trunk. In the bootstrap repo, root has harness/bootstrap checked out, so merges would run in root. merge and finish refuse to run when that worktree is dirty, excluding .harness/.",

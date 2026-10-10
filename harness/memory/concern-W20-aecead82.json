@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W20-aecead82",
   "kind": "concern",
   "text": "Verify-skipped: retro emits signal 'verify-skipped-merges' (value = count for this run, threshold 1, crossed true), not 'verify-skipped'. merge.mjs already writes 'verify-skipped' lines, and s9 counts that exact name in lessons.jsonl, so reusing it would double-count. Proposal patterns for it should use 'verify-skipped-merges'.",

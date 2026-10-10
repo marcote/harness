@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-8c7ea61b",
   "kind": "concern",
   "text": "begin.mjs exports `written(f)` for harness/memory/*, harness/lessons.jsonl and harness/proposals.json. begin and merge both use it to skip these files in their dirty checks. Merge was changed too so a spec branch checked out in the root does not refuse after lessons.jsonl is written.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-97cf59b3",
   "kind": "concern",
   "text": "The S15 test uses the lint-invalid 'a:D2'. It exercises the approve path but not a spec that passes lint.",

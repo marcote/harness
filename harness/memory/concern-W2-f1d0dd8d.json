@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-f1d0dd8d",
   "kind": "concern",
   "text": "R72 guard check is not implemented: the spec schema has no guard field, so L11 only checks that cut_by sits on a later requirement. L10 treats an assumption-sourced `must` as a failure; promotion by the user must be recorded as an ignore entry.",

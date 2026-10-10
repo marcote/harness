@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-1e2c7808",
   "kind": "concern",
   "text": "onboard apply refuses (exit 2) if harness/constitution.json already exists. It also exits 2 if package.json has no test script and answers.commands.test is not given. detect returns {scripts, recommended:{commands,trunk,level,max_parallel,worktree_setup}, claude_md, settings, plugins}.",

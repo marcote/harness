@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-e23b68a3",
   "kind": "concern",
   "text": "Roles that have no row in levels.json (runner, refuter, adjudicator, explorer) get no model or effort, so their agent file defaults apply (R149). The final fix wave runs as the implementer with the final-reviewer model.",

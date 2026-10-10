@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W20-ff43736b",
   "kind": "concern",
   "text": "Verify-seconds pattern: signal 'verify-seconds' is the percent growth of this run's mean verify seconds over the mean of per-run means of the last 5 other runs, threshold 50 (doubled after a rejection, like other patterns). It is emitted only when this run has verify-seconds merges and at least one other run does. 'Other runs' includes later runs, so retro of an old run compares to all history.",

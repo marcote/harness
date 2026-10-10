@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-61af0bf2",
   "kind": "concern",
   "text": "S3 then[7] (a guard requirement has priority must) cannot be enforced. L14 is still later and spec.schema.json has no guard field. This is also a todo subtest.",

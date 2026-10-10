@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-e639eb24",
   "kind": "concern",
   "text": "lintPlan first validates plan.json against schemas/plan.schema.json and reports schema errors as rule L1 with JSON pointers. The other plan rules run only when the schema passes.",

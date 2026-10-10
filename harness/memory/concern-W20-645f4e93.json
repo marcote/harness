@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W20-645f4e93",
   "kind": "concern",
   "text": "S11 was a test bug, not a code regression: W18 merge now runs commands.verify, and the old fixture verify required trunk.txt, so it failed at merge before trunk moved. Fixture verify is now 'test ! -f trunk.txt || git rev-parse HEAD main >> $VERIFY_LOG'. finish.mjs is unchanged: it still rebases, verifies, then fast-forwards. The test still asserts the log holds only the rebased head and the moved trunk. Cost: the fixture verify no longer fails when trunk.txt is missing.",

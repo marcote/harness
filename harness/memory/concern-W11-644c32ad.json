@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-644c32ad",
   "kind": "concern",
   "text": "Signal keys: finding-<principle>, needs-context, lint-ignore-<rule>, deviation, refuted, tokens-growth, tokens-per-item (absolute, kept as history), gate-correction, assumption-<id>. Values for needs-context, refuted and tokens-growth are percents.",

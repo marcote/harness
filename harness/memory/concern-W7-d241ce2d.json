@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-d241ce2d",
   "kind": "concern",
   "text": "P10 for rung installed requires non-empty rung_facts, since the schema has no package field.",

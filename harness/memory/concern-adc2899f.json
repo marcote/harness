@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Controller ruling: W6 escalated two S3 asserts outside its fence. S3 then 2 (requirement sources in spec.html) and then 7 (guard, R72) move to W17, which already modifies render.mjs, spec.schema.json, lint-rules.json and lint-spec.mjs. Cost if wrong: W17 grows by 2 small changes; S3 stays at 12 of 14 asserts until W17 merges.",
   "evidence": [

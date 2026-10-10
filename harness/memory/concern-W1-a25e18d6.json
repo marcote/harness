@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-a25e18d6",
   "kind": "concern",
   "text": "ledger-record, check-evidence, proposal and lesson fields are taken from R104/R105/R91/R87/R141/R146 and the W10/W11 interface lines. Ledger records and findings stay open to extra properties so W10 can add to them. W10/W11 may need to adjust field names (for example ledger `status` values, lesson `budget`).",

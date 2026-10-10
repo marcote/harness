@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-f14f0de6",
   "kind": "concern",
   "text": "Lessons lines are written in the lesson.schema shape, not the brief's literal {signal,value,max}: {run:'merge-<run>-<item>', at, signals:[{signal:'verify-seconds'|'verify-skipped', value, threshold:<max>, crossed}]}. The signal object forbids extra keys (`max`), and retro reads l.signals on every line, so a bare line would crash retro. merge's JSON output carries `verify: {seconds, max}` or `verify: {skipped:true, measured, max}`. The S9 'merge record in ledger.jsonl' is only met through that output and lessons.jsonl, because the ledger is written by workflows/run.mjs and harness record, which are outside my fence. A later item should copy merge's `verify` into the ledger record.",

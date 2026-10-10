@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "R156 has no implementation change in the diff. Coverage rests on the s6 test exercising existing W13 behaviour.",
   "evidence": [

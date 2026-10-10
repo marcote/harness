@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-f9a0f8e2",
   "kind": "concern",
   "text": "baseline/retro-patterns.json no longer has 'computed' or 'note'. All 13 patterns are now computed.",

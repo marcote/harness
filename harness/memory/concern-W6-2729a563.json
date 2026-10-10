@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-2729a563",
   "kind": "concern",
   "text": "The workflow builds each label's ref by passing the critic `ref = from` and copying it back. `harness coverage set` refuses (exit 1, data [{pointer, message}]) any lost_intent label whose ref is not a requirement id or a pointer of the form /out_of_scope/<i>. So /spec must create the item first and rewrite ref before it calls coverage set (R123). coverage set merges with labels already present, keyed by from plus the normalized sentence.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-119226af",
   "kind": "concern",
   "text": "waves(plan).criticalPath is the array of item ids on the longest dependency chain. Its length is the critical path length. maxWidth is the largest wave size. Wave k holds items whose longest chain has k items.",

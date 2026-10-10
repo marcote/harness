@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-6b302d28",
   "kind": "concern",
   "text": "P12 was fixed by editing specs/harness/plan.json, which is outside W18's file list. W11's interfaces.produces now names baseline/retro-patterns.json. This was the only fix available because the finding said W18's own files cannot fix it.",

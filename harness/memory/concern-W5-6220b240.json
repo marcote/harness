@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-6220b240",
   "kind": "concern",
   "text": "Output locations: spec.html and plan.html next to the spec/plan JSON in the spec dir, report.html in the run dir, harness/constitution.html. The plan.html output is not covered by a test.",

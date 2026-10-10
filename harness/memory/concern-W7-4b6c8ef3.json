@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-4b6c8ef3",
   "kind": "concern",
   "text": "lintPlan(path) accepts the spec dir or a path to plan.json. It needs spec.json beside plan.json. Repo root is git toplevel of that dir, falling back to the dir. P4 resolves modify and read paths against that root, expands ~/, and accepts a path that an item in the plan creates.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W12-743ee906",
   "kind": "concern",
   "text": "Output schemas not given in the brief, chosen here: runner {exit:int, stdout:string}, where stdout is raw and the workflow does the JSON.parse; explorer {facts:[{claim,file,lines:'start-end'}], missing}, where the harness adds the blob; adjudicator {rulings:[{id,ruling,why,cost_if_wrong,deviation:boolean}]}; proposer {proposals:[{target,change,evidence,expected_effect}], no_lesson:[{correction,why}]}. Under judge.schema.json, the coverage-critic label enum is noise|lost_intent and ref echoes the sentence ref from harness lint. The stop class enum is irreversible|security|outside_worktree|broken_plan (R36). The planner and the final reviewer have no schemas of their own: the planner writes plan.json and the final reviewer uses reviewer.schema.json.",

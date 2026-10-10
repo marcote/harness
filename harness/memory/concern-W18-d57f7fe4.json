@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-d57f7fe4",
   "kind": "concern",
   "text": "R156 (a NEEDS_CONTEXT/BLOCKED fix round, or a finding outside the fence, goes to the adjudicator at once) has no W18 code change. No file in the W18 fence holds that workflow escalation. It is W13 behaviour, and the s6 test asserts it and passes. Closing the finding needs a decision that R156 is covered by W13, or a fence change.",

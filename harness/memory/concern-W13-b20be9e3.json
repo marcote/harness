@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-b20be9e3",
   "kind": "concern",
   "text": "Refuter: 1 refuter call per round judges every Important finding together (R37.Q1). The workflow passes its own schema {verdicts:[{refuted, why}]} in finding order. agents/refuter.md still describes 1 finding with {refuted, why}, so W12/W17 should align the prompt. A finding is refuted only when a majority of refuters say so; the final review at ultra uses 3 refuters.",

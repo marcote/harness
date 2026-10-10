@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-bf6eeded",
   "kind": "concern",
   "text": "P4 checks only facts referenced by an item in context.facts or rung_facts. A referenced id that is not in plan.facts is a failure.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W1-5b0b32b1",
   "kind": "concern",
   "text": "plan.schema.json: item `checks` has no minItems. Items W3 and W14 in the repo plan have empty checks. A rule that an item needs at least one check belongs to plan lint (W7).",

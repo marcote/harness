@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W3-ab9f37d7",
   "kind": "concern",
   "text": "W3 has no tests and no checks, so I only smoke-tested it by hand in a temp git repo: writeEntry, match, counts, show and the usage exit code.",

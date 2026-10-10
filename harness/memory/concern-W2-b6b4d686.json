@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-b6b4d686",
   "kind": "concern",
   "text": "L4 resolves fact.file as ~/ (home) or relative to the spec dir. A missing file is a failure. Facts without file or blob are skipped.",

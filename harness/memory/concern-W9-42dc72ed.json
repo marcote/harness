@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-42dc72ed",
   "kind": "concern",
   "text": "begin writes .harness/runs/<run>/git.json {spec, slug}. merge and finish read slug and spec from it, so begin must run before merge or finish for a run.",

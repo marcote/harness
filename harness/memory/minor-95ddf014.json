@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "F16: An accepted harness-target proposal produces `harness/retro/<id>.dictation.json` (proposal.mjs:76-78, R94), but /harness:spec accepts only a dictation or a memory id (`harness memory show`). No skill says how that dictation file starts a spec.",
+  "evidence": [
+    "skills/spec/SKILL.md:13",
+    "final whole-branch review"
+  ],
+  "files": [
+    "skills/spec/SKILL.md"
+  ],
+  "origin": {
+    "by": "final review"
+  },
+  "add_when": "When touching skills/spec/SKILL.md. Fix: In step 2, add: \"when the argument is a path to harness/retro/*.dictation.json, read its dictation and evidence.\"",
+  "id": "minor-95ddf014"
+}

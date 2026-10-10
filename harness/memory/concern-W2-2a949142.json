@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-2a949142",
   "kind": "concern",
   "text": "Rule statuses in baseline/lint-rules.json: L8, L9 and P8 are `later` (L8 is not machine-checkable, L9 and P8 are marked Later in the spec). All other rules are active. lintSpec runs only active spec rules that have a CHECKS entry.",

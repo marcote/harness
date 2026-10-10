@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-28d8383e",
   "kind": "concern",
   "text": "L11 now flags a later requirement whose source has quote or answer (ignore entry records user-chosen later, same as L10 assumption rule).",

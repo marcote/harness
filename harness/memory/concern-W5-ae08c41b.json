@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-ae08c41b",
   "kind": "concern",
   "text": "Root is derived from the dir argument. renderSpec and renderPlan expect <root>/harness/specs/<id>, and renderReport expects <root>/.harness/runs/<run>. Gate pages (spec, plan, constitution) read harness/proposals.json for pending proposals and memory.counts for open backlog counts. The report shows backlog counts but not proposals.",

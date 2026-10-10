@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-10be375f",
   "kind": "concern",
   "text": "Return shapes. begin returns {branch, worktree, base}, where base is the spec head for harness check --base. merge returns {merged: true, head, checks}, or {merged: false, checks?, finding: {severity: 'Important', text: 'integration: ...', files}} with exit 1. finish returns {finished, trunk, head, verify, deleted}, or {finding: {text: 'final: ...'}} with exit 1.",

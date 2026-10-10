@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The summary always prints `report: .harness/runs/<run>/report.html`, but the workflow no longer creates that file. The line points to a file that does not exist unless the caller renders it afterwards.",
   "evidence": [

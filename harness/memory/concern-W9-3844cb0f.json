@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-3844cb0f",
   "kind": "concern",
   "text": "merge reads item checks from <root>/harness/specs/<slug>/plan.json (paths(root).specs). The bootstrap plan lives at specs/harness/plan.json, so W13 or the bootstrap run must put a copy there or adapt.",

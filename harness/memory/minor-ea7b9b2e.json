@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The new verify-seconds entry is still indented 3 spaces; the rest of the file uses 2. Cosmetic, not fixed in round 1.",
   "evidence": [

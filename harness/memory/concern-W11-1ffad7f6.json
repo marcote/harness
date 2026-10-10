@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-1ffad7f6",
   "kind": "concern",
   "text": "The test shows pending proposals through proposals.json only. The report/gate-1 renderer was not touched or tested, since it is not in this item.",

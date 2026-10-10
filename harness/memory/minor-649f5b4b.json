@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The judge schema title and coverage-critic branch still describe {sentence, label, ref}. The brief says the critic returns {sentence, label} only, so this schema may now disagree with coverage-critic.md. The file is outside the fence, so I did not check whether ref is still required there.",
   "evidence": [

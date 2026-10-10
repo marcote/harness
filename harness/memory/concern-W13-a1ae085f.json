@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-a1ae085f",
   "kind": "concern",
   "text": "If the render fails, the run result is kept: the error goes into retro.report_error and the summary line reads 'report: not rendered: <error>'.",

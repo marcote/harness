@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The final fix-wave implementer takes its model from the final-reviewer level row, passed through a fake item `{model: opts('final-reviewer','').model}`. This is indirect and not stated in the levels table. A comment, or an explicit final-fix row, would make the R149 source clear.",
   "evidence": [

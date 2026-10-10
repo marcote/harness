@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W12-c452cb8b",
   "kind": "concern",
   "text": "The Workflow runtime strips only `export const meta`. `export default` gives the error 'Unexpected keyword export'. Scripts return results with a top-level `return`.",

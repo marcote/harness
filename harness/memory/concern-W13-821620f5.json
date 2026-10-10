@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-821620f5",
   "kind": "concern",
   "text": "Both open findings must be closed on the orchestrator side, not in W13. Add a W14 key to /Users/marcote/Code/proto/.harness/concerns.json and create /Users/marcote/Code/proto/.harness/briefs/W14.json. The brief must require skills/run/SKILL.md to do four things: write <runDir>/corrections.json and <runDir>/assumptions-seen.json before the workflow starts; write <runDir>/rulings.json = {rulings} from result.rulings after it ends; then run `harness render report <runDir>` again. Until that happens, the report's Rulings table stays empty.",

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W17-cdd8e545",
   "kind": "concern",
   "text": "render: spec.html gets a `source` column in the Requirements and Later tables. Each amendment shows in a `hl` block as \"This spec breaks <principle>\", placed before Assumptions. The s3-spec todo options on Then 2 and Then 7 are dropped and both subtests now assert.",

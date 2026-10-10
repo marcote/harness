@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-be0435b3",
   "kind": "concern",
   "text": "Gate corrections come from <runDir>/corrections.json, an array of strings. The /run workflow must write it before calling retro. Retro reads corrections only from there.",

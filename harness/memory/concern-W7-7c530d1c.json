@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-7c530d1c",
   "kind": "concern",
   "text": "P6 treats model `opus` as top, since the schema enum has no `top`. Opus needs tier design.",

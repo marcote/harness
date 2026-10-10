@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W5-219560a3",
   "kind": "concern",
   "text": "In the report, 'Later and skipped' lists open memory entries of kind later or skipped with their add_when. Deviations combine rulings with deviation=true and open deviation memory entries.",

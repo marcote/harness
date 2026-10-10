@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-46046aef",
   "kind": "concern",
   "text": "Retro returns needs_proposer true when there is a gate correction, or a crossed signal with no pending proposal. A rejected pattern needs 2x its threshold to cross again, and the reported threshold is the doubled one.",

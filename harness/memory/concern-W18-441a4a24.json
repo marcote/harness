@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-441a4a24",
   "kind": "concern",
   "text": "Fix round 1 is committed as 50ccf68. All five test files pass (12 tests), lint constitution is ok, and lint plan specs/harness exits 0. It still prints P7 warnings only.",

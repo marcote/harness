@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "No author field, so validate warns. Acceptable; flag for the owner.",
   "evidence": [

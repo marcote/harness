@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Fix round 3 replaced the round-2 deletion with an added produces line, so the earlier P12 failure is gone. It is still a change outside W18's fence. The plan needs it, so I would accept it, but the orchestrator should know W18 touches W11's interface list.",
   "evidence": [

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-eb628989",
   "kind": "concern",
   "text": "approve spec output now includes an 'unresolved' array of '<decisionId>:<supersedesEntry>' strings for supersedes entries that matched no memory entry. Later items such as /spec or gate can surface it.",

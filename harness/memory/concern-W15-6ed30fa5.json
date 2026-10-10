@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-6ed30fa5",
   "kind": "concern",
   "text": "The S1 test cannot run a real install, so it simulates the stack with a fixture dir of fake plugins and settings. It asserts the shim leaves the fixture unchanged, and it checks the plugin's own files structurally (skills are disable-model-invocation, agents have no Skill tool, workflows use only harness:* agentType).",

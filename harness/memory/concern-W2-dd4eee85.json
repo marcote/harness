@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W2-dd4eee85",
   "kind": "concern",
   "text": "bin/harness.mjs ignores err.exit: any throw exits 1. lib/cmd/lint.mjs works around it by setting process.exitCode = 2 and returning {error} on bad usage. Later commands need the same workaround, or the dispatcher needs fixing.",

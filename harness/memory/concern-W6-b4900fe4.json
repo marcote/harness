@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W6-b4900fe4",
   "kind": "concern",
   "text": "lint-spec changes: supersedes accepts a same-spec Dn, or slug:Dn where the slug matches /^[a-z0-9]+(-[a-z0-9]+)*$/. Any other value with a colon fails L1. L11 now skips requirements that carry cut_by. L12 ignores questions with phase plan.",

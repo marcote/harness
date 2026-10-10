@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W11-1b59f11f",
   "kind": "concern",
   "text": "Broken assumptions come from <runDir>/assumptions-seen.json, shaped {id: [evidence]}. The workflow must write it. An assumption is held when the run has ledger records and no seen entry, and unseen when the run has no ledger records. Crude: 'held' means only that no signal was reported.",

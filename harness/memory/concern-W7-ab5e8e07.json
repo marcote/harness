@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W7-ab5e8e07",
   "kind": "concern",
   "text": "lib/render.mjs adds() (R59 'adds dependency' pill) now flags an item that creates OR modifies package.json. Still detects nothing for other ecosystems or a dependency added via a file other than package.json.",

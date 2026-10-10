@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Leftover comment 'use a broken path instead' sits above a second spawn that keeps both calls. It reads as scaffolding. The first call (empty HARNESS_INTERFIG) is a legitimate case but is not explained.",
   "evidence": [

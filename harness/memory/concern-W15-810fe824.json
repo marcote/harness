@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-810fe824",
   "kind": "concern",
   "text": "bin/harness now resolves symlinks with a readlink loop. Verified with /tmp/x/harness -> bin/harness, which reaches harness.mjs (prints the unknown-command JSON for --help).",

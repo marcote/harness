@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-e1525f46",
   "kind": "concern",
   "text": "merge, finish and the git part of begin all hold .harness/merge.lock. A second caller waits up to 600 s, polling every 200 ms, and removes the lock if the process holding it has died. worktree.setup runs after the lock is released.",
