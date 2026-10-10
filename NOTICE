@@ -13,7 +13,8 @@ projects. Their copyright and permission notices are reproduced below.
 - mattpocock-skills (https://github.com/mattpocock/skills)
   Copyright (c) 2026 Matt Pocock
   Adapted in agents/implementer.md, agents/reviewer.md and agents/planner.md
-  from skills/engineering/tdd/SKILL.md.
+  from skills/engineering/tdd/SKILL.md, and in skills/spec/grilling.md from
+  skills/productivity/grilling/SKILL.md.
 
 - ponytail (https://github.com/DietrichGebert/ponytail)
   Copyright (c) 2026 DietrichGebert

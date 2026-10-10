@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bare `harness` on the plugin PATH (PF5); symlink-safe via $0 dirname.
+exec node "$(dirname "$0")/harness.mjs" "$@"
