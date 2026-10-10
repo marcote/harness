@@ -40,4 +40,5 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
    - Each `no_lesson` entry: run `harness proposal verdict <its correction> --reason-file <file with its why>`.
    - Each open correction needs a proposal or a verdict. For one left out, start the proposer again with that correction only.
    Tell the user how many proposals are pending; gate 1 and gate 2 show them.
-10. Your final message is `result.summary` verbatim and nothing else.
+10. The run leaves state under `harness/` on the trunk: lessons, memory entries and proposals. When `git status --porcelain -- harness` shows changes, commit only `harness/` with message `harness: run <run> state`.
+11. Your final message is `result.summary` verbatim and nothing else.

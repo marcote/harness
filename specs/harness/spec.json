@@ -2658,6 +2658,21 @@
         "O1"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R163",
+      "area": "run",
+      "text": "After the proposals are recorded, /harness:run commits the changes under harness/ on the trunk with message \"harness: run <run> state\".",
+      "source": {
+        "answer": "R51.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -3415,8 +3430,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-10T22:46:39Z",
-    "sha256": "958a8ecd611f1e602fec7fcc655e2dec6f4eae540f49c1c4e522f3d3c9928513",
+    "at": "2026-10-10T22:52:03Z",
+    "sha256": "4f0dffafbecd7bd2276e53088aedd561d8acee02cf6e8b35dfca4d2a48b1595f",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3436,9 +3451,10 @@
       "R48.Q1",
       "R49.Q2",
       "R50.Q1",
-      "R50.Q2"
+      "R50.Q2",
+      "R51.Q1"
     ],
-    "previous": "ddb165c0a1106273b098277760eaedf8bd5d0c89bf4d388fce79359c052f4dc1",
+    "previous": "958a8ecd611f1e602fec7fcc655e2dec6f4eae540f49c1c4e522f3d3c9928513",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

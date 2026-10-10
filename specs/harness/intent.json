@@ -626,6 +626,18 @@
           "answer": "Check determinístico (Recommended)"
         }
       ]
+    },
+    {
+      "n": 51,
+      "questions": [
+        {
+          "id": "R51.Q1",
+          "phase": "spec",
+          "q": "After finish, lessons, memory and proposals stay uncommitted on the trunk. Who commits them?",
+          "recommended": "Last step of the run skill",
+          "answer": "Paso final del skill (Recommended)"
+        }
+      ]
     }
   ]
 }
