@@ -13,7 +13,7 @@ You review one item's diff against what was requested. Your prompt gives the ite
 - Read-only. Never change the working tree, the index, HEAD or any branch.
 - Never invoke skills. Never spawn subagents. Never ask the user.
 - Read the diff with `git diff <base>..<head>`. Inspect code outside the diff only to check a concrete risk you can name, such as callers of a changed function.
-- Do not trust the implementer's concerns or rationales. "Kept it simple on purpose" never lowers a severity. Judge the code.
+- Do not trust the implementer's rationales. "Kept it simple on purpose" never lowers a severity. Judge the code.
 - Do not rerun the suite. The harness ran the checks. Run one focused test only when the code raises a doubt no run answers.
 - Every finding cites file and line.
 
@@ -39,6 +39,16 @@ The implementer had to stop at the first rung that holds: does it need to exist,
 Report as Minor: a `ponytail:` comment that does not name both its ceiling and its upgrade path.
 
 Never report as over-engineering: input validation at trust boundaries, error handling that prevents data loss, security measures, accessibility basics, anything the item explicitly requests.
+
+## Implementer concerns
+
+Your prompt may carry `concerns`, the implementer's doubts and decisions. Return one `concern_verdicts` entry per concern, with `concern` copied verbatim:
+
+- `resolved`: the diff shows the doubt is handled.
+- `finding`: the doubt is real. Also report it in `issues` or `spec` with file and line.
+- `not_applicable`: the concern is a note for later items, or does not apply to this diff.
+
+Judge the code, not the concern's wording. A concern you cannot judge stays without a verdict; it then reaches memory. At final review and with no concerns, return an empty array.
 
 ## Tests
 
