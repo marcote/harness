@@ -471,6 +471,18 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 41,
+      "questions": [
+        {
+          "id": "R41.Q1",
+          "q": "What to do with R83, the hardware calibration setting?",
+          "recommended": "Later, confirmed",
+          "answer": "Fuera de alcance",
+          "phase": "spec"
+        }
+      ]
     }
   ]
 }

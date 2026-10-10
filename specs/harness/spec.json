@@ -1570,22 +1570,6 @@
       "priority": "must"
     },
     {
-      "id": "R83",
-      "area": "onboard",
-      "text": "A value from a physical sensor or clock keeps a calibration setting.",
-      "source": {
-        "quote": "me encanta la filosofia de ponytail"
-      },
-      "scenarios": [
-        "S2"
-      ],
-      "serves": [
-        "O5"
-      ],
-      "priority": "later",
-      "add_when": "A project drives hardware."
-    },
-    {
       "id": "R85",
       "area": "retro",
       "text": "The /run workflow ends with a retro phase on each exit: done, stop or failure.",
@@ -2864,6 +2848,12 @@
       "source": {
         "decision": "D25"
       }
+    },
+    {
+      "text": "A calibration setting for values from physical sensors or clocks.",
+      "source": {
+        "answer": "R41.Q1"
+      }
     }
   ],
   "reference": {
@@ -3154,8 +3144,8 @@
       },
       {
         "ponytail": "Calibration knob for hardware",
-        "harness": "Later: R83",
-        "where": "add when a project drives hardware"
+        "harness": "Out of scope",
+        "where": "R41.Q1"
       },
       {
         "ponytail": "Intensity levels lite, full, ultra",
@@ -3298,7 +3288,7 @@
   "amendments": [],
   "approved": {
     "at": "2026-10-10T20:36:25Z",
-    "sha256": "2f91eb96d179569a1abbf33e2eda8a494f2864f504f9e087cd1853b91f9a0377",
+    "sha256": "d41eea5ad8b8d4f6fe39776639ac52faa749277c48062b2ff614384fefbfad33",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3307,7 +3297,8 @@
       "R35.Q1",
       "R36.Q1",
       "R39.Q1",
-      "R40.Q1"
+      "R40.Q1",
+      "R41.Q1"
     ],
     "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
     "hashed": "spec.json with approved = null"

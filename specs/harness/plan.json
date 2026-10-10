@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "2f91eb96d179569a1abbf33e2eda8a494f2864f504f9e087cd1853b91f9a0377"
+    "sha256": "d41eea5ad8b8d4f6fe39776639ac52faa749277c48062b2ff614384fefbfad33"
   },
   "constitution_version": 1,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -1535,7 +1535,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "22b533f43ad6ed28e28070730ce7062f58f42a6200a4fd5a03bdea8fa3c55725",
+    "sha256": "5df1144583515d622dd66ed5f4156ff265c84e63827201ef5117639f09dc9161",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1545,7 +1545,8 @@
       "R38.Q1",
       "W3 concern routed: R128 lines field to W10",
       "R39.Q1",
-      "R40.Q1"
+      "R40.Q1",
+      "R41.Q1"
     ],
     "hashed": "plan.json with approved = null"
   }
