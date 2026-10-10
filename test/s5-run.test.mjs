@@ -108,7 +108,10 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   writeFileSync(join(run, 'corrections.json'), JSON.stringify(['plan gate: split W1']));
   const { result } = await runWorkflow(WF, args(fx), stub);
   assert.equal(result.status, 'done', result.summary);
-  // After the run, the caller writes rulings.json from the result and renders the report.
+  // The workflow itself renders report.html; deviation rulings reach it without any caller step.
+  const own = readFileSync(join(run, 'report.html'), 'utf8');
+  assert.ok(own.split('<h2>Deviations</h2>')[1].includes('keep the name W1'));
+  // The caller (/harness:run, W14) then writes rulings.json from the result and renders again for the Rulings table.
   writeFileSync(join(run, 'rulings.json'), JSON.stringify({ rulings: result.rulings }));
   execFileSync(process.execPath, [BIN, 'render', 'report', '.harness/runs/r1'], { cwd: dir });
 

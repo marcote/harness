@@ -102,9 +102,8 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.equal(first.log.some((l) => /^harness (audit|finish)/.test(l.cmd)), false);
   // then 1: the final message names class irreversible.
   assert.match(result.summary.split('\n')[0], /stop class irreversible at W3/);
-  // then 3: the retro phase runs after the stop.
-  assert.match(first.log.at(-1).cmd, /^harness retro r1 --tokens/);
-  assert.equal(first.log.at(-1).exit, 0);
+  // then 3: the retro phase runs after the stop, then the report renders.
+  assert.deepEqual(first.log.slice(-2).map((l) => [l.cmd.split(' --')[0], l.exit]), [['harness retro r1', 0], ['harness render report .harness/runs/r1', 0]]);
   assert.equal(JSON.parse(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim()).run, 'r1');
 
   // The user resolves the stop: W3's worktree and branch go (harness begin does not reuse them).

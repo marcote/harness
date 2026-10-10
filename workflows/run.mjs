@@ -1,7 +1,7 @@
 export const meta = {
   name: 'harness-run',
   description: 'Runs an approved plan: items in parallel worktrees, check, review, refuter, fix loop, breaker, merges, final review, audit, finish, then retro on each exit.',
-  whenToUse: 'Started by /harness:run after gate 2. Returns {status, stop?, summary, phases, retro, rulings}. The caller writes the run inputs and renders the report (see the end of the script).',
+  whenToUse: 'Started by /harness:run after gate 2. Returns {status, stop?, summary, phases, retro, rulings}. Renders report.html; the caller writes the run inputs and rulings.json, then renders again (see the end of the script).',
 };
 
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
@@ -247,16 +247,23 @@ try {
 }
 
 // R85: the retro phase runs on each exit. Its failure never hides the run result.
-// ponytail: PF4 leaves the script no fs and no harness command writes run inputs, so the caller does it:
-// before the run, <runDir>/corrections.json and assumptions-seen.json (retro reads them);
-// after it, <runDir>/rulings.json = {rulings} from this result, then `harness render report <runDir>`.
-// Ceiling: a report rendered without that step lists no rulings. Upgrade: a `harness record --rulings` command, then render here.
+// ponytail: PF4 leaves the script no fs and no harness command writes run inputs or rulings.json.
+// The workflow renders report.html on each exit; deviation rulings reach it through `record --outcome {deviations}`.
+// The caller (/harness:run, W14) owns the rest: before the run, <runDir>/corrections.json and assumptions-seen.json
+// (retro reads them); after it, <runDir>/rulings.json = {rulings} from this result, then `harness render report <runDir>` again.
+// Ceiling: without that caller step the report's Rulings table is empty. Upgrade: a `harness record --rulings` command, then render here only.
 phase('retro');
 let retro;
 try {
   retro = (await harness('retro', run, '--tokens', JSON.stringify(Object.fromEntries(phases.map((p) => [p.name, p.tokens]))))).out;
 } catch (e) {
   retro = { error: e.message };
+}
+let report;
+try {
+  report = (await harness('render', 'report', `.harness/runs/${run}`)).out.path;
+} catch (e) {
+  retro.report_error = e.message;
 }
 tick('retro');
 
@@ -269,7 +276,7 @@ const summary = [
   ...(finished ? [`trunk ${finished.trunk} at ${finished.head}`] : []),
   ...(rulings.length ? [`rulings: ${rulings.length} (${rulings.filter((r) => r.deviation).length} deviation)`] : []),
   `signals: ${(retro.signals ?? []).map((s) => `${s.signal} ${s.value}/${s.threshold}${s.crossed ? ' crossed' : ''}`).join(', ') || retro.error || 'none'}`,
-  `report: .harness/runs/${run}/report.html`,
+  `report: ${report ? `.harness/runs/${run}/report.html` : `not rendered: ${retro.report_error}`}`,
   ...skipped.slice(0, 3).map((s) => `skipped: ${s.what} (add when ${s.add_when})`),
 ].join('\n');
 
