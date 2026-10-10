@@ -189,7 +189,7 @@
       ]
     },
     {
-      "id": "W1b",
+      "id": "W16",
       "deliverable": "bin/harness.mjs honors err.exit: bad usage exits 2, a failed check exits 1.",
       "covers": [
         "R31"
@@ -456,7 +456,7 @@
       "depends_on": [
         "W1",
         "W3",
-        "W1b"
+        "W16"
       ],
       "interfaces": {
         "consumes": [
@@ -535,7 +535,7 @@
       "depends_on": [
         "W1",
         "W3",
-        "W1b"
+        "W16"
       ],
       "interfaces": {
         "consumes": [
@@ -963,7 +963,7 @@
       "depends_on": [
         "W3",
         "W9",
-        "W1b"
+        "W16"
       ],
       "interfaces": {
         "consumes": [
@@ -1043,7 +1043,7 @@
         "W3",
         "W5",
         "W10",
-        "W1b"
+        "W16"
       ],
       "interfaces": {
         "consumes": [
@@ -1461,7 +1461,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "68f77b64dd617c8fd517d38a057f6ac44421fbcdc7704120892bcb5a1ed2ca84",
+    "sha256": "77fb85b70317dfa1134f9f8cb45dec7c5b09a6432d14853e38c6e41d7849f70b",
     "by": [
       "R32.Q1",
       "R33.Q1",
