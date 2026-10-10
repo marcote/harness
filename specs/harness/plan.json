@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "dd1da0420e1db17ce0ef75134d6f643a2025e137cca161e3093a8605e4f61323"
+    "sha256": "2f91eb96d179569a1abbf33e2eda8a494f2864f504f9e087cd1853b91f9a0377"
   },
   "constitution_version": 1,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -1456,6 +1456,76 @@
       "model": "sonnet",
       "tier": "integration",
       "rung": "native"
+    },
+    {
+      "id": "W17",
+      "deliverable": "Spec amendments: schema field, active L9, gate-1 display, and approve applies each amendment to the constitution with a version bump.",
+      "covers": [
+        "R23"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W4",
+        "W6",
+        "W7"
+      ],
+      "files": {
+        "create": [
+          "test/amendments.test.mjs"
+        ],
+        "modify": [
+          "schemas/spec.schema.json",
+          "baseline/lint-rules.json",
+          "lib/lint-spec.mjs",
+          "lib/render.mjs",
+          "lib/cmd/approve.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "harness/constitution.json"
+          },
+          {
+            "path": "lib/cmd/approve.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": [
+          "W4",
+          "W6",
+          "W7"
+        ]
+      },
+      "interfaces": {
+        "consumes": [
+          "W4 approve",
+          "W6 lint-spec",
+          "W7 render"
+        ],
+        "produces": [
+          "spec.json: amendments [{id, principle, change, source}]; requirements cite one with amendment: <id>",
+          "lib/lint-spec.mjs: L9 active: each amendment names an existing principle id of harness/constitution.json; each citing requirement points to an existing amendment",
+          "lib/render.mjs: gate 1 shows each amendment as \"This spec breaks <principle>\" in a highlighted block",
+          "lib/cmd/approve.mjs: approve spec applies each amendment to harness/constitution.json: replaces the principle rule, raises version, appends {amendment, spec, at} to changelog"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/amendments.test.mjs",
+          "name": "L9 fails an amendment with an unknown principle; approve applies a valid amendment and raises the constitution version"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/amendments.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
     }
   ],
   "final": {
@@ -1465,7 +1535,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "cb3147503643bc471e87ca6a61d6fb075c36a6183e63414aa80d3d98c3b9f8b4",
+    "sha256": "22b533f43ad6ed28e28070730ce7062f58f42a6200a4fd5a03bdea8fa3c55725",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1474,7 +1544,8 @@
       "R36.Q1",
       "R38.Q1",
       "W3 concern routed: R128 lines field to W10",
-      "R39.Q1"
+      "R39.Q1",
+      "R40.Q1"
     ],
     "hashed": "plan.json with approved = null"
   }

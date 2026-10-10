@@ -459,6 +459,18 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 40,
+      "questions": [
+        {
+          "id": "R40.Q1",
+          "q": "Does R23 (amendments that name the principle they break) enter v1?",
+          "recommended": "Later, confirmed",
+          "answer": "Must en la primera versión",
+          "phase": "spec"
+        }
+      ]
     }
   ]
 }

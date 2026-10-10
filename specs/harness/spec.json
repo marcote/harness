@@ -658,8 +658,8 @@
       "serves": [
         "O1"
       ],
-      "priority": "later",
-      "add_when": "A spec needs to break a principle for the first time."
+      "priority": "must",
+      "amended_by": "R40.Q1"
     },
     {
       "id": "R24",
@@ -2969,7 +2969,7 @@
       },
       {
         "id": "L9",
-        "rule": "Later (R23): an amendment names the principle it breaks."
+        "rule": "Each amendment names an existing constitution principle, a change and a source. Each requirement that relies on it cites the amendment."
       },
       {
         "id": "L10",
@@ -3298,7 +3298,7 @@
   "amendments": [],
   "approved": {
     "at": "2026-10-10T20:36:25Z",
-    "sha256": "dd1da0420e1db17ce0ef75134d6f643a2025e137cca161e3093a8605e4f61323",
+    "sha256": "2f91eb96d179569a1abbf33e2eda8a494f2864f504f9e087cd1853b91f9a0377",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3306,7 +3306,8 @@
       "R34.Q2",
       "R35.Q1",
       "R36.Q1",
-      "R39.Q1"
+      "R39.Q1",
+      "R40.Q1"
     ],
     "previous": "8911368b9b6090f283110c27b5e98c1f5a128cf2d309d6b58d86e6b26f68c6b0",
     "hashed": "spec.json with approved = null"
