@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-dfc5a5e6",
+  "kind": "concern",
+  "text": "The live-session agentType check (harness:<role> naming) was NOT run. It needs a real model session that spawns a subagent with agentType 'harness:<role>' on a session loaded with `claude --plugin-dir .`, and the task forbids spawning subagents. `claude agents --json` only lists running sessions, not agent types, so it cannot stand in for the check. Someone must do it manually: load the plugin, start one agent such as harness:adjudicator, and confirm it resolves. If the name does not resolve, the workflows' agentType strings need changing.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 2"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-54bce808",
+  "kind": "concern",
+  "text": "Fix round 3 is an empty commit (12ef602); no files changed, since the finding was about where the disclosure lived.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 3"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

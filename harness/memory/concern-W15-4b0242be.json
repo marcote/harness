@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-4b0242be",
+  "kind": "concern",
+  "text": "The task's check `claude plugin validate ..` fails with 'No manifest found' because `..` is outside the plugin. `claude plugin validate .` passes, with one warning that plugin.json has no author. Later items should use `.`.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 1"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

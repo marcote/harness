@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-727af17e",
+  "kind": "concern",
+  "text": "NOTICE now credits skills/spec/grilling.md under the mattpocock-skills entry (MIT).",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer first pass"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

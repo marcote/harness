@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-84d73734",
+  "kind": "concern",
+  "text": "Checks at /Users/marcote/Code/proto/.harness/wt/W15: node --test test/s1-install.test.mjs passes (1/1) and npm test passes (42/42). `claude plugin validate .` passes with one warning (no author in plugin.json). `claude plugin validate ..` from the worktree fails with 'No manifest found', because the manifest is in the worktree root, not its parent. The required `..` form is only valid when run from a plugin subdirectory.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 3"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

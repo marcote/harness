@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-87399186",
+  "kind": "concern",
+  "text": "bin/harness is a /bin/sh shim that runs `exec node \"$(dirname \"$0\")/harness.mjs\"`. It resolves through the plugin PATH entry directly but not through a symlink to bin/harness; no test covers that.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer first pass"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

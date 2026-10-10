@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-caf82c86",
+  "kind": "concern",
+  "text": "claude plugin validate . passes with one warning: no author field in plugin.json. I did not invent author details.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer first pass"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

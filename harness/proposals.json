@@ -74,5 +74,17 @@
     "id": "process-merge-verify.2",
     "status": "accepted",
     "at": "2026-10-10T21:34:09.104Z"
+  },
+  {
+    "target": "harness",
+    "change": "When a fact closes an assumption, the plan owner updates every item deliverable and check that still asks to verify it; plan lint warns when a deliverable names an assumption id that a fact entry marks held.",
+    "evidence": [
+      "W15 spent 5 fix rounds on a live agentType check already proven by the A12 probe fact",
+      "workflow wf_ab19e41c-489: 18 agents, 723k tokens for a 4-file item"
+    ],
+    "expected_effect": "No fix rounds spent re-proving closed assumptions.",
+    "id": "process-stale-deliverable.1",
+    "status": "pending",
+    "at": "2026-10-10T22:12:38.978Z"
   }
 ]

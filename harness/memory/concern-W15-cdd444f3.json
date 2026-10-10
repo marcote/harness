@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-cdd444f3",
+  "kind": "concern",
+  "text": "test/s1-install.test.mjs no longer has the UNRUN note. The test now records the live result. It also checks that each literal workflow agentType matches an existing agents/<role>.md, and with HARNESS_LIVE=1 it runs the live check again. That run passed in about 2.7s.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 5"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-97c75962",
+  "kind": "concern",
+  "text": "I ran the live agentType check on 2026-10-10 using `claude --plugin-dir . -p` and read the stream-json init event. The session registered all 10 files in agents/*.md as harness:<role>, from harness:adjudicator through harness:runner, under plugin name harness (source harness@inline). It loaded beside superpowers, mattpocock-skills and ponytail.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 5"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

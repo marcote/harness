@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-588bec1f",
+  "kind": "concern",
+  "text": "Live check done: `claude --plugin-dir . -p` spawned Agent with subagent_type 'harness:explorer' successfully, so the harness:<role> prefix works with plugin.json name harness. This was run by hand, not added to the test suite, because it needs a live model.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 1"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

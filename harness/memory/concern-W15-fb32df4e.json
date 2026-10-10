@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-fb32df4e",
+  "kind": "concern",
+  "text": "agentType naming on a live session was NOT checked. The brief asks for that check, and the A12 memory fact says harness:<role> needs name harness in the manifest. The manifest has it, but nobody ran a live session.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer first pass"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

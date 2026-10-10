@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-7bfcac58",
+  "kind": "concern",
+  "text": "The W15 deliverable 'Check agentType naming on a live session' has not been run. test/s1-install.test.mjs (/Users/marcote/Code/proto/.harness/wt/W15/test/s1-install.test.mjs, a ponytail: comment above assertion 3) only checks that every agentType string in workflows/* starts with 'harness:'. That check is static. Nobody has confirmed that an installed plugin really registers its agents as harness:<role>. If the runtime names them another way, for example bare <role> or a plugin-dir prefix, the test still passes but the workflows will not find their agents.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 4"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

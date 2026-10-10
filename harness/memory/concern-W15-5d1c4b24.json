@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-5d1c4b24",
+  "kind": "concern",
+  "text": "OPEN MANUAL CHECK, NOT RUN: the live-session check that a subagent's agentType is harness:<role> (plugin-namespaced) was never executed. It needs a real Claude Code session with the plugin installed, which cannot run from the worktree or a node test. Later items (agent dispatch, role routing) must not assume the namespaced agentType is verified. Someone must install the plugin in a live session, spawn a role agent, and read its agentType before relying on it.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 3"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}

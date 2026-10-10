@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "concern-W15-ed53a896",
+  "kind": "concern",
+  "text": "What is covered instead is static. S1 assert 3 checks that every workflow agentType matches /^harness:/. agents/*.md frontmatter names are bare (for example 'adjudicator'), so the plugin namespace is expected to produce 'harness:adjudicator'. That expectation is unverified live.",
+  "evidence": [
+    "workflow wf_ab19e41c-489",
+    "W15 implementer fix round 2"
+  ],
+  "files": [
+    ".claude-plugin/plugin.json",
+    "test/s1-install.test.mjs",
+    "bin/harness",
+    "NOTICE"
+  ],
+  "origin": {
+    "by": "W15 implementer"
+  }
+}
