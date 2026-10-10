@@ -1,0 +1,71 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { validate } from '../lib/validate.mjs';
+import { lintConstitution } from '../lib/lint-constitution.mjs';
+
+const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
+const SCHEMA = JSON.parse(readFileSync(new URL('../schemas/constitution.schema.json', import.meta.url), 'utf8'));
+
+test('onboard an existing repo without overwriting its CLAUDE.md or settings', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s2 '));
+  execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: dir });
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ scripts: { test: 'node --test', typecheck: 'tsc --noEmit' } }));
+  writeFileSync(join(dir, 'CLAUDE.md'), '# Mine\nkeep this\n');
+  mkdirSync(join(dir, '.claude'));
+  const prior = { permissions: { allow: ['Bash(ls)'], deny: ['Bash(rm:*)'] }, enabledPlugins: { 'other@x': true }, env: { A: '1' } };
+  writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify(prior));
+
+  const d = cli('onboard', 'detect');
+  assert.equal(d.code, 0);
+  assert.deepEqual(d.out.plugins, ['other@x']);
+  writeFileSync(join(dir, 'answers.json'), JSON.stringify(d.out.recommended));
+  const r = cli('onboard', 'apply', 'answers.json');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+
+  const c = JSON.parse(readFileSync(join(dir, 'harness/constitution.json'), 'utf8'));
+  assert.deepEqual(validate(SCHEMA, c), []);                       // 0
+  assert.equal(c.commands.test, 'npm test');                       // 1
+  assert.ok(c.principles.length && c.principles.every((p) => p.enforced_by)); // 2
+  assert.ok(readFileSync(join(dir, 'harness/CLAUDE.md'), 'utf8').trimEnd().split('\n').length <= 30); // 3
+  const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
+  const cmds = Object.values(c.commands).flatMap((v) => v.split('&&').map((x) => `Bash(${x.trim()})`));
+  assert.deepEqual(s.permissions.allow.filter((x) => x !== 'Bash(ls)' && !cmds.includes(x)), ['Bash(harness:*)']); // 4
+  assert.equal(typeof c.worktree.setup, 'string');                 // 5
+  assert.equal(c.run.max_parallel, 4);
+  assert.equal(c.branching.trunk, 'main');                         // 6
+  const md = readFileSync(join(dir, 'CLAUDE.md'), 'utf8');         // 7
+  assert.equal(md, '# Mine\nkeep this\n@harness/CLAUDE.md\n');
+  assert.equal(s.permissions.allow[0], 'Bash(ls)');                // 8
+  assert.deepEqual(s.permissions.deny, prior.permissions.deny);
+  assert.deepEqual(s.enabledPlugins, prior.enabledPlugins);
+  assert.deepEqual(s.env, prior.env);
+
+  assert.equal(lintConstitution(c, { root: dir }).ok, true);       // 9
+  c.principles[0] = { ...c.principles[0], enforced_by: 'verify', check: 'commands.nope' };
+  writeFileSync(join(dir, 'bad.json'), JSON.stringify(c));
+  const l = cli('lint', 'constitution', 'bad.json');
+  assert.equal(l.code, 1);
+  assert.equal(l.out.failures[0].rule, 'C1');
+});
+
+test('onboard disables only listed plugins and keeps an enabled existing entry', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s2 '));
+  execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: dir });
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ scripts: { test: 'node --test' } }));
+  mkdirSync(join(dir, '.claude'));
+  writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify({ enabledPlugins: { 'keep@x': true, 'off@x': false } }));
+  const rec = cli('onboard', 'detect').out.recommended;
+  writeFileSync(join(dir, 'answers.json'), JSON.stringify({ ...rec, disable_plugins: ['new@x', 'keep@x', 'off@x'] }));
+  const r = cli('onboard', 'apply', 'answers.json');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
+  assert.deepEqual(s.enabledPlugins, { 'keep@x': true, 'off@x': false, 'new@x': false });
+  assert.deepEqual(r.out.plugins_kept_enabled, ['keep@x']);
+});
