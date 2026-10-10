@@ -114,6 +114,17 @@
       },
       "additionalProperties": false
     },
+    "merge": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "verify_max_seconds": {
+          "type": "number",
+          "default": 60
+        }
+      },
+      "additionalProperties": false
+    },
     "level": {
       "enum": [
         "lite",

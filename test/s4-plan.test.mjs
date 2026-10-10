@@ -97,4 +97,20 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
   // Then 9: a review_focus entry naming an item without a test fails P5.
   f.mutate((p) => { p.items[1].tests = []; p.review_focus[0].test_in = 'W2'; });
   assert.deepEqual(f.hit('P5').map((x) => x.pointer), ['/review_focus/0/test_in']);
+
+  // Then 10: P12 fails a reader item whose file the producer interfaces do not name; naming the path clears it.
+  f.mutate((p) => { p.items[1].files.modify = ['lib/W1.mjs']; });
+  assert.deepEqual(f.hit('P12').map((x) => x.pointer), ['/items/1/files/modify/0']);
+  f.mutate((p) => { p.items[1].files.modify = ['lib/W1.mjs']; p.items[0].interfaces.produces = ['lib/W1.mjs: w1()']; });
+  assert.deepEqual(f.hit('P12'), []);
+
+  // Then 11: P13 fails a plan-phase answer that plan.approved.by does not name.
+  f.write(f.plan);
+  f.cli('intent', 'init', 'harness/specs/s', '--dictation', 'd');
+  f.cli('intent', 'append', 'harness/specs/s', '--phase', 'plan', '--q', 'q', '--answer', 'a');
+  const id = JSON.parse(readFileSync(join(f.dir, 'intent.json'), 'utf8')).rounds.at(-1).questions[0].id;
+  f.cli('approve', 'plan', 'harness/specs/s', '--by', 'R9.Q9');
+  assert.deepEqual(f.hit('P13').map((x) => x.pointer), ['/approved/by']);
+  f.cli('approve', 'plan', 'harness/specs/s', '--by', `R9.Q9,${id}`);
+  assert.deepEqual(f.hit('P13'), []);
 });

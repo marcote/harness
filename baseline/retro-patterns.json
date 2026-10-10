@@ -90,6 +90,13 @@
    "threshold_text": "+50% versus the mean of the last 5 runs",
    "threshold": 50,
    "proposal": "Name the phase that grew. Propose a prompt or tier change."
+  },
+  {
+   "id": "verify-seconds",
+   "signal": "Verify seconds per merge",
+   "threshold_text": "+50% versus the mean of the last 5 runs, or verify-skipped once",
+   "threshold": 50,
+   "proposal": "Parallelize or split slow tests, or raise merge.verify_max_seconds"
   }
  ]
 }

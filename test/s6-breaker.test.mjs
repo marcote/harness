@@ -114,3 +114,14 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   assert.equal(dev.length, 1);
   assert.match(dev[0].text, /accept W2 as it is/);
 });
+
+test('a fix round that returns NEEDS_CONTEXT goes to the adjudicator without another fix round', async () => {
+  const fx = fixture([['W2']]);
+  const { calls, stub } = agents(fx.dir, {
+    review: () => ({ issues: [{ severity: 'Important', file: 'W2.mjs', line: 2, what: 'export name W2 says nothing' }] }),
+    implement: (d) => (d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['the fix needs a file outside the fence'], skipped: [] } : undefined),
+  });
+  await runWorkflow(WF, args(fx), stub);
+  assert.deepEqual(calls.filter((c) => c.type === 'implementer').map((c) => c.label), ['implement:W2', 'implement:W2:fix1']);
+  assert.equal(calls.filter((c) => c.type === 'adjudicator').length, 1);
+});

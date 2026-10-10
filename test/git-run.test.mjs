@@ -61,6 +61,16 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.notEqual(g(dir, 'rev-parse', 'harness/s'), before);
   });
 
+  await t.test('begin ignores the files the harness writes', () => {
+    const { dir, cli } = fixture();
+    mkdirSync(join(dir, 'harness/memory'), { recursive: true });
+    writeFileSync(join(dir, 'harness/memory/concern-1.json'), '{}');
+    writeFileSync(join(dir, 'harness/lessons.jsonl'), '{}\n');
+    writeFileSync(join(dir, 'harness/proposals.json'), '[]');
+    const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+    assert.equal(code, 0, JSON.stringify(out));
+  });
+
   await t.test('begin refuses a dirty tree with exit 1 and names the files', () => {
     const { dir, cli } = fixture();
     writeFileSync(join(dir, 'harness/specs/s/plan.json'), '{}');
