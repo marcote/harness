@@ -20,8 +20,9 @@ test('finish rebases on a moved trunk and verifies before fast-forward', () => {
   g(dir, 'config', 'user.email', 't@example.com');
   g(dir, 'config', 'user.name', 't');
   mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
-  // verify records the commit it ran on, where trunk was at that moment, and fails without the trunk commit.
-  const verify = 'test -f trunk.txt && git rev-parse HEAD main >> "$VERIFY_LOG"';
+  // verify logs the commit it ran on and where trunk was, but only once trunk.txt exists: W18 runs verify at merge too, before trunk moves.
+  // The finish log is the only one, so a verify that ran before the rebase would leave a different head.
+  const verify = 'test ! -f trunk.txt || git rev-parse HEAD main >> "$VERIFY_LOG"';
   writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'true', verify }, branching: { trunk: 'main' } }));
   writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W1', checks: [{ kind: 'command', run: 'test -f w1.txt' }] }] }));
   g(dir, 'add', '-A');

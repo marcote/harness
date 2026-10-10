@@ -62,7 +62,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   const acc = cli('proposal', 'accept', 'finding-P3.1');
   assert.equal(acc.code, 0, JSON.stringify(acc.out));
   const c = JSON.parse(readFileSync(join(dir, 'harness/constitution.json'), 'utf8'));
-  assert.equal(c.version, 2);
+  assert.equal(c.version, JSON.parse(readFileSync(BASE, 'utf8')).version + 1);
   assert.equal(c.principles.find((x) => x.id === 'P3').enforced_by, 'lint');
 
   // An accepted proposal is remembered: with A2 unseen, the proposer is not re-triggered for P3.
@@ -87,4 +87,17 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   const m = sig.find((x) => x.signal === 'merge-fail');
   assert.deepEqual([m.value, m.crossed, m.evidence], [2, true, ['r2-W1', 'r2-W2']]);
   assert.deepEqual([sig.find((x) => x.signal === 'lite-failures').value], [1]);
+});
+
+test('retro flags a verify-seconds jump of 50% over the last runs and any verify-skipped', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12v '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  mkdirSync(join(dir, 'harness'), { recursive: true });
+  const les = (run, signal, value) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed: false }] });
+  writeFileSync(join(dir, 'harness/lessons.jsonl'), [les('merge-a-W1', 'verify-seconds', 10), les('merge-b-W1', 'verify-seconds', 10), les('merge-c-W1', 'verify-seconds', 20), les('merge-c-W2', 'verify-seconds', 20), les('merge-d-W1', 'verify-skipped', 99)].join('\n') + '\n');
+  const sig = (r) => cli('retro', r, '--tokens', '{}').out.signals;
+  const v = sig('c').find((s) => s.signal === 'verify-seconds');
+  assert.deepEqual([v.value, v.threshold, v.crossed], [100, 50, true]); // 20 vs mean(10, 10)
+  assert.equal(sig('d').find((s) => s.signal === 'verify-skipped-merges').crossed, true);
+  assert.equal(sig('zz').find((s) => s.signal === 'verify-seconds'), undefined); // no merges in this run
 });
