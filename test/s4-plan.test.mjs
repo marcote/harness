@@ -1,0 +1,100 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync, execFileSync } from 'node:child_process';
+
+const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
+
+// Temp git repo with an approved spec (2 requirements, 1 later; 1 scenario with 2 then items) and a plan of 3 items.
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), 'harness s4 '));
+  execFileSync('git', ['init', '-q'], { cwd: root });
+  const dir = join(root, 'harness/specs/s');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(root, 'ref.txt'), 'one\n');
+  writeFileSync(join(root, 'package.json'), '{}\n');
+  const spec = {
+    id: 's', goal: { text: 'g' }, surfaces: [{ id: 'U1', name: 'cli' }],
+    requirements: [{ id: 'R1', text: 'Do a.', priority: 'must' }, { id: 'R2', text: 'Do b.', priority: 'later', add_when: 'x' }],
+    scenarios: [{ id: 'S1', title: 't', surface: 'U1', given: [], when: 'w', then: ['a', 'b'] }], approved: null,
+  };
+  writeFileSync(join(dir, 'spec.json'), JSON.stringify(spec, null, 2) + '\n');
+  const cli = (...a) => { const r = spawnSync(process.execPath, [bin, ...a], { cwd: root, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const sha = cli('approve', 'spec', 'harness/specs/s', '--by', 'R1.Q1').out.approved;
+  const blob = execFileSync('git', ['hash-object', 'ref.txt'], { cwd: root, encoding: 'utf8' }).trim();
+  const item = (id, deps, extra = {}) => ({
+    id, deliverable: `Item ${id}.`, covers: ['R1'], scenarios: [], depends_on: deps,
+    files: { create: [`lib/${id}.mjs`], modify: [] }, context: { read: [], facts: ['F1'], from_items: [] },
+    interfaces: { produces: [], consumes: [] }, tests: [{ reason: 'non_trivial_logic', path: 't', name: 'n' }],
+    checks: [{ kind: 'command', run: 'true' }], model: 'sonnet', tier: 'integration', rung: 'new code', rung_facts: ['F1'], ...extra,
+  });
+  const plan = {
+    spec: { id: 's', sha256: sha }, base: 'abc', level: 'full',
+    facts: [{ id: 'F1', claim: 'c', file: 'ref.txt', blob }],
+    items: [
+      item('W1', [], { tests: [{ scenario: 'S1', path: 't', name: 'n', asserts: [0, 1] }] }),
+      item('W2', ['W1']), item('W3', ['W1'], { files: { create: ['lib/W3.mjs'], modify: ['package.json'] } }),
+    ],
+    review_focus: [{ input: 'i', expect: 'e', test_in: 'W1' }], approved: null,
+  };
+  const write = (p) => writeFileSync(join(dir, 'plan.json'), JSON.stringify(p, null, 2) + '\n');
+  write(plan);
+  const lint = () => cli('lint', 'plan', 'harness/specs/s');
+  const hit = (rule) => lint().out.failures.filter((f) => f.rule === rule);
+  const mutate = (fn) => { const p = structuredClone(plan); fn(p); write(p); };
+  return { root, dir, cli, lint, hit, mutate, plan, write };
+}
+
+test('an approved spec yields a plan that passes lint and shows waves', () => {
+  const f = fixture();
+
+  // Then 0: plan.json passes each active plan rule; failures carry a JSON pointer.
+  let r = f.lint();
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.equal(r.out.ok, true);
+  f.mutate((p) => { p.items[0].model = 'opus'; });
+  assert.match(f.hit('P6')[0].pointer, /^\/items\/0\/tier$/);
+  f.write(f.plan);
+
+  // Then 1: each requirement has a covering item; the later one has none.
+  f.mutate((p) => { p.items.forEach((i) => { i.covers = ['R2']; }); });
+  assert.ok(f.hit('P2').some((x) => x.message.includes('R1')));
+
+  // Then 2 and 4: plan.html shows waves, critical path length and max width; R59 marks the dependency.
+  f.write(f.plan);
+  const html = readFileSync(f.cli('render', 'plan', 'harness/specs/s').out.path, 'utf8');
+  assert.match(html, /Wave 1[\s\S]*Wave 2/);
+  assert.doesNotMatch(html, /Wave 3/);
+  assert.match(html, /critical path 2/);
+  assert.match(html, /max parallel width 2/);
+  assert.match(html, /adds dependency/);
+
+  // Then 3: a fact with a changed blob makes P4 fail.
+  writeFileSync(join(f.root, 'ref.txt'), 'two\n');
+  r = f.lint();
+  assert.equal(r.code, 1);
+  assert.ok(r.out.failures.some((x) => x.rule === 'P4' && x.pointer === '/facts/0/blob'));
+  writeFileSync(join(f.root, 'ref.txt'), 'one\n');
+
+  // Then 5: an item without a rung fails.
+  f.mutate((p) => { delete p.items[1].rung; });
+  assert.ok(f.lint().out.failures.some((x) => x.pointer === '/items/1' || x.pointer.startsWith('/items/1/')));
+
+  // Then 6: an item that covers a later requirement fails P10.
+  f.mutate((p) => { p.items[1].covers.push('R2'); });
+  assert.deepEqual(f.hit('P10').map((x) => x.pointer), ['/items/1/covers/1']);
+
+  // Then 7: new code without facts that rule out the higher rungs fails P11.
+  f.mutate((p) => { p.items[2].rung_facts = []; });
+  assert.deepEqual(f.hit('P11').map((x) => x.pointer), ['/items/2/rung_facts']);
+
+  // Then 8: a then item without a test fails P5.
+  f.mutate((p) => { p.items[0].tests[0].asserts = [0]; });
+  assert.ok(f.hit('P5').some((x) => x.message.includes('then 1')));
+
+  // Then 9: a review_focus entry naming an item without a test fails P5.
+  f.mutate((p) => { p.items[1].tests = []; p.review_focus[0].test_in = 'W2'; });
+  assert.deepEqual(f.hit('P5').map((x) => x.pointer), ['/review_focus/0/test_in']);
+});
