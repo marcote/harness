@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runner agent result",
+  "type": "object",
+  "required": [
+    "exit",
+    "stdout"
+  ],
+  "properties": {
+    "exit": {
+      "type": "integer"
+    },
+    "stdout": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

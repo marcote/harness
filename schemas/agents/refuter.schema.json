@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "refuter agent result",
+  "type": "object",
+  "required": [
+    "refuted",
+    "why"
+  ],
+  "properties": {
+    "refuted": {
+      "type": "boolean"
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}
