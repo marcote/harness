@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "id": "concern-W20-ff43736b",
+  "kind": "concern",
+  "text": "Verify-seconds pattern: signal 'verify-seconds' is the percent growth of this run's mean verify seconds over the mean of per-run means of the last 5 other runs, threshold 50 (doubled after a rejection, like other patterns). It is emitted only when this run has verify-seconds merges and at least one other run does. 'Other runs' includes later runs, so retro of an old run compares to all history.",
+  "evidence": [
+    "workflow wf_e89d5962-8aa",
+    "W20 implementer first pass"
+  ],
+  "files": [
+    "test/s7-stop.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s12-retro.test.mjs",
+    "lib/cmd/retro.mjs",
+    "lib/cmd/finish.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/begin.mjs"
+  ],
+  "origin": {
+    "by": "W20 implementer"
+  }
+}

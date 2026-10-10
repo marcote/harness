@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "id": "concern-W20-54e0e609",
+  "kind": "concern",
+  "text": "S7 now reads lessons.jsonl as JSON lines and checks the last line is run r1. S12 compares the constitution version to baseline version + 1 (the baseline is now 2) instead of the literal 2.",
+  "evidence": [
+    "workflow wf_e89d5962-8aa",
+    "W20 implementer first pass"
+  ],
+  "files": [
+    "test/s7-stop.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s12-retro.test.mjs",
+    "lib/cmd/retro.mjs",
+    "lib/cmd/finish.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/begin.mjs"
+  ],
+  "origin": {
+    "by": "W20 implementer"
+  }
+}

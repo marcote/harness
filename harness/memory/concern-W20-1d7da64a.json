@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "id": "concern-W20-1d7da64a",
+  "kind": "concern",
+  "text": "needs_proposer can be true from a crossed verify-seconds or verify-skipped-merges signal. Proposals for it use pattern keys 'verify-seconds' and 'verify-skipped-merges' (key.N ids).",
+  "evidence": [
+    "workflow wf_e89d5962-8aa",
+    "W20 implementer first pass"
+  ],
+  "files": [
+    "test/s7-stop.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s12-retro.test.mjs",
+    "lib/cmd/retro.mjs",
+    "lib/cmd/finish.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/begin.mjs"
+  ],
+  "origin": {
+    "by": "W20 implementer"
+  }
+}

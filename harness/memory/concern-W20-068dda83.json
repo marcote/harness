@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "id": "concern-W20-068dda83",
+  "kind": "concern",
+  "text": "lib/cmd/retro.mjs groups merge lessons by run id, parsed from the lesson run field 'merge-<run>-<item>' (regex ^merge-(.+)-[^-]+$). An item id with a hyphen would mis-group; this is marked with a ponytail: comment.",
+  "evidence": [
+    "workflow wf_e89d5962-8aa",
+    "W20 implementer first pass"
+  ],
+  "files": [
+    "test/s7-stop.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s12-retro.test.mjs",
+    "lib/cmd/retro.mjs",
+    "lib/cmd/finish.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/begin.mjs"
+  ],
+  "origin": {
+    "by": "W20 implementer"
+  }
+}

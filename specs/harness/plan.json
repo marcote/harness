@@ -1422,9 +1422,12 @@
       "files": {
         "create": [
           ".claude-plugin/plugin.json",
-          "test/s1-install.test.mjs"
+          "test/s1-install.test.mjs",
+          "bin/harness"
         ],
-        "modify": []
+        "modify": [
+          "NOTICE"
+        ]
       },
       "context": {
         "read": [],
@@ -1435,7 +1438,10 @@
         ],
         "from_items": [
           "W12",
-          "W14"
+          "W14",
+          "W18",
+          "W19",
+          "W20"
         ]
       },
       "tests": [
@@ -1464,14 +1470,19 @@
       "id": "W15",
       "deliverable": "Plugin manifest and the install acceptance test. Check agentType naming on a live session.",
       "covers": [
-        "R10"
+        "R10",
+        "R153",
+        "R31"
       ],
       "scenarios": [
         "S1"
       ],
       "depends_on": [
         "W12",
-        "W14"
+        "W14",
+        "W18",
+        "W19",
+        "W20"
       ],
       "interfaces": {
         "consumes": [
@@ -1479,7 +1490,9 @@
           "W14 skills"
         ],
         "produces": [
-          ".claude-plugin/plugin.json: name harness"
+          ".claude-plugin/plugin.json: name harness",
+          "bin/harness: executable shim (no extension) that runs bin/harness.mjs, so the plugin bin/ on PATH resolves a bare harness call",
+          "NOTICE: also credits skills/spec/grilling.md (mattpocock-skills, MIT)"
         ]
       },
       "model": "sonnet",
@@ -1797,7 +1810,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "639d4e961d903a6aa586af2c334edef7f7f0341171d34553989016fdb0f01e0b",
+    "sha256": "e28148ca7f399216ba5389f1eca08d063354b7a96323bd36d1074a2a1cfbd644",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1827,7 +1840,8 @@
       "controller ruling: W13 breaker findings to W14; W13 found W9 begin blocker, to W18",
       "R49.Q1",
       "R49.Q2",
-      "controller ruling: W18 escalation, P12 hit fixed in W11 produces; R156 covered by W13 and the S6 test; W20 keeps the suite green"
+      "controller ruling: W18 escalation, P12 hit fixed in W11 produces; R156 covered by W13 and the S6 test; W20 keeps the suite green",
+      "controller: W14 concerns (bin shim, NOTICE) routed to W15"
     ],
     "hashed": "plan.json with approved = null"
   }
