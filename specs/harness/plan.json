@@ -1179,7 +1179,8 @@
           "schemas/agents/reviewer.schema.json: {spec: {missing, extra, misunderstood}, issues: [{severity, file, line, principle?, what}], cannot_verify, outside_fence: [{file, what}]}",
           "schemas/agents/refuter.schema.json: {refuted, why}. judge.schema.json: {id, refuted, why} or {sentence, label, ref}",
           "baseline/levels.json: the levels table of the spec reference, as role -> {lite, full, ultra} -> {model, effort, rounds, refuter}",
-          "test/probe/agenttype.mjs: 1 agent() call with agentType harness:runner and schema {ok}. Exit evidence for assumption A12"
+          "test/probe/agenttype.mjs: 1 agent() call with agentType harness:runner and schema {ok}. Exit evidence for assumption A12",
+          "NOTICE: MIT attribution for text adapted from superpowers, mattpocock-skills and ponytail"
         ]
       },
       "model": "opus",
@@ -1810,7 +1811,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "e28148ca7f399216ba5389f1eca08d063354b7a96323bd36d1074a2a1cfbd644",
+    "sha256": "a95d2aaba3cf831224bd3c4cba4738f2fb7a56e720942e70b6fdc8be9d400bc8",
     "by": [
       "R32.Q1",
       "R33.Q1",
