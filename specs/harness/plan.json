@@ -1343,7 +1343,11 @@
           "skills/plan/SKILL.md",
           "skills/run/SKILL.md"
         ],
-        "modify": []
+        "modify": [
+          "agents/refuter.md",
+          "schemas/agents/refuter.schema.json",
+          "schemas/agents/judge.schema.json"
+        ]
       },
       "context": {
         "read": [
@@ -1375,7 +1379,10 @@
         "R24",
         "R82",
         "R133",
-        "R145"
+        "R145",
+        "R89",
+        "R90",
+        "R126"
       ],
       "scenarios": [],
       "depends_on": [
@@ -1391,7 +1398,10 @@
           "workflows/run.mjs"
         ],
         "produces": [
-          "skills/<name>/SKILL.md: disable-model-invocation true, argument-hint, level argument. /harness:run ends with the workflow summary as its final message"
+          "skills/<name>/SKILL.md: disable-model-invocation true, argument-hint, level argument. /harness:run ends with the workflow summary as its final message",
+          "skills/run/SKILL.md: before the workflow, write .harness/runs/<run>/corrections.json and assumptions-seen.json; after it, write rulings.json = {rulings: result.rulings}, run harness render report, and when retro.needs_proposer, start harness:proposer and record each proposal with harness proposal add",
+          "agents/refuter.md and schemas/agents/refuter.schema.json: 1 call judges a list of findings and returns {verdicts: [{refuted, why}]} in finding order",
+          "schemas/agents/judge.schema.json: coverage-critic result is {sentence, label}; ref is optional"
         ]
       },
       "model": "opus",
@@ -1557,7 +1567,8 @@
         "R158",
         "R159",
         "R160",
-        "R48"
+        "R48",
+        "R46"
       ],
       "scenarios": [
         "S2",
@@ -1586,7 +1597,9 @@
           "test/s2-onboard.test.mjs",
           "test/s4-plan.test.mjs",
           "test/s6-breaker.test.mjs",
-          "test/s9-parallel.test.mjs"
+          "test/s9-parallel.test.mjs",
+          "lib/cmd/begin.mjs",
+          "test/git-run.test.mjs"
         ]
       },
       "context": {
@@ -1618,14 +1631,15 @@
           "baseline/constitution.json and harness/constitution.json (version 2): principle \"shared formats have a JSON Schema named in the producer interfaces\", enforced_by lint, check P12",
           "schemas/constitution.schema.json: merge.verify_max_seconds (number, default 60)",
           "lib/cmd/merge.mjs: runs commands.verify while the last measured verify seconds <= merge.verify_max_seconds, else the item checks; appends {signal: verify-seconds | verify-skipped, value, max} to harness/lessons.jsonl",
-          "baseline/retro-patterns.json: verify seconds growth pattern"
+          "baseline/retro-patterns.json: verify seconds growth pattern",
+          "lib/cmd/begin.mjs: the dirty-tree check skips files the harness writes (harness/memory/, harness/lessons.jsonl, harness/proposals.json), as check.mjs does"
         ]
       },
       "tests": [],
       "checks": [
         {
           "kind": "command",
-          "run": "node --test test/s2-onboard.test.mjs test/s4-plan.test.mjs test/s6-breaker.test.mjs test/s9-parallel.test.mjs"
+          "run": "node --test test/s2-onboard.test.mjs test/s4-plan.test.mjs test/s6-breaker.test.mjs test/s9-parallel.test.mjs test/git-run.test.mjs"
         }
       ],
       "model": "sonnet",
@@ -1640,7 +1654,7 @@
   },
   "approved": {
     "at": "2026-10-10T20:55:17Z",
-    "sha256": "e19d12b7401a7d9faa44c104d7d79c7371ab6742d4ed9fb1c3593e633b7f2708",
+    "sha256": "b1a8cb45491db6d820d2c65293da1c41354479cc460c187a6eb3bb5fe5ebe3c8",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1666,7 +1680,8 @@
       "R46.Q2",
       "R47.Q1",
       "R47.Q2",
-      "R48.Q1"
+      "R48.Q1",
+      "controller ruling: W13 breaker findings to W14; W13 found W9 begin blocker, to W18"
     ],
     "hashed": "plan.json with approved = null"
   }

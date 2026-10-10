@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-e9783859",
+  "kind": "concern",
+  "text": "The finding stays blocking until the orchestrator sends W14 (skills/run/SKILL.md) this obligation. 1) Before starting workflows/run.mjs, write <runDir>/corrections.json and <runDir>/assumptions-seen.json, which retro reads. 2) After the workflow returns, write <runDir>/rulings.json = {rulings: result.rulings}. 3) Run `harness render report <runDir>` again so the Rulings table is filled. W13 cannot edit /Users/marcote/Code/proto/.harness/concerns.json, which is outside its worktree, so the orchestrator must add this there.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 3"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

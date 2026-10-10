@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-7e6c534d",
+  "kind": "concern",
+  "text": "test/s5-run.test.mjs now plays the caller. It writes corrections.json, writes rulings.json from result.rulings and renders through the CLI. It asserts that the ruling id, text and cost appear in the Rulings section, that the deviation's why appears in the Deviations section, and that the gate-correction signal is 1. W1's Important finding now stays open through all 5 rounds, so the breaker runs in S5.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

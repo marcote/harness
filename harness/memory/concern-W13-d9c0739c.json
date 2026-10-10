@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-d9c0739c",
+  "kind": "concern",
+  "text": "Final reviewer: the workflow passes a schema that adds minor:[{text, to: fix|backlog}] to the reviewer schema. Minor findings sent to fix stay open in memory, because no CLI command closes a memory entry (marked ponytail).",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

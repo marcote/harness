@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-4537c853",
+  "kind": "concern",
+  "text": "test/s7-stop.test.mjs now finds the retro command at log.at(-1), because the render call is gone from the workflow.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "id": "concern-W17-6337883e",
+  "kind": "concern",
+  "text": "L9 reads the constitution at <spec dir>/../../constitution.json, i.e. <root>/harness/constitution.json. A missing constitution makes every amendment principle unknown.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W17 implementer first pass"
+  ],
+  "files": [
+    "test/amendments.test.mjs",
+    "schemas/spec.schema.json",
+    "baseline/lint-rules.json",
+    "lib/lint-spec.mjs",
+    "lib/render.mjs",
+    "lib/cmd/approve.mjs",
+    "test/s3-spec.test.mjs",
+    "agents/coverage-critic.md"
+  ],
+  "origin": {
+    "by": "W17 implementer"
+  }
+}

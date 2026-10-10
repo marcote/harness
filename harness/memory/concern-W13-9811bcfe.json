@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-9811bcfe",
+  "kind": "concern",
+  "text": "Resume contract for W14: pass `done` as the item ids whose ledger record has a `commit` (the merge record), and reuse the same run id. The workflow treats each done item as merged.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-38dc8910",
+  "kind": "concern",
+  "text": "retro returns needs_proposer, but the workflow does not run a proposer. That is still a gap for R89 and R90, which are not W13's requirements.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-d876b187",
+  "kind": "concern",
+  "text": "workflows/run.mjs renders report.html itself on each exit again (done, stop, failed), right after retro, so a production /run always produces a report. Deviation rulings reach the report's Deviations section through `harness record --outcome {deviations}`. Only the full Rulings table, including non-deviation rulings, depends on the caller step.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 2"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Controller ruling at W13 breaker: the 2 open findings name caller obligations of /harness:run (write corrections.json, assumptions-seen.json and rulings.json, render the report again, wire the proposer). They move to W14 concerns; W13 merges. Cost if wrong: report Rulings table stays empty until W14 honors the contract.",
+  "evidence": [
+    "W13 fix round 5 open findings",
+    "workflow wf_1d63f697-aa4"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "skills/run/SKILL.md"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-93a3e4d5"
+}

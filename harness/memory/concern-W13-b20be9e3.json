@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-b20be9e3",
+  "kind": "concern",
+  "text": "Refuter: 1 refuter call per round judges every Important finding together (R37.Q1). The workflow passes its own schema {verdicts:[{refuted, why}]} in finding order. agents/refuter.md still describes 1 finding with {refuted, why}, so W12/W17 should align the prompt. A finding is refuted only when a majority of refuters say so; the final review at ultra uses 3 refuters.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

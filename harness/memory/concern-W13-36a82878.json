@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-36a82878",
+  "kind": "concern",
+  "text": "After a stop, the stopped item's worktree .harness/wt/<id> and its branch harness-wt/<slug>-<id> stay in place, and harness begin cannot reuse them. The S7 test removes both by hand before the resume. Either begin reuses an existing item worktree, or /harness:run (W14) removes them on resume.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

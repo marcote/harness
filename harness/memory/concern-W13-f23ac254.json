@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-f23ac254",
+  "kind": "concern",
+  "text": "The workflow script cannot write files (PF4), and no harness command writes <runDir>/rulings.json, corrections.json or assumptions-seen.json. Adding one would mean a new lib/cmd file, which W13's file list does not allow. So workflows/run.mjs no longer runs `harness render report`, and the caller now does that step. The contract is in the ponytail comment near the end of workflows/run.mjs.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

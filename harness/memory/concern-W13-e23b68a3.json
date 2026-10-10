@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-e23b68a3",
+  "kind": "concern",
+  "text": "Roles that have no row in levels.json (runner, refuter, adjudicator, explorer) get no model or effort, so their agent file defaults apply (R149). The final fix wave runs as the implementer with the final-reviewer model.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

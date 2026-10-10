@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-fffe5f6b",
+  "kind": "concern",
+  "text": "Neither finding could be closed fully inside W13's fence. W13 may not modify bin/ or lib/, so it cannot add a `harness record --rulings` command, and it cannot make lib/render.mjs read the rulings that already sit in ledger findings (f.ruling). Whoever owns lib/render.mjs or lib/cmd/record.mjs should do one of these. Then the workflow's single render is enough and the W14 rulings.json step can go.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 2"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

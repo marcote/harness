@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "minor",
+  "text": "The summary always prints `report: .harness/runs/<run>/report.html`, but the workflow no longer creates that file. The line points to a file that does not exist unless the caller renders it afterwards.",
+  "evidence": [
+    "workflows/run.mjs:272",
+    "review of W13"
+  ],
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "origin": {
+    "by": "W13 review"
+  },
+  "add_when": "Bootstrap final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-0c5b28c8"
+}

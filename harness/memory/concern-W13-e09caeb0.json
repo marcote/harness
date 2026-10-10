@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-e09caeb0",
+  "kind": "concern",
+  "text": "No CLI command writes <runDir>/rulings.json, which renderReport reads for the Rulings table with cost_if_wrong (R38). The workflow returns `rulings` ([{id, ruling, why, cost_if_wrong, deviation, item}]) as an extra result field, and records each ruling on its ledger finding plus a deviation entry. So the report shows deviations, but its Rulings table stays empty until something writes rulings.json and runs `harness render report` again. This could be W14, or a `record --rulings` option.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

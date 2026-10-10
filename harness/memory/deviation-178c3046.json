@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "deviation",
   "text": "R72 guard requirements cannot be later: spec.schema.json has no guard field, so W2 moved the guard clause to lint rule L14 with status later.",
   "evidence": [

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-c712787c",
+  "kind": "concern",
+  "text": "Contract for W14 (skills/run/SKILL.md). Before starting the workflow, write .harness/runs/<run>/corrections.json (an array of gate correction strings) and assumptions-seen.json ({id: [evidence]}). After the workflow returns, write .harness/runs/<run>/rulings.json as {rulings: result.rulings}, then run `harness render report .harness/runs/<run>`. The summary's 'report:' line names the file that this step produces.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 1"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

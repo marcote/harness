@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-967bd5f1",
+  "kind": "concern",
+  "text": "The orchestrator must add this W14 concern for /harness:run (skills/run/SKILL.md): (1) before the workflow, write <runDir>/corrections.json and <runDir>/assumptions-seen.json; (2) after the workflow, write <runDir>/rulings.json from result.rulings; (3) re-run `harness render report <runDir>`. workflows/run.mjs:252 documents this handoff. Once the concern is added, both findings can be closed.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 4"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

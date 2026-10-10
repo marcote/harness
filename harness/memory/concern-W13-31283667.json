@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-31283667",
+  "kind": "concern",
+  "text": "Neither finding can be fixed inside the W13 worktree. Both ask for a W14 entry in /Users/marcote/Code/proto/.harness/concerns.json, and that file is outside /Users/marcote/Code/proto/.harness/wt/W13, so this item is not allowed to edit it. The second finding also says W13 needs no further code change. I made an empty commit 7624029 'W13: fix round 4' to record the round.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 4"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

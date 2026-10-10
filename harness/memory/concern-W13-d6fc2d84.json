@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-d6fc2d84",
+  "kind": "concern",
+  "text": "workflows/run.mjs returns {status, stop?, summary, phases, retro, rulings}. The rulings field is beyond the brief's interface, and W14 should read it from there.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 3"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

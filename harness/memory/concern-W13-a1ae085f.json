@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-a1ae085f",
+  "kind": "concern",
+  "text": "If the render fails, the run result is kept: the error goes into retro.report_error and the summary line reads 'report: not rendered: <error>'.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 2"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

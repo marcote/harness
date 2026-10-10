@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "id": "concern-W17-0c1cf550",
+  "kind": "concern",
+  "text": "approve validates every amendment before any write. An unknown principle throws exit 1 with code AMENDMENT and writes nothing, not even `approved`.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W17 implementer first pass"
+  ],
+  "files": [
+    "test/amendments.test.mjs",
+    "schemas/spec.schema.json",
+    "baseline/lint-rules.json",
+    "lib/lint-spec.mjs",
+    "lib/render.mjs",
+    "lib/cmd/approve.mjs",
+    "test/s3-spec.test.mjs",
+    "agents/coverage-critic.md"
+  ],
+  "origin": {
+    "by": "W17 implementer"
+  }
+}

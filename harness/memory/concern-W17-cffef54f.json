@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "id": "concern-W17-cffef54f",
+  "kind": "concern",
+  "text": "schemas/agents/judge.schema.json still requires `ref` for the coverage-critic result. It is outside W17's fence. coverage-critic.md now says to return {sentence, label}. A later item must drop `ref` from the judge schema's critic branch, or the critic output may fail validation.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W17 implementer first pass"
+  ],
+  "files": [
+    "test/amendments.test.mjs",
+    "schemas/spec.schema.json",
+    "baseline/lint-rules.json",
+    "lib/lint-spec.mjs",
+    "lib/render.mjs",
+    "lib/cmd/approve.mjs",
+    "test/s3-spec.test.mjs",
+    "agents/coverage-critic.md"
+  ],
+  "origin": {
+    "by": "W17 implementer"
+  }
+}

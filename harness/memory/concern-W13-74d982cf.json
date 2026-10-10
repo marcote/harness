@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-74d982cf",
+  "kind": "concern",
+  "text": "The finding can only be fixed on the orchestrator side. The review accepted the W13 code as a documented handoff, so commit 1e21730 changes one line: the ponytail comment in /Users/marcote/Code/proto/.harness/wt/W13/workflows/run.mjs now names W14 skills/run/SKILL.md as the owner. All 5 checks pass.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer fix round 3"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "id": "concern-W13-f51a64b6",
+  "kind": "concern",
+  "text": "BLOCKER for real runs (W9, begin.mjs): harness begin refuses a root that is dirty only because of files the harness itself wrote: harness/memory/*.json from check and record, and harness/lessons.jsonl from retro. Because of this, any item that starts after another item's check or record fails at begin, and so does every resume. The test fixtures work around it with a .gitignore entry for harness/memory/ and harness/lessons.jsonl. Fix: begin's dirty() should skip own() files, as check.mjs does.",
+  "evidence": [
+    "workflow wf_1d63f697-aa4",
+    "W13 implementer first pass"
+  ],
+  "files": [
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs"
+  ],
+  "origin": {
+    "by": "W13 implementer"
+  }
+}
