@@ -69,6 +69,12 @@
       "type": "string",
       "minLength": 1
     },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
     "origin": {
       "type": "object",
       "required": [

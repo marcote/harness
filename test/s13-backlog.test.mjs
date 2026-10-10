@@ -1,0 +1,124 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+
+const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
+const cli = (cwd, ...args) => {
+  const r = spawnSync(process.execPath, [bin, ...args], { cwd, encoding: 'utf8' });
+  return { status: r.status, json: JSON.parse(r.stdout) };
+};
+
+test('an out-of-fence finding becomes an observation entry that the next spec sees', () => {
+  const root = mkdtempSync(join(tmpdir(), 's13-'));
+  spawnSync('git', ['init', '-q'], { cwd: root });
+  const what = 'Rounding drops the last cent when a refund splits across 3 invoices.';
+  const outcome = {
+    level: 'full', status: 'DONE',
+    findings: [],
+    outside_fence: [{ file: 'src/billing.ts', what }],
+  };
+
+  // When: harness record W2 runs with the W2 reviewer output.
+  const rec = cli(root, 'record', 'r1', 'W2', '--outcome', JSON.stringify(outcome));
+  assert.equal(rec.status, 0, JSON.stringify(rec.json));
+
+  // Then 0: harness/memory has 1 observation entry with files src/billing.ts.
+  const dir = join(root, 'harness/memory');
+  const entries = readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+  const obs = entries.filter((e) => e.kind === 'observation');
+  assert.equal(obs.length, 1);
+  assert.deepEqual(obs[0].files, ['src/billing.ts']);
+  assert.equal(obs[0].status, 'open');
+  const ledger = readFileSync(join(root, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n');
+  assert.equal(ledger.length, 1);
+  assert.deepEqual(JSON.parse(ledger[0]).memory, [obs[0].id]);
+
+  // Then 1: a spec with a fact in src/billing.ts lists the entry in round 1 (harness memory match).
+  const m = cli(root, 'memory', 'match', 'src/billing.ts');
+  assert.equal(m.status, 0);
+  assert.deepEqual(m.json.open.map((e) => e.id), [obs[0].id]);
+
+  // Then 2: /spec <id> uses the entry text as dictation (harness memory show).
+  const s = cli(root, 'memory', 'show', obs[0].id);
+  assert.equal(s.status, 0);
+  assert.equal(s.json.dictation, what);
+});
+
+// Fix round 1: harness check and harness audit through the CLI on a temp repo (R33, R37, R42, R43, R107).
+test('check reports fence, red at base, line counts and comment debt; audit fails until evidence and ledger agree', () => {
+  const root = mkdtempSync(join(tmpdir(), 's13 check '));
+  const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+  const run = (...a) => {
+    const r = spawnSync(process.execPath, [bin, ...a], { cwd: root, encoding: 'utf8' });
+    return { status: r.status, json: JSON.parse(r.stdout) };
+  };
+  g(root, 'init', '-q', '-b', 'main');
+  g(root, 'config', 'user.email', 't@example.com');
+  g(root, 'config', 'user.name', 't');
+  mkdirSync(join(root, 'harness/specs/s'), { recursive: true });
+  writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'node', verify: 'true' }, branching: { trunk: 'main' } }));
+  writeFileSync(join(root, 'README.md'), 'base\n');
+  g(root, 'add', '-A');
+  g(root, 'commit', '-qm', 'init');
+  const base = g(root, 'rev-parse', 'HEAD');
+  const t = 't/sum.test.mjs';
+  writeFileSync(join(root, 'harness/specs/s/plan.json'), JSON.stringify({ base, items: [
+    { id: 'W1', files: { create: ['sum.mjs'], modify: [] }, tests: [{ scenario: 'S1', path: t }], checks: [{ kind: 'command', run: `node ${t}` }] },
+  ] }));
+  g(root, 'add', '-A');
+  g(root, 'commit', '-qm', 'plan');
+
+  const begun = run('begin', 'r1', 'W1', '--from', 'harness/s');
+  assert.equal(begun.status, 0, JSON.stringify(begun.json));
+  const wt = begun.json.worktree;
+  // Built by join so this file's own added lines carry no debt marker.
+  const tag = ['ponytail', ':'].join('');
+  writeFileSync(join(wt, 'sum.mjs'), [
+    `// ${tag} naive loop, upgrade: reduce`,
+    `export const note = 'not a comment ${tag} stays out of debt';`,
+    'export const sum = (xs) => { let s = 0; for (const x of xs) s += x; return s; };',
+  ].join('\n') + '\n');
+  mkdirSync(join(wt, 't'));
+  writeFileSync(join(wt, t), "import assert from 'node:assert';\nimport { sum } from '../sum.mjs';\nassert.equal(sum([1, 2]), 3);\n");
+  writeFileSync(join(wt, 'stray.txt'), 'x\n');
+  g(wt, 'add', '-A');
+  g(wt, 'commit', '-qm', 'W1');
+
+  // R33: a file outside the fence is a finding, exit 1.
+  const out = run('check', 'r1', 'W1', '--base', base);
+  assert.equal(out.status, 1, JSON.stringify(out.json));
+  assert.deepEqual(out.json.data.fence_outside, ['stray.txt']);
+
+  g(wt, 'rm', '-q', 'stray.txt');
+  g(wt, 'commit', '-qm', 'drop stray');
+  const ok = run('check', 'r1', 'W1', '--base', base);
+  assert.equal(ok.status, 0, JSON.stringify(ok.json));
+  assert.deepEqual(ok.json.checks, [{ run: `node ${t}`, exit: 0 }]);
+  assert.deepEqual(ok.json.fence_outside, []);
+  // R42: the new acceptance test fails at base.
+  assert.deepEqual(ok.json.red_at_base, [{ test: t, failed: true }]);
+  // R43: added test and source lines.
+  assert.deepEqual(ok.json.lines, { test: 3, src: 3 });
+  // R107: the comment becomes 1 debt entry; the string literal does not.
+  assert.equal(ok.json.debt.length, 1);
+  const debt = JSON.parse(readFileSync(join(root, 'harness/memory', `${ok.json.debt[0]}.json`), 'utf8'));
+  assert.equal(debt.kind, 'debt');
+  assert.equal(debt.text, 'naive loop, upgrade: reduce');
+  assert.deepEqual(debt.files, ['sum.mjs']);
+  assert.equal(readdirSync(join(root, 'harness/memory')).length, 1);
+
+  // R37: audit fails while the evidence commit is unmerged and the ledger has no record.
+  const bad = run('audit', 'r1');
+  assert.equal(bad.status, 1, JSON.stringify(bad.json));
+  assert.ok(bad.json.data.problems.some((p) => /not reachable/.test(p)));
+  assert.ok(bad.json.data.problems.some((p) => /no ledger record/.test(p)));
+
+  assert.equal(run('merge', 'r1', 'W1').status, 0);
+  assert.equal(run('record', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE' })).status, 0);
+  const good = run('audit', 'r1');
+  assert.equal(good.status, 0, JSON.stringify(good.json));
+  assert.deepEqual(good.json.scenarios, [{ test: t, exit: 0 }]);
+});
