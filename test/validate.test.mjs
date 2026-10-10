@@ -1,0 +1,53 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { validate } from '../lib/validate.mjs';
+import { readJson } from '../lib/io.mjs';
+
+const schema = {
+  type: 'object',
+  required: ['id'],
+  additionalProperties: false,
+  properties: {
+    id: { type: 'string', minLength: 2, pattern: '^R' },
+    kind: { enum: ['a', 'b'] },
+    v: { const: 1 },
+    'x/y': { type: 'integer' },
+    list: { type: 'array', minItems: 2, items: { type: 'string' } },
+    either: { anyOf: [{ type: 'null' }, { type: 'boolean' }] },
+  },
+};
+
+test('validator reports pointer and message for each failing keyword', () => {
+  assert.deepEqual(validate(schema, { id: 'R1' }), []);
+  const cases = [
+    [{ id: 3 }, '/id', /expected type string/],
+    [{}, '', /missing required property id/],
+    [{ id: 'R1', extra: 1 }, '/extra', /unknown property extra/],
+    [{ id: 'R1', kind: 'c' }, '/kind', /one of/],
+    [{ id: 'R1', v: 2 }, '/v', /must equal 1/],
+    [{ id: 'R1', 'x/y': 1.5 }, '/x~1y', /expected type integer/],
+    [{ id: 'R1', list: ['a', 2] }, '/list/1', /expected type string/],
+    [{ id: 'R1', list: ['a'] }, '/list', /at least 2 items/],
+    [{ id: 'R' }, '/id', /at least 2 characters/],
+    [{ id: 'X1' }, '/id', /pattern/],
+    [{ id: 'R1', either: 'no' }, '/either', /anyOf/],
+  ];
+  for (const [value, pointer, message] of cases) {
+    const errs = validate(schema, value);
+    assert.equal(errs.length, 1, JSON.stringify({ value, errs }));
+    assert.equal(errs[0].pointer, pointer);
+    assert.match(errs[0].message, message);
+  }
+});
+
+test("the repo's own spec, intent, plan and constitution validate against their schemas", () => {
+  const url = (p) => new URL(`../${p}`, import.meta.url);
+  for (const [name, file] of [
+    ['spec', 'specs/harness/spec.json'],
+    ['intent', 'specs/harness/intent.json'],
+    ['plan', 'specs/harness/plan.json'],
+    ['constitution', 'harness/constitution.json'],
+  ]) {
+    assert.deepEqual(validate(readJson(url(`schemas/${name}.schema.json`)), readJson(url(file))), [], file);
+  }
+});

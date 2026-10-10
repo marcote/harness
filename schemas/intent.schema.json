@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "intent.json: verbatim dictation and grilling rounds (append only)",
+  "type": "object",
+  "required": [
+    "dictation",
+    "rounds"
+  ],
+  "properties": {
+    "dictation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "questions"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "q",
+                "answer"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "q": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recommended": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "phase": {
+                  "enum": [
+                    "spec",
+                    "plan"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

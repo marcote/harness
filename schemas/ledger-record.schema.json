@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": ".harness/runs/<run>/ledger.jsonl: one record per item outcome",
+  "type": "object",
+  "required": [
+    "id",
+    "at",
+    "run",
+    "item",
+    "level",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run": {
+      "type": "string",
+      "minLength": 1
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "enum": [
+        "lite",
+        "full",
+        "ultra"
+      ]
+    },
+    "status": {
+      "enum": [
+        "DONE",
+        "DONE_WITH_CONCERNS",
+        "NEEDS_CONTEXT",
+        "BLOCKED"
+      ]
+    },
+    "commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "text"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "Critical",
+              "Important",
+              "Minor"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "refuted": {
+            "type": "boolean"
+          },
+          "refutation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ruling": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "concerns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "memory": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

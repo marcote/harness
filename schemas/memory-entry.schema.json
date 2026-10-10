@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "harness/memory/<id>.json: one project memory entry",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "evidence",
+    "files",
+    "origin",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "later",
+        "minor",
+        "parked",
+        "skipped",
+        "debt",
+        "observation",
+        "decision",
+        "deviation",
+        "concern",
+        "fact"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "id",
+        "ref"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blob": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "by"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "open",
+        "active",
+        "done",
+        "superseded"
+      ]
+    },
+    "add_when": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "text"
+      ],
+      "anyOf": [
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "decision",
+                "deviation",
+                "concern",
+                "fact"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "add_when"
+          ]
+        }
+      ]
+    },
+    {
+      "required": [
+        "spec"
+      ],
+      "anyOf": [
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "decision",
+                "deviation",
+                "concern",
+                "fact"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "add_when"
+          ]
+        }
+      ]
+    }
+  ]
+}

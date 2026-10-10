@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": ".harness/runs/<run>/<item>.check.json: evidence from harness check",
+  "type": "object",
+  "required": [
+    "checks",
+    "fence_outside",
+    "red_at_base",
+    "lines",
+    "debt",
+    "head"
+  ],
+  "properties": {
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "run",
+          "exit"
+        ],
+        "properties": {
+          "run": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exit": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fence_outside": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "red_at_base": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test",
+          "failed"
+        ],
+        "properties": {
+          "test": {
+            "type": "string",
+            "minLength": 1
+          },
+          "failed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "lines": {
+      "type": "object",
+      "required": [
+        "test",
+        "src"
+      ],
+      "properties": {
+        "test": {
+          "type": "integer"
+        },
+        "src": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "debt": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "diff_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "head": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

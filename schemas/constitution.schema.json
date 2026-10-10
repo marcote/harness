@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "harness/constitution.json: project principles, commands and defaults",
+  "type": "object",
+  "required": [
+    "version",
+    "commands",
+    "principles",
+    "branching",
+    "level"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "enum": [
+        "code"
+      ]
+    },
+    "commands": {
+      "type": "object",
+      "required": [
+        "test",
+        "verify"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule",
+          "enforced_by",
+          "check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^P[0-9]+$"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enforced_by": {
+            "enum": [
+              "verify",
+              "lint",
+              "hook",
+              "review"
+            ]
+          },
+          "check": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "branching": {
+      "type": "object",
+      "required": [
+        "trunk"
+      ],
+      "properties": {
+        "trunk": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "max_parallel": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "worktree": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "setup": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tests": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "max_test_ratio": {
+          "type": "number"
+        },
+        "test_floor": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "level": {
+      "enum": [
+        "lite",
+        "full",
+        "ultra"
+      ]
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
