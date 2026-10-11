@@ -12,7 +12,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Setup
 
 1. Arguments: `$ARGUMENTS`. The first word that is not `lite`, `full` or `ultra` is the slug; when it is missing, list the dirs in `harness/specs/` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
-2. When `<dir>/spec.json` does not exist, list the slugs that have one and ask which one. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec <slug>` to finish gate 1 (with the change to make, when there is one), and stop.
+2. When `<dir>/spec.json` does not exist, list the slugs that have one and ask which one. When `<dir>/delivered.json` exists, the spec was already delivered: tell the user (a change is a new `/harness:spec`) and stop. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec <slug>` to finish gate 1 (with the change to make, when there is one), and stop.
 3. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` and take `planner[<level>]`.
 
 ## Plan

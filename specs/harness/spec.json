@@ -2920,6 +2920,21 @@
       ],
       "priority": "must",
       "amended_by": "R72.Q1"
+    },
+    {
+      "id": "R180",
+      "area": "spec",
+      "text": "harness finish writes harness/specs/<slug>/delivered.json; /harness:spec offers a new spec instead of an amendment for a delivered spec, and /harness:plan and /harness:run stop on it.",
+      "source": {
+        "answer": "R75.Q1"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -3677,8 +3692,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T12:20:00Z",
-    "sha256": "3af603f7216cc244e6889697096af395c3763568b4cc5da7eec62265c71b9aa3",
+    "at": "2026-10-11T12:40:00Z",
+    "sha256": "2a6e82f945e448055d7c236bde8210c86bc6fe3f428d394919e4ea1971d9c351",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3723,9 +3738,10 @@
       "R71.Q1",
       "R72.Q1",
       "R73.Q1",
-      "R74.Q1"
+      "R74.Q1",
+      "R75.Q1"
     ],
-    "previous": "39314ee6aeff285eabf0968ed5b576d7639ea0917f338f2e75b4e3430c246593",
+    "previous": "3af603f7216cc244e6889697096af395c3763568b4cc5da7eec62265c71b9aa3",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -55,6 +55,8 @@ test('finish merges a moved trunk into the spec branch and verifies before fast-
   // then 1: verify passed on the merged head while trunk still pointed at the moved commit.
   assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), [out.head, moved]);
   assert.deepEqual(out.verify, { run: verify, exit: 0 });
+  // J6: finish marks the spec as delivered.
+  assert.equal(JSON.parse(readFileSync(join(dir, 'harness/specs/s/delivered.json'), 'utf8')).run, 'r1');
   // R66: the spec branch and worktrees no longer exist.
   assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness/', 'refs/heads/harness-wt/'), '');
   assert.equal(existsSync(join(dir, '.harness/wt/spec-s')), false);

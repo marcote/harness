@@ -921,6 +921,18 @@
           "answer": "Preguntarte al reanudar (Recommended)"
         }
       ]
+    },
+    {
+      "n": 75,
+      "questions": [
+        {
+          "id": "R75.Q1",
+          "phase": "spec",
+          "q": "Review 3, J6: amending a delivered spec forces a plan that covers the whole spec again, so delivered work is redone and re-reviewed. What happens when the user wants to change a delivered spec?",
+          "recommended": "A delivered spec is history; a change is a new spec",
+          "answer": "Spec entregada = historia; cambio = spec nueva (Recommended)"
+        }
+      ]
     }
   ]
 }
