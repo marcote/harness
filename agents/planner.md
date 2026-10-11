@@ -14,6 +14,7 @@ Each work item declares `covers`, `scenarios`, `depends_on`, `files`, `context`,
 
 - No item covers a requirement with priority `later`.
 - Item facts cover the full flow the item touches: entry point, callers and persistence. A regression item lists the callers of the shared function so the fix lands at the root cause.
+- A deliverable or check never asks to verify what a fact already settles: cite that fact in the item facts instead.
 - Each scenario has exactly one acceptance test at its surface. Each acceptance test lists the `then` items it asserts. Tests call the real surface. Mocks replace external systems only.
 - A test without a scenario needs reason `non_trivial_logic` or `regression`.
 - Keep each item's file fence small. More than 5 files is a warning.

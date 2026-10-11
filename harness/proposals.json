@@ -84,7 +84,8 @@
     ],
     "expected_effect": "No fix rounds spent re-proving closed assumptions.",
     "id": "process-stale-deliverable.1",
-    "status": "pending",
-    "at": "2026-10-10T22:12:38.978Z"
+    "status": "rejected",
+    "at": "2026-10-11T16:51:27.807Z",
+    "reason": "T1 (fix loop stops when open findings do not drop) and T3 (fix-round reviews check previous findings and the fixer changes) bound the cost W15 paid. The cause is handled by one planner rule (agents/planner.md: a deliverable never asks to verify what a fact already settles), without a fact-to-assumption link or a new lint rule.\n"
   }
 ]
