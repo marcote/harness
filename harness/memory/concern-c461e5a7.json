@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (smoke 2, 2026-10-11): /harness:spec has no path to amend an already approved spec (step 3 always starts a new intent), and /harness:plan cannot route a spec defect its lint finds back to gate 1; the user amends spec.json by hand and re-approves.",
+  "files": [
+    "skills/spec/SKILL.md",
+    "skills/plan/SKILL.md",
+    "lib/cmd/intent.mjs"
+  ],
+  "evidence": [
+    "smoke 2: plan lint P5 failed on a spec without surfaces"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-c461e5a7"
+}
