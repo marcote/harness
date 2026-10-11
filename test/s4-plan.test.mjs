@@ -138,3 +138,24 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
   f.cli('approve', 'plan', 'harness/specs/s', '--by', 'R9.Q9');
   assert.deepEqual(f.lint().out.failures, []);
 });
+
+// Accepted proposal gate-csv-stats-202610111837-1.1 (smoke 3): a plan cites the requirement each behavior implements and flags
+// where it departs from that requirement, so gate 2 shows the conflict instead of the user finding it.
+test('P14: a cited requirement is covered by its item; flags cite a spec requirement and show at gate 2', () => {
+  const f = fixture();
+  f.mutate((p) => { p.items[1].deliverable = 'Item W2 keeps header order (R1).'; p.flags = [{ kind: 'gap', text: 'No spec answer for empty input; W2 prints nothing.' }]; });
+  assert.equal(f.lint().out.ok, true, JSON.stringify(f.lint().out));
+
+  f.mutate((p) => { p.items[1].deliverable = 'Item W2 sorts (R2).'; });
+  assert.deepEqual(f.hit('P14').map((x) => [x.pointer, x.message]), [['/items/1', 'W2 cites R2, which is not in its covers']]);
+  f.mutate((p) => { p.review_focus[0].expect = 'per R9'; p.flags = [{ kind: 'conflict', requirement: 'R7', text: 'x' }]; });
+  assert.deepEqual(f.hit('P14').map((x) => x.pointer), ['/review_focus', '/flags/0']);
+  // A conflict without its requirement fails the schema.
+  f.mutate((p) => { p.flags = [{ kind: 'conflict', text: 'x' }]; });
+  assert.ok(f.hit('L1').some((x) => x.pointer === '/flags/0'));
+
+  f.mutate((p) => { p.flags = [{ kind: 'conflict', requirement: 'R1', text: 'Plan keeps --columns order; R1 says header order.' }]; });
+  assert.equal(f.cli('render', 'plan', 'harness/specs/s').code, 0);
+  const html = readFileSync(join(f.dir, 'plan.html'), 'utf8');
+  assert.match(html, /Flags[\s\S]*conflict[\s\S]*R1[\s\S]*Plan keeps --columns order/);
+});

@@ -156,6 +156,12 @@
     "status": "active"
   },
   {
+    "id": "P14",
+    "scope": "plan",
+    "rule": "Each requirement id an item cites is in its covers. Each requirement id the plan cites elsewhere, flags included, exists in the spec.",
+    "status": "active"
+  },
+  {
     "id": "L14",
     "scope": "spec",
     "rule": "A guard requirement is must (R72).",

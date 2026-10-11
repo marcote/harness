@@ -362,6 +362,47 @@
         "additionalProperties": false
       }
     },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "conflict",
+              "gap"
+            ]
+          },
+          "requirement": {
+            "type": "string",
+            "pattern": "^R[0-9]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "kind": {
+                "const": "gap"
+              }
+            }
+          },
+          {
+            "required": [
+              "requirement"
+            ]
+          }
+        ]
+      }
+    },
     "final": {
       "type": "object",
       "required": [
