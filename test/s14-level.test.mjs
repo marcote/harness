@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
 
 import { BIN, WF, LEVELS, git, CLEAN, fixture as baseFixture, writeItem, agents, approve, args, ledger, memory } from './support/wf-fixture.mjs';
@@ -11,7 +12,9 @@ test('level lite lowers effort and rounds and keeps the same audit', async () =>
   const review = () => ({ issues: Array.from({ length: Math.max(1, 4 - n++) }, (_, i) => ({ severity: 'Important', file: 'W1.mjs', line: 2 + i, what: 'export name W1 says nothing' })) });
   const lite = fixture([['W1']]);
   const l = agents(lite.dir, { review });
-  const { result } = await runWorkflow(WF, args(lite, { level: 'lite' }), l.stub);
+  // The args come from harness args run, as /harness:run passes them: its slim levels pass the workflow's own args-check.
+  const printed = JSON.parse(execFileSync(process.execPath, [BIN, 'args', 'run', 's', 'r1', 'lite'], { cwd: lite.dir, encoding: 'utf8' }));
+  const { result } = await runWorkflow(WF, printed, l.stub);
   assert.equal(result.status, 'done', result.summary);
 
   // then 0: item reviewers run with effort low (the final review at lite is sonnet, agent default effort).
