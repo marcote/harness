@@ -1772,6 +1772,21 @@
       "priority": "must"
     },
     {
+      "id": "R169",
+      "area": "retro",
+      "text": "/harness:spec accepts the path of a .dictation.json file and uses its dictation and evidence.",
+      "source": {
+        "answer": "R60.Q1"
+      },
+      "scenarios": [
+        "S12"
+      ],
+      "serves": [
+        "O6"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R95",
       "area": "retro",
       "text": "A rejection stores its reason. The same pattern needs 2 times the threshold to return.",
@@ -3509,8 +3524,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T02:35:00Z",
-    "sha256": "3c4e0d9892d350b407ddc3c2cecb5b2c247db78813ecc49b2386a7b8bced1702",
+    "at": "2026-10-11T02:45:00Z",
+    "sha256": "6982a8daa503afb28cd065868993c131c83085f116292a04e3616cfc643e382f",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3540,9 +3555,10 @@
       "R56.Q2",
       "R57.Q1",
       "R58.Q1",
-      "R59.Q1"
+      "R59.Q1",
+      "R60.Q1"
     ],
-    "previous": "c8e809cb53470e04dcea4e502ac19b0440d04ec49fa6305a5a11e791bac8943d",
+    "previous": "3c4e0d9892d350b407ddc3c2cecb5b2c247db78813ecc49b2386a7b8bced1702",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

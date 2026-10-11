@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, D11): /spec accepts only memory ids, not an accepted harness proposal dictation file (harness/retro/<id>.dictation.json).",
   "files": [

@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "3c4e0d9892d350b407ddc3c2cecb5b2c247db78813ecc49b2386a7b8bced1702"
+    "sha256": "6982a8daa503afb28cd065868993c131c83085f116292a04e3616cfc643e382f"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2461,6 +2461,55 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W31",
+      "deliverable": "The spec skill takes a .dictation.json path as its argument.",
+      "covers": [
+        "R169"
+      ],
+      "scenarios": [
+        "S12"
+      ],
+      "depends_on": [
+        "W30"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/spec/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md"
+          },
+          {
+            "path": "lib/cmd/proposal.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "harness proposal accept: {dictation: path}"
+        ],
+        "produces": [
+          "/harness:spec <path>.dictation.json"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2469,8 +2518,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T02:35:00Z",
-    "sha256": "a41f9ab25df9bb58fb51a8d705333865d48493ecc891c23f2443473e5847cf3a",
+    "at": "2026-10-11T02:45:00Z",
+    "sha256": "bd6aea67fb2f80d7bf7643f5aa348b4a343f3607f9ce963be60eb65869e140db",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2523,7 +2572,9 @@
       "R58.Q1",
       "controller: W29 built inline by the controller",
       "R59.Q1",
-      "controller: W30 built inline by the controller"
+      "controller: W30 built inline by the controller",
+      "R60.Q1",
+      "controller: W31 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

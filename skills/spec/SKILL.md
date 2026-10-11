@@ -12,7 +12,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Setup
 
 1. Stop and point the user to `/harness:onboard` when `harness/constitution.json` is missing.
-2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation, its `evidence` as starting facts, and its `files` (when present) as the files to read first and to pass to `harness memory match`.
+2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation, its `evidence` as starting facts, and its `files` (when present) as the files to read first and to pass to `harness memory match`. When the rest is only a path to a `.dictation.json` file (an accepted harness proposal, often from another repo), read it and use its `dictation` as the dictation and its `evidence` as starting facts.
 3. Pick a short kebab-case slug. The spec dir is `harness/specs/<slug>`. Run `harness intent init <dir> --dictation-file <file>` with the dictation verbatim in that file.
 4. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`: `grilling[<level>].rounds` caps the grilling rounds (null means until the frontier is empty).
 

@@ -741,6 +741,18 @@
           "answer": "Goal + todas las decisiones (Recommended)"
         }
       ]
+    },
+    {
+      "n": 60,
+      "questions": [
+        {
+          "id": "R60.Q1",
+          "phase": "spec",
+          "q": "Review 2, D11: an accepted harness proposal writes harness/retro/<id>.dictation.json, but /harness:spec accepts only a dictation or a memory id. How does that dictation reach /harness:spec?",
+          "recommended": "/spec accepts the file path",
+          "answer": "/spec acepta el path del archivo (Recommended)"
+        }
+      ]
     }
   ]
 }
