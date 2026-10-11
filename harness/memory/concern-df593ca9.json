@@ -1,7 +1,7 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
-  "text": "Design pending (review 2026-10-11, T5): One runner agent per CLI command (R31): batching commands would save ~55 round trips per run.",
+  "text": "Design pending (review 2026-10-11, T5): One runner agent per CLI command (R31): batching commands would save ~55 round trips per run. Decided (R65.Q1): keep 1 runner per command; batching saves ~$0.10 per 20-item run and mixes command outputs.",
   "files": [
     "workflows/run.mjs",
     "agents/runner.md"

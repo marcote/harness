@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "f113c1f83c1e99dbad8bcfe090c0454466c3c1ba08494d889925e885b71d245e"
+    "sha256": "4cb13541863a1f95161e13824268c5f3c1d5eee69337efec932d87b5fb2a4d54"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2755,7 +2755,7 @@
   },
   "approved": {
     "at": "2026-10-11T03:35:00Z",
-    "sha256": "e3500be4ed22cffe705e741e9396c7f0c60536d6acfe1bd8acc7f455921d7187",
+    "sha256": "549cf9c2a3294cf515b355f437e72237931487695d0394b1c1ae951cace4b86e",
     "by": [
       "R32.Q1",
       "R33.Q1",

@@ -3556,8 +3556,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T03:35:00Z",
-    "sha256": "f113c1f83c1e99dbad8bcfe090c0454466c3c1ba08494d889925e885b71d245e",
+    "at": "2026-10-11T03:45:00Z",
+    "sha256": "4cb13541863a1f95161e13824268c5f3c1d5eee69337efec932d87b5fb2a4d54",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3592,9 +3592,10 @@
       "R61.Q1",
       "R62.Q1",
       "R63.Q1",
-      "R64.Q1"
+      "R64.Q1",
+      "R65.Q1"
     ],
-    "previous": "286a55c3c4a61efc8c66ff130a4f543c20b74c337ace10904a47a5a87e30ca96",
+    "previous": "f113c1f83c1e99dbad8bcfe090c0454466c3c1ba08494d889925e885b71d245e",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
@@ -3861,6 +3862,12 @@
       "sentence": "Borrarlo del ledger (Recommended)",
       "label": "covered",
       "ref": "plan W27 (ledger record drops memory ids)"
+    },
+    {
+      "from": "R65.Q1",
+      "sentence": "No, un runner por comando (Recommended)",
+      "label": "covered",
+      "ref": "R31 (unchanged)"
     }
   ]
 }

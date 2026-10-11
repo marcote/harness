@@ -801,6 +801,18 @@
           "answer": "Hallazgos previos + lo nuevo (Recommended)"
         }
       ]
+    },
+    {
+      "n": 65,
+      "questions": [
+        {
+          "id": "R65.Q1",
+          "phase": "spec",
+          "q": "Review 2, T5: each harness command runs in its own haiku runner (~150 per 20-item run, ~$0.10). Do we batch commands in one runner?",
+          "recommended": "No, one runner per command",
+          "answer": "No, un runner por comando (Recommended)"
+        }
+      ]
     }
   ]
 }
