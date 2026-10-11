@@ -1137,7 +1137,7 @@
     {
       "id": "R62",
       "area": "run",
-      "text": "/run creates one spec branch from the trunk head.",
+      "text": "/run creates one spec branch from the trunk head in .harness/wt/spec-<slug>, and harness begin refuses a spec branch checked out anywhere else.",
       "source": {
         "decision": "D14"
       },
@@ -1147,7 +1147,8 @@
       "serves": [
         "O4"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R54.Q1"
     },
     {
       "id": "R63",
@@ -3433,8 +3434,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-10T23:50:00Z",
-    "sha256": "cbd685c1eac36a8e666ee24913fdf0c78a780c1a91593eba10bef750702d4d32",
+    "at": "2026-10-11T00:10:00Z",
+    "sha256": "b575c56e92fb2013f564e006396c1e24082a98633b8704db06d35b3148890335",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3457,9 +3458,10 @@
       "R50.Q2",
       "R51.Q1",
       "R52.Q1",
-      "R53.Q1"
+      "R53.Q1",
+      "R54.Q1"
     ],
-    "previous": "84b189e5981326ff9530fe6d932df800bc2ee73ded954ca05553b4b08de60532",
+    "previous": "cbd685c1eac36a8e666ee24913fdf0c78a780c1a91593eba10bef750702d4d32",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -87,6 +87,15 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.equal(code, 0, JSON.stringify(out));
   });
 
+  await t.test('begin refuses a spec branch checked out at the root and names where the run keeps it (L2+L3)', () => {
+    const { dir, g, cli } = fixture();
+    g(dir, 'switch', '-qc', 'harness/s');
+    const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+    assert.equal(code, 1, JSON.stringify(out));
+    assert.match(out.error, /harness\/s is checked out at .*: switch that checkout to main, the run keeps harness\/s in .*\.harness\/wt\/spec-s/);
+    assert.equal(g(dir, 'worktree', 'list').split('\n').length, 1);
+  });
+
   await t.test('begin refuses a dirty tree with exit 1 and names the files', () => {
     const { dir, cli } = fixture();
     writeFileSync(join(dir, 'harness/specs/s/plan.json'), '{}');

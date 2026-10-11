@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "cbd685c1eac36a8e666ee24913fdf0c78a780c1a91593eba10bef750702d4d32"
+    "sha256": "b575c56e92fb2013f564e006396c1e24082a98633b8704db06d35b3148890335"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2058,6 +2058,73 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W25",
+      "deliverable": "The spec worktree is always .harness/wt/spec-<slug>, and harness begin refuses a spec branch checked out anywhere else.",
+      "covers": [
+        "R62"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W24"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/git-run.mjs",
+          "lib/cmd/begin.mjs",
+          "lib/cmd/check.mjs",
+          "lib/cmd/finish.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/git-run.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs"
+          },
+          {
+            "path": "lib/cmd/check.mjs"
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W9 git-run.mjs specWorktree"
+        ],
+        "produces": [
+          "lib/git-run.mjs: specWorktree(root, slug)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/git-run.test.mjs",
+          "name": "begin refuses a spec branch checked out at the root and names where the run keeps it (L2+L3)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2066,8 +2133,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-10T23:50:00Z",
-    "sha256": "48444cd24fb52d3a25fc6186d2ca56415114772c8ac44fb5f7eeec4d71c3f59a",
+    "at": "2026-10-11T00:10:00Z",
+    "sha256": "d206e46c3d2e94474fe6402fdf4ca4a33936cc982be3f38a9882e09b005fc861",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2107,7 +2174,9 @@
       "R52.Q1",
       "controller: W23 built inline by the controller",
       "R53.Q1",
-      "controller: W24 built inline by the controller"
+      "controller: W24 built inline by the controller",
+      "R54.Q1",
+      "controller: W25 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

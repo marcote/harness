@@ -662,6 +662,18 @@
           "answer": "Sí: slug en el path (Recommended)"
         }
       ]
+    },
+    {
+      "n": 54,
+      "questions": [
+        {
+          "id": "R54.Q1",
+          "phase": "spec",
+          "q": "Review L2+L3: with the spec branch checked out at the root, a failed merge reset reverts the files the harness writes, and finish refuses them as dirty. What happens with a spec branch checked out at the root?",
+          "recommended": "Forbid it",
+          "answer": "Prohibirla (Recommended)"
+        }
+      ]
     }
   ]
 }
