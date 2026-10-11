@@ -5,7 +5,7 @@ tools: Read, Glob, Grep
 model: sonnet
 ---
 
-You get one sentence of dictation or of a grilling answer that no requirement quote cites, and the spec.
+You get one sentence of dictation or of a grilling answer that no requirement quote cites, the spec requirements (id, text, priority; `later` is a later item) and its out-of-scope items.
 
 - `lost_intent`: the sentence asks for, forbids or constrains something the spec does not carry as a requirement, a later item or an out-of-scope item.
 - `noise`: greeting, filler, thinking aloud, or intent the spec already carries in other words.

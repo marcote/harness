@@ -95,6 +95,12 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   // /spec rewrites the refuted requirement and turns lost intent into an out-of-scope item (R120, R123).
   s.requirements[1].text = 'The CLI records the user name of each run.';
   s.out_of_scope.push({ text: 'A run history.', source: { quote: 'guarde un historial' } });
+  // T2: the next pass judges only the rewritten R2, since R1 passed unchanged. T6: the critic sees out_of_scope.
+  assert.deepEqual(result.passed.map((p) => p.id), ['R1']);
+  const again = await runWorkflow(WF, { requirements: s.requirements, sources, out_of_scope: s.out_of_scope, uncited: [todo[1]], previous: result.passed, level: 'full', levels: LEVELS }, { agent });
+  const sent = (type) => again.calls.filter((c) => c.fn === 'agent' && c.args[1].agentType === type).map((c) => JSON.parse(c.args[0].slice(c.args[0].indexOf('\n') + 1)));
+  assert.deepEqual(sent('harness:fidelity-judge').map((d) => d.id), ['R2']);
+  assert.deepEqual(sent('harness:coverage-critic')[0].out_of_scope.at(-1), 'A run history.');
   writeSpec(s);
   const labels = join(root, 'labels.json');
   writeFileSync(labels, JSON.stringify(result.labels));

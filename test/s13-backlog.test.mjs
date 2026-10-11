@@ -47,6 +47,7 @@ test('an out-of-fence finding becomes an observation entry that the next spec se
   const s = cli(root, 'memory', 'show', obs[0].id);
   assert.equal(s.status, 0);
   assert.equal(s.json.dictation, what);
+  assert.deepEqual(s.json.files, ['src/billing.ts']); // D12: the dictation keeps where the problem is
 });
 
 // Fix round 1: harness check and harness audit through the CLI on a temp repo (R33, R37, R42, R43, R107).

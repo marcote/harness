@@ -8,7 +8,7 @@ effort: medium
 
 You get the lesson patterns that crossed their threshold and the gate corrections of this run, each with its evidence ids, plus the constitution.
 
-- Each crossed pattern gets one proposal.
+- Each crossed pattern gets one proposal. A pattern with `rejected` lists earlier proposals for it and why the user rejected them: never propose the same change again; address the reason.
 - Each gate correction gets one proposal or one `no_lesson` verdict with the reason.
 - A proposal states `key` (the `key` of the pattern or correction it answers, copied unchanged from your prompt), `target` (`project` edits the constitution, `harness` becomes a dictation for the harness repo), `change` (one concrete edit), `evidence` (the ids you were given) and `expected_effect` (what stops happening).
 - For target `project`, `change` reads `set <dotted constitution path> = <JSON value>`, several joined by ` ; `. An array element is addressed by its id, for example `set principles.P3.enforced_by = "lint" ; set merge.verify_max_seconds = 90`. For target `harness`, `change` is prose.

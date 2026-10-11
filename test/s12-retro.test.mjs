@@ -123,3 +123,21 @@ test('the retro counts findings and NEEDS_CONTEXT from every round, and marks a 
   out = cli('retro', 'r1', '--tokens', '{}').out;
   assert.equal(sig(out, 'finding-P3').proposed, true);
 });
+
+test('a correction of an earlier run stays open, and a crossed signal carries the reasons of its rejected proposals (D7, D15)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  // Given: run r0 had a gate correction and its retro never ran; a P3 proposal was rejected, so the threshold is 6.
+  put('.harness/runs/r0/ledger.jsonl', JSON.stringify({ id: 'r0-W1', at: '2026-01-01T00:00:00Z', run: 'r0', item: 'W1', level: 'full', status: 'DONE', findings: [] }) + '\n');
+  put('.harness/runs/r0/corrections.json', ['Gate 2: split W3']);
+  const finding = { severity: 'Important', text: 'P3 output not one object', principle: 'P3' };
+  put('.harness/runs/r1/ledger.jsonl', ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'].map((item) => JSON.stringify({ id: `r1-${item}`, at: '2026-01-02T00:00:00Z', run: 'r1', item, level: 'full', status: 'DONE', findings: [finding] })).join('\n') + '\n');
+  put('harness/proposals.json', [{ id: 'finding-P3.1', status: 'rejected', target: 'project', change: 'set level = "lite"', reason: 'lite skips the refuter', evidence: [], expected_effect: 'e' }]);
+
+  const out = cli('retro', 'r1', '--tokens', '{}').out;
+  assert.deepEqual(out.open_corrections, [{ key: 'gate-r0-1', text: 'Gate 2: split W3' }]);
+  const p3 = out.signals.find((s) => s.signal === 'finding-P3');
+  assert.deepEqual([p3.threshold, p3.crossed, p3.rejected], [6, true, [{ change: 'set level = "lite"', reason: 'lite skips the refuter' }]]);
+});

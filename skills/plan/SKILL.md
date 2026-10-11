@@ -25,7 +25,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 
 ## Gate 2
 
-6. Run `harness render plan <dir>` and give the user the HTML path. In chat list each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision) and the open backlog counts by kind from `harness memory counts`.
+6. Run `harness render plan <dir>` and give the user the HTML path. In chat list each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>` and, when it prints a `dictation` path, tell the user that file is a dictation for `/harness:spec` in the harness repo; reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision) and the open backlog counts by kind from `harness memory counts`.
 7. Append each user message at the gate verbatim with `harness intent append <dir> --phase plan --q "Gate 2" --answer-file <file with the message>`.
    - A message that asks for any change to the plan is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`. Start the planner with the change and the same paths. Go back to step 5.
    - A message that approves: run `harness approve plan <dir> --by <ids>`, where `<ids>` is the approval round id plus each plan-phase round id of intent.json, comma-separated. On exit 1, show the error and data and fix it with the user.

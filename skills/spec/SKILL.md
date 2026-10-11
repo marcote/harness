@@ -12,7 +12,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Setup
 
 1. Stop and point the user to `/harness:onboard` when `harness/constitution.json` is missing.
-2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation and its `evidence` as starting facts.
+2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation, its `evidence` as starting facts, and its `files` (when present) as the files to read first and to pass to `harness memory match`.
 3. Pick a short kebab-case slug. The spec dir is `harness/specs/<slug>`. Run `harness intent init <dir> --dictation-file <file>` with the dictation verbatim in that file.
 4. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`: `grilling[<level>].rounds` caps the grilling rounds (null means until the frontier is empty).
 
@@ -41,10 +41,12 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 11. When the only failures left are uncited sentences, or there are none, start the Workflow tool with script `${CLAUDE_PLUGIN_ROOT}/workflows/spec-check.mjs` and args:
     - `requirements`: the spec requirements.
     - `sources`: for each requirement id, the text its source names (the dictation, the answer, the fact claim, the assumption or the decision text).
+    - `out_of_scope`: the spec `out_of_scope`.
+    - `previous`: the array in `.harness/specs/<slug>/fidelity.json`, or `[]`. Requirements that passed unchanged are not judged again.
     - `uncited`: the output of `node --input-type=module -e "import {uncited} from '${CLAUDE_PLUGIN_ROOT}/lib/coverage.mjs'; import {readFileSync as r} from 'node:fs'; const j=(f)=>JSON.parse(r('<dir>/'+f)); const i=j('intent.json'); i.rounds=i.rounds.map((x)=>({...x,questions:x.questions.filter((q)=>q.phase!=='plan')})); console.log(JSON.stringify(uncited(i,j('spec.json'))))"`.
     - `level`, and `levels` = the parsed levels.json.
 12. Act on the result:
-    - Append each entry of `refuted` as `{id, refuted: true, why}` to `.harness/specs/<slug>/fidelity.json` (an array; create it when missing). Rewrite each refuted requirement so its source supports it, or ask it as a grilling question when the source cannot.
+    - Append each entry of `refuted` as `{id, refuted: true, why}` and each entry of `passed` unchanged to `.harness/specs/<slug>/fidelity.json` (an array; create it when missing). Rewrite each refuted requirement so its source supports it, or ask it as a grilling question when the source cannot.
     - Each `lost_intent` label becomes a requirement, a later requirement or an out-of-scope item. Set its `ref` to that requirement id or `/out_of_scope/<i>`.
     - Write all labels as `[{from, sentence, label, ref?}]` to `.harness/specs/<slug>/coverage.json` and run `harness coverage set <dir> .harness/specs/<slug>/coverage.json`.
     - Go back to step 10 until lint passes with no refuted requirement.
@@ -53,7 +55,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 
 13. Run `harness render spec <dir>` and give the user the HTML path. In chat list:
     - each lint ignore with its reason,
-    - each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>`, reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision),
+    - each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>` and, when it prints a `dictation` path, tell the user that file is a dictation for `/harness:spec` in the harness repo; reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision),
     - the open backlog counts by kind from `harness memory counts`.
 14. Append each user message at the gate verbatim with `harness intent append <dir> --phase spec --q "Gate 1" --answer-file <file with the message>`.
     - A message that asks for any change to the spec is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`, apply the change and go back to step 10.
