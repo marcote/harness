@@ -207,3 +207,30 @@ test('proposal add ignores caller id and reason; a gate correction closes once; 
   const twice = cli('proposal', 'verdict', 'gate-r1-1', '--reason', 'again');
   assert.deepEqual([twice.code, /already closed/.test(twice.out.error)], [1, true]);
 });
+
+test('verify signals compare with earlier runs only and verify-skipped goes through the pattern; tokens history counts each run once', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  const les = (run, signal, value) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed: false }] });
+  // Run a merged at 20 s, then run b at 40 s and run c at 10 s with 1 skipped verify.
+  put('harness/lessons.jsonl', [les('merge-a-W1', 'verify-seconds', 20), les('merge-b-W1', 'verify-seconds', 40), les('merge-c-W1', 'verify-seconds', 10), les('merge-c-W2', 'verify-skipped', 99)].join('\n') + '\n');
+  const sig = (r) => cli('retro', r, '--tokens', '{}').out.signals;
+  // Retro of b compares with a only (+100%), not with c that came later.
+  assert.equal(sig('b').find((s) => s.signal === 'verify-seconds').value, 100);
+  const sk = sig('c').find((s) => s.signal === 'verify-skipped-merges');
+  assert.deepEqual([sk.value, sk.threshold, sk.crossed, sk.evidence], [1, 1, true, ['merge-c-W2']]);
+
+  // Tokens: run r0 has 2 tokens lessons (1000 then 3000); only its last counts, so r1 at 3000 is +0%, not +50%.
+  put('harness/lessons.jsonl', [
+    JSON.stringify({ run: 'r0', at: 'x', signals: [{ signal: 'tokens-per-item', value: 1000, threshold: 0, crossed: false }] }),
+    JSON.stringify({ run: 'r0', at: 'x', signals: [{ signal: 'tokens-per-item', value: 3000, threshold: 0, crossed: false }] }),
+  ].join('\n') + '\n');
+  put('.harness/runs/r1/ledger.jsonl', JSON.stringify({ id: 'r1-W1', at: 'x', run: 'r1', item: 'W1', level: 'full', status: 'DONE', findings: [] }) + '\n');
+  put('tx/agent-a.meta.json', { agentType: 'harness:implementer', workflowPhase: 'items' });
+  put('tx/agent-a.jsonl', JSON.stringify({ type: 'assistant', message: { id: 'm1', usage: { input_tokens: 0, cache_creation_input_tokens: 3000, cache_read_input_tokens: 0, output_tokens: 0 } } }) + '\n');
+  // An accepted tokens-growth proposal citing the grown phase answers the signal.
+  put('harness/proposals.json', [{ id: 'tokens-growth.1', status: 'accepted', target: 'harness', change: 'c', evidence: ['phase items'], expected_effect: 'e' }]);
+  const g = cli('tokens', 'r1', '--transcripts', join(dir, 'tx')).out.signals.find((s) => s.signal === 'tokens-growth');
+  assert.deepEqual([g.value, g.proposed], [0, true]);
+});

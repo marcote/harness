@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, realpathSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, realpathSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync, spawn } from 'node:child_process';
@@ -153,4 +153,19 @@ test('a failed worktree.setup removes the item worktree and branch, so the next 
     assert.match(r.out.error, /worktree.setup `exit 3` exited 3 .*\(worktree removed\)/);
   }
   assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness-wt/'), '');
+});
+
+test('dirty names a renamed file correctly, and a stale lock from a dead pid is taken over', async () => {
+  const { dir, g, cli } = fixture();
+  writeFileSync(join(dir, 'old-name.txt'), 'x\n');
+  g(dir, 'add', '-A'); g(dir, 'commit', '-qm', 'file');
+  g(dir, 'mv', 'old-name.txt', 'new-name.txt');
+  const r = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+  assert.equal(r.code, 1);
+  assert.match(r.out.error, /dirty tree, commit or stash first: new-name\.txt$/);
+  const { withLock } = await import('../lib/git-run.mjs');
+  mkdirSync(join(dir, '.harness'), { recursive: true });
+  writeFileSync(join(dir, '.harness/merge.lock'), '999999'); // no such pid
+  assert.equal(withLock(dir, () => 'held', { waitMs: 1000 }), 'held');
+  assert.deepEqual(readdirSync(join(dir, '.harness')).filter((f) => f.startsWith('merge.lock')), []);
 });

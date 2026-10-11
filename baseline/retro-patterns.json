@@ -98,6 +98,13 @@
    "threshold": 50,
    "floor_seconds": 10,
    "proposal": "Parallelize or split slow tests, or raise merge.verify_max_seconds"
+  },
+  {
+   "id": "verify-skipped",
+   "signal": "Merges whose full verify was skipped for time",
+   "threshold_text": "1 skipped merge in a run",
+   "threshold": 1,
+   "proposal": "Speed up the verify or raise merge.verify_max_seconds"
   }
  ]
 }

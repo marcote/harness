@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "dirty() splits `git status --porcelain -z` on NUL and slices 3 chars from every entry. A rename or copy entry ('R  new\\0old\\0') puts the old path in its own entry, and slice(3) cuts its first 3 characters, so the refusal message names a mangled file. The refusal itself still triggers. Fix: skip the entry that follows an R or C status.",
   "evidence": [
     "lib/git-run.mjs:50",
-    "review of W9"
+    "review of W9",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/git-run.mjs"

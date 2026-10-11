@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "A check that is a path is resolved with resolve(root, p.check) with no containment check, so an absolute path or ../ outside the repo counts as existing. Also a bare command key such as 'test' is accepted without the 'commands.' prefix. Both are lenient but not wrong.",
   "evidence": [
     "lib/lint-constitution.mjs:25",
-    "review of W8"
+    "review of W8",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/lint-constitution.mjs"

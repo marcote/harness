@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "renderReport derives root with dirname x3 and run id with split('/'). It assumes a fixed <root>/.harness/runs/<id> layout and breaks on a trailing slash or Windows paths. Prefer path.basename and a documented layout.",
   "evidence": [
     "lib/render.mjs:104",
-    "review of W5"
+    "review of W5",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/render.mjs"

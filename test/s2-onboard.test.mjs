@@ -84,3 +84,14 @@ test('the generated harness/CLAUDE.md stays within 30 lines with many principles
   assert.ok(md.trimEnd().split('\n').length <= 30, md);
   assert.match(md, /P1, P2, .*P30: see harness\/constitution.json/);
 });
+
+test('a constitution check is a commands.<key> or a path inside the repo', async () => {
+  const { lintConstitution } = await import('../lib/lint-constitution.mjs');
+  const base = { commands: { test: 'npm test', build: 'npm run build' }, principles: [] };
+  const check = (c) => lintConstitution({ ...base, principles: [{ id: 'P1', check: c }] }, { root: process.cwd() }).ok;
+  assert.equal(check('commands.test'), true);
+  assert.equal(check('build'), false); // a bare command key is not a check
+  assert.equal(check('package.json'), true);
+  assert.equal(check('/etc/hosts'), false); // exists, but outside the repo
+  assert.equal(check('../../../../etc/hosts'), false);
+});

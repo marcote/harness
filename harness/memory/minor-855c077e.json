@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Every call appends a lesson, so re-running a retro for the same run duplicates lessons. A run with `--tokens {}` records tokens-per-item 0 and drags down the mean of the last 5 for later runs (line 89), which can hide or inflate token growth.",
   "evidence": [
     "lib/cmd/retro.mjs:120",
-    "review of W11"
+    "review of W11",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/retro.mjs"

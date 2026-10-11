@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "An active rule id with no entry in CHECKS is skipped silently (`if (!run) continue`). A typo or new rule in lint-rules.json would pass without running.",
   "evidence": [
     "lib/lint-spec.mjs:201",
-    "review of W2"
+    "review of W2",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/lint-spec.mjs"

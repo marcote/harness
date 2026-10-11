@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Retro signal value, threshold and crossed are inserted into the table without esc(). Other cells are escaped. Local artifacts only, but inconsistent.",
   "evidence": [
     "lib/render.mjs:117",
-    "review of W5"
+    "review of W5",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/render.mjs"

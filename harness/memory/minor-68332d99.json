@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Stale-lock recovery can race. If processes A and B both read a dead pid, A runs rmSync and then creates its lock, and B's rmSync deletes A's new lock before B creates its own, so both hold merge.lock. This needs a crash and two waiters at once. The existing ponytail: comment does not name this race, so add it there or remove the stale lock with rename-then-check.",
   "evidence": [
     "lib/git-run.mjs:91",
-    "review of W9"
+    "review of W9",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/git-run.mjs"

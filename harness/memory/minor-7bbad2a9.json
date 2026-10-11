@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "verify-skipped-merges is pushed directly with no evidence and hard-coded threshold 1. It skips the add()/T() path, so it ignores the rejected-proposal 2x threshold rule and the baseline pattern threshold. Because it has no evidence, done() can never be true once a proposal is accepted, so needs_proposer stays true on every retro of that run (only a pending proposal quiets it). Concern 5 and the 'doubled after rejection' claim hold only for verify-seconds.",
   "evidence": [
     "lib/cmd/retro.mjs:114",
-    "review of W20"
+    "review of W20",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/retro.mjs"

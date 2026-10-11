@@ -52,6 +52,10 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   writeFileSync(join(rd, 'ledger.jsonl'), JSON.stringify({ item: 'W1', status: 'done', commit: 'abcdef123', concerns: [], rulings: [{ id: 'RU-1', ruling: 'accept', why: 'reason A', cost_if_wrong: 'costs a day', deviation: true }] }) + '\n');
   writeFileSync(join(root, 'harness/lessons.jsonl'), JSON.stringify({ run: 'r1', signals: [{ signal: 'rework', value: 3, threshold: 2, crossed: true }] }) + '\n');
   const rep = readFileSync(renderReport(rd), 'utf8');
+  // A trailing slash on the run dir still names the run and finds the root (lessons, memory).
+  const slash = readFileSync(renderReport(rd + '/'), 'utf8');
+  assert.match(slash, /run <span class="mono">r1<\/span>/);
+  assert.match(slash, /rework/);
   assert.match(rep, /costs a day/);            // R38
   assert.match(rep, /rework/); assert.match(rep, /<td>3<\/td>/); assert.match(rep, /<td>2<\/td>/); // R88
   assert.match(rep, /reason A/); assert.match(rep, /skipped R9 on purpose/); // R131

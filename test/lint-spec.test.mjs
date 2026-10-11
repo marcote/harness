@@ -132,3 +132,16 @@ test('harness lint spec prints JSON, appends to .harness/lint.jsonl and exits 1 
   assert.equal(run(ok.root, 'bogus', 'x').status, 2);
   assert.equal(run(ok.root, 'spec').status, 2); // bad usage: no path (lint plan exists since W7)
 });
+
+test('an active rule with no check fails; an ignore entry needs rule, pointer and reason, and silences a warning too', () => {
+  const table = [{ id: 'L1', scope: 'spec', status: 'active' }, { id: 'L99', scope: 'spec', status: 'active' }];
+  assert.ok(lintSpec(fixture().dir, { table }).failures.some((x) => x.rule === 'L99' && /has no check/.test(x.message)));
+  const passive = (s) => { s.requirements[0].text = 'Bad input is rejected by the CLI with exit 2.'; };
+  const warned = lintSpec(fixture(passive).dir);
+  const w = warned.warnings.find((x) => x.rule === 'L5' && x.pointer === '/requirements/0/text');
+  assert.ok(w, JSON.stringify(warned.warnings));
+  const r = lintSpec(fixture(passive, { ignore: [{ rule: 'L5', pointer: '/requirements/0/text', reason: 'R1.Q1' }, { rule: 'L5', reason: 'no pointer' }] }).dir);
+  assert.ok(!r.warnings.some((x) => x.rule === 'L5' && x.pointer === '/requirements/0/text'));
+  assert.ok(r.ignored.some((x) => x.pointer === '/requirements/0/text'));
+  assert.ok(r.failures.some((x) => x.pointer === '/ignore/1'));
+});

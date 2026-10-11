@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The verify-seconds baseline includes later runs, not just earlier ones (concern 3), so retro on an old run compares to future history. This is documented by the implementer but not marked with a ponytail: comment.",
   "evidence": [
     "lib/cmd/retro.mjs:116",
-    "review of W20"
+    "review of W20",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/retro.mjs"

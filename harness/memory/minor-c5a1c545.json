@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Ignore entries are matched only against failures, not warnings. An ignore entry missing a rule or pointer is not reported by itself, only a missing reason is.",
   "evidence": [
     "lib/lint-spec.mjs:211",
-    "review of W2"
+    "review of W2",
+    "Fixed in the Minor batch 2 (libraries), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/lint-spec.mjs"
