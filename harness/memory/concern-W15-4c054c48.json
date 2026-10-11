@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W15-4c054c48",
   "kind": "concern",
   "text": "Workflows build some agentTypes at runtime (`harness:${role}`, `harness:${agentType}`). The test only checks the harness: prefix on those, so it cannot tell whether the role they produce matches an agent file.",
   "evidence": [
     "workflow wf_ab19e41c-489",
-    "W15 implementer fix round 5"
+    "W15 implementer fix round 5",
+    "Fixed: test/s1-install.test.mjs resolves each opts() call to its effective agentType and checks agents/<x>.md exists."
   ],
   "files": [
     ".claude-plugin/plugin.json",

@@ -58,5 +58,33 @@ test('the plugin installs beside the current stack with no hooks, no settings an
       if (!m[1].endsWith(':')) assert.ok(roles.has(m[1]), `${w}: ${m[1]} names an agents/*.md role`);
     }
     assert.doesNotMatch(src, /\bSkill\b/, w);
+    // Runtime agentTypes: opts(role, label, schema, item, agentType = role) builds `harness:${agentType}`. Each call's
+    // effective agentType (5th argument, else the role) must name an agents/*.md file.
+    for (const call of optsCalls(src)) {
+      const role = /^'([\w-]+)'$/.exec(call[0])?.[1], given = call[4] && /^'([\w-]+)'$/.exec(call[4])?.[1];
+      assert.ok(role, `${w}: opts() role is a string literal: ${call[0]}`);
+      assert.ok(roles.has(`harness:${given ?? role}`), `${w}: opts('${role}') runs harness:${given ?? role}, which has no agents/*.md`);
+    }
   }
 });
+
+// The top-level arguments of each opts(...) call (not its definition), as source text. Skips strings and templates.
+function optsCalls(src) {
+  const calls = [];
+  for (const m of src.matchAll(/(?<![\w.])opts\(/g)) {
+    if (/(function|const)\s+$/.test(src.slice(Math.max(0, m.index - 10), m.index))) continue;
+    const args = [];
+    let depth = 0, cur = '', i = m.index + m[0].length;
+    for (; i < src.length; i++) {
+      const c = src[i];
+      if (c === "'" || c === '"' || c === '`') { const end = src.indexOf(c, i + 1); cur += src.slice(i, end + 1); i = end; continue; }
+      if ('([{'.includes(c)) depth++;
+      if (')]}'.includes(c)) { if (depth === 0) break; depth--; }
+      if (c === ',' && depth === 0) { args.push(cur.trim()); cur = ''; continue; }
+      cur += c;
+    }
+    args.push(cur.trim());
+    calls.push(args);
+  }
+  return calls;
+}
