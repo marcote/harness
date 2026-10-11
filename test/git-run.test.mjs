@@ -113,11 +113,14 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     const { dir, cli } = fixture();
     writeFileSync(join(dir, 'harness/specs/s/plan.json'), '{}');
     writeFileSync(join(dir, 'new file.txt'), 'x');
+    // A stop answer appended at resume (step 4 of the run skill) is harness state, committed with the run state at the end.
+    writeFileSync(join(dir, 'harness/specs/s/intent.json'), '{}');
     const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
     assert.equal(code, 1);
     assert.match(out.error, /dirty tree/);
     assert.match(out.error, /harness\/specs\/s\/plan\.json/);
     assert.match(out.error, /new file\.txt/);
+    assert.doesNotMatch(out.error, /intent\.json/);
   });
 });
 
