@@ -1,0 +1,16 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, T9): The final fix wave runs on the final reviewer model (Opus) even when only Minor findings are queued (~$0.6).",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-c6b89b65"
+}

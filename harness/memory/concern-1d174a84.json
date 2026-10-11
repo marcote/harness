@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, T10): The retro tokens signal counts output tokens only (~5.6k per item vs ~207k real).",
+  "files": [
+    "lib/cmd/retro.mjs",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-1d174a84"
+}

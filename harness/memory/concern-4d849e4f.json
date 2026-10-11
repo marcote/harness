@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, D2): memory match never returns concern, skipped, deviation, later or decision entries: they are written with files: [].",
+  "files": [
+    "lib/memory.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/approve.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-4d849e4f"
+}

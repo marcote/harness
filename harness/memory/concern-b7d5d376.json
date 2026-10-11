@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, D13): A resumed run reruns failed or stopped items from scratch, without the rulings of their failed attempt.",
+  "files": [
+    "skills/run/SKILL.md",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-b7d5d376"
+}

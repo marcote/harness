@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, D14): R128 expects implementers to report facts, R150 limits the implementer schema to 4 fields; explorer fact blobs are hashed from trunk.",
+  "files": [
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-8f2584ff"
+}

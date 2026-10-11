@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, T1): The fix loop runs to round 5 even when findings do not converge (~$2 per 20-item run); R35 says after round 5.",
+  "files": [
+    "workflows/run.mjs",
+    "baseline/levels.json"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-5289fe0b"
+}

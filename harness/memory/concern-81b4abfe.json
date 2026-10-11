@@ -1,0 +1,16 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, T3): Each fix round runs a fresh full review instead of checking previous findings and the fix delta (~$3, overlaps T1).",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-81b4abfe"
+}

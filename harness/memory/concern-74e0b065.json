@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, D11): /spec accepts only memory ids, not an accepted harness proposal dictation file (harness/retro/<id>.dictation.json).",
+  "files": [
+    "skills/spec/SKILL.md",
+    "lib/cmd/proposal.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-74e0b065"
+}

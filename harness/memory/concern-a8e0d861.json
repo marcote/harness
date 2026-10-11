@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, T8): The main model retypes ~90k chars of approved JSON as Workflow args; a harness brief command per agent would remove it.",
+  "files": [
+    "skills/run/SKILL.md",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-a8e0d861"
+}

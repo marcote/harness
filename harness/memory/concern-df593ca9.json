@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 2026-10-11, T5): One runner agent per CLI command (R31): batching commands would save ~55 round trips per run.",
+  "files": [
+    "workflows/run.mjs",
+    "agents/runner.md"
+  ],
+  "evidence": [
+    "scratchpad review2/refute.md",
+    "review 2: 2 reviewers + 1 refuter"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-df593ca9"
+}
