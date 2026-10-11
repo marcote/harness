@@ -171,3 +171,23 @@ test('harness tokens sums input, cache and output by role and phase from the tra
   assert.deepEqual([f.code, f.out.source, f.out.signals], [0, 'output only', []]);
   assert.equal(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/tokens.json'), 'utf8')).source, 'output only');
 });
+
+test('fidelity refutations count once per spec across runs, and a run dir without ledger keeps its corrections open (J10, J14)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  // Given: 2 runs of spec s and its fidelity.json with 2 refutations and 1 pass.
+  for (const [i, run] of ['s-202601010000', 's-202601020000'].entries()) {
+    put(`.harness/runs/${run}/ledger.jsonl`, JSON.stringify({ id: `${run}-W1`, at: `2026-01-0${i + 1}T00:00:00Z`, run, item: 'W1', level: 'full', status: 'DONE', findings: [] }) + '\n');
+    put(`.harness/runs/${run}/git.json`, { spec: 'harness/s', slug: 's', base: 'x' });
+  }
+  put('.harness/specs/s/fidelity.json', [{ id: 'R1', refuted: true, why: 'a' }, { id: 'R2', refuted: true, why: 'b' }, { id: 'R3', refuted: false, key: 'k' }]);
+  // A run that failed before any ledger record, with 1 gate correction.
+  put('.harness/runs/s-202601030000/corrections.json', ['Gate 2: split W1']);
+
+  const out = cli('retro', 's-202601020000', '--tokens', '{}').out;
+  const fid = out.signals.find((x) => x.signal === 'fidelity-s');
+  assert.deepEqual([fid.value, fid.evidence], [2, ['R1', 'R2']]);
+  assert.ok(out.open_corrections.some((c) => c.key === 'gate-s-202601030000-1'));
+});

@@ -14,6 +14,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 1. Stop and point the user to `/harness:onboard` when `harness/constitution.json` is missing.
 2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation; when it is empty, ask the user what to build or which spec to change. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation, its `evidence` as starting facts, and its `files` (when present) as the files to read first and to pass to `harness memory match`. When the rest is only a path to a `.dictation.json` file (an accepted harness proposal, often from another repo), read it and use its `dictation` as the dictation and its `evidence` as starting facts.
 3. Amend mode: when the first word of the rest is the slug of a dir `harness/specs/<slug>` that has a `spec.json`, the spec dir is that dir and the words after the slug are the amendment (ask for it when there are none). Run `harness intent append <dir> --phase spec --q "Amend" --answer-file <file with the amendment verbatim>`. Grill only what the amendment leaves open (steps 5 to 8). Then edit `spec.json` in place: a changed requirement gets `amended_by` with the returned id, a new item gets `source: {"answer": <id>}`, unchanged items stay as they are, and `approved` becomes `null`. Go to step 10.
+   When the first word is the slug of a dir with an `intent.json` but no `spec.json` (an interrupted spec), ask: continue it (keep its `intent.json`, skip `intent init`, go on from step 5) or start a new spec under another slug.
    When the first word is not such a slug and `harness/specs/` has dirs with a `spec.json`, ask 1 multiple-choice question before anything else: an amendment of one of those specs (list each slug) or a new spec. For an amendment, the whole rest is the amendment: continue as amend mode above.
    Otherwise pick a short kebab-case slug. The spec dir is `harness/specs/<slug>`. Run `harness intent init <dir> --dictation-file <file>` with the dictation verbatim in that file.
 4. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`: `grilling[<level>].rounds` caps the grilling rounds (null means until the frontier is empty).
@@ -21,7 +22,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Grill
 
 5. Read the code the dictation touches. Each fact you find gets file, lines and git blob (`git hash-object <file>`).
-6. Run `harness memory match <files of the facts>`. Round 1 opens with the open entries, active decisions and fresh facts it returns.
+6. When the facts name files, run `harness memory match <files of the facts>`. Round 1 opens with the open entries, active decisions and fresh facts it returns.
 7. Grill the user as [grilling.md](grilling.md) says. Append each user reply verbatim with `harness intent append <dir> --phase spec --q-file <file with the numbered questions it answers> --answer-file <file with the reply>`. The returned id (`R<n>.Q1`) is the `answer` source for what that reply settles.
 8. Each term a reply resolves goes to `harness/glossary.json`, an array of `{term, avoid}`: read the file, add or update that term with the words to avoid, write it back.
 
@@ -43,7 +44,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
     - A failure the user's own words force (a quoted modal, a term the user keeps after a grilling question) is not edited away: append `{"rule", "pointer", "reason"}` to the array in `<dir>/lint-ignore.json`, with the user's answer id in `reason`.
 11. When the only failures left are uncited sentences, or there are none, run `harness workflow spec-check` and start the Workflow tool with `scriptPath` = the `path` it prints and args:
     - `requirements`: the spec requirements.
-    - `sources`: for each requirement id, the text its source names (the dictation, the answer, the fact claim, the assumption or the decision text).
+    - `sources`: for each requirement id, the text its source names (the dictation, the answer, the fact claim, the assumption or the decision text). For a requirement with `amended_by`, append a line `Amended by <id>: <that answer verbatim>`.
     - `out_of_scope`: the spec `out_of_scope`.
     - `previous`: the array in `.harness/specs/<slug>/fidelity.json`, or `[]`. Requirements that passed unchanged are not judged again.
     - `uncited`: the output of `node --input-type=module -e "import {uncited} from '${CLAUDE_PLUGIN_ROOT}/lib/coverage.mjs'; import {readFileSync as r} from 'node:fs'; const j=(f)=>JSON.parse(r('<dir>/'+f)); const i=j('intent.json'); i.rounds=i.rounds.map((x)=>({...x,questions:x.questions.filter((q)=>q.phase!=='plan')})); console.log(JSON.stringify(uncited(i,j('spec.json'))))"`.

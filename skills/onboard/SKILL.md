@@ -10,7 +10,7 @@ Onboard this project to the harness. Run `harness` below as the bare command `ha
 Arguments: `$ARGUMENTS`. A word `lite`, `full` or `ultra` there is the user's answer for the default level.
 
 1. If `harness/constitution.json` exists, tell the user the project is already onboarded and stop. Onboarding never overwrites it.
-2. Run `harness onboard detect`. Read `${CLAUDE_PLUGIN_ROOT}/baseline/constitution.json` for the baseline principles.
+2. When `git rev-parse --git-dir` fails, the project is not a git repo: ask the user to allow `git init`, run it, and go on (step 8 makes the first commit). Run `harness onboard detect`. Read `${CLAUDE_PLUGIN_ROOT}/baseline/constitution.json` for the baseline principles.
 3. Ask the user, in 1 numbered message, only these questions, each with the recommended value from `recommended`:
    - Each value detect could not fill: `commands.test` when `recommended.commands` has no `test`, `commands.verify` when it is empty.
    - 1 question for deltas: "Keep these values, or name the ones to change?" followed by `trunk`, `level`, `max_parallel`, `worktree_setup` and the detected commands as a short list. Skip `level` when the arguments named it.
@@ -20,3 +20,4 @@ Arguments: `$ARGUMENTS`. A word `lite`, `full` or `ultra` there is the user's an
 5. Run `harness onboard apply .harness/onboard-answers.json`. On an error, show it, ask for the missing value and run it again.
 6. Run `harness lint constitution harness/constitution.json`. Show each failure with its pointer and fix it with the user.
 7. Run `harness render constitution` and give the user the HTML path, the files from `wrote`, `allow_added` and any `plugins_kept_enabled`.
+8. Commit only the files in `wrote` with message `harness: onboard`, so `/harness:run` starts from a clean trunk with a first commit.

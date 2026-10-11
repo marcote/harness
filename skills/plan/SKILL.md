@@ -12,7 +12,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Setup
 
 1. Arguments: `$ARGUMENTS`. The first word that is not `lite`, `full` or `ultra` is the slug; when it is missing, list the dirs in `harness/specs/` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
-2. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec <slug> <what to change>` (amend mode, then gate 1 again), and stop.
+2. When `<dir>/spec.json` does not exist, list the slugs that have one and ask which one. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec <slug>` to finish gate 1 (with the change to make, when there is one), and stop.
 3. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` and take `planner[<level>]`.
 
 ## Plan
@@ -21,7 +21,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
    - spec `<dir>/spec.json`, constitution `harness/constitution.json`, output `<dir>/plan.json`,
    - `level` = this call's level, `base` = the output of `git rev-parse <constitution branching.trunk>`, `spec.id` = the slug, `spec.sha256` = the spec's `approved.sha256`.
    The planner reads nothing else from this conversation.
-5. Run `harness lint plan <dir>/plan.json`. A failure only `spec.json` can fix is a spec gap: rule P1, or a message that a spec element (a surface, a scenario, a requirement) does not exist. On a spec gap, do not restart the planner: show the failures, tell the user to run `/harness:spec <slug> <the gap in one line>` (amend mode) and then `/harness:plan <slug>`, and stop. On other failures, start the planner again with the failures as JSON and the same paths. After 3 failed passes, turn each open failure into a numbered question with a recommended answer and ask the user as 1 round (step 7 records the reply), then start the planner with the answers.
+5. Run `harness lint plan <dir>/plan.json`. A failure only `spec.json` can fix is a spec gap: a message that a spec element (a surface, a scenario, a requirement) does not exist. A P1 failure is the planner's copy of the spec hash: restart the planner like other failures. On a spec gap, do not restart the planner: show the failures, tell the user to run `/harness:spec <slug> <the gap in one line>` (amend mode) and then `/harness:plan <slug>`, and stop. On other failures, start the planner again with the failures as JSON and the same paths. After 3 failed passes, turn each open failure into a numbered question with a recommended answer and ask the user as 1 round (step 7 records the reply), then start the planner with the answers.
 
 ## Gate 2
 

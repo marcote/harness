@@ -33,3 +33,24 @@ test('a spec changed after approval blocks the plan gate', () => {
   assert.notEqual(r.out.data.current, r.out.data.approved);
   assert.ok(!existsSync(join(dir, 'harness/specs/s/plan.json')));
 });
+
+test('a plan approved for an earlier version of the spec fails the plan gate after an amendment (J1)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s8 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
+  const specFile = join(dir, 'harness/specs/s/spec.json'), planFile = join(dir, 'harness/specs/s/plan.json');
+  writeFileSync(specFile, JSON.stringify({ id: 's', goal: 'g', decisions: [], requirements: [], approved: null }));
+  const v1 = cli('approve', 'spec', 'harness/specs/s', '--by', 'R1.Q1').out.approved;
+  writeFileSync(planFile, JSON.stringify({ spec: { id: 's', sha256: v1 }, items: [], approved: null }));
+  cli('approve', 'plan', 'harness/specs/s', '--by', 'R2.Q1');
+  assert.equal(cli('gate', 'check', 'plan', 'harness/specs/s').code, 0);
+
+  // When: the spec is amended and approved again; plan.json is untouched.
+  const spec = JSON.parse(readFileSync(specFile, 'utf8'));
+  spec.goal = 'amended';
+  writeFileSync(specFile, JSON.stringify(spec));
+  const v2 = cli('approve', 'spec', 'harness/specs/s', '--by', 'R3.Q1').out.approved;
+
+  const r = cli('gate', 'check', 'plan', 'harness/specs/s');
+  assert.deepEqual([r.code, r.out.code, r.out.data], [1, 'SPEC_CHANGED', { spec: v2, plan: v1 }]);
+});
