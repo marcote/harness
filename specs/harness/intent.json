@@ -705,6 +705,18 @@
           "answer": "Borrarlo del ledger (Recommended)"
         }
       ]
+    },
+    {
+      "n": 57,
+      "questions": [
+        {
+          "id": "R57.Q1",
+          "phase": "spec",
+          "q": "Review 2, D1: the adjudicator ruling is free text and the harness always tries the merge, so a defer writes no parked entry and a stop or split is never executed. How does the ruling get executed?",
+          "recommended": "Explicit action in the ruling",
+          "answer": "Acción explícita en el ruling (Recommended)"
+        }
+      ]
     }
   ]
 }

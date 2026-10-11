@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "ec9422bf65d3514f2f5808c1432a5e136a5207040ea2d3fd06cbf9887ec64c13"
+    "sha256": "e076259afef1ed134c2a88c14ae6cebc4ed417f4f8db2a2b9b7237e731b24449"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -1181,7 +1181,8 @@
           "schemas/agents/refuter.schema.json: {refuted, why}. judge.schema.json: {id, refuted, why} or {sentence, label, ref}",
           "baseline/levels.json: the levels table of the spec reference, as role -> {lite, full, ultra} -> {model, effort, rounds, refuter}",
           "test/probe/agenttype.mjs: 1 agent() call with agentType harness:runner and schema {ok}. Exit evidence for assumption A12",
-          "NOTICE: MIT attribution for text adapted from superpowers, mattpocock-skills and ponytail"
+          "NOTICE: MIT attribution for text adapted from superpowers, mattpocock-skills and ponytail",
+          "schemas/agents/adjudicator.schema.json: the adjudicator result, one ruling per open finding or blocked item"
         ]
       },
       "model": "opus",
@@ -2268,6 +2269,73 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W28",
+      "deliverable": "The adjudicator returns an action per ruling, and the workflow merges, parks or stops on it.",
+      "covers": [
+        "R166"
+      ],
+      "scenarios": [
+        "S6"
+      ],
+      "depends_on": [
+        "W27"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "agents/adjudicator.md",
+          "schemas/agents/adjudicator.schema.json",
+          "schemas/ledger-record.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "agents/adjudicator.md"
+          },
+          {
+            "path": "schemas/agents/adjudicator.schema.json"
+          },
+          {
+            "path": "schemas/ledger-record.schema.json"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W26 ledger rulings"
+        ],
+        "produces": [
+          "adjudicator ruling: action accept|defer|stop, add_when?"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/s6-breaker.test.mjs",
+          "name": "a defer ruling merges and parks the finding in memory; a stop ruling stops the run unmerged (D1)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "design",
+      "rung": "stdlib"
     }
   ],
   "final": {
@@ -2276,8 +2344,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T01:00:00Z",
-    "sha256": "b108585726f17df7ea70a9b44ed19f9dc0c0baa7369111dd5dbcadba8d553a6a",
+    "at": "2026-10-11T02:00:00Z",
+    "sha256": "6ed89888d8e575932862c7a2119f6babeb110d53aceacd53d8b8ec73da894e46",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2324,7 +2392,9 @@
       "controller: W26 built inline by the controller",
       "R56.Q1",
       "R56.Q2",
-      "controller: W27 built inline by the controller"
+      "controller: W27 built inline by the controller",
+      "R57.Q1",
+      "controller: W28 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

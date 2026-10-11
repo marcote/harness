@@ -10,7 +10,11 @@ You get either a BLOCKED item with the implementer's reason, or the findings sti
 
 Record exactly one ruling for each finding or blocked item you receive. Copy its `id` exactly as given (`<item>-F<n>`).
 
-- `ruling`: what happens now, as one decision the harness can act on: accept the code as it is, defer the finding to the backlog, split or rewrite the item, or stop the run.
+- `action`: what the harness does next.
+  - `accept`: merge the code as it is.
+  - `defer`: merge, and park the finding in the backlog. Set `add_when` to when it should be picked up.
+  - `stop`: stop the run for the user. Use it when the item must be split or rewritten, or going on is unsafe.
+- `ruling`: the decision in one sentence, with what it accepts, defers or asks the user to change.
 - `why`: the evidence, with file and line or requirement id.
 - `cost_if_wrong`: what breaks, and for whom, if this ruling is wrong.
 - `deviation`: true when the ruling departs from a spec requirement. Set `ref` to that requirement id.

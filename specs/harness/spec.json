@@ -981,6 +981,21 @@
       "priority": "must"
     },
     {
+      "id": "R166",
+      "area": "run",
+      "text": "Each ruling names an action: accept merges the item, defer merges it and parks the finding in memory, and stop ends the run with class broken_plan.",
+      "source": {
+        "answer": "R57.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R36",
       "area": "run",
       "text": "The run stops only for irreversible, security, outside-worktree or broken-plan conditions.",
@@ -3464,8 +3479,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T01:00:00Z",
-    "sha256": "ec9422bf65d3514f2f5808c1432a5e136a5207040ea2d3fd06cbf9887ec64c13",
+    "at": "2026-10-11T02:00:00Z",
+    "sha256": "e076259afef1ed134c2a88c14ae6cebc4ed417f4f8db2a2b9b7237e731b24449",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3492,9 +3507,10 @@
       "R54.Q1",
       "R55.Q1",
       "R56.Q1",
-      "R56.Q2"
+      "R56.Q2",
+      "R57.Q1"
     ],
-    "previous": "16d94ad80c4f64d1383f5ee710a3e138169e820144556c6dffba7d759891947f",
+    "previous": "ec9422bf65d3514f2f5808c1432a5e136a5207040ea2d3fd06cbf9887ec64c13",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

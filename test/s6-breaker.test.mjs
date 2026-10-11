@@ -116,6 +116,25 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   assert.match(dev[0].text, /accept W2 as it is/);
 });
 
+test('a defer ruling merges and parks the finding in memory; a stop ruling stops the run unmerged (D1)', async () => {
+  const issue = { severity: 'Important', file: 'W2.mjs', line: 2, what: 'export name W2 says nothing' };
+  const rule = (action, extra = {}) => (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: `${action}: rename later`, why: 'R7', cost_if_wrong: 'a vague name', deviation: false, action, ...extra })) });
+
+  const fx = fixture([['W2']]);
+  const deferred = agents(fx.dir, { review: () => ({ issues: [issue] }), adjudicate: rule('defer', { add_when: 'A spec renames exports.' }) });
+  assert.equal((await runWorkflow(WF, args(fx), deferred.stub)).result.status, 'done');
+  const parked = memory(fx.dir).filter((e) => e.kind === 'parked');
+  assert.deepEqual(parked.map((e) => [e.text, e.files, e.add_when]), [['W2.mjs:2 export name W2 says nothing (defer: rename later)', ['W2.mjs'], 'A spec renames exports.']]);
+
+  const fy = fixture([['W2']]);
+  const stopping = agents(fy.dir, { review: () => ({ issues: [issue] }), adjudicate: rule('stop') });
+  const { result } = await runWorkflow(WF, args(fy), stopping.stub);
+  assert.equal(result.status, 'stop');
+  assert.match(result.summary, /stop class broken_plan at W2: W2-F1: stop: rename later/);
+  assert.equal(stopping.log.some((l) => l.cmd === 'harness merge r1 W2'), false);
+  assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'broken_plan', why: 'W2-F1: stop: rename later' });
+});
+
 test('a fix round that returns NEEDS_CONTEXT goes to the adjudicator without another fix round', async () => {
   const fx = fixture([['W2']]);
   const { calls, stub } = agents(fx.dir, {

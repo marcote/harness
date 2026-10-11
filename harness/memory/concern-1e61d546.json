@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, D1): An adjudicator ruling that defers a finding to the backlog writes no parked entry (R105 half done); rulings are free text, an action enum may be needed.",
   "files": [

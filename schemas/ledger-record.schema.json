@@ -132,6 +132,17 @@
           "ref": {
             "type": "string",
             "minLength": 1
+          },
+          "action": {
+            "enum": [
+              "accept",
+              "defer",
+              "stop"
+            ]
+          },
+          "add_when": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
