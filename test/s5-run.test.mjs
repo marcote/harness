@@ -51,7 +51,7 @@ function writeItem(d) {
 }
 
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
-function agents(dir, { implement, review, final, adjudicate } = {}) {
+function agents(dir, { implement, review, final, adjudicate, explore } = {}) {
   const log = [], calls = [];
   const agent = async (prompt, o) => {
     const type = o.agentType.replace('harness:', '');
@@ -76,6 +76,7 @@ function agents(dir, { implement, review, final, adjudicate } = {}) {
     if (type === 'reviewer') return o.label === 'final:review' ? { ...CLEAN, minor: [], ...final } : { ...CLEAN, ...review?.(d) };
     if (type === 'refuter') return { verdicts: d.findings.map(() => ({ refuted: false, why: 'stands: read the cited line' })) };
     if (type === 'adjudicator') return adjudicate?.(d) ?? { rulings: d.findings.map((f) => ({ id: f.id, ruling: 'accept the code as it is', why: 'R1 holds', cost_if_wrong: 'a vague name', deviation: false })) };
+    if (type === 'explorer') return explore?.(d) ?? { facts: [], missing: [] };
     throw new Error(`unexpected agent ${type}`);
   };
   let spent = 0;
@@ -264,4 +265,91 @@ test('fixtures and data under a test dir are neither test nor source lines', () 
   const paths = new Set(['spec/x.mjs']);
   assert.deepEqual(['test/a.test.mjs', 'test/support/h.mjs', 'spec/x.mjs', 'test/fixtures/big.json', 'test/data/rows.csv', 'test/notes.md', 'lib/a.mjs', 'harness/memory/m.json'].map((f) => lineKind(f, paths)),
     ['test', 'test', 'test', null, null, null, 'src', null]);
+});
+
+// Second review (data between steps): each test pins one handoff the review found lost.
+const finalRecs = (dir) => ledger(dir).filter((r) => r.item === 'final');
+
+test('Minor findings and notes of an earlier round reach the record and the final triage; reviewers get only review principles (D3, T7)', async () => {
+  const fx = fixture([['W1']]);
+  let n = 0;
+  const principles = [{ id: 'P1', rule: 'verify', enforced_by: 'verify' }, { id: 'P2', rule: 'review', enforced_by: 'review' }];
+  const { calls, stub } = agents(fx.dir, {
+    review: () => (n++ === 0 ? { issues: [
+      { severity: 'Important', file: 'W1.mjs', line: 1, what: 'bad name' },
+      { severity: 'Minor', file: 'W1.mjs', line: 1, principle: 'P2', what: 'round 1 wording' }], cannot_verify: ['round 1 perf'] } : {}),
+  });
+  const { result } = await runWorkflow(WF, args(fx, { principles }), stub);
+  assert.equal(result.status, 'done', result.summary);
+  const last = ledger(fx.dir).filter((r) => r.item === 'W1').at(-1);
+  assert.ok(last.findings.some((f) => f.severity === 'Minor' && /round 1 wording/.test(f.text)));
+  assert.ok(last.concerns.includes('cannot verify: round 1 perf'));
+  assert.deepEqual(calls.find((c) => c.label === 'final:review').d.deferred_minor, [{ item: 'W1', text: 'W1.mjs:1 round 1 wording' }]);
+  assert.deepEqual(calls.find((c) => c.label === 'review:W1').d.principles.map((p) => p.id), ['P2']);
+  assert.deepEqual(calls.find((c) => c.label === 'implement:W1').d.principles.map((p) => p.id), ['P1', 'P2']);
+});
+
+test('plan.final.checks run without a fix wave; a red one goes to the fixer, and its failure is a final record (D4, D5)', async () => {
+  const fx = fixture([['W1']]);
+  fx.plan.final = { checks: ['test -f final.ok'] };
+  writeFileSync(join(fx.dir, 'harness/specs/s/plan.json'), JSON.stringify(fx.plan));
+  git(fx.dir, 'commit', '-qam', 'final checks');
+  const { log, calls, stub } = agents(fx.dir, { implement: (d) => (d.item.id === 'final' ? { status: 'DONE', concerns: ['could not create final.ok'], skipped: [] } : undefined) });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.ok(log.some((l) => l.cmd.startsWith('harness check r1 --final') && l.exit === 1));
+  const fix = calls.find((c) => c.label === 'final:fix');
+  assert.ok(fix.d.item.checks.some((c) => c.run === 'test -f final.ok'));
+  assert.match(JSON.stringify(fix.d.findings), /test -f final\.ok/);
+  assert.equal(result.status, 'failed');
+  const recs = finalRecs(fx.dir);
+  assert.ok(recs.some((r) => r.concerns.includes('could not create final.ok')));
+  assert.match(recs.at(-1).findings[0].text, /^final fix wave left red checks/);
+});
+
+test('a stop raised by the final fixer reaches the ledger and the report (D5)', async () => {
+  const fx = fixture([['W1']]);
+  const stop = { class: 'security', why: 'the fix would print a token' };
+  const { stub } = agents(fx.dir, {
+    final: { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'final issue' }] },
+    implement: (d) => (d.item.id === 'final' ? { status: 'BLOCKED', concerns: [], skipped: [{ what: 'final retry', add_when: 'the network is flaky' }], stop } : undefined),
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'stop');
+  assert.deepEqual(finalRecs(fx.dir).at(-1).stop, stop);
+  assert.match(readFileSync(join(fx.dir, '.harness/runs/r1/report.html'), 'utf8'), /Stopped at final: security\. the fix would print a token/);
+  assert.ok(memory(fx.dir).some((e) => e.kind === 'skipped' && e.text === 'final retry'));
+});
+
+test('an item that throws is recorded, and the items still running finish and record before the run fails (D6)', async () => {
+  const fx = fixture([['W1'], ['W2']]);
+  const { stub } = agents(fx.dir, {
+    implement: async (d) => {
+      if (d.item.id === 'W1' && !d.fix_round) return { status: 'BLOCKED', concerns: ['needs an API key'], skipped: [] };
+      if (d.item.id === 'W2' && !d.fix_round) await new Promise((r) => setTimeout(r, 1500));
+      return undefined;
+    },
+    adjudicate: () => ({ rulings: [{ id: 'wrong-id', ruling: 'stop', why: 'x', cost_if_wrong: 'y', deviation: false }] }),
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'failed');
+  assert.match(result.summary, /adjudicator gave no ruling for W1-F1/);
+  assert.match(result.summary, /merged: W2; failed: W1/);
+  const recs = ledger(fx.dir);
+  assert.match(recs.find((r) => r.item === 'W1').findings[0].text, /^run error: adjudicator gave no ruling/);
+  assert.ok(recs.some((r) => r.item === 'W2' && r.commit));
+});
+
+test('after NEEDS_CONTEXT, the explorer reaches the fix rounds, its gaps become concerns, and the first skipped list is kept (D8, D9)', async () => {
+  const fx = fixture([['W1']]);
+  let n = 0;
+  const { calls, stub } = agents(fx.dir, {
+    implement: (d) => (!d.explorer && !d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['where is the loader?'], skipped: [{ what: 'first skipped', add_when: 'later' }] } : undefined),
+    explore: () => ({ facts: [{ claim: 'The loader is in .gitignore.', file: '.gitignore', lines: '1-1' }], missing: ['the config schema'] }),
+    review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  assert.equal(calls.find((c) => c.label === 'implement:W1:fix1').d.explorer.facts[0].claim, 'The loader is in .gitignore.');
+  assert.deepEqual(ledger(fx.dir).find((r) => r.status === 'NEEDS_CONTEXT').concerns, ['explorer could not find: the config schema']);
+  assert.ok(memory(fx.dir).some((e) => e.kind === 'skipped' && e.text === 'first skipped'));
 });

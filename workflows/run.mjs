@@ -90,6 +90,8 @@ for (const r of prior) {
 let stopped;
 // Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to plan.base.
 let fork;
+// T7: reviewers judge only review principles (reviewer.md); the harness enforces the rest. Implementers keep them all.
+const reviewPrinciples = principles.filter((p) => p.enforced_by === 'review');
 const deps = (item) => [...new Set([...(item.depends_on ?? []), ...(item.context?.from_items ?? [])])];
 // R162: each agent sees the text of the requirements its item covers, not only their ids.
 const requirementsOf = (item) => requirements.filter((r) => item.covers?.includes(r.id)).map(({ id, text }) => ({ id, text }));
@@ -105,6 +107,8 @@ function implement(item, wt, extra = {}, model) {
     facts: (plan.facts ?? []).filter((f) => item.context?.facts?.includes(f.id)),
     // S6: concerns and load-bearing rulings of the items this one builds on.
     from_items: deps(item).map((id) => ({ id, concerns: concernsOf[id] ?? [], rulings: rulingsOf[id] ?? [] })),
+    // D9: what the explorer found reaches the fix rounds too.
+    ...(wt.explorer && { explorer: wt.explorer }),
     ...extra,
   })}`, model ? { ...o, model } : o);
 }
@@ -113,7 +117,7 @@ async function assess(item, wt, res) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   // R33: a failed check or a file outside the fence is a finding before review.
   if (c.exit) return c.out.data?.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
-  const ctx = { item, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
+  const ctx = { item, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
   const reviews = [agent(`Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}. ${data(ctx)}`, opts('reviewer', `review:${item.id}`, REVIEW, item))];
   if (lv('ponytail-reviewer').model) {
     reviews.push(agent(`Review work item ${item.id} for over-engineering only: what to delete, simplify or replace with stdlib or native. ${data(ctx)}`, opts('ponytail-reviewer', `ponytail:${item.id}`, REVIEW, item, 'reviewer')));
@@ -122,8 +126,11 @@ async function assess(item, wt, res) {
   // R161, R132: a finding verdict joins the findings; resolved and not_applicable concerns never reach memory. The latest verdict per concern wins.
   const verdicts = rs[0].concern_verdicts ?? [];
   wt.verdicts = new Map(verdicts.map((v) => [v.concern, v.verdict]));
-  wt.observed = rs.flatMap((r) => r.outside_fence);
-  wt.cannot = rs.flatMap((r) => r.cannot_verify.map((t) => `cannot verify: ${t}`));
+  // D3: notes and Minor findings of every round, not only the last, reach the record; a fresh reviewer may not repeat them.
+  wt.observed = [...new Map([...(wt.observed ?? []), ...rs.flatMap((r) => r.outside_fence)].map((o) => [`${o.file} ${o.what}`, o])).values()];
+  wt.cannot = [...new Set([...(wt.cannot ?? []), ...rs.flatMap((r) => r.cannot_verify.map((t) => `cannot verify: ${t}`))])];
+  wt.minor ??= new Map();
+  for (const f of rs.flatMap(toFindings).filter((f) => f.severity === 'Minor')) wt.minor.set(f.text, f);
   const fromConcerns = verdicts.filter((v) => v.verdict === 'finding').map((v) => ({ severity: 'Important', text: `concern: ${v.concern}: ${v.why}` }));
   return refute([...rs.flatMap(toFindings), ...fromConcerns], lv('reviewer').refuter, { item, requirements: requirementsOf(item), worktree: wt.worktree, base: wt.base, head: c.out.head }, item.id);
 }
@@ -142,7 +149,8 @@ async function adjudicate(item, wt, open, why) {
   return r.rulings.filter((x) => x.deviation).map((x) => ({ text: `${x.id}: ${x.ruling}. ${x.why}`, files: [], ...(x.ref && { ref: x.ref }) }));
 }
 
-async function finishItem(item, res, wt, findings, extra = {}) {
+async function finishItem(item, res, wt, last, extra = {}) {
+  const findings = [...last, ...[...(wt.minor?.values() ?? [])].filter((m) => !last.some((f) => f.text === m.text))];
   concernsOf[item.id] = res.concerns;
   skipped.push(...res.skipped);
   minors.push(...findings.filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: item.id, text: f.text })));
@@ -157,11 +165,15 @@ async function runItem(item) {
   fork = wt.fork;
   let res = await implement(item, wt);
   if (res.status === 'NEEDS_CONTEXT' && !res.stop) {
-    await record(item, { status: res.status, findings: [] }); // the retro needs-context signal counts it
     const ex = await agent(`Find the context work item ${item.id} is missing. ${data({ item, worktree: wt.worktree, missing: res.concerns })}`, opts('explorer', `explore:${item.id}`, EXPLORE, item));
+    // The retro needs-context signal counts this record. D8: what the explorer could not find stays as a concern.
+    await record(item, { status: res.status, findings: [], concerns: ex.missing.map((m) => `explorer could not find: ${m}`) });
     // R128: explorer facts become fact memory entries; record adds the blob.
     wt.facts = ex.facts.map((f) => ({ text: f.claim, file: f.file, lines: f.lines.split('-').map(Number) }));
-    res = await implement(item, wt, { explorer: ex });
+    wt.explorer = ex;
+    const first = res;
+    res = await implement(item, wt);
+    res = { ...res, skipped: [...new Map([...first.skipped, ...res.skipped].map((s) => [s.what, s])).values()] };
   }
   const max = lv('fix-loop').rounds ?? 5;
   let findings = [];
@@ -205,17 +217,27 @@ async function runItem(item) {
 }
 
 // R30, R47: an item starts once each depends_on item merged, up to max_parallel at once. R49: harness merge holds .harness/merge.lock.
+// D6: an item that throws gets a failed record, starts nothing new, and the items still running finish and record first.
 async function schedule() {
   const state = Object.fromEntries(done.map((id) => [id, 'merged']));
   const running = new Map();
+  let crash;
+  const guarded = (i) => runItem(i).catch(async (e) => {
+    crash ??= e;
+    try { await record(i, { status: 'BLOCKED', findings: [{ severity: 'Important', text: `run error: ${e.message}` }] }); } catch {}
+    return 'failed';
+  });
   for (;;) {
     for (const i of plan.items) {
-      if (stopped || running.size >= max_parallel) break;
+      if (stopped || crash || running.size >= max_parallel) break;
       if (!state[i.id] && !running.has(i.id) && (i.depends_on ?? []).every((d) => state[d] === 'merged')) {
-        running.set(i.id, runItem(i).then((s) => { state[i.id] = s; running.delete(i.id); }));
+        running.set(i.id, guarded(i).then((s) => { state[i.id] = s; running.delete(i.id); }));
       }
     }
-    if (!running.size) return state;
+    if (!running.size) {
+      if (crash) throw Object.assign(crash, { state });
+      return state;
+    }
     await Promise.race(running.values());
   }
 }
@@ -223,35 +245,49 @@ async function schedule() {
 // R109: the final reviewer sends each deferred Minor to the final fix wave or the backlog. R65: a red finish goes there too.
 // The fix wave is 1 item whose fence is every plan item's fence: check --final enforces the same set.
 const FINAL_ITEM = {
-  id: 'final', deliverable: 'Fix each finding.', covers: [], tests: [], checks: [{ kind: 'command', run: commands.verify }],
+  id: 'final', deliverable: 'Fix each finding.', covers: [], tests: [],
+  checks: [...new Set([commands.verify, ...(plan.final?.checks ?? [])])].map((run) => ({ kind: 'command', run })),
   files: { create: [], modify: [...new Set(plan.items.flatMap((i) => [...i.files.create, ...i.files.modify, ...i.tests.map((t) => t.path)]))] },
 };
+// D5: the final phase records its own outcomes, so the ledger and the report show a final stop or failure.
+async function failFinal(text) {
+  try { await record({ id: 'final' }, { status: 'BLOCKED', findings: [{ severity: 'Important', text }] }); } catch {}
+  throw new Error(text);
+}
 async function fixWave(findings, base = fork ?? plan.base) {
   const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
     opts('implementer', 'final:fix', IMPL, { model: opts('final-reviewer', '').model }));
+  await record({ id: 'final' }, { status: res.status, findings: [], concerns: res.concerns, skipped: res.skipped, ...(res.stop && { stop: res.stop }) });
+  skipped.push(...res.skipped);
   if (res.stop) { stopped = { item: 'final', ...res.stop }; return false; }
   if (['NEEDS_CONTEXT', 'BLOCKED'].includes(res.status)) throw new Error(`final fix wave ${res.status}: ${res.concerns.join('; ') || 'no reason given'}`);
   const c = await harness('check', run, '--final', '--base', base);
-  if (c.exit) throw new Error(`final fix wave left red checks: ${(c.out.data?.findings ?? []).map((f) => f.text).join('; ') || c.out.error}`);
+  if (c.exit) await failFinal(`final fix wave left red checks: ${(c.out.data?.findings ?? []).map((f) => f.text).join('; ') || c.out.error}`);
   return true;
 }
 
 async function finalPhase() {
   const base = fork ?? plan.base;
-  const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles, out_of_scope, review_focus, scenarios })}`,
+  const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios })}`,
     opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
   const fs = await refute(toFindings(r), lv('final-reviewer').refuter, { branch: spec, base }, 'final');
   // R109: the final reviewer's own Minor issues go to the backlog; cannot_verify and outside_fence notes reach memory too.
   await record({ id: 'final' }, { status: 'DONE', findings: fs, concerns: r.cannot_verify.map((t) => `cannot verify: ${t}`), ...(r.outside_fence.length && { outside_fence: r.outside_fence }) });
   const fix = [...fs.filter(isOpen), ...r.minor.filter((m) => m.to === 'fix').map((m) => ({ severity: 'Minor', text: m.text }))];
   // ponytail: Minor entries sent to fix stay open in memory; no CLI command closes a memory entry yet. Upgrade: harness memory close <id>.
-  if (fix.length && !(await fixWave(fix))) return null;
+  if (fix.length) {
+    if (!(await fixWave(fix))) return null;
+  } else {
+    // D4: plan.final.checks run even when the final review sends nothing to fix; red checks go to the fix wave.
+    const c = await harness('check', run, '--final', '--base', base);
+    if (c.exit && !(await fixWave(c.out.data?.findings ?? [{ severity: 'Important', text: `check --final refused: ${c.out.error}` }]))) return null;
+  }
   for (let wave = 0; ; wave++) {
     const a = await harness('audit', run);
-    if (a.exit) throw new Error(`audit failed: ${(a.out.data?.problems ?? [a.out.error]).join('; ')}`);
+    if (a.exit) await failFinal(`audit failed: ${(a.out.data?.problems ?? [a.out.error]).join('; ')}`);
     const f = await harness('finish', run);
     if (!f.exit) return f.out;
-    if (wave) throw new Error(`finish failed after the final fix wave: ${f.out.finding?.text ?? f.out.error}`);
+    if (wave) await failFinal(`finish failed after the final fix wave: ${f.out.finding?.text ?? f.out.error}`);
     // R65: the fixer may merge trunk in, so the fence counts from trunk.
     if (!(await fixWave([f.out.finding], f.out.trunk))) return null;
   }
@@ -277,6 +313,7 @@ try {
 } catch (e) {
   status = 'failed';
   error = e.message;
+  if (e.state) state = e.state;
   tick('failed');
 }
 
