@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-33df4914",
   "kind": "concern",
   "text": "Allow list added: Bash(<each constitution command, split on &&>) plus Bash(harness:*). That assumes harness is on PATH. Later items that change how the plugin is invoked must update this.",

@@ -35,7 +35,9 @@ test('onboard an existing repo without overwriting its CLAUDE.md or settings', (
   assert.ok(readFileSync(join(dir, 'harness/CLAUDE.md'), 'utf8').trimEnd().split('\n').length <= 30); // 3
   const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
   const cmds = Object.values(c.commands).flatMap((v) => v.split('&&').map((x) => `Bash(${x.trim()})`));
-  assert.deepEqual(s.permissions.allow.filter((x) => x !== 'Bash(ls)' && !cmds.includes(x)), ['Bash(harness:*)']); // 4
+  // 4. J9: plus edits under .harness/ and the git commands a run needs, so a run never waits on a permission prompt.
+  assert.deepEqual(s.permissions.allow.filter((x) => x !== 'Bash(ls)' && !cmds.includes(x)), ['Bash(harness:*)', 'Edit(./.harness/**)',
+    'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(git diff:*)', 'Bash(git show:*)', 'Bash(git log:*)', 'Bash(git status:*)', 'Bash(git worktree:*)', 'Bash(git merge:*)']);
   assert.equal(typeof c.worktree.setup, 'string');                 // 5
   assert.equal(c.run.max_parallel, 4);
   assert.equal(c.branching.trunk, 'main');                         // 6

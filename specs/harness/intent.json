@@ -957,6 +957,18 @@
           "answer": "Piso de 10 segundos (Recommended)"
         }
       ]
+    },
+    {
+      "n": 78,
+      "questions": [
+        {
+          "id": "R78.Q1",
+          "phase": "spec",
+          "q": "Review 3, J9: onboard allows only harness and the constitution commands, while run agents need edits in their worktree and git add, commit, diff and show; smoke 2 worked only because the session ran in auto mode. Where do run agents get their permissions?",
+          "recommended": "Onboard adds scoped rules",
+          "answer": "El onboard agrega reglas acotadas (Recommended)"
+        }
+      ]
     }
   ]
 }

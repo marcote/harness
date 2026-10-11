@@ -2470,6 +2470,21 @@
       "priority": "must"
     },
     {
+      "id": "R183",
+      "area": "onboard",
+      "text": "/harness:onboard allows edits under .harness/ and the git add, commit, diff, show, log, status, worktree and merge commands, so a run needs no permission prompt.",
+      "source": {
+        "answer": "R78.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R138",
       "area": "coexist",
       "text": "Harness files live only under harness/ and .harness/ in the project.",
@@ -3722,8 +3737,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T13:40:00Z",
-    "sha256": "7ac0914c40e7161cf69e3cef17e4b7327de7bee704bcf8aeb6d661fbb4e2278b",
+    "at": "2026-10-11T14:00:00Z",
+    "sha256": "e379af82e1101673fc8d39cc9d95aad10d577a1b4608f247dad2c19994428d24",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3771,9 +3786,10 @@
       "R74.Q1",
       "R75.Q1",
       "R76.Q1",
-      "R77.Q1"
+      "R77.Q1",
+      "R78.Q1"
     ],
-    "previous": "02314a473a7a1c61c15fba2b047a20efb01bcd8e1e5f69185848f3913f7573b6",
+    "previous": "7ac0914c40e7161cf69e3cef17e4b7327de7bee704bcf8aeb6d661fbb4e2278b",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
