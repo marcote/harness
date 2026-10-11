@@ -2561,6 +2561,21 @@
       "priority": "must"
     },
     {
+      "id": "R189",
+      "area": "onboard",
+      "text": "/harness:onboard on an onboarded project runs harness onboard sync, which adds to .claude/settings.json only the allow rules it lacks and keeps the constitution and every other entry.",
+      "source": {
+        "answer": "R85.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R138",
       "area": "coexist",
       "text": "Harness files live only under harness/ and .harness/ in the project.",
@@ -3813,8 +3828,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T20:30:00Z",
-    "sha256": "b15af4cbec50284a8ea50628a76d84d0aeebf07942089ca4968cf32925da4c62",
+    "at": "2026-10-11T21:30:00Z",
+    "sha256": "8a47b86f85d07000585f7dd2ba329362afa337b0ab75db44200be8bd97c6b0c1",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3869,9 +3884,10 @@
       "R81.Q1",
       "R82.Q1",
       "R83.Q1",
-      "R84.Q1"
+      "R84.Q1",
+      "R85.Q1"
     ],
-    "previous": "10cb9ed3fda4410fe68f4b4f620fbb094cc7be6dcfb8329fbb528b169d7dce21",
+    "previous": "b15af4cbec50284a8ea50628a76d84d0aeebf07942089ca4968cf32925da4c62",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -1041,6 +1041,18 @@
           "answer": "Instrucción + lint de citas (Recommended)"
         }
       ]
+    },
+    {
+      "n": 85,
+      "questions": [
+        {
+          "id": "R85.Q1",
+          "phase": "spec",
+          "q": "Onboard refuses to run on a repo that already has a constitution, so an onboarded repo never gets the allow rules a newer harness adds (smoke-harness-3). How do we solve it?",
+          "recommended": "Re-onboard syncs",
+          "answer": "Re-onboard sincroniza (Recommended)"
+        }
+      ]
     }
   ]
 }
