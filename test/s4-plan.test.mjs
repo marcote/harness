@@ -143,7 +143,8 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
 // where it departs from that requirement, so gate 2 shows the conflict instead of the user finding it.
 test('P14: a cited requirement is covered by its item; flags cite a spec requirement and show at gate 2', () => {
   const f = fixture();
-  f.mutate((p) => { p.items[1].deliverable = 'Item W2 keeps header order (R1).'; p.flags = [{ kind: 'gap', text: 'No spec answer for empty input; W2 prints nothing.' }]; });
+  // An intent answer id (R3.Q1) is not a requirement citation.
+  f.mutate((p) => { p.items[1].deliverable = 'Item W2 keeps header order (R1), as answer R3.Q1 says.'; p.flags = [{ kind: 'gap', text: 'No spec answer for empty input (R12.Q1); W2 prints nothing.' }]; });
   assert.equal(f.lint().out.ok, true, JSON.stringify(f.lint().out));
 
   f.mutate((p) => { p.items[1].deliverable = 'Item W2 sorts (R2).'; });
