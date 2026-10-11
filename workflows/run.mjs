@@ -182,7 +182,7 @@ async function runItem(item) {
     // The retro needs-context signal counts this record. D8: what the explorer could not find stays as a concern.
     await record(item, { status: res.status, findings: [], concerns: ex.missing.map((m) => `explorer could not find: ${m}`) });
     // R128: explorer facts become fact memory entries; record adds the blob.
-    wt.facts = ex.facts.map((f) => ({ text: f.claim, file: f.file, lines: f.lines.split('-').map(Number) }));
+    wt.facts = ex.facts.map((f) => ({ text: f.claim, file: f.file, lines: f.lines.split('-').map(Number), rev: wt.base }));
     wt.explorer = ex;
     const first = res;
     res = await implement(item, wt);

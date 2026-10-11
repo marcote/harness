@@ -765,6 +765,18 @@
           "answer": "Arranca de cero con el intento anterior (Recommended)"
         }
       ]
+    },
+    {
+      "n": 62,
+      "questions": [
+        {
+          "id": "R62.Q1",
+          "phase": "spec",
+          "q": "Review 2, D14: R128 says explorers and implementers find facts, but R150 fixes the implementer schema to 4 fields. Who produces facts for memory?",
+          "recommended": "Only the explorer",
+          "answer": "Solo el explorer (Recommended)"
+        }
+      ]
     }
   ]
 }

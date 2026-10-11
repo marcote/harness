@@ -2227,7 +2227,7 @@
     {
       "id": "R128",
       "area": "memory",
-      "text": "Facts that explorers and implementers find become fact entries with file, lines and blob.",
+      "text": "Facts that explorers find become fact entries with file, lines and the blob of the file at the commit the explorer read.",
       "source": {
         "decision": "D22"
       },
@@ -2237,7 +2237,8 @@
       "serves": [
         "O10"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R62.Q1"
     },
     {
       "id": "R129",
@@ -3539,8 +3540,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T02:55:00Z",
-    "sha256": "a9b78f963282c64b1a9338b2acf62f2fc7888279183b41b52221b93f07ad60d0",
+    "at": "2026-10-11T03:05:00Z",
+    "sha256": "8f17a6fcfc2fbe6656b450acac49a08e9cccb041ad97c3e8d3fec42d5d51fda4",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3572,9 +3573,10 @@
       "R58.Q1",
       "R59.Q1",
       "R60.Q1",
-      "R61.Q1"
+      "R61.Q1",
+      "R62.Q1"
     ],
-    "previous": "6982a8daa503afb28cd065868993c131c83085f116292a04e3616cfc643e382f",
+    "previous": "a9b78f963282c64b1a9338b2acf62f2fc7888279183b41b52221b93f07ad60d0",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

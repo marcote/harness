@@ -181,3 +181,17 @@ test('explorer facts become fact memory entries (F9)', async () => {
   assert.deepEqual(facts.map((e) => [e.text, e.files, e.lines]), [['The plan lists W2.', ['harness/specs/s/plan.json'], [1, 1]]]);
   assert.equal(facts[0].blob, git(dir, 'hash-object', 'harness/specs/s/plan.json'));
 });
+
+test('an explorer fact about a file only on the spec branch keeps the blob the explorer read (D14)', async () => {
+  const fx = fixture([['W2'], ['W3', ['W2']]]);
+  const { dir } = fx;
+  const { stub } = agents(dir, {
+    implement: (d) => (d.item.id === 'W3' && !d.explorer && !d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['what does W2 export?'], skipped: [] } : undefined),
+    explore: () => ({ facts: [{ claim: 'W2.mjs exports W2.', file: 'W2.mjs', lines: '1-2' }], missing: [] }),
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  const fact = memory(dir).find((e) => e.kind === 'fact');
+  // W2.mjs was not on trunk when the explorer read it; after finish, trunk has it and the blob matches.
+  assert.equal(fact?.blob, git(dir, 'hash-object', 'W2.mjs'));
+});
