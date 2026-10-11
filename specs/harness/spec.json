@@ -2502,7 +2502,7 @@
     {
       "id": "R183",
       "area": "onboard",
-      "text": "/harness:onboard allows edits under .harness/ and the git add, commit, diff, show, log, status, worktree and merge commands, so a run needs no permission prompt.",
+      "text": "/harness:onboard allows edits under .harness/ and harness/specs/ and the git add, commit, diff, show, log, status, worktree, merge and hash-object commands, so a run needs no permission prompt.",
       "source": {
         "answer": "R78.Q1"
       },
@@ -2511,6 +2511,52 @@
       ],
       "serves": [
         "O2"
+      ],
+      "priority": "must",
+      "amended_by": "R81.Q1"
+    },
+    {
+      "id": "R186",
+      "area": "run",
+      "text": "harness args run and harness args spec-check print the Workflow args built from the approved files, the ledger and intent.json; the skills pass that output verbatim.",
+      "source": {
+        "answer": "R82.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R187",
+      "area": "run",
+      "text": "harness merge --outcome records the merged item, harness finish runs harness audit first, and harness retro renders the report, so each of those steps costs 1 runner.",
+      "source": {
+        "answer": "R83.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R188",
+      "area": "plan",
+      "text": "The planner cites the requirement each observable behavior implements and lists each departure from a requirement or spec gap in plan flags, which gate 2 shows first; lint P14 checks each citation.",
+      "source": {
+        "answer": "R84.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
       ],
       "priority": "must"
     },
@@ -3767,8 +3813,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T14:50:00Z",
-    "sha256": "10cb9ed3fda4410fe68f4b4f620fbb094cc7be6dcfb8329fbb528b169d7dce21",
+    "at": "2026-10-11T20:30:00Z",
+    "sha256": "b15af4cbec50284a8ea50628a76d84d0aeebf07942089ca4968cf32925da4c62",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3819,9 +3865,13 @@
       "R77.Q1",
       "R78.Q1",
       "R79.Q1",
-      "R80.Q1"
+      "R80.Q1",
+      "R81.Q1",
+      "R82.Q1",
+      "R83.Q1",
+      "R84.Q1"
     ],
-    "previous": "39c1f526673870245b1391775a700b89c5c472dca71d99361266a5bfc403b7b3",
+    "previous": "10cb9ed3fda4410fe68f4b4f620fbb094cc7be6dcfb8329fbb528b169d7dce21",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

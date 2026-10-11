@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "10cb9ed3fda4410fe68f4b4f620fbb094cc7be6dcfb8329fbb528b169d7dce21"
+    "sha256": "b15af4cbec50284a8ea50628a76d84d0aeebf07942089ca4968cf32925da4c62"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3667,6 +3667,269 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W51",
+      "deliverable": "Onboard adds Edit(./harness/specs/**) and Bash(git hash-object:*) to the allow list (R183).",
+      "covers": [
+        "R183"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [
+        "W50"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/onboard.mjs",
+          "test/s2-onboard.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/onboard.mjs"
+          },
+          {
+            "path": "test/s2-onboard.test.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [],
+        "produces": [
+          "lib/cmd/onboard.mjs: RUN_ALLOW"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/s2-onboard.test.mjs",
+          "name": "onboard writes the constitution, CLAUDE.md and settings, and keeps the rest",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
+    },
+    {
+      "id": "W52",
+      "deliverable": "harness args run and harness args spec-check print the Workflow args, and the run and spec skills pass them verbatim (R186).",
+      "covers": [
+        "R186"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W51"
+      ],
+      "files": {
+        "create": [
+          "lib/cmd/args.mjs",
+          "test/args.test.mjs"
+        ],
+        "modify": [
+          "skills/run/SKILL.md",
+          "skills/spec/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "skills/spec/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [],
+        "produces": [
+          "lib/cmd/args.mjs: harness args run|spec-check",
+          "test/args.test.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/args.test.mjs",
+          "name": "harness args run prints the slim run args, which pass args-check; a resume carries done, prior and a resolution",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse"
+    },
+    {
+      "id": "W53",
+      "deliverable": "merge --outcome records the item, finish audits first and retro renders the report, and the run workflow uses each fused step (R187).",
+      "covers": [
+        "R187"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W52"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "lib/cmd/finish.mjs",
+          "lib/cmd/audit.mjs",
+          "lib/cmd/retro.mjs",
+          "workflows/run.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "lib/cmd/audit.mjs"
+          },
+          {
+            "path": "lib/cmd/retro.mjs"
+          },
+          {
+            "path": "workflows/run.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [],
+        "produces": [
+          "harness merge <run> <item> --outcome <json>",
+          "harness finish output audit",
+          "harness retro output report"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s5-run.test.mjs",
+          "name": "a plan runs to an audited report",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
+    },
+    {
+      "id": "W54",
+      "deliverable": "plan.json gets flags, plan.html and gate 2 show them first, the planner cites requirements, and lint P14 checks the citations (R188).",
+      "covers": [
+        "R188"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [
+        "W53"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "schemas/plan.schema.json",
+          "baseline/lint-rules.json",
+          "lib/lint-plan.mjs",
+          "lib/render.mjs",
+          "agents/planner.md",
+          "skills/plan/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "schemas/plan.schema.json"
+          },
+          {
+            "path": "baseline/lint-rules.json"
+          },
+          {
+            "path": "lib/lint-plan.mjs"
+          },
+          {
+            "path": "lib/render.mjs"
+          },
+          {
+            "path": "agents/planner.md"
+          },
+          {
+            "path": "skills/plan/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [],
+        "produces": [
+          "schemas/plan.schema.json: flags",
+          "lib/lint-plan.mjs: P14"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/s4-plan.test.mjs",
+          "name": "P14: a cited requirement is covered by its item; flags cite a spec requirement and show at gate 2",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -3675,8 +3938,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T14:50:00Z",
-    "sha256": "9959524367604d3721318cfe4cd96c3c58e3ce996cde22d9ffd8576b47142223",
+    "at": "2026-10-11T20:30:00Z",
+    "sha256": "b7ce424e09adbcc4ffd147003f28d2db39dfea4639375f6810335e439c61fcdc",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3769,7 +4032,15 @@
       "R79.Q1",
       "controller: W49 built inline by the controller",
       "R80.Q1",
-      "controller: W50 built inline by the controller"
+      "controller: W50 built inline by the controller",
+      "R81.Q1",
+      "controller: W51 built inline by the controller",
+      "R82.Q1",
+      "controller: W52 built inline by the controller",
+      "R83.Q1",
+      "controller: W53 built inline by the controller",
+      "R84.Q1",
+      "controller: W54 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

@@ -993,6 +993,54 @@
           "answer": "Comando `harness coverage uncited` (Recommended)"
         }
       ]
+    },
+    {
+      "n": 81,
+      "questions": [
+        {
+          "id": "R81.Q1",
+          "phase": "spec",
+          "q": "Smoke 3 (default mode): writing spec.json and plan.json asks for permission. The planner runs in the background, so those prompts stall it unseen. What do we do?",
+          "recommended": "Allow Edit(./harness/specs/**)",
+          "answer": "Permitir Edit(./harness/specs/**) (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "questions": [
+        {
+          "id": "R82.Q1",
+          "phase": "spec",
+          "q": "The Workflow args (run and spec-check) are built by the model with python3. How do we build them?",
+          "recommended": "A harness args command",
+          "answer": "Comando `harness args` (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "questions": [
+        {
+          "id": "R83.Q1",
+          "phase": "spec",
+          "q": "Runners are 56% of cache writes. How do we lower that cost?",
+          "recommended": "Fuse commands that always run together",
+          "answer": "Fusionar comandos que siempre van juntos (Recommended)"
+        }
+      ]
+    },
+    {
+      "n": 84,
+      "questions": [
+        {
+          "id": "R84.Q1",
+          "phase": "spec",
+          "q": "How do we apply the accepted proposal gate-csv-stats-202610111837-1.1 in the harness?",
+          "recommended": "Instruction plus citation lint",
+          "answer": "Instrucción + lint de citas (Recommended)"
+        }
+      ]
     }
   ]
 }
