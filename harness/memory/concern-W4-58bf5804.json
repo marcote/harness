@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W4-58bf5804",
   "kind": "concern",
   "text": "Decision files: spec decisions have no files field. A decision entry's files come from the spec fact named in decision.source.fact (that fact's `file`), otherwise they are empty. A decision with no source fact therefore never matches by file. Later items such as /spec must put the decision's fact in source.fact, or a files field must be added to the schema.",
   "evidence": [
     "workflow wf_64e16752-b65",
-    "W4 implementer first pass"
+    "W4 implementer first pass",
+    "Resolved by J7 (R76.Q1, W46): approve plan gives decisions and later entries the plan fence."
   ],
   "files": [
     "lib/gate.mjs",

@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Controller fix after the final re-review (no second fix wave by design): proposal add --file read `rest` before its block-scoped redeclaration (TDZ). Renamed to `fields`; added test/proposal-file.test.mjs. Cost if wrong: none found; suite and lints green.",
   "evidence": [
     "final re-review new_breakage Critical",
-    "workflow wf_5aa59b17-a55"
+    "workflow wf_5aa59b17-a55",
+    "Informational: the TDZ fix shipped with its test."
   ],
   "files": [
     "lib/cmd/proposal.mjs",

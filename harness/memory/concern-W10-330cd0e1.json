@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W10-330cd0e1",
   "kind": "concern",
   "text": "harness check --final is still not covered by a test.",
   "evidence": [
     "workflow wf_64e16752-b65",
-    "W10 implementer fix round 1"
+    "W10 implementer fix round 1",
+    "Resolved by review 2 D4: test/s5-run.test.mjs covers check --final."
   ],
   "files": [
     "lib/cmd/check.mjs",

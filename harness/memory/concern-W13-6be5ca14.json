@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-6be5ca14",
   "kind": "concern",
   "text": "Adjudicator rulings are free text. The harness acts on a ruling only by attempting the merge: merged means the item counts as merged, red means the item counts as failed (marked ponytail). A ruling to split or stop is not executed.",
   "evidence": [
     "workflow wf_1d63f697-aa4",
-    "W13 implementer first pass"
+    "W13 implementer first pass",
+    "Resolved by D1 (R57.Q1, W28): rulings carry action accept|defer|stop, executed by the workflow."
   ],
   "files": [
     "workflows/run.mjs",
