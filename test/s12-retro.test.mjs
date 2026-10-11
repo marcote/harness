@@ -102,6 +102,9 @@ test('retro flags a verify-seconds jump of 50% over the last runs and any verify
   assert.deepEqual([v.value, v.threshold, v.crossed], [100, 50, true]); // 20 vs mean(10, 10)
   assert.equal(sig('d').find((s) => s.signal === 'verify-skipped-merges').crossed, true);
   assert.equal(sig('zz').find((s) => s.signal === 'verify-seconds'), undefined); // no merges in this run
+  // Below the 10 s floor a jump is noise: 0.4 s to 0.6 s is +50% but gives no signal (smoke 2).
+  writeFileSync(join(dir, 'harness/lessons.jsonl'), [les('merge-e-W1', 'verify-seconds', 0.4), les('merge-f-W1', 'verify-seconds', 0.6)].join('\n') + '\n');
+  assert.equal(sig('f').find((s) => s.signal === 'verify-seconds'), undefined);
 });
 
 test('the retro counts findings and NEEDS_CONTEXT from every round, and marks a crossed signal that already has a proposal', () => {

@@ -2831,6 +2831,21 @@
       "priority": "must"
     },
     {
+      "id": "R182",
+      "area": "retro",
+      "text": "The verify-seconds signal counts only when this run averages at least floor_seconds of verify (10 in retro-patterns.json), and the proposer reads growth values as percent changes.",
+      "source": {
+        "answer": "R77.Q1"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R160",
       "area": "plan",
       "text": "P13 fails a plan-phase answer that plan.approved.by and item amended_by do not name.",
@@ -3707,8 +3722,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T13:00:00Z",
-    "sha256": "02314a473a7a1c61c15fba2b047a20efb01bcd8e1e5f69185848f3913f7573b6",
+    "at": "2026-10-11T13:40:00Z",
+    "sha256": "7ac0914c40e7161cf69e3cef17e4b7327de7bee704bcf8aeb6d661fbb4e2278b",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3755,9 +3770,10 @@
       "R73.Q1",
       "R74.Q1",
       "R75.Q1",
-      "R76.Q1"
+      "R76.Q1",
+      "R77.Q1"
     ],
-    "previous": "2a6e82f945e448055d7c236bde8210c86bc6fe3f428d394919e4ea1971d9c351",
+    "previous": "02314a473a7a1c61c15fba2b047a20efb01bcd8e1e5f69185848f3913f7573b6",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

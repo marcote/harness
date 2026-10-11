@@ -945,6 +945,18 @@
           "answer": "Cerco del plan al aprobarlo (Recommended)"
         }
       ]
+    },
+    {
+      "n": 77,
+      "questions": [
+        {
+          "id": "R77.Q1",
+          "phase": "spec",
+          "q": "Smoke 2: verify going from 0.4 s to 0.6 s is +50% and crossed verify-seconds, which started the proposer and left a pending proposal that misread 50% as 50 s. When does a verify time increase count?",
+          "recommended": "A 10 second floor",
+          "answer": "Piso de 10 segundos (Recommended)"
+        }
+      ]
     }
   ]
 }

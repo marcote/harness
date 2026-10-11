@@ -94,8 +94,9 @@
   {
    "id": "verify-seconds",
    "signal": "Verify seconds per merge",
-   "threshold_text": "+50% versus the mean of the last 5 runs, or verify-skipped once",
+   "threshold_text": "+50% versus the mean of the last 5 runs, once this run's verify takes at least floor_seconds, or verify-skipped once",
    "threshold": 50,
+   "floor_seconds": 10,
    "proposal": "Parallelize or split slow tests, or raise merge.verify_max_seconds"
   }
  ]

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "kind": "concern",
+  "text": "Design pending (review 3, J9): onboard allows only harness and the constitution commands; workflow agents need Write/Edit, git add/commit and git diff/show. Smoke 2 ran in permissionMode auto with no denials, so default mode is still unverified.",
+  "files": [
+    "lib/cmd/onboard.mjs",
+    "skills/onboard/SKILL.md",
+    "skills/run/SKILL.md"
+  ],
+  "evidence": [
+    "scratchpad review3/refute.md",
+    "smoke 2 transcripts: permissionMode auto, 0 permission errors"
+  ],
+  "origin": {
+    "by": "controller"
+  },
+  "id": "concern-2427bfb1"
+}
