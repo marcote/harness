@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "2fc81b6d98dc399747d0c10876e35f74ef3cf68e78f9c0fb7470a85567fcff0f"
+    "sha256": "d2bf3ac55297c83a23bddfb2267388ac9d4499e4f36aa5b23fdc624f1d70f26e"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3107,6 +3107,60 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "stdlib"
+    },
+    {
+      "id": "W42",
+      "deliverable": "The spec skill asks amendment or new spec when the first word is no slug and specs exist, asks for a dictation when there is none, and plan and run never take a level word as the slug.",
+      "covers": [
+        "R176"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [
+        "W41"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/spec/SKILL.md",
+          "skills/plan/SKILL.md",
+          "skills/run/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md"
+          },
+          {
+            "path": "skills/plan/SKILL.md"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W40 amend mode"
+        ],
+        "produces": [
+          "/harness:spec argument rules"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -3115,8 +3169,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T11:00:00Z",
-    "sha256": "5a773f15c378c7390d56cc3208883ab704bc6daea953c7d73e05168867de3314",
+    "at": "2026-10-11T11:20:00Z",
+    "sha256": "c5ac0121d26a877997bd58affc94e7aacfb395b0562e1af6df45173b5cd35b14",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3191,7 +3245,9 @@
       "R70.Q1",
       "controller: W40 built inline by the controller",
       "R71.Q1",
-      "controller: W41 built inline by the controller"
+      "controller: W41 built inline by the controller",
+      "R72.Q1",
+      "controller: W42 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

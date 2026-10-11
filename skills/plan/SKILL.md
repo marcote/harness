@@ -11,7 +11,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 
 ## Setup
 
-1. Arguments: `$ARGUMENTS`. The first word is the slug; when it is missing, list the dirs in `harness/specs/` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
+1. Arguments: `$ARGUMENTS`. The first word that is not `lite`, `full` or `ultra` is the slug; when it is missing, list the dirs in `harness/specs/` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
 2. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec <slug> <what to change>` (amend mode, then gate 1 again), and stop.
 3. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` and take `planner[<level>]`.
 

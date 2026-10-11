@@ -2878,7 +2878,7 @@
     {
       "id": "R176",
       "area": "spec",
-      "text": "/harness:spec <slug> <change> on an existing spec appends the change as an Amend round, edits spec.json in place and runs lint, the checks and gate 1 again; /harness:plan sends a spec gap there instead of to the planner.",
+      "text": "/harness:spec <slug> <change> on an existing spec appends the change as an Amend round, edits spec.json in place and runs lint, the checks and gate 1 again; without a slug, when specs exist, it asks amendment or new spec first; /harness:plan sends a spec gap there instead of to the planner.",
       "source": {
         "answer": "R70.Q1"
       },
@@ -2888,7 +2888,8 @@
       "serves": [
         "O2"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R72.Q1"
     }
   ],
   "scenarios": [
@@ -3646,8 +3647,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T11:00:00Z",
-    "sha256": "2fc81b6d98dc399747d0c10876e35f74ef3cf68e78f9c0fb7470a85567fcff0f",
+    "at": "2026-10-11T11:20:00Z",
+    "sha256": "d2bf3ac55297c83a23bddfb2267388ac9d4499e4f36aa5b23fdc624f1d70f26e",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3689,9 +3690,10 @@
       "R68.Q1",
       "R69.Q1",
       "R70.Q1",
-      "R71.Q1"
+      "R71.Q1",
+      "R72.Q1"
     ],
-    "previous": "1094c9f8e28aecdecd51795f08546c12d2c6d8982744be4bcf6c03f020616dfd",
+    "previous": "2fc81b6d98dc399747d0c10876e35f74ef3cf68e78f9c0fb7470a85567fcff0f",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
