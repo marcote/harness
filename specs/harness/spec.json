@@ -968,7 +968,7 @@
     {
       "id": "R35",
       "area": "run",
-      "text": "After round 5, an adjudicator records one ruling for each open finding.",
+      "text": "After round 5, or from round 2 on when open findings did not drop for 2 rounds in a row, an adjudicator records one ruling for each open finding.",
       "source": {
         "quote": "de superpowers centrate en la ejecucion con sub agentes"
       },
@@ -978,7 +978,8 @@
       "serves": [
         "O2"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R63.Q1"
     },
     {
       "id": "R166",
@@ -3540,8 +3541,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T03:05:00Z",
-    "sha256": "8f17a6fcfc2fbe6656b450acac49a08e9cccb041ad97c3e8d3fec42d5d51fda4",
+    "at": "2026-10-11T03:20:00Z",
+    "sha256": "286a55c3c4a61efc8c66ff130a4f543c20b74c337ace10904a47a5a87e30ca96",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3574,9 +3575,10 @@
       "R59.Q1",
       "R60.Q1",
       "R61.Q1",
-      "R62.Q1"
+      "R62.Q1",
+      "R63.Q1"
     ],
-    "previous": "a9b78f963282c64b1a9338b2acf62f2fc7888279183b41b52221b93f07ad60d0",
+    "previous": "8f17a6fcfc2fbe6656b450acac49a08e9cccb041ad97c3e8d3fec42d5d51fda4",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

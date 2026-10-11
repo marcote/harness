@@ -65,7 +65,7 @@ function agents(dir, { implement, review, final, adjudicate, explore } = {}) {
       return r;
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);
-    calls.push({ type, label: o.label, model: o.model, effort: o.effort, d });
+    calls.push({ type, label: o.label, model: o.model, effort: o.effort, d, prompt });
     if (type === 'implementer') {
       if (implement) { const r = await implement(d); if (r) return r; }
       if (d.fix_round) git(d.worktree, 'commit', '-q', '--allow-empty', '-m', `${d.item.id}: fix`);
@@ -90,8 +90,10 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   const fx = fixture([['W2'], ['W3', ['W2']]]);
   const { dir } = fx;
   const ruling = 'accept W2 as it is: the name stays';
+  // Open findings drop every round (6, 5, …, 1) but never reach 0, so the loop runs all 5 rounds (T1 cuts only a stall).
+  let n = 0;
   const { calls, stub } = agents(dir, {
-    review: (d) => (d.item.id === 'W2' ? { issues: [{ severity: 'Important', file: 'W2.mjs', line: 2, what: 'export name W2 says nothing' }] } : {}),
+    review: (d) => (d.item.id === 'W2' ? { issues: Array.from({ length: 6 - n++ }, (_, i) => ({ severity: 'Important', file: 'W2.mjs', line: 2 + i, what: 'export name W2 says nothing' })) } : {}),
     adjudicate: (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling, why: 'R7 asks for a descriptive name; the plan fixes W2', cost_if_wrong: 'callers read a vague name', deviation: true })) }),
   });
 
@@ -101,7 +103,7 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   assert.deepEqual(calls.filter((c) => c.type === 'implementer' && c.d.item.id === 'W2').map((c) => [c.label, c.model]), [
     ['implement:W2', 'sonnet'], ['implement:W2:fix1', 'sonnet'], ['implement:W2:fix2', 'sonnet'], ['implement:W2:fix3', 'sonnet'], ['implement:W2:fix4', 'opus'], ['implement:W2:fix5', 'opus'],
   ]);
-  // then 0: ledger.jsonl has 1 ruling for the finding.
+  // then 0: ledger.jsonl has 1 ruling for the finding still open after round 5.
   const last = ledger(dir).filter((r) => r.item === 'W2').at(-1);
   assert.deepEqual(last.findings.filter((f) => f.ruling).map((f) => [f.text, f.ruling]), [['W2.mjs:2 export name W2 says nothing', ruling]]);
   // then 1: the ruling is in the prompt of the item that depends on W2.
@@ -114,6 +116,15 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   const dev = memory(dir).filter((e) => e.kind === 'deviation');
   assert.equal(dev.length, 1);
   assert.match(dev[0].text, /accept W2 as it is/);
+});
+
+test('a fix loop with no fewer open findings for 2 rounds goes to the adjudicator before round 5 (T1)', async () => {
+  const fx = fixture([['W2']]);
+  const { calls, stub } = agents(fx.dir, { review: () => ({ issues: [{ severity: 'Important', file: 'W2.mjs', line: 2, what: 'export name W2 says nothing' }] }) });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  assert.deepEqual(calls.filter((c) => c.type === 'implementer').map((c) => c.label), ['implement:W2', 'implement:W2:fix1', 'implement:W2:fix2']);
+  assert.match(calls.find((c) => c.type === 'adjudicator').prompt, /after fix round 2, with no fewer open findings for 2 rounds/);
 });
 
 test('a defer ruling merges and parks the finding in memory; a stop ruling stops the run unmerged (D1)', async () => {

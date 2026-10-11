@@ -777,6 +777,18 @@
           "answer": "Solo el explorer (Recommended)"
         }
       ]
+    },
+    {
+      "n": 63,
+      "questions": [
+        {
+          "id": "R63.Q1",
+          "phase": "spec",
+          "q": "Review 2, T1: items that do not converge pay all 5 fix rounds (rounds 4-5 one tier up) and reach the adjudicator anyway; 4 of 20 bootstrap items cost 33% of the run. When does the fix loop go to the adjudicator?",
+          "recommended": "Cut on no progress",
+          "answer": "Corte por falta de progreso (Recommended)"
+        }
+      ]
     }
   ]
 }

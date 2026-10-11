@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "8f17a6fcfc2fbe6656b450acac49a08e9cccb041ad97c3e8d3fec42d5d51fda4"
+    "sha256": "286a55c3c4a61efc8c66ff130a4f543c20b74c337ace10904a47a5a87e30ca96"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2632,6 +2632,61 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W34",
+      "deliverable": "The fix loop goes to the adjudicator when open findings did not drop for 2 rounds in a row.",
+      "covers": [
+        "R35"
+      ],
+      "scenarios": [
+        "S6"
+      ],
+      "depends_on": [
+        "W33"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W28 adjudicate"
+        ],
+        "produces": [
+          "run.mjs fix loop: stall breaker"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/s6-breaker.test.mjs",
+          "name": "a fix loop with no fewer open findings for 2 rounds goes to the adjudicator before round 5 (T1)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "design",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2640,8 +2695,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T03:05:00Z",
-    "sha256": "0d492959d1a85e97f61071c5f2335954d96676c92c7e3f3edb2ba7d168bb2403",
+    "at": "2026-10-11T03:20:00Z",
+    "sha256": "7efcdedc7858ea2f72e067c61534fa8ef150e826a9a7d7cbffa6e0f93c640a4c",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2700,7 +2755,9 @@
       "R61.Q1",
       "controller: W32 built inline by the controller",
       "R62.Q1",
-      "controller: W33 built inline by the controller"
+      "controller: W33 built inline by the controller",
+      "R63.Q1",
+      "controller: W34 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

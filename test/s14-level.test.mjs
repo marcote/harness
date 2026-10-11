@@ -86,8 +86,9 @@ const ledger = (dir) => readFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'),
 const memory = (dir) => readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
 
 test('level lite lowers effort and rounds and keeps the same audit', async () => {
-  // Given: the constitution level is full; the run passes level lite. W1's Important finding never goes away.
-  const review = () => ({ issues: [{ severity: 'Important', file: 'W1.mjs', line: 2, what: 'export name W1 says nothing' }] });
+  // Given: the constitution level is full; the run passes level lite. W1's open findings drop each round (4, 3, 2, 1) but never reach 0.
+  let n = 0;
+  const review = () => ({ issues: Array.from({ length: Math.max(1, 4 - n++) }, (_, i) => ({ severity: 'Important', file: 'W1.mjs', line: 2 + i, what: 'export name W1 says nothing' })) });
   const lite = fixture([['W1']]);
   const l = agents(lite.dir, { review });
   const { result } = await runWorkflow(WF, args(lite, { level: 'lite' }), l.stub);

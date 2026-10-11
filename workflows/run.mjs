@@ -189,8 +189,9 @@ async function runItem(item) {
     res = { ...res, skipped: [...new Map([...first.skipped, ...res.skipped].map((s) => [s.what, s])).values()] };
   }
   const max = lv('fix-loop').rounds ?? 5;
-  let findings = [];
-  for (let round = 0; ; round++) {
+  let findings = [], round = 0, stalled = false;
+  const open = [];
+  for (; ; round++) {
     // R36: only these 4 classes stop the run.
     if (res.stop) {
       stopped = { item: item.id, ...res.stop };
@@ -214,7 +215,10 @@ async function runItem(item) {
       }
       findings.push(m.out.finding); // R50: a failed merge check is an integration finding for this loop
     }
-    if (round === max) break;
+    // T1: no fewer open findings for 2 rounds in a row means the loop is not converging: the adjudicator rules now.
+    open.push(findings.filter(isOpen).length);
+    stalled = round >= 2 && open[round] >= open[round - 1] && open[round - 1] >= open[round - 2];
+    if (round === max || stalled) break;
     await record(item, { status: res.status, findings: findings.filter((f) => f.severity !== 'Minor') });
     // R34: rounds 4 and 5 use a model one tier higher.
     const fix = await implement(item, wt, { fix_round: round + 1, findings: findings.filter(isOpen) }, round + 1 >= 4 ? UP[item.model] : undefined);
@@ -222,7 +226,7 @@ async function runItem(item) {
     res = { ...fix, concerns: [...new Set([...res.concerns, ...fix.concerns])], skipped: skip };
   }
   // Breaker (R35).
-  const { stop, ...adj } = await adjudicate(item, wt, findings.filter(isOpen), `findings still open after fix round ${max}`);
+  const { stop, ...adj } = await adjudicate(item, wt, findings.filter(isOpen), `findings still open after fix round ${round}${stalled ? ', with no fewer open findings for 2 rounds' : ''}`);
   if (stop) {
     stopped = { item: item.id, ...stop };
     await finishItem(item, res, wt, findings, { ...adj, stop });
