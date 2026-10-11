@@ -825,6 +825,18 @@
           "answer": "Args + chequeo de integridad (Recommended)"
         }
       ]
+    },
+    {
+      "n": 67,
+      "questions": [
+        {
+          "id": "R67.Q1",
+          "phase": "spec",
+          "q": "Review 2, T9: the final fix wave always runs on the final reviewer model (opus), even with Minor findings only. Which model runs it?",
+          "recommended": "Sonnet when only Minor",
+          "answer": "Sonnet si solo hay Minor (Recommended)"
+        }
+      ]
     }
   ]
 }

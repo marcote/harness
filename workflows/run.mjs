@@ -305,7 +305,8 @@ async function failFinal(text) {
 }
 async function fixWave(findings, base = fork ?? plan.base) {
   const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
-    opts('implementer', 'final:fix', IMPL, { model: opts('final-reviewer', '').model }));
+    // T9: the final-fix row of levels.json picks the model; tier minor when every finding is Minor.
+    opts('final-fix', 'final:fix', IMPL, { tier: findings.every((f) => f.severity === 'Minor') ? 'minor' : 'any' }, 'implementer'));
   await record({ id: 'final' }, { status: res.status, findings: [], concerns: res.concerns, skipped: res.skipped, ...(res.stop && { stop: res.stop }) });
   skipped.push(...res.skipped);
   if (res.stop) { stopped = { item: 'final', ...res.stop }; return false; }

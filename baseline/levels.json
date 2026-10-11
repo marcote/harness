@@ -43,5 +43,10 @@
     "lite": {"model": "sonnet", "effort": null, "rounds": null, "refuter": 0},
     "full": {"model": "opus", "effort": null, "rounds": null, "refuter": 0},
     "ultra": {"model": "opus", "effort": null, "rounds": null, "refuter": 3}
+  },
+  "final-fix": {
+    "lite": {"model": {"minor": "sonnet", "default": "sonnet"}, "effort": null, "rounds": null, "refuter": 0},
+    "full": {"model": {"minor": "sonnet", "default": "opus"}, "effort": null, "rounds": null, "refuter": 0},
+    "ultra": {"model": {"minor": "sonnet", "default": "opus"}, "effort": null, "rounds": null, "refuter": 0}
   }
 }

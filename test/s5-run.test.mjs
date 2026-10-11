@@ -406,3 +406,14 @@ test('Workflow args that differ from the approved files stop the run before any 
   assert.match(result.summary, /the Workflow args differ from the approved files in: requirements\./);
   assert.equal(bad.log.some((l) => l.cmd.startsWith('harness begin')), false);
 });
+
+test('a final fix wave of Minor findings only runs on sonnet; one with an Important finding on the final reviewer model (T9)', async () => {
+  const model = async (final) => {
+    const fx = fixture([['W1']]);
+    const { calls, stub } = agents(fx.dir, { final, implement: (d) => (d.item.id === 'final' ? (git(join(fx.dir, '.harness/wt/spec-s'), 'commit', '-q', '--allow-empty', '-m', 'final: fix'), { status: 'DONE', concerns: [], skipped: [] }) : undefined) });
+    await runWorkflow(WF, args(fx), stub);
+    return calls.find((c) => c.label === 'final:fix').model;
+  };
+  assert.equal(await model({ minor: [{ text: 'W1.mjs:1 wording', to: 'fix' }] }), 'sonnet');
+  assert.equal(await model({ issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'wrong value' }] }), 'opus');
+});

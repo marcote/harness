@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "6bd1a7c6fc0b92a98f4d7ae2d87b3d7769525b7b939edc5300169b0ff231d03a"
+    "sha256": "73d26bf3a940a31f262b2d4a505a69cf21354d86b8a2279c339f4aa88907eda2"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2807,6 +2807,65 @@
       "model": "sonnet",
       "tier": "design",
       "rung": "stdlib"
+    },
+    {
+      "id": "W37",
+      "deliverable": "levels.json has a final-fix row with a minor tier, and the final fix wave takes its model from it.",
+      "covers": [
+        "R173"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W36"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "baseline/levels.json",
+          "workflows/run.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "baseline/levels.json"
+          },
+          {
+            "path": "workflows/run.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "run.mjs opts(role, label, schema, item)"
+        ],
+        "produces": [
+          "levels.json: final-fix row"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s5-run.test.mjs",
+          "name": "a final fix wave of Minor findings only runs on sonnet; one with an Important finding on the final reviewer model (T9)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2815,8 +2874,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T04:00:00Z",
-    "sha256": "415b77cd34ea377aab88860e03d7fe539cfef49519726d73b2408e6da843ae0e",
+    "at": "2026-10-11T04:15:00Z",
+    "sha256": "0b1f899c12eba531fda4dc17e871e9c0f119c0cf3265557e342025259e977b18",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2881,7 +2940,9 @@
       "R64.Q1",
       "controller: W35 built inline by the controller",
       "R66.Q1",
-      "controller: W36 built inline by the controller"
+      "controller: W36 built inline by the controller",
+      "R67.Q1",
+      "controller: W37 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }
