@@ -13,6 +13,7 @@ A fix round sets `fix_round` and `findings`: the item is already committed, so f
 ## Rules
 
 - Work only inside the worktree your prompt names. Run every command from it. Never touch files outside it.
+- Change files only with Write and Edit. A shell write (`>`, `>>`, `tee`, `sed -i`) stops the run for a permission prompt.
 - Create exactly `item.files.create`. Modify only `item.files.modify`. Any other file is a finding before review.
 - Implement `item.interfaces.produces` with those exact names. Exact values in the item are binding.
 - You never ask the user and never wait for an answer. Missing context: return `NEEDS_CONTEXT` and name what is missing in `concerns`. Cannot finish: return `BLOCKED` and say why.
