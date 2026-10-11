@@ -353,3 +353,12 @@ test('after NEEDS_CONTEXT, the explorer reaches the fix rounds, its gaps become 
   assert.deepEqual(ledger(fx.dir).find((r) => r.status === 'NEEDS_CONTEXT').concerns, ['explorer could not find: the config schema']);
   assert.ok(memory(fx.dir).some((e) => e.kind === 'skipped' && e.text === 'first skipped'));
 });
+
+test('a concern without files gets the item fence, so the next spec finds it by file (D2)', async () => {
+  const fx = fixture([['W1']]);
+  const { stub } = agents(fx.dir, { implement: (d) => (d.item.id === 'W1' && !d.fix_round ? (writeItem(d), { status: 'DONE_WITH_CONCERNS', concerns: ['retry on 429 is naive'], skipped: [] }) : undefined) });
+  assert.equal((await runWorkflow(WF, args(fx), stub)).result.status, 'done');
+  const m = JSON.parse(execFileSync(process.execPath, [BIN, 'memory', 'match', 'W1.mjs'], { cwd: fx.dir, encoding: 'utf8' }));
+  const hit = m.open.find((e) => e.text === 'retry on 429 is naive');
+  assert.deepEqual(hit?.files, ['W1.mjs', 'test/W1.test.mjs']);
+});

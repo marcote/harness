@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "e076259afef1ed134c2a88c14ae6cebc4ed417f4f8db2a2b9b7237e731b24449"
+    "sha256": "c8e809cb53470e04dcea4e502ac19b0440d04ec49fa6305a5a11e791bac8943d"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2336,6 +2336,64 @@
       "model": "sonnet",
       "tier": "design",
       "rung": "stdlib"
+    },
+    {
+      "id": "W29",
+      "deliverable": "harness record fills an entry without files with the item fence.",
+      "covers": [
+        "R167"
+      ],
+      "scenarios": [
+        "S15"
+      ],
+      "depends_on": [
+        "W28"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/cmd/check.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "lib/cmd/check.mjs fence(items)"
+        ],
+        "produces": [
+          "memory entries written by record always carry files"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S15",
+          "path": "test/s5-run.test.mjs",
+          "name": "a concern without files gets the item fence, so the next spec finds it by file (D2)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2344,8 +2402,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T02:00:00Z",
-    "sha256": "6ed89888d8e575932862c7a2119f6babeb110d53aceacd53d8b8ec73da894e46",
+    "at": "2026-10-11T02:20:00Z",
+    "sha256": "26d53e144bad3862cd2f071b04ff1c23546cb638fa973eceedccc322cb2f63f3",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2394,7 +2452,9 @@
       "R56.Q2",
       "controller: W27 built inline by the controller",
       "R57.Q1",
-      "controller: W28 built inline by the controller"
+      "controller: W28 built inline by the controller",
+      "R58.Q1",
+      "controller: W29 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

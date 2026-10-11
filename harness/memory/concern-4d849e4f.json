@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, D2): memory match never returns concern, skipped, deviation, later or decision entries: they are written with files: [].",
   "files": [

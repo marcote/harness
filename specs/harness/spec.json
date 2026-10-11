@@ -1923,6 +1923,21 @@
       "priority": "must"
     },
     {
+      "id": "R167",
+      "area": "memory",
+      "text": "harness record gives each memory entry without files the files of its item fence, or of every item fence for the final phase.",
+      "source": {
+        "answer": "R58.Q1"
+      },
+      "scenarios": [
+        "S15"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R111",
       "area": "memory",
       "text": "Each gate and each report shows open backlog counts by kind.",
@@ -3479,8 +3494,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T02:00:00Z",
-    "sha256": "e076259afef1ed134c2a88c14ae6cebc4ed417f4f8db2a2b9b7237e731b24449",
+    "at": "2026-10-11T02:20:00Z",
+    "sha256": "c8e809cb53470e04dcea4e502ac19b0440d04ec49fa6305a5a11e791bac8943d",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3508,9 +3523,10 @@
       "R55.Q1",
       "R56.Q1",
       "R56.Q2",
-      "R57.Q1"
+      "R57.Q1",
+      "R58.Q1"
     ],
-    "previous": "ec9422bf65d3514f2f5808c1432a5e136a5207040ea2d3fd06cbf9887ec64c13",
+    "previous": "e076259afef1ed134c2a88c14ae6cebc4ed417f4f8db2a2b9b7237e731b24449",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

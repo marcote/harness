@@ -717,6 +717,18 @@
           "answer": "Acción explícita en el ruling (Recommended)"
         }
       ]
+    },
+    {
+      "n": 58,
+      "questions": [
+        {
+          "id": "R58.Q1",
+          "phase": "spec",
+          "q": "Review 2, D2: memory match finds entries only by files, and record writes concerns, skipped and deviations with no files, so the next spec never sees them. How do they reach the next spec?",
+          "recommended": "The item fence",
+          "answer": "Cerco del item (Recommended)"
+        }
+      ]
     }
   ]
 }
