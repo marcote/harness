@@ -14,7 +14,7 @@
   {
     "id": "L3",
     "scope": "spec",
-    "rule": "Each requirement has 1 or more scenarios. Each scenario has a requirement and a figure step with its id.",
+    "rule": "Each requirement has 1 or more scenarios. Each scenario has a requirement.",
     "status": "active"
   },
   {
@@ -118,12 +118,6 @@
     "scope": "plan",
     "rule": "Each deliverable follows L5. More than 5 modified files is a warning.",
     "status": "active"
-  },
-  {
-    "id": "P8",
-    "scope": "plan",
-    "rule": "Later (R28): plan figure step ids equal item ids in topological order.",
-    "status": "later"
   },
   {
     "id": "P9",

@@ -8,30 +8,37 @@ import { fileURLToPath } from 'node:url';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 
-test('render writes HTML with a figure-unavailable note when interfig is missing', () => {
+test('render spec draws the traceability figure from the spec data and takes the root from the CLI (R86.Q1, R87.Q1)', () => {
   const root = mkdtempSync(join(tmpdir(), 'harness render '));
-  const dir = join(root, 'harness/specs/s');
+  // A spec outside harness/specs (the harness's own spec lives in specs/harness): the gate still reads the repo's proposals and memory.
+  const dir = join(root, 'specs/s');
   mkdirSync(dir, { recursive: true });
   mkdirSync(join(root, 'harness/memory'), { recursive: true });
-  writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ version: 1, tools: { interfig: join(root, 'nope') } }));
+  writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ version: 1 }));
   writeFileSync(join(root, 'harness/proposals.json'), JSON.stringify([{ id: 'P-1', target: 'harness', change: 'tighten X', evidence: ['e'], expected_effect: 'fewer Y', status: 'pending' }]));
   writeFileSync(join(root, 'harness/memory/minor-1.json'), JSON.stringify({ id: 'minor-1', kind: 'minor', text: 't', evidence: ['e'], files: [], origin: { by: 'x' }, status: 'open', add_when: 'w' }));
-  writeFileSync(join(dir, 'fig.json'), '{"props":{}}');
   writeFileSync(join(dir, 'lint-ignore.json'), JSON.stringify([{ rule: 'L1', pointer: '/goal', reason: 'because Z' }]));
-  writeFileSync(join(dir, 'spec.json'), JSON.stringify({ id: 's', goal: { text: 'G' }, figures: ['fig.json'], requirements: [
-    { id: 'R1', priority: 'must', text: 'do it' }, { id: 'R2', priority: 'later', text: 'maybe', add_when: 'when asked' }] }));
-  const r = spawnSync(process.execPath, [BIN, 'render', 'spec', 'harness/specs/s'], { cwd: root, encoding: 'utf8', env: { ...process.env, HARNESS_INTERFIG: '' } });
-  // empty env var is falsy-but-defined: use a broken path instead
-  const r2 = spawnSync(process.execPath, [BIN, 'render', 'spec', 'harness/specs/s'], { cwd: root, encoding: 'utf8', env: { ...process.env, HARNESS_INTERFIG: join(root, 'broken') } });
-  for (const x of [r, r2]) {
-    assert.equal(x.status, 0, x.stdout + x.stderr);
-    const html = readFileSync(JSON.parse(x.stdout).path, 'utf8');
-    assert.match(html, /Figure unavailable/);
-    assert.match(html, /when asked/);       // later requirement with add_when
-    assert.match(html, /because Z/);        // lint ignore reason
-    assert.match(html, /tighten X/);        // pending proposal
-    assert.match(html, /1 minor/);          // open memory counts
-  }
+  writeFileSync(join(dir, 'spec.json'), JSON.stringify({ id: 's', goal: { text: 'G' },
+    outcomes: [{ id: 'O1', text: 'stats as JSON' }, { id: 'O2', text: 'nobody tests this' }],
+    scenarios: [{ id: 'S1', title: 'every column', then: [] }, { id: 'S2', title: 'orphan', then: [] }],
+    requirements: [
+      { id: 'R1', area: 'cli', priority: 'must', text: 'do it', serves: ['O1'], scenarios: ['S1'] },
+      { id: 'R2', area: 'cli', priority: 'later', text: 'maybe', add_when: 'when asked', serves: ['O1'], scenarios: ['S1'] }] }));
+  const r = spawnSync(process.execPath, [BIN, 'render', 'spec', 'specs/s'], { cwd: root, encoding: 'utf8', env: { ...process.env, HARNESS_INTERFIG: join(root, 'nope') } });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const html = readFileSync(JSON.parse(r.stdout).path, 'utf8');
+  assert.match(html, /<svg /);
+  assert.doesNotMatch(html, /Figure unavailable/);
+  assert.match(html, /<g class="n" data-id="O1">/);
+  assert.match(html, /<g class="n on" data-id="O2">/);   // an outcome no scenario reaches
+  assert.match(html, /<g class="n on" data-id="S2">/);   // a scenario without a requirement
+  assert.match(html, /data-e="O1&gt;S1"/);
+  assert.match(html, /data-e="S1&gt;area:cli"/);
+  assert.match(html, />cli \(2\)</);
+  assert.match(html, /when asked/);       // later requirement with add_when
+  assert.match(html, /because Z/);        // lint ignore reason
+  assert.match(html, /tighten X/);        // pending proposal
+  assert.match(html, /1 minor/);          // open memory counts
 });
 
 test('plan, report and constitution pages show waves, rulings, deviations, retro signals', async () => {
@@ -44,9 +51,14 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   const sd = join(root, 'harness/specs/s');
   j(join(sd, 'plan.json'), { spec: { id: 's' }, items: [
     { id: 'W1', tier: 'unit', model: 'haiku', deliverable: 'first', depends_on: [], covers: ['R1'] },
-    { id: 'W2', tier: 'unit', model: 'haiku', deliverable: 'second', depends_on: ['W1'], covers: ['R2'] }], review_focus: [{ input: 'bad in', expect: 'good out', test_in: 'W2' }] });
-  const plan = readFileSync(renderPlan(sd, { waves: [['W1'], ['W2']] }), 'utf8');
+    { id: 'W2', tier: 'unit', model: 'haiku', deliverable: 'second', depends_on: ['W1'], covers: ['R2'] },
+    { id: 'W3', tier: 'unit', model: 'haiku', deliverable: 'third', depends_on: [], covers: ['R3'] }], review_focus: [{ input: 'bad in', expect: 'good out', test_in: 'W2' }] });
+  const plan = readFileSync(renderPlan(sd, { waves: [['W1', 'W3'], ['W2']] }), 'utf8');
   assert.match(plan, /Wave 2/); assert.match(plan, /second/); assert.match(plan, /good out/);
+  // The waves figure: 1 column per wave, an arrow per depends_on, the critical path highlighted (R87.Q1).
+  assert.match(plan, /<g class="n on" data-id="W1">/);
+  assert.match(plan, /<g class="n" data-id="W3">/);
+  assert.match(plan, /<path class="on" data-e="W1&gt;W2"/);
   const rd = join(root, '.harness/runs/r1');
   mkdirSync(rd, { recursive: true });
   writeFileSync(join(rd, 'ledger.jsonl'), JSON.stringify({ item: 'W1', status: 'done', commit: 'abcdef123', concerns: [], rulings: [{ id: 'RU-1', ruling: 'accept', why: 'reason A', cost_if_wrong: 'costs a day', deviation: true }] }) + '\n');
@@ -64,21 +76,4 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   assert.equal(rep.split('<h2>Deviations</h2>')[1].split('<h2>')[0].match(/<tr>/g).length, 2); // header + 1 row: the ruling is not listed twice
   const con = readFileSync(renderConstitution(root), 'utf8');
   assert.match(con, /stdlib only/); assert.match(con, /npm test/);
-});
-
-test('render inlines the SVG interfig writes, without its XML prolog (PF1)', () => {
-  const root = mkdtempSync(join(tmpdir(), 'harness render ok '));
-  // A stand-in interfig: scripts/figure-svg.mjs reads the spec from stdin ('-') and writes the SVG to the out path.
-  mkdirSync(join(root, 'fig/scripts'), { recursive: true });
-  writeFileSync(join(root, 'fig/scripts/figure-svg.mjs'), "import { readFileSync, writeFileSync } from 'node:fs';\nconst [, , src, out] = process.argv;\nconst spec = JSON.parse(readFileSync(src === '-' ? 0 : src, 'utf8'));\nwriteFileSync(out, `<?xml version=\"1.0\"?><svg id=\"ok\" data-steps=\"${spec.props.steps.length}\"/>`);\n");
-  mkdirSync(join(root, 'harness/specs/s/figures'), { recursive: true });
-  writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ version: 1 }));
-  writeFileSync(join(root, 'harness/specs/s/figures/f.json'), JSON.stringify({ props: { steps: [{ id: 'S1' }, { id: 'S2' }] } }));
-  writeFileSync(join(root, 'harness/specs/s/spec.json'), JSON.stringify({ id: 's', goal: { text: 'g' }, decisions: [], requirements: [], scenarios: [], figures: ['figures/f.json'], approved: null }));
-  const r = spawnSync(process.execPath, [BIN, 'render', 'spec', 'harness/specs/s'], { cwd: root, encoding: 'utf8', env: { ...process.env, HARNESS_INTERFIG: join(root, 'fig') } });
-  assert.equal(r.status, 0, r.stdout);
-  const html = readFileSync(JSON.parse(r.stdout).path, 'utf8');
-  assert.match(html, /<svg id="ok" data-steps="2"\/>/);
-  assert.doesNotMatch(html, /<\?xml/);
-  assert.doesNotMatch(html, /Figure unavailable/);
 });

@@ -367,6 +367,7 @@
       "type": "object"
     },
     "figures": {
+      "description": "Ignored since 0.2.0: render draws the figures from the spec data. Kept so older specs still validate.",
       "type": "array",
       "items": {
         "type": "string",

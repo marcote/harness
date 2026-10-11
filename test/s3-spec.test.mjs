@@ -34,7 +34,7 @@ const spec = () => ({
   ],
   scenarios: [{ id: 'S1', title: 'Bad input', surface: 'U1', given: ['A bad file.'], when: 'The user runs the CLI.', then: ['Exit code is 2.'] }],
   out_of_scope: [{ text: 'A GUI.', source: { quote: 'algo rápido' } }],
-  figures: ['figures/f.json'], approved: null,
+  approved: null,
 });
 
 test('dictation becomes an approved spec through lint, judges, render and approve', async (t) => {
@@ -68,8 +68,6 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   assert.equal(readIntent().rounds[2].questions[0].answer, RAW);
   const it3 = readIntent(); it3.rounds.pop(); writeFileSync(join(dir, 'intent.json'), JSON.stringify(it3)); // keep the fixture below as it was
 
-  mkdirSync(join(dir, 'figures'), { recursive: true });
-  writeFileSync(join(dir, 'figures', 'f.json'), JSON.stringify({ props: { steps: [{ id: 'S1' }] } }));
   let s = spec();
   writeSpec(s);
 

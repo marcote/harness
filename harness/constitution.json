@@ -70,9 +70,6 @@
     "test_floor": 40
   },
   "level": "full",
-  "tools": {
-    "interfig": "~/Code/interfig"
-  },
   "changelog": [
     {
       "amendment": "W18 adds P8: each format that crosses an item boundary has a JSON Schema",

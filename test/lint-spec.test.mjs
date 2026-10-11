@@ -22,7 +22,7 @@ const good = () => ({
   requirements: [{ id: 'R1', area: 'core', text: 'The CLI rejects bad input with exit 2.', source: { quote: '¿QUÉ  pasa con los errores?' }, scenarios: ['S1'], serves: ['O1'], priority: 'must' }],
   scenarios: [{ id: 'S1', title: 'Bad input', surface: 'U1', given: ['A bad file.'], when: 'The user runs the CLI.', then: ['Exit code is 2.'] }],
   out_of_scope: [{ text: 'A GUI.', source: { quote: 'algo rápido' } }],
-  figures: ['figures/f.json'], approved: null,
+  approved: null,
   coverage: [{ from: 'dictation', sentence: 'Ahí va la última frase.', label: 'noise' }],
 });
 const intent = () => ({ dictation: DICT, rounds: [{ n: 1, questions: [{ id: 'R1.Q1', q: 'Output?', answer: 'JSON por stdout' }] }] });
@@ -30,12 +30,11 @@ const intent = () => ({ dictation: DICT, rounds: [{ n: 1, questions: [{ id: 'R1.
 function fixture(mut = () => {}, { glossary, ignore } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'lint-'));
   const dir = join(root, 'harness', 'specs', 'demo');
-  mkdirSync(join(dir, 'figures'), { recursive: true });
+  mkdirSync(dir, { recursive: true });
   const spec = good(), it = intent();
   mut(spec, it);
   writeFileSync(join(dir, 'spec.json'), JSON.stringify(spec));
   writeFileSync(join(dir, 'intent.json'), JSON.stringify(it));
-  writeFileSync(join(dir, 'figures', 'f.json'), JSON.stringify({ props: { steps: [{ id: 'S1' }] } }));
   if (glossary) writeFileSync(join(root, 'harness', 'glossary.json'), JSON.stringify(glossary));
   if (ignore) writeFileSync(join(dir, 'lint-ignore.json'), JSON.stringify(ignore));
   return { root, dir };

@@ -37,7 +37,6 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    - A quote- or answer-sourced requirement is `must`. An assumption-sourced one is `later` with `add_when`. Only the user moves a requirement to later.
    - A requirement that breaks a principle gets an amendment naming that principle.
    - A decision that replaces an active decision lists it in `supersedes` as `<slug>:<Dn>`.
-   - Figures: write `<dir>/figures/<name>.json` to `${CLAUDE_PLUGIN_ROOT}/schemas/figure.schema.json` and list its path relative to `<dir>` (`figures/<name>.json`) in `spec.figures`. Its `props.steps` holds 1 `{"id": "<scenario id>"}` per scenario; lint rule L3 fails each scenario without a step. Without `tools.interfig` in the constitution, the gate page shows the figure as unavailable; lint does not need it.
 
 ## Check
 
