@@ -9,6 +9,8 @@ Write and approve one spec. Run `harness` below as the bare command `harness` (t
 
 Free text (a dictation, a user reply, a reason, a proposal) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file`, `--answer-file`, `--reason-file` or `proposal add --file`.
 
+Read a JSON file with the Read tool and compare its values yourself. A lookup through python, node or jq stops the session for a permission prompt (smoke 3).
+
 ## Setup
 
 1. Stop and point the user to `/harness:onboard` when `harness/constitution.json` is missing.

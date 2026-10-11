@@ -9,6 +9,8 @@ Run one approved plan. Run `harness` below as the bare command `harness` (the pl
 
 Free text (a dictation, a user reply, a reason, a proposal) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file`, `--answer-file`, `--reason-file` or `proposal add --file`.
 
+Read a JSON file with the Read tool and compare its values yourself. A lookup through python, node or jq stops the session for a permission prompt (smoke 3).
+
 ## Before the workflow
 
 1. Arguments: `$ARGUMENTS`. The first word that is not `lite`, `full` or `ultra` is the slug; when it is missing, list the dirs in `harness/specs/` that have a `plan.json` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
