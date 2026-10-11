@@ -861,6 +861,18 @@
           "answer": "En la spec, obligatorio (Recommended)"
         }
       ]
+    },
+    {
+      "n": 70,
+      "questions": [
+        {
+          "id": "R70.Q1",
+          "phase": "spec",
+          "q": "Smoke 2: /harness:spec has no path to amend an approved spec (intent init refuses an existing intent), yet /harness:plan tells the user to run /harness:spec again, and the planner retries spec gaps it cannot fix. How is an approved spec amended?",
+          "recommended": "Amend mode in /harness:spec",
+          "answer": "Modo enmienda en /harness:spec (Recommended)"
+        }
+      ]
     }
   ]
 }

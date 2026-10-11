@@ -12,7 +12,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Setup
 
 1. Arguments: `$ARGUMENTS`. The first word is the slug; when it is missing, list the dirs in `harness/specs/` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
-2. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec` again, and stop.
+2. Run `harness gate check spec <dir>`. On exit 1 the spec is unapproved or changed after approval: show the error, tell the user to run `/harness:spec <slug> <what to change>` (amend mode, then gate 1 again), and stop.
 3. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` and take `planner[<level>]`.
 
 ## Plan
@@ -21,12 +21,13 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
    - spec `<dir>/spec.json`, constitution `harness/constitution.json`, output `<dir>/plan.json`,
    - `level` = this call's level, `base` = the output of `git rev-parse <constitution branching.trunk>`, `spec.id` = the slug, `spec.sha256` = the spec's `approved.sha256`.
    The planner reads nothing else from this conversation.
-5. Run `harness lint plan <dir>/plan.json`. On failures, start the planner again with the failures as JSON and the same paths. After 3 failed passes, turn each open failure into a numbered question with a recommended answer and ask the user as 1 round (step 7 records the reply), then start the planner with the answers.
+5. Run `harness lint plan <dir>/plan.json`. A failure only `spec.json` can fix is a spec gap: rule P1, or a message that a spec element (a surface, a scenario, a requirement) does not exist. On a spec gap, do not restart the planner: show the failures, tell the user to run `/harness:spec <slug> <the gap in one line>` (amend mode) and then `/harness:plan <slug>`, and stop. On other failures, start the planner again with the failures as JSON and the same paths. After 3 failed passes, turn each open failure into a numbered question with a recommended answer and ask the user as 1 round (step 7 records the reply), then start the planner with the answers.
 
 ## Gate 2
 
 6. Run `harness render plan <dir>` and give the user the HTML path. In chat list each pending proposal in `harness/proposals.json` (accept with `harness proposal accept <id>` and, when it prints a `dictation` path, tell the user that file is a dictation for `/harness:spec` in the harness repo; reject with `harness proposal reject <id> --reason-file <file with the user's reason>`; each one needs the user's decision) and the open backlog counts by kind from `harness memory counts`.
 7. Append each user message at the gate verbatim with `harness intent append <dir> --phase plan --q "Gate 2" --answer-file <file with the message>`.
    - A message that asks for any change to the plan is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`. Start the planner with the change and the same paths. Go back to step 5.
+   - A message that asks for a change only the spec can carry (a requirement, a scenario, a surface, a decision) is a gate correction too, but the plan cannot apply it: record it the same way, tell the user to run `/harness:spec <slug> <the change>` (amend mode) and then `/harness:plan <slug>`, and stop.
    - A message that approves: run `harness approve plan <dir> --by <ids>`, where `<ids>` is the approval round id plus each plan-phase round id of intent.json, comma-separated. On exit 1, show the error and data and fix it with the user.
 8. Tell the user the next step is `/harness:run <slug>`.

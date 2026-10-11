@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (smoke 2, 2026-10-11): /harness:spec has no path to amend an already approved spec (step 3 always starts a new intent), and /harness:plan cannot route a spec defect its lint finds back to gate 1; the user amends spec.json by hand and re-approves.",
   "files": [
