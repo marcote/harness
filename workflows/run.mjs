@@ -271,10 +271,16 @@ async function runItem(item) {
     await finishItem(item, res, wt, findings, { ...adj, stop });
     return 'stopped';
   }
-  const m = await harness('merge', run, item.id);
-  if (m.exit) findings.push({ ...m.out.finding, ruling: 'unmerged: the item stays out of the spec branch' });
-  await finishItem(item, res, wt, findings, { ...adj, ...(!m.exit && { commit: m.out.head }) });
-  return m.exit ? 'failed' : 'merged';
+  // The merge records the outcome too, so a merged item never lacks its commit record (review 4).
+  const o = outcomeOf(item, res, wt, findings, adj);
+  const m = await harness('merge', run, item.id, '--outcome', JSON.stringify({ level, ...o }));
+  if (!m.exit) {
+    settle(item, res, o);
+    return 'merged';
+  }
+  findings.push({ ...m.out.finding, ruling: 'unmerged: the item stays out of the spec branch' });
+  await finishItem(item, res, wt, findings, adj);
+  return 'failed';
 }
 
 // R30, R47: an item starts once each depends_on item merged, up to max_parallel at once. R49: harness merge holds .harness/merge.lock.

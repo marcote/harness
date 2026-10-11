@@ -51,10 +51,14 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   assert.equal(finish.exit, 0);
   assert.deepEqual(finish.out.audit.scenarios, [{ test: 'test/W1.test.mjs', exit: 0 }, { test: 'test/W2.test.mjs', exit: 0 }]);
   assert.equal(log.some((l) => l.cmd.startsWith('harness audit')), false);
-  // W2 merges at its first review; W1 goes through the breaker, which still merges and records apart.
-  const m = log.find((l) => l.cmd.startsWith('harness merge r1 W2 --outcome '));
-  assert.equal(ledger(dir).find((r) => r.id === m.out.recorded.ledger).commit, m.out.head);
-  assert.equal(log.some((l) => l.cmd.startsWith('harness record r1 W2 ')), false);
+  // W2 merges at its first review, W1 after the breaker: each merge records its item, so no merged item lacks its commit record.
+  for (const id of ['W1', 'W2']) {
+    const m = log.find((l) => l.cmd.startsWith(`harness merge r1 ${id} --outcome `));
+    assert.equal(ledger(dir).find((r) => r.id === m.out.recorded.ledger).commit, m.out.head, id);
+  }
+  // The breaker's rulings and deviations travel in the merge outcome.
+  assert.ok(ledger(dir).some((r) => r.item === 'W1' && r.commit && r.rulings?.length));
+  assert.equal(log.some((l) => l.cmd.startsWith('harness record r1 W2 ')), false); // W1 records each fix round apart
 
   // then 5, 6: trunk is the spec branch head; spec branch and worktrees are gone.
   assert.equal(git(dir, 'rev-parse', 'main'), finish.out.head);
