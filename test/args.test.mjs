@@ -27,6 +27,7 @@ function fixture() {
       { id: 'R2', text: 'Uppercase first.', priority: 'must', source: { quote: 'uppercase first' }, amended_by: 'R2.Q1' },
       { id: 'R3', text: 'Keys come from the header.', priority: 'must', source: { fact: 'F1', assumption: 'A1' } },
       { id: 'R4', text: 'Uses sort().', priority: 'later', source: { decision: 'D1' } },
+      { id: 'R5', text: 'Uppercase sorts first.', priority: 'must', source: { answer: 'R1.Q1' } },
     ],
     outcomes: [{ id: 'O1', text: 'o', metric: 'm' }], scenarios: [{ id: 'S1', when: 'w', then: ['t'] }], out_of_scope: [{ text: 'locale' }], approved: { sha256: '0' },
   });
@@ -89,12 +90,14 @@ test('harness args spec-check prints each requirement source text, previous verd
   assert.equal(r.code, 0, JSON.stringify(r.out));
   const a = r.out;
   assert.equal(a.level, 'lite');
-  assert.equal(a.requirements.length, 4);
+  assert.equal(a.requirements.length, 5);
   assert.deepEqual(a.sources, {
     R1: 'Sort the Columns by name.', // a quote names the text it comes from: the dictation...
-    R2: 'Uppercase first, please.\nAmended by R2.Q1: Allow the migration.', // ...or the answer that holds it
+    R2: 'Uppercase first, please.\nAmended by R2.Q1:\nQ: Stop W2: irreversible\nA: Allow the migration.', // ...or the answer that holds it
     R3: 'header is Object.keys(rows[0]).\nNames are ASCII.',
     R4: 'Use sort().',
+    // An answer carries its question: "agree with the recommendations" means nothing without it (a spec in proto, 2026-10-11).
+    R5: 'Q: Case?\nA: Uppercase first, please.',
   });
   assert.deepEqual(a.out_of_scope, [{ text: 'locale' }]);
   assert.deepEqual(a.previous, [{ id: 'R1', refuted: false, key: 'k' }]);
