@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, D13): A resumed run reruns failed or stopped items from scratch, without the rulings of their failed attempt.",
   "files": [

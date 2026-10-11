@@ -115,8 +115,12 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   git(dir, 'branch', '-D', 'harness-wt/s-W3');
   // then 2: the next /run in the same session starts at W3; done comes from the ledger merge records.
   const second = agents(dir);
-  const again = await runWorkflow(WF, args(fx, { done: recs.filter((r) => r.commit).map((r) => r.item) }), second.stub);
+  // D13: prior holds the last record of every item, as run skill step 4 builds it; W3 reruns knowing why it stopped.
+  const prior = [...new Set(recs.map((r) => r.item))].map((id) => recs.filter((r) => r.item === id).at(-1)).map(({ item, concerns, rulings, stop, findings }) => ({ item, concerns, rulings, stop, findings }));
+  const again = await runWorkflow(WF, args(fx, { done: recs.filter((r) => r.commit).map((r) => r.item), prior }), second.stub);
   assert.equal(again.result.status, 'done', again.result.summary);
+  assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.stop, stop);
+  assert.equal(second.calls.find((c) => c.label === 'implement:W3').d.from_items.length, 2);
   assert.equal(second.log[0].cmd, 'harness begin r1 W3 --from harness/s');
   assert.deepEqual(second.calls.filter((c) => c.type === 'implementer').map((c) => c.d.item.id), ['W3']);
   // W3's last record has no stop, so the report no longer shows one.

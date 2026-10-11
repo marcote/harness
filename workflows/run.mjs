@@ -79,9 +79,14 @@ async function refute(findings, n, ctx, label) {
   return findings;
 }
 
-const concernsOf = {}, rulingsOf = {}, minors = [], skipped = [], rulings = [];
+const concernsOf = {}, rulingsOf = {}, minors = [], skipped = [], rulings = [], previousOf = {};
 // C6: a resumed run starts from the ledger of the first session: its rulings, its concerns for dependent items, its Minor for the final triage.
+// D13: an item that failed or stopped reruns from scratch, and its implementer sees that attempt.
 for (const r of prior) {
+  if (!done.includes(r.item)) {
+    previousOf[r.item] = { findings: (r.findings ?? []).filter((f) => !f.refuted).map(({ severity, text }) => ({ severity, text })), rulings: r.rulings ?? [], concerns: r.concerns ?? [], ...(r.stop && { stop: r.stop }) };
+    continue;
+  }
   concernsOf[r.item] = r.concerns ?? [];
   rulingsOf[r.item] = r.rulings ?? [];
   rulings.push(...(r.rulings ?? []).map((x) => ({ ...x, item: r.item })));
@@ -109,6 +114,7 @@ function implement(item, wt, extra = {}, model) {
     from_items: deps(item).map((id) => ({ id, concerns: concernsOf[id] ?? [], rulings: rulingsOf[id] ?? [] })),
     // D9: what the explorer found reaches the fix rounds too.
     ...(wt.explorer && { explorer: wt.explorer }),
+    ...(previousOf[item.id] && !extra.fix_round && { previous_attempt: previousOf[item.id] }),
     ...extra,
   })}`, model ? { ...o, model } : o);
 }

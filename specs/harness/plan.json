@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "6982a8daa503afb28cd065868993c131c83085f116292a04e3616cfc643e382f"
+    "sha256": "a9b78f963282c64b1a9338b2acf62f2fc7888279183b41b52221b93f07ad60d0"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2510,6 +2510,69 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W32",
+      "deliverable": "prior holds the last record of every item, and a rerun item implementer gets previous_attempt.",
+      "covers": [
+        "R170"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W31"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "skills/run/SKILL.md",
+          "agents/implementer.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W26 args.prior"
+        ],
+        "produces": [
+          "implementer data: previous_attempt {findings, rulings, concerns, stop?}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/s7-stop.test.mjs",
+          "name": "an irreversible stop ends the run, runs retro and resumes at W3",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2518,8 +2581,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T02:45:00Z",
-    "sha256": "bd6aea67fb2f80d7bf7643f5aa348b4a343f3607f9ce963be60eb65869e140db",
+    "at": "2026-10-11T02:55:00Z",
+    "sha256": "3be86e44f61803976075e94d7a31d32018c54235612fa1d0e19dde6595594289",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2574,7 +2637,9 @@
       "R59.Q1",
       "controller: W30 built inline by the controller",
       "R60.Q1",
-      "controller: W31 built inline by the controller"
+      "controller: W31 built inline by the controller",
+      "R61.Q1",
+      "controller: W32 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

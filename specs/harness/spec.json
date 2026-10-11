@@ -1088,6 +1088,21 @@
       "priority": "must"
     },
     {
+      "id": "R170",
+      "area": "run",
+      "text": "On resume, the implementer of an item that failed or stopped gets the findings, rulings, concerns and stop of its last attempt.",
+      "source": {
+        "answer": "R61.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R46",
       "area": "run",
       "text": "harness begin creates one git worktree per item from the spec branch head at .harness/wt/<slug>-<item>.",
@@ -3524,8 +3539,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T02:45:00Z",
-    "sha256": "6982a8daa503afb28cd065868993c131c83085f116292a04e3616cfc643e382f",
+    "at": "2026-10-11T02:55:00Z",
+    "sha256": "a9b78f963282c64b1a9338b2acf62f2fc7888279183b41b52221b93f07ad60d0",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3556,9 +3571,10 @@
       "R57.Q1",
       "R58.Q1",
       "R59.Q1",
-      "R60.Q1"
+      "R60.Q1",
+      "R61.Q1"
     ],
-    "previous": "3c4e0d9892d350b407ddc3c2cecb5b2c247db78813ecc49b2386a7b8bced1702",
+    "previous": "6982a8daa503afb28cd065868993c131c83085f116292a04e3616cfc643e382f",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -753,6 +753,18 @@
           "answer": "/spec acepta el path del archivo (Recommended)"
         }
       ]
+    },
+    {
+      "n": 61,
+      "questions": [
+        {
+          "id": "R61.Q1",
+          "phase": "spec",
+          "q": "Review 2, D13: on resume, an item that failed or stopped reruns from scratch and its implementer never sees the findings, rulings or stop of that attempt. What does a rerun item get?",
+          "recommended": "From scratch, with the previous attempt",
+          "answer": "Arranca de cero con el intento anterior (Recommended)"
+        }
+      ]
     }
   ]
 }
