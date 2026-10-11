@@ -8,6 +8,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { lintSpec } from '../lib/lint-spec.mjs';
 import { renderSpec } from '../lib/render.mjs';
+import { validate } from '../lib/validate.mjs';
+import { readJson } from '../lib/io.mjs';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 
@@ -47,4 +49,6 @@ test('L9 fails an amendment with an unknown principle; approve applies a valid a
   assert.equal(c.principles[0].rule, 'One dependency is allowed.');
   assert.deepEqual(c.changelog.map((x) => [x.amendment, x.spec]), [['M1', 'demo']]);
   assert.ok(c.changelog[0].at);
+  // The amended constitution still passes its own schema (changelog is part of it).
+  assert.deepEqual(validate(readJson(new URL('../schemas/constitution.schema.json', import.meta.url)), c).filter((e) => e.pointer.startsWith('/changelog')), []);
 });

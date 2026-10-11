@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W8-e661c834",
   "kind": "concern",
   "text": "lintConstitution(objOrPath, {root}) accepts an object or a path, because lib/cmd/lint.mjs passes a path. When given a path, root is dirname(dirname(path)), so a constitution outside harness/ resolves test-path checks against the wrong root.",
   "evidence": [
     "workflow wf_64e16752-b65",
-    "W8 implementer first pass"
+    "W8 implementer first pass",
+    "Fixed: lintConstitution takes the repo root from the file git toplevel; test in test/s2-onboard.test.mjs."
   ],
   "files": [
     "baseline/constitution.json",

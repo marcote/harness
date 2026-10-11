@@ -72,5 +72,12 @@
   "level": "full",
   "tools": {
     "interfig": "~/Code/interfig"
-  }
+  },
+  "changelog": [
+    {
+      "amendment": "W18 adds P8: each format that crosses an item boundary has a JSON Schema",
+      "spec": "harness",
+      "at": "2026-10-10T00:00:00Z"
+    }
+  ]
 }

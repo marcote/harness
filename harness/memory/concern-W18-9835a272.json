@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W18-9835a272",
   "kind": "concern",
   "text": "The new principle is P9 in baseline/constitution.json and P8 in harness/constitution.json. Both constitutions are at version 2. I added no changelog entry, and plan.constitution_version in specs/harness/plan.json still says 1.",
   "evidence": [
     "workflow wf_ffce7acf-82a",
-    "W18 implementer first pass"
+    "W18 implementer first pass",
+    "Fixed: constitution.schema.json accepts changelog (approve writes it; the closed schema rejected an amended constitution), and both constitutions log the W18 principle. plan.constitution_version was already 2."
   ],
   "files": [
     "lib/lint-plan.mjs",

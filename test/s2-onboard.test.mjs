@@ -95,3 +95,15 @@ test('a constitution check is a commands.<key> or a path inside the repo', async
   assert.equal(check('/etc/hosts'), false); // exists, but outside the repo
   assert.equal(check('../../../../etc/hosts'), false);
 });
+
+test('a constitution file outside harness/ resolves check paths from its repo root', async () => {
+  const { lintConstitution } = await import('../lib/lint-constitution.mjs');
+  const repo = mkdtempSync(join(tmpdir(), 'harness c1 '));
+  spawnSync('git', ['init', '-q'], { cwd: repo });
+  mkdirSync(join(repo, 'test'), { recursive: true });
+  writeFileSync(join(repo, 'test/a.test.mjs'), '');
+  mkdirSync(join(repo, 'config/team'), { recursive: true });
+  const file = join(repo, 'config/team/constitution.json');
+  writeFileSync(file, JSON.stringify({ commands: {}, principles: [{ id: 'P1', check: 'test/a.test.mjs' }] }));
+  assert.deepEqual(lintConstitution(file).failures, []);
+});
