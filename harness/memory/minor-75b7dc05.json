@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The amendments[].source object re-declares the quote/answer/decision/assumption/fact properties instead of reusing the existing source shape. About 40 lines of duplication.",
   "evidence": [
     "schemas/spec.schema.json:493",
-    "review of W17"
+    "review of W17",
+    "Fixed in the Minor batch 3 (schemas, skills, workflows), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "schemas/spec.schema.json"

@@ -54,7 +54,8 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
     - Append each entry of `refuted` as `{id, refuted: true, why}` and each entry of `passed` unchanged to `.harness/specs/<slug>/fidelity.json` (an array; create it when missing). Rewrite each refuted requirement so its source supports it, or ask it as a grilling question when the source cannot.
     - Each `lost_intent` label becomes a requirement, a later requirement or an out-of-scope item. Set its `ref` to that requirement id or `/out_of_scope/<i>`.
     - Write all labels as `[{from, sentence, label, ref?}]` to `.harness/specs/<slug>/coverage.json` and run `harness coverage set <dir> .harness/specs/<slug>/coverage.json`.
-    - Go back to step 10 until lint passes with no refuted requirement.
+    - `unjudged` requirements and `unlabeled` sentences had no answer: they go to the next pass.
+    - Go back to step 10 until lint passes with no refuted requirement and nothing unjudged or unlabeled.
 
 ## Gate 1
 

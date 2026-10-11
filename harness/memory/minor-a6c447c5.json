@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "corrections.json at .harness/specs/<slug>/ is deleted as soon as it is copied into the run dir. If the run dir write then fails or the user aborts before the workflow starts, the gate corrections are lost (R89 wants every correction to get a proposal or a verdict). Delete the source after the workflow returns instead.",
   "evidence": [
     "skills/run/SKILL.md:15",
-    "review of W14"
+    "review of W14",
+    "Fixed in the Minor batch 3 (schemas, skills, workflows), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "skills/run/SKILL.md"

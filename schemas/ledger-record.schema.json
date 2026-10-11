@@ -164,5 +164,6 @@
         }
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

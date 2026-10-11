@@ -159,7 +159,8 @@ async function assess(item, wt, res, previous) {
   const rs = await Promise.all(reviews);
   // R161, R132: a finding verdict joins the findings; resolved and not_applicable concerns never reach memory. The latest verdict per concern wins.
   const verdicts = rs[0].concern_verdicts ?? [];
-  wt.verdicts = new Map(verdicts.map((v) => [v.concern, v.verdict]));
+  // A concern judged in an earlier round keeps its verdict when a later round does not mention it.
+  wt.verdicts = new Map([...(wt.verdicts ?? []), ...verdicts.map((v) => [v.concern, v.verdict])]);
   // D3: notes and Minor findings of every round, not only the last, reach the record; a fresh reviewer may not repeat them.
   wt.observed = [...new Map([...(wt.observed ?? []), ...rs.flatMap((r) => r.outside_fence)].map((o) => [`${o.file} ${o.what}`, o])).values()];
   wt.cannot = [...new Set([...(wt.cannot ?? []), ...rs.flatMap((r) => r.cannot_verify.map((t) => `cannot verify: ${t}`))])];

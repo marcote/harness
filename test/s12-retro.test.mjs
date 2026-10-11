@@ -234,3 +234,12 @@ test('verify signals compare with earlier runs only and verify-skipped goes thro
   const g = cli('tokens', 'r1', '--transcripts', join(dir, 'tx')).out.signals.find((s) => s.signal === 'tokens-growth');
   assert.deepEqual([g.value, g.proposed], [0, true]);
 });
+
+test('a run input with the wrong shape names its file (bad usage, exit 2)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/corrections.json'), JSON.stringify([{ text: 'Gate 1: scope' }]));
+  const r = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', '{}'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(JSON.parse(r.stdout).error, /corrections\.json must be an array of non-empty strings/);
+});

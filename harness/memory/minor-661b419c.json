@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "F15: Several formats cross skill/CLI boundaries with no JSON Schema and no validation: run-dir corrections.json, assumptions-seen.json, fidelity.json and rulings.json, plus .harness/onboard-answers.json, .harness/runs/<run>/git.json and the figure JSON. A wrong shape, such as corrections as objects, makes the retro's lesson validation throw, and it surfaces only as `retro.error`.",
   "evidence": [
     "skills/run/SKILL.md:18",
-    "final whole-branch review"
+    "final whole-branch review",
+    "Fixed in the Minor batch 3 (schemas, skills, workflows), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "skills/run/SKILL.md"

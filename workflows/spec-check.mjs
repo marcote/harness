@@ -1,6 +1,6 @@
 export const meta = {
   name: 'harness-spec-check',
-  description: 'Fans out 1 fidelity judge per new or changed requirement and 1 coverage critic per uncited sentence. Returns {refuted, passed, labels}.',
+  description: 'Fans out 1 fidelity judge per new or changed requirement and 1 coverage critic per uncited sentence. Returns {refuted, passed, unjudged, labels, unlabeled}.',
   whenToUse: 'Started by /spec after harness lint spec passes and before gate 1.',
 };
 
@@ -44,8 +44,11 @@ const critiqued = await Promise.all(uncited.map((u, i) => agent(
 // Ids and sentences come from the input, not the agents, so a sloppy copy cannot drift (R18 verbatim).
 // Labels carry no ref: ref names the requirement id or /out_of_scope/<i> a lost_intent sentence became (R123),
 // and that item does not exist yet. /spec adds ref after it writes the item, then runs harness coverage set.
+// A judge or critic that returned nothing (failed or cancelled) leaves its item for the next pass, named in unjudged/unlabeled.
 return {
-  refuted: todo.flatMap((r, i) => (judged[i].refuted ? [{ id: r.id, why: judged[i].why }] : [])),
-  passed: todo.flatMap((r, i) => (judged[i].refuted ? [] : [{ id: r.id, refuted: false, key: key(r) }])),
-  labels: uncited.map((u, i) => ({ from: u.from, sentence: u.sentence, label: critiqued[i].label })),
+  refuted: todo.flatMap((r, i) => (judged[i]?.refuted ? [{ id: r.id, why: judged[i].why }] : [])),
+  passed: todo.flatMap((r, i) => (judged[i] && !judged[i].refuted ? [{ id: r.id, refuted: false, key: key(r) }] : [])),
+  unjudged: todo.filter((_, i) => !judged[i]).map((r) => r.id),
+  labels: uncited.flatMap((u, i) => (critiqued[i] ? [{ from: u.from, sentence: u.sentence, label: critiqued[i].label }] : [])),
+  unlabeled: uncited.filter((_, i) => !critiqued[i]).map((u) => u.sentence),
 };

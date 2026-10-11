@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "judged[i].refuted and critiqued[i].label are read without a guard. If agent() returns null for a failed or cancelled agent, the whole workflow throws a TypeError instead of reporting which requirement went unjudged.",
   "evidence": [
     "workflows/spec-check.mjs:33",
-    "review of W6"
+    "review of W6",
+    "Fixed in the Minor batch 3 (schemas, skills, workflows), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "workflows/spec-check.mjs"

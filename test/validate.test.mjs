@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validate } from '../lib/validate.mjs';
@@ -50,4 +51,20 @@ test("the repo's own spec, intent, plan and constitution validate against their 
   ]) {
     assert.deepEqual(validate(readJson(url(`schemas/${name}.schema.json`)), readJson(url(file))), [], file);
   }
+});
+
+test('a local $ref resolves against the root $defs, reports nested pointers, and an unknown one throws', () => {
+  const schema = { $defs: { src: { type: 'object', properties: { quote: { type: 'string', minLength: 1 } }, additionalProperties: false } },
+    type: 'object', properties: { a: { $ref: '#/$defs/src' }, list: { type: 'array', items: { $ref: '#/$defs/src' } } } };
+  assert.deepEqual(validate(schema, { a: { quote: 'q' }, list: [{ quote: 'r' }] }), []);
+  assert.deepEqual(validate(schema, { list: [{ quote: '' }] }).map((e) => e.pointer), ['/list/0/quote']);
+  assert.deepEqual(validate(schema, { a: { other: 1 } }).map((e) => e.pointer), ['/a/other']);
+  assert.throws(() => validate({ $ref: '#/$defs/nope' }, {}), /unresolved \$ref/);
+});
+
+test('a ledger record with an unknown field fails the closed ledger schema', () => {
+  const schema = JSON.parse(readFileSync(new URL('../schemas/ledger-record.schema.json', import.meta.url), 'utf8'));
+  const rec = { id: 'r1-W1-x', at: 'x', run: 'r1', item: 'W1', level: 'full', status: 'DONE', findings: [], concerns: [] };
+  assert.deepEqual(validate(schema, rec), []);
+  assert.deepEqual(validate(schema, { ...rec, commmit: 'abc' }).map((e) => e.pointer), ['/commmit']);
 });

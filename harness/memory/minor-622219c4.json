@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "No additionalProperties:false, while the sibling schemas are closed. A ledger typo field would pass validation. Confirm this is intended.",
   "evidence": [
     "schemas/ledger-record.schema.json",
-    "review of W1"
+    "review of W1",
+    "Fixed in the Minor batch 3 (schemas, skills, workflows), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "schemas/ledger-record.schema.json"

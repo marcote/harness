@@ -430,3 +430,16 @@ test('a deferred Minor the final fix wave fixes is closed in memory; one sent to
   assert.deepEqual(status('W1.mjs:1 wording'), ['done']);
   assert.deepEqual(status('W1.mjs:2 naming'), ['open']);
 });
+
+test('a concern resolved in an earlier round stays resolved when a later review does not mention it', async () => {
+  const fx = fixture([['W1']]);
+  let n = 0;
+  const { stub } = agents(fx.dir, {
+    implement: (d) => (d.item.id === 'W1' && !d.fix_round ? (writeItem(d), { status: 'DONE_WITH_CONCERNS', concerns: ['retry is naive'], skipped: [] }) : undefined),
+    review: () => (n++ === 0
+      ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }], concern_verdicts: [{ concern: 'retry is naive', verdict: 'resolved', why: 'it backs off' }] }
+      : {}),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), stub)).result.status, 'done');
+  assert.equal(memory(fx.dir).some((e) => e.kind === 'concern' && e.text === 'retry is naive'), false);
+});

@@ -103,6 +103,13 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   const sent = (type) => again.calls.filter((c) => c.fn === 'agent' && c.args[1].agentType === type).map((c) => JSON.parse(c.args[0].slice(c.args[0].indexOf('\n') + 1)));
   assert.deepEqual(sent('harness:fidelity-judge').map((d) => d.id), ['R2']);
   assert.deepEqual(sent('harness:coverage-critic')[0].out_of_scope.at(-1), 'A run history.');
+  // A judge or critic that returns nothing leaves its item for the next pass instead of failing the workflow.
+  const silent = async (prompt, o) => (o.agentType === 'harness:fidelity-judge' || o.agentType === 'harness:coverage-critic' ? null : agent(prompt, o));
+  const none = await runWorkflow(WF, { requirements: s.requirements, sources, out_of_scope: s.out_of_scope, uncited: [todo[1]], previous: [...result.passed, ...again.result.passed], level: 'full', levels: LEVELS }, { agent: silent });
+  // R1 passed before and is skipped; R2 was refuted, so its judge runs again and returns nothing.
+  assert.deepEqual([none.result.unjudged, none.result.labels, none.result.unlabeled], [['R2'], [], ['Y que guarde un historial.']]);
+  const none2 = await runWorkflow(WF, { requirements: s.requirements, sources, uncited: [], previous: [], level: 'full', levels: LEVELS }, { agent: silent });
+  assert.deepEqual(none2.result.unjudged, ['R1', 'R2']);
   writeSpec(s);
   const labels = join(root, 'labels.json');
   writeFileSync(labels, JSON.stringify(result.labels));
