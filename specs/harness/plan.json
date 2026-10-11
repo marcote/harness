@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "8a47b86f85d07000585f7dd2ba329362afa337b0ab75db44200be8bd97c6b0c1"
+    "sha256": "8b8484196e5f9e2c9540cb305072b6d9f35ce05d236ca0e90bb465eb4fa555d8"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3988,6 +3988,72 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "reuse"
+    },
+    {
+      "id": "W56",
+      "deliverable": "harness render draws the spec traceability map and the plan waves as inline SVG, takes the root from the CLI, and drops interfig, figure JSON and its lint (R5, R28, R190).",
+      "covers": [
+        "R5",
+        "R28",
+        "R190"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W55"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/render.mjs",
+          "lib/cmd/render.mjs",
+          "lib/lint-spec.mjs",
+          "baseline/lint-rules.json",
+          "schemas/spec.schema.json",
+          "skills/spec/SKILL.md",
+          "test/render.test.mjs",
+          "test/lint-spec.test.mjs",
+          "test/s3-spec.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/render.mjs"
+          },
+          {
+            "path": "lib/lint-spec.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [],
+        "produces": [
+          "lib/render.mjs: renderSpec(dir, root), renderPlan(dir, {waves, root})"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/render.test.mjs",
+          "name": "render spec draws the traceability figure from the spec data and takes the root from the CLI (R86.Q1, R87.Q1)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -3996,8 +4062,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T21:30:00Z",
-    "sha256": "9c042d7ef25a3fcdc09e15eddcb329e9657beb29085f7e183caf3679129681f3",
+    "at": "2026-10-11T22:30:00Z",
+    "sha256": "4bf5e2568dc69ef71d4f95c3fb62408659dd3fbbb637b7a54b4254dcaabe4f85",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -4101,7 +4167,10 @@
       "controller: W54 built inline by the controller",
       "R85.Q1",
       "controller: W55 built inline by the controller",
-      "controller: review 4 fixes inline (merge validates --outcome first, args refuses unknown words and takes 1 resolution per stop, intent.json is run state for begin, the breaker merge records, P14 skips answer ids)"
+      "controller: review 4 fixes inline (merge validates --outcome first, args refuses unknown words and takes 1 resolution per stop, intent.json is run state for begin, the breaker merge records, P14 skips answer ids)",
+      "R86.Q1",
+      "R87.Q1",
+      "controller: W56 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

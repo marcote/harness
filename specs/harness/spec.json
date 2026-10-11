@@ -183,6 +183,16 @@
       "source": {
         "quote": "vuelvo al slop y el bloat"
       }
+    },
+    {
+      "id": "D26",
+      "text": "Each gate page draws its figures from the spec or plan data, with no external tool.",
+      "source": {
+        "answer": "R86.Q1"
+      },
+      "supersedes": [
+        "harness:D3"
+      ]
     }
   ],
   "assumptions": [
@@ -197,12 +207,6 @@
       "text": "One user operates the harness.",
       "risk": "If wrong, approvals need user identity.",
       "signal": "Commits from a second author"
-    },
-    {
-      "id": "A4",
-      "text": "interfig ignores an extra id field on steps in JSON specs.",
-      "risk": "If wrong, L3 and P8 match on the exact step label.",
-      "signal": "harness render fails on a step id"
     },
     {
       "id": "A5",
@@ -254,17 +258,6 @@
     }
   ],
   "facts": [
-    {
-      "id": "F1",
-      "claim": "interfig renders a JSON spec from stdin to one animated SVG with plain node.",
-      "file": "~/Code/interfig/scripts/figure-svg.mjs",
-      "symbol": "header comment",
-      "lines": [
-        1,
-        15
-      ],
-      "blob": "dccdf0b2ac8ae84b3ac964f970c5d3d0de1a5b92"
-    },
     {
       "id": "F2",
       "claim": "Workflow scripts have no filesystem or Node.js access. agent() accepts schema, model and effort. budget.spent() returns output tokens of the turn.",
@@ -373,9 +366,25 @@
     {
       "id": "R5",
       "area": "core",
-      "text": "harness render pipes each figure JSON to the interfig CLI and inlines the SVG.",
+      "text": "harness render draws each figure as inline SVG from the spec or plan JSON.",
       "source": {
-        "fact": "F1"
+        "answer": "R86.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "amended_by": "R86.Q1"
+    },
+    {
+      "id": "R190",
+      "area": "spec",
+      "text": "spec.html shows a traceability map: outcomes, scenarios and requirement areas, joined by serves and scenarios, with an outcome no scenario reaches and a scenario without a requirement highlighted.",
+      "source": {
+        "answer": "R87.Q1"
       },
       "scenarios": [
         "S3"
@@ -801,7 +810,7 @@
     {
       "id": "R28",
       "area": "plan",
-      "text": "Each plan figure step has the id of one work item, in topological order.",
+      "text": "plan.html shows the waves as a figure: 1 box per item, an arrow per depends_on, the critical path highlighted.",
       "source": {
         "quote": "el plan de ejecución para evitar el drift"
       },
@@ -811,9 +820,8 @@
       "serves": [
         "O1"
       ],
-      "priority": "later",
-      "add_when": "Parallel waves in plan.html are not enough to review the plan.",
-      "cut_by": "R19.Q2"
+      "priority": "must",
+      "amended_by": "R87.Q1"
     },
     {
       "id": "R58",
@@ -3823,13 +3831,10 @@
       }
     ]
   },
-  "figures": [
-    "figures/pipeline.json"
-  ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T21:30:00Z",
-    "sha256": "8a47b86f85d07000585f7dd2ba329362afa337b0ab75db44200be8bd97c6b0c1",
+    "at": "2026-10-11T22:30:00Z",
+    "sha256": "8b8484196e5f9e2c9540cb305072b6d9f35ce05d236ca0e90bb465eb4fa555d8",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3885,9 +3890,11 @@
       "R82.Q1",
       "R83.Q1",
       "R84.Q1",
-      "R85.Q1"
+      "R85.Q1",
+      "R86.Q1",
+      "R87.Q1"
     ],
-    "previous": "b15af4cbec50284a8ea50628a76d84d0aeebf07942089ca4968cf32925da4c62",
+    "previous": "8a47b86f85d07000585f7dd2ba329362afa337b0ab75db44200be8bd97c6b0c1",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

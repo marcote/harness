@@ -1053,6 +1053,30 @@
           "answer": "Re-onboard sincroniza (Recommended)"
         }
       ]
+    },
+    {
+      "n": 86,
+      "questions": [
+        {
+          "id": "R86.Q1",
+          "phase": "spec",
+          "q": "The interfig figures never showed on any gate page: onboard never set tools.interfig, the spec agent wrote figures with only step ids, and the harness spec sits outside harness/specs. How do we fix it?",
+          "recommended": "Make the interfig figures work",
+          "answer": "Figuras deterministas"
+        }
+      ]
+    },
+    {
+      "n": 87,
+      "questions": [
+        {
+          "id": "R87.Q1",
+          "phase": "spec",
+          "q": "Deterministic figures in plain SVG, drawn by harness render from the JSON. What does the spec figure show?",
+          "recommended": "Traceability map",
+          "answer": "Mapa de trazabilidad (Recommended)"
+        }
+      ]
     }
   ]
 }
