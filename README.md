@@ -35,7 +35,7 @@ differently, or grade their own homework. harness puts the decisions where you c
 Requirements: [Claude Code](https://claude.com/claude-code), Node 22+, git.
 
 ```sh
-git clone <this repo> ~/Code/harness
+git clone https://github.com/marcote/harness ~/Code/harness
 alias claude-h='claude --plugin-dir ~/Code/harness'   # add to your shell profile
 ```
 
