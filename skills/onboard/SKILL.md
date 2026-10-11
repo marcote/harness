@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: Writes the project constitution once, from the plugin baseline, detected repo facts and the user's answers.
+description: Writes the project constitution once, from the plugin baseline, detected repo facts and the user's answers. On an onboarded project, adds the allow rules a newer harness needs.
 disable-model-invocation: true
 argument-hint: "[lite|full|ultra]"
 ---
@@ -9,7 +9,7 @@ Onboard this project to the harness. Run `harness` below as the bare command `ha
 
 Arguments: `$ARGUMENTS`. A word `lite`, `full` or `ultra` there is the user's answer for the default level.
 
-1. If `harness/constitution.json` exists, tell the user the project is already onboarded and stop. Onboarding never overwrites it.
+1. If `harness/constitution.json` exists, the project is already onboarded: onboarding never overwrites it. Run `harness onboard sync`, which adds to `.claude/settings.json` the allow rules a newer harness needs and the file lacks. When `allow_added` is not empty, show it and commit `.claude/settings.json` with message `harness: sync permissions`. Tell the user the project is onboarded, then stop.
 2. When `git rev-parse --git-dir` fails, the project is not a git repo: ask the user to allow `git init`, run it, and go on (step 8 makes the first commit). Run `harness onboard detect`. Read `${CLAUDE_PLUGIN_ROOT}/baseline/constitution.json` for the baseline principles.
 3. Ask the user, in 1 numbered message, only these questions, each with the recommended value from `recommended`:
    - Each value detect could not fill: `commands.test` when `recommended.commands` has no `test`, `commands.verify` when it is empty.

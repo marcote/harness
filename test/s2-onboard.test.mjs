@@ -77,6 +77,28 @@ test('onboard disables only listed plugins and keeps an enabled existing entry',
   assert.deepEqual(r.out.plugins_kept_enabled, ['keep@x']);
 });
 
+// Smoke 3: a repo onboarded by an older harness never got the allow rules a newer one adds, and its run stopped on prompts.
+test('onboard sync adds only the missing allow rules to an onboarded repo and keeps the rest', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s2 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  assert.equal(cli('onboard', 'sync').code, 2); // not onboarded: nothing to sync
+  mkdirSync(join(dir, 'harness'));
+  mkdirSync(join(dir, '.claude'));
+  const c = { level: 'full', commands: { test: 'npm test' } };
+  writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify(c));
+  const old = { permissions: { allow: ['Bash(ls)', 'Bash(npm test)', 'Bash(harness:*)', 'Edit(./.harness/**)'], deny: ['Bash(rm:*)'] }, env: { A: '1' } };
+  writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify(old));
+  const r = cli('onboard', 'sync');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.deepEqual(r.out.allow_added, ['Edit(./harness/specs/**)', ...['add', 'commit', 'diff', 'show', 'log', 'status', 'worktree', 'merge', 'hash-object'].map((x) => `Bash(git ${x}:*)`)]);
+  const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
+  assert.deepEqual(s.permissions.allow, [...old.permissions.allow, ...r.out.allow_added]);
+  assert.deepEqual([s.permissions.deny, s.env], [old.permissions.deny, old.env]);
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, 'harness/constitution.json'), 'utf8')), c);
+  // A second sync has nothing to add and writes nothing.
+  assert.deepEqual(cli('onboard', 'sync').out, { ok: true, wrote: [], allow_added: [] });
+});
+
 test('the generated harness/CLAUDE.md stays within 30 lines with many principles (R11)', async () => {
   const { claudeMd } = await import('../lib/cmd/onboard.mjs');
   const principles = Array.from({ length: 30 }, (_, i) => ({ id: `P${i + 1}`, enforced_by: 'review', rule: `Rule ${i + 1}.` }));
