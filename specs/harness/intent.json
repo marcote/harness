@@ -638,6 +638,18 @@
           "answer": "Paso final del skill (Recommended)"
         }
       ]
+    },
+    {
+      "n": 52,
+      "questions": [
+        {
+          "id": "R52.Q1",
+          "phase": "spec",
+          "q": "Review L5: finish rebases, so a fixer cannot resolve a conflict with trunk (a merge resolution is dropped, a rebase leaves the fence). How does finish bring in a moved trunk?",
+          "recommended": "Merge instead of rebase",
+          "answer": "Merge en vez de rebase (Recommended)"
+        }
+      ]
     }
   ]
 }

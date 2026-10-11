@@ -129,7 +129,7 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   assert.equal(audit.exit, 0);
   assert.deepEqual(audit.out.scenarios, [{ test: 'test/W1.test.mjs', exit: 0 }, { test: 'test/W2.test.mjs', exit: 0 }]);
 
-  // then 5, 6: trunk is the rebased spec branch head; spec branch and worktrees are gone.
+  // then 5, 6: trunk is the spec branch head; spec branch and worktrees are gone.
   const finish = log.find((l) => l.cmd === 'harness finish r1');
   assert.equal(finish.exit, 0);
   assert.equal(git(dir, 'rev-parse', 'main'), finish.out.head);
@@ -231,6 +231,35 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
   assert.equal(calls.find((c) => c.label === 'final:fix').d.item.files.modify.includes('W1.mjs'), true);
   assert.equal(result.status, 'failed');
   assert.match(result.summary, /final fix wave BLOCKED: cannot reach the file/);
+});
+
+test('a finish conflict with a moved trunk goes to the fixer, whose sync merge is fenced from trunk (R65)', async () => {
+  const fx = fixture([['W1']]);
+  const { log, stub } = agents(fx.dir, {
+    implement: (d) => {
+      if (d.item.id !== 'final') {
+        // Given: trunk moves during the run, with a file the plan does not fence and a clashing W1.mjs.
+        writeFileSync(join(fx.dir, 'W1.mjs'), 'export const W1 = 2;\n');
+        writeFileSync(join(fx.dir, 'trunk.txt'), 'moved\n');
+        git(fx.dir, 'add', 'W1.mjs', 'trunk.txt');
+        git(fx.dir, 'commit', '-qm', 'trunk moved');
+        return undefined;
+      }
+      // When: the fixer runs the merge the finding names and keeps the run's W1.mjs.
+      const wt = join(fx.dir, '.harness/wt/spec-s');
+      try { git(wt, 'merge', 'main'); } catch {}
+      git(wt, 'checkout', '--ours', 'W1.mjs');
+      git(wt, 'commit', '-qam', 'final: sync main');
+      return { status: 'DONE', concerns: [], skipped: [] };
+    },
+  });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  const finishes = log.filter((l) => l.cmd === 'harness finish r1');
+  assert.deepEqual(finishes.map((l) => l.exit), [1, 0]);
+  assert.deepEqual(finishes[0].out.finding.files, ['W1.mjs']);
+  assert.ok(log.some((l) => l.cmd === 'harness check r1 --final --base main' && l.exit === 0));
+  assert.equal(readFileSync(join(fx.dir, 'trunk.txt'), 'utf8'), 'moved\n');
 });
 
 test('fixtures and data under a test dir are neither test nor source lines', () => {

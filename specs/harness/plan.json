@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "4f0dffafbecd7bd2276e53088aedd561d8acee02cf6e8b35dfca4d2a48b1595f"
+    "sha256": "84b189e5981326ff9530fe6d932df800bc2ee73ded954ca05553b4b08de60532"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -1912,6 +1912,80 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W23",
+      "deliverable": "finish merges trunk into the spec branch, and check --final and audit count the fixer sync merge from trunk.",
+      "covers": [
+        "R64",
+        "R65"
+      ],
+      "scenarios": [
+        "S11"
+      ],
+      "depends_on": [
+        "W20",
+        "W22"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/finish.mjs",
+          "lib/cmd/audit.mjs",
+          "workflows/run.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "lib/cmd/audit.mjs"
+          },
+          {
+            "path": "workflows/run.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W21 run.mjs final phase"
+        ],
+        "produces": [
+          "harness finish: a failed finish returns trunk; the conflict finding names `git merge <trunk>`",
+          "workflows/run.mjs: fixWave(findings, base) checks from f.out.trunk after a red finish"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S11",
+          "path": "test/s11-trunk-moved.test.mjs",
+          "name": "a conflict with a moved trunk leaves both as they were, and the same merge by the fixer lets finish pass",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S11",
+          "path": "test/s5-run.test.mjs",
+          "name": "a finish conflict with a moved trunk goes to the fixer, whose sync merge is fenced from trunk (R65)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "design",
+      "rung": "stdlib"
     }
   ],
   "final": {
@@ -1920,8 +1994,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-10T22:52:03Z",
-    "sha256": "63cf1f04ab6eaa57b50d518559328455eb089e12b6c375026d25af0510742e49",
+    "at": "2026-10-10T23:30:00Z",
+    "sha256": "da9ded191e467798744e1f5b5abdd6b54bad74fc0084cbfe22a8c2b147a7976f",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -1957,7 +2031,9 @@
       "R50.Q2",
       "controller: smoke run on a toy repo found R162 and R44; W21 built inline by the controller",
       "R51.Q1",
-      "controller: W22 built inline by the controller"
+      "controller: W22 built inline by the controller",
+      "R52.Q1",
+      "controller: W23 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

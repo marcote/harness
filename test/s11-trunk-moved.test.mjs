@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 
-test('finish rebases on a moved trunk and verifies before fast-forward', () => {
+function setup() {
   const dir = mkdtempSync(join(tmpdir(), 'harness s11 '));
   const log = join(dir, '.harness', 'verify.log');
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
@@ -21,7 +21,7 @@ test('finish rebases on a moved trunk and verifies before fast-forward', () => {
   g(dir, 'config', 'user.name', 't');
   mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
   // verify logs the commit it ran on and where trunk was, but only once trunk.txt exists: W18 runs verify at merge too, before trunk moves.
-  // The finish log is the only one, so a verify that ran before the rebase would leave a different head.
+  // The finish log is the only one, so a verify that ran before the merge would leave a different head.
   const verify = 'test ! -f trunk.txt || git rev-parse HEAD main >> "$VERIFY_LOG"';
   writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'true', verify }, branching: { trunk: 'main' } }));
   writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W1', checks: [{ kind: 'command', run: 'test -f w1.txt' }] }] }));
@@ -33,8 +33,13 @@ test('finish rebases on a moved trunk and verifies before fast-forward', () => {
   writeFileSync(join(begun.out.worktree, 'w1.txt'), 'W1');
   g(begun.out.worktree, 'add', '-A');
   g(begun.out.worktree, 'commit', '-qm', 'W1');
+  const w1 = g(begun.out.worktree, 'rev-parse', 'HEAD');
   assert.equal(cli('merge', 'r1', 'W1').code, 0);
+  return { dir, log, g, cli, verify, w1 };
+}
 
+test('finish merges a moved trunk into the spec branch and verifies before fast-forward', () => {
+  const { dir, log, g, cli, verify } = setup();
   // Given: trunk gets 1 new commit during the run.
   writeFileSync(join(dir, 'trunk.txt'), 'moved');
   g(dir, 'add', 'trunk.txt');
@@ -43,15 +48,46 @@ test('finish rebases on a moved trunk and verifies before fast-forward', () => {
 
   const { code, out } = cli('finish', 'r1');
   assert.equal(code, 0, JSON.stringify(out));
-  // then 0: the spec branch was rebased on the new trunk head.
+  // then 0: trunk was merged into the spec branch, and trunk fast-forwarded to that merge.
   assert.equal(g(dir, 'rev-parse', 'main'), out.head);
-  assert.equal(g(dir, 'rev-parse', 'main~1'), moved);
-  assert.equal(g(dir, 'log', '-1', '--format=%s', 'main'), 'W1');
-  // then 1: verify passed on the rebased head while trunk still pointed at the moved commit.
+  assert.equal(g(dir, 'rev-parse', 'main^2'), moved);
+  assert.equal(g(dir, 'log', '-1', '--format=%s', 'main'), 'harness: sync main');
+  // then 1: verify passed on the merged head while trunk still pointed at the moved commit.
   assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), [out.head, moved]);
   assert.deepEqual(out.verify, { run: verify, exit: 0 });
   // R66: the spec branch and worktrees no longer exist.
   assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness/', 'refs/heads/harness-wt/'), '');
   assert.equal(existsSync(join(dir, '.harness/wt/spec-s')), false);
   assert.equal(g(dir, 'worktree', 'list').split('\n').length, 1);
+});
+
+test('a conflict with a moved trunk leaves both as they were, and the same merge by the fixer lets finish pass', () => {
+  const { dir, g, cli, w1 } = setup();
+  // Given: trunk changes w1.txt, the file W1 created.
+  writeFileSync(join(dir, 'w1.txt'), 'trunk');
+  g(dir, 'add', 'w1.txt');
+  g(dir, 'commit', '-qm', 'trunk moved');
+  const moved = g(dir, 'rev-parse', 'main');
+  const specHead = g(dir, 'rev-parse', 'harness/s');
+
+  const first = cli('finish', 'r1');
+  assert.equal(first.code, 1, JSON.stringify(first.out));
+  assert.deepEqual(first.out.finding.files, ['w1.txt']);
+  assert.match(first.out.finding.text, /git merge main/);
+  assert.equal(first.out.trunk, 'main');
+  assert.equal(g(dir, 'rev-parse', 'main'), moved);
+  assert.equal(g(dir, 'rev-parse', 'harness/s'), specHead);
+
+  // When: the fixer runs the merge the finding names, resolves and commits.
+  const wt = join(dir, '.harness/wt/spec-s');
+  spawnSync('git', ['merge', 'main'], { cwd: wt });
+  writeFileSync(join(wt, 'w1.txt'), 'W1');
+  g(wt, 'commit', '-qam', 'final: resolve w1.txt');
+
+  // Then: finish passes, and the W1 commit the audit evidence names is still on trunk.
+  const second = cli('finish', 'r1');
+  assert.equal(second.code, 0, JSON.stringify(second.out));
+  g(dir, 'merge-base', '--is-ancestor', w1, 'main');
+  g(dir, 'merge-base', '--is-ancestor', moved, 'main');
+  assert.equal(readFileSync(join(dir, 'w1.txt'), 'utf8'), 'W1');
 });

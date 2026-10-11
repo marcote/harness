@@ -1166,7 +1166,7 @@
     {
       "id": "R64",
       "area": "run",
-      "text": "After audit, /run rebases the spec branch on trunk, runs verify, and fast-forwards trunk.",
+      "text": "After audit, /run merges trunk into the spec branch, runs verify, and fast-forwards trunk.",
       "source": {
         "decision": "D14"
       },
@@ -1177,12 +1177,13 @@
       "serves": [
         "O4"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R52.Q1"
     },
     {
       "id": "R65",
       "area": "run",
-      "text": "A rebase conflict or red verify after rebase goes to the final fix wave.",
+      "text": "A merge conflict or red verify after the trunk merge goes to the final fix wave, and the fixer resolves a conflict with the same merge.",
       "source": {
         "decision": "D14"
       },
@@ -1192,7 +1193,8 @@
       "serves": [
         "O2"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R52.Q1"
     },
     {
       "id": "R66",
@@ -3430,8 +3432,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-10T22:52:03Z",
-    "sha256": "4f0dffafbecd7bd2276e53088aedd561d8acee02cf6e8b35dfca4d2a48b1595f",
+    "at": "2026-10-10T23:30:00Z",
+    "sha256": "84b189e5981326ff9530fe6d932df800bc2ee73ded954ca05553b4b08de60532",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3452,9 +3454,10 @@
       "R49.Q2",
       "R50.Q1",
       "R50.Q2",
-      "R51.Q1"
+      "R51.Q1",
+      "R52.Q1"
     ],
-    "previous": "958a8ecd611f1e602fec7fcc655e2dec6f4eae540f49c1c4e522f3d3c9928513",
+    "previous": "4f0dffafbecd7bd2276e53088aedd561d8acee02cf6e8b35dfca4d2a48b1595f",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

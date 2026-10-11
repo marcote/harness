@@ -218,12 +218,12 @@ const FINAL_ITEM = {
   id: 'final', deliverable: 'Fix each finding.', covers: [], tests: [], checks: [{ kind: 'command', run: commands.verify }],
   files: { create: [], modify: [...new Set(plan.items.flatMap((i) => [...i.files.create, ...i.files.modify, ...i.tests.map((t) => t.path)]))] },
 };
-async function fixWave(findings) {
+async function fixWave(findings, base = fork ?? plan.base) {
   const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
     opts('implementer', 'final:fix', IMPL, { model: opts('final-reviewer', '').model }));
   if (res.stop) { stopped = { item: 'final', ...res.stop }; return false; }
   if (['NEEDS_CONTEXT', 'BLOCKED'].includes(res.status)) throw new Error(`final fix wave ${res.status}: ${res.concerns.join('; ') || 'no reason given'}`);
-  const c = await harness('check', run, '--final', '--base', fork ?? plan.base);
+  const c = await harness('check', run, '--final', '--base', base);
   if (c.exit) throw new Error(`final fix wave left red checks: ${(c.out.data?.findings ?? []).map((f) => f.text).join('; ') || c.out.error}`);
   return true;
 }
@@ -239,13 +239,13 @@ async function finalPhase() {
   // ponytail: Minor entries sent to fix stay open in memory; no CLI command closes a memory entry yet. Upgrade: harness memory close <id>.
   if (fix.length && !(await fixWave(fix))) return null;
   for (let wave = 0; ; wave++) {
-    // Audit before finish: finish rebases and changes the SHAs the evidence names.
     const a = await harness('audit', run);
     if (a.exit) throw new Error(`audit failed: ${(a.out.data?.problems ?? [a.out.error]).join('; ')}`);
     const f = await harness('finish', run);
     if (!f.exit) return f.out;
     if (wave) throw new Error(`finish failed after the final fix wave: ${f.out.finding?.text ?? f.out.error}`);
-    if (!(await fixWave([f.out.finding]))) return null;
+    // R65: the fixer may merge trunk in, so the fence counts from trunk.
+    if (!(await fixWave([f.out.finding], f.out.trunk))) return null;
   }
 }
 
