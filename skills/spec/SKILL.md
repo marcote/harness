@@ -43,13 +43,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
     - After 3 failed passes, stop fixing: turn each open failure into a numbered grilling question with a recommended answer, ask them as 1 round, then go back to step 9.
     - Failures with message `uncited sentence ...` (rule L12) are handled in step 11, not by edits.
     - A failure the user's own words force (a quoted modal, a term the user keeps after a grilling question) is not edited away: append `{"rule", "pointer", "reason"}` to the array in `<dir>/lint-ignore.json`, with the user's answer id in `reason`.
-11. When the only failures left are uncited sentences, or there are none, run `harness workflow spec-check` and start the Workflow tool with `scriptPath` = the `path` it prints and args:
-    - `requirements`: the spec requirements.
-    - `sources`: for each requirement id, the text its source names (the dictation, the answer, the fact claim, the assumption or the decision text). For a requirement with `amended_by`, append a line `Amended by <id>: <that answer verbatim>`.
-    - `out_of_scope`: the spec `out_of_scope`.
-    - `previous`: the array in `.harness/specs/<slug>/fidelity.json`, or `[]`. Requirements that passed unchanged are not judged again.
-    - `uncited`: the output of `harness coverage uncited <dir>`.
-    - `level`, and `levels` = the parsed levels.json.
+11. When the only failures left are uncited sentences, or there are none, run `harness workflow spec-check`, then `harness args spec-check <slug>`. Start the Workflow tool with `scriptPath` = the `path` the first prints and args = the JSON the second prints, verbatim. It holds each requirement's source text, the earlier fidelity verdicts (requirements that passed unchanged are not judged again) and the uncited sentences.
 12. Act on the result:
     - Append each entry of `refuted` as `{id, refuted: true, why}` and each entry of `passed` unchanged to `.harness/specs/<slug>/fidelity.json` (an array; create it when missing). Rewrite each refuted requirement so its source supports it, or ask it as a grilling question when the source cannot.
     - Each `lost_intent` label becomes a requirement, a later requirement or an out-of-scope item. Set its `ref` to that requirement id or `/out_of_scope/<i>`.

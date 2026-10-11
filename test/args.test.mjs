@@ -1,0 +1,94 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fingerprint } from '../lib/cmd/args-check.mjs';
+
+const BIN = new URL('../bin/harness.mjs', import.meta.url).pathname;
+
+// Smoke 3: the skills built the Workflow args with improvised python3, behind a permission prompt each time.
+// harness args builds them in code; the run args must pass args-check as printed.
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), 'harness args '));
+  const dir = join(root, 'harness/specs/s');
+  mkdirSync(dir, { recursive: true });
+  const w = (f, x) => writeFileSync(join(root, f), JSON.stringify(x));
+  w('harness/constitution.json', { level: 'lite', principles: [{ id: 'P1', rule: 'r', enforced_by: 'review' }], commands: { test: 'npm test' }, run: { max_parallel: 2 } });
+  w('harness/specs/s/intent.json', { dictation: 'Sort the Columns by name.', rounds: [{ n: 1, questions: [
+    { id: 'R1.Q1', q: 'Case?', answer: 'Uppercase first, please.', phase: 'spec' },
+    { id: 'R2.Q1', q: 'Stop W2: irreversible', answer: 'Allow the migration.', phase: 'plan' }] }] });
+  w('harness/specs/s/spec.json', {
+    id: 's', goal: { text: 'Sort.' }, decisions: [{ id: 'D1', text: 'Use sort().', source: { answer: 'R1.Q1' } }],
+    facts: [{ id: 'F1', claim: 'header is Object.keys(rows[0]).' }], assumptions: [{ id: 'A1', text: 'Names are ASCII.', risk: 'r', signal: 's' }],
+    requirements: [
+      { id: 'R1', text: 'Sorts by name.', priority: 'must', source: { quote: 'sort the columns' }, scenarios: ['S1'] },
+      { id: 'R2', text: 'Uppercase first.', priority: 'must', source: { quote: 'uppercase first' }, amended_by: 'R2.Q1' },
+      { id: 'R3', text: 'Keys come from the header.', priority: 'must', source: { fact: 'F1', assumption: 'A1' } },
+      { id: 'R4', text: 'Uses sort().', priority: 'later', source: { decision: 'D1' } },
+    ],
+    outcomes: [{ id: 'O1', text: 'o', metric: 'm' }], scenarios: [{ id: 'S1', when: 'w', then: ['t'] }], out_of_scope: [{ text: 'locale' }], approved: { sha256: '0' },
+  });
+  w('harness/specs/s/plan.json', { spec: { id: 's' }, items: [{ id: 'W1' }, { id: 'W2' }], review_focus: [{ input: 'i', expect: 'e', test_in: 'W1' }], approved: { sha256: '1' } });
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: root, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  return { root, w, cli };
+}
+
+test('harness args run prints the slim run args, which pass args-check; a resume carries done, prior and a resolution', () => {
+  const f = fixture();
+  let r = f.cli('args', 'run', 's', 's-202610111955');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  const a = r.out;
+  assert.equal(a.run, 's-202610111955');
+  assert.equal(a.level, 'lite'); // the constitution level when the call names none
+  assert.equal(a.plan.approved, undefined);
+  assert.equal(a.plan.review_focus, undefined);
+  assert.deepEqual(a.review_focus, [{ input: 'i', expect: 'e', test_in: 'W1' }]);
+  assert.deepEqual(a.decisions, [{ id: 'D1', text: 'Use sort().' }]);
+  assert.deepEqual(a.requirements[0], { id: 'R1', text: 'Sorts by name.', priority: 'must' });
+  assert.deepEqual(a.outcomes, [{ id: 'O1', text: 'o' }]);
+  assert.equal(a.max_parallel, 2);
+  assert.deepEqual([a.done, a.prior], [[], []]);
+  // levels keep only this level's column.
+  assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
+  r = f.cli('args-check', 's', 'lite', '--hashes', JSON.stringify(fingerprint(a, 'lite')));
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+
+  mkdirSync(join(f.root, '.harness/runs/s-202610111955'), { recursive: true });
+  writeFileSync(join(f.root, '.harness/runs/s-202610111955/ledger.jsonl'), [
+    { id: 'x1', item: 'W1', status: 'DONE', commit: 'abc', findings: [], concerns: ['c'], at: 't', run: 'r', level: 'full' },
+    { id: 'x2', item: 'W2', status: 'BLOCKED', findings: [{ severity: 'Important', text: 'f' }], concerns: [], rulings: [{ id: 'f1' }], stop: { class: 'irreversible', why: 'drops a table' }, at: 't', run: 'r', level: 'full' },
+  ].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  r = f.cli('args', 'run', 's', 's-202610111955', 'full', '--resolution', 'W2=R2.Q1');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.equal(r.out.level, 'full');
+  assert.deepEqual(r.out.done, ['W1']);
+  assert.deepEqual(r.out.prior, [
+    { item: 'W1', concerns: ['c'], findings: [] },
+    { item: 'W2', concerns: [], rulings: [{ id: 'f1' }], stop: { class: 'irreversible', why: 'drops a table' }, findings: [{ severity: 'Important', text: 'f' }], resolution: { id: 'R2.Q1', text: 'Allow the migration.' } },
+  ]);
+  assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution', 'W2=R9.Q9').code, 2);
+  assert.equal(f.cli('args', 'run', 's', '../x').code, 2);
+});
+
+test('harness args spec-check prints each requirement source text, previous verdicts and uncited sentences', () => {
+  const f = fixture();
+  mkdirSync(join(f.root, '.harness/specs/s'), { recursive: true });
+  f.w('.harness/specs/s/fidelity.json', [{ id: 'R1', refuted: false, key: 'k' }]);
+  const r = f.cli('args', 'spec-check', 's');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  const a = r.out;
+  assert.equal(a.level, 'lite');
+  assert.equal(a.requirements.length, 4);
+  assert.deepEqual(a.sources, {
+    R1: 'Sort the Columns by name.', // a quote names the text it comes from: the dictation...
+    R2: 'Uppercase first, please.\nAmended by R2.Q1: Allow the migration.', // ...or the answer that holds it
+    R3: 'header is Object.keys(rows[0]).\nNames are ASCII.',
+    R4: 'Use sort().',
+  });
+  assert.deepEqual(a.out_of_scope, [{ text: 'locale' }]);
+  assert.deepEqual(a.previous, [{ id: 'R1', refuted: false, key: 'k' }]);
+  assert.ok(Array.isArray(a.uncited));
+  assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
+});
