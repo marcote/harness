@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-376ec680",
   "kind": "concern",
   "text": "The 5 test files repeat the same ~85-line fixture block (temp repo, plan, agent stub), because test/support/ is outside the fence. The runner stub removes NODE_TEST_CONTEXT so that a nested `node --test` reports its real exit code.",
   "evidence": [
     "workflow wf_1d63f697-aa4",
-    "W13 implementer first pass"
+    "W13 implementer first pass",
+    "Fixed: test/support/wf-fixture.mjs holds the shared fixture; the 5 workflow tests import it (-414 lines). A mutation of the T1 stall rule still fails its test."
   ],
   "files": [
     "workflows/run.mjs",
