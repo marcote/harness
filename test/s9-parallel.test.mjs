@@ -109,8 +109,8 @@ test('independent items run in parallel worktrees and merge one at a time', asyn
   assert.deepEqual([...inFlight].sort(), ['W1', 'W2']);
   const begins = log.filter((l) => l.cmd.startsWith('harness begin'));
   const wt = (p) => p.slice(p.indexOf('/.harness/wt/')); // tmpdir may resolve through /private
-  assert.deepEqual(begins.slice(0, 2).map((b) => wt(b.out.worktree)).sort(), ['/.harness/wt/W1', '/.harness/wt/W2']);
-  assert.deepEqual(calls.filter((c) => c.type === 'implementer').slice(0, 2).map((c) => wt(c.d.worktree)).sort(), ['/.harness/wt/W1', '/.harness/wt/W2']);
+  assert.deepEqual(begins.slice(0, 2).map((b) => wt(b.out.worktree)).sort(), ['/.harness/wt/s-W1', '/.harness/wt/s-W2']);
+  assert.deepEqual(calls.filter((c) => c.type === 'implementer').slice(0, 2).map((c) => wt(c.d.worktree)).sort(), ['/.harness/wt/s-W1', '/.harness/wt/s-W2']);
   // then 1: W3 starts after the W1 and W2 merges passed their checks.
   const at = (cmd) => log.findIndex((l) => l.cmd === cmd);
   for (const id of ['W1', 'W2']) {

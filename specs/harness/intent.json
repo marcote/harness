@@ -650,6 +650,18 @@
           "answer": "Merge en vez de rebase (Recommended)"
         }
       ]
+    },
+    {
+      "n": 53,
+      "questions": [
+        {
+          "id": "R53.Q1",
+          "phase": "spec",
+          "q": "Review L1: item worktrees live at .harness/wt/<item>, so 2 specs in flight with the same item id collide, and a resume can remove the other spec worktree. Does the harness support 2 specs in flight?",
+          "recommended": "Yes: slug in the path",
+          "answer": "Sí: slug en el path (Recommended)"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "84b189e5981326ff9530fe6d932df800bc2ee73ded954ca05553b4b08de60532"
+    "sha256": "cbd685c1eac36a8e666ee24913fdf0c78a780c1a91593eba10bef750702d4d32"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -916,7 +916,8 @@
         "produces": [
           "lib/cmd/begin.mjs: \"harness begin <run> <item> --from <spec branch>\" creates branch harness-wt/<slug>-<item> and worktree .harness/wt/<item>, runs worktree.setup. Creates harness/<slug> from trunk when absent. Refuses a dirty tree",
           "lib/cmd/merge.mjs: \"harness merge <run> <item>\" takes .harness/merge.lock, merges into the spec branch, runs item checks, reverts on failure and returns {merged, finding?}",
-          "lib/cmd/finish.mjs: \"harness finish <run>\" rebases the spec branch on trunk, runs verify, fast-forwards trunk, deletes branches and worktrees. On conflict or red it returns {finding} and changes nothing"
+          "lib/cmd/finish.mjs: \"harness finish <run>\" rebases the spec branch on trunk, runs verify, fast-forwards trunk, deletes branches and worktrees. On conflict or red it returns {finding} and changes nothing",
+          "lib/git-run.mjs: shared git helpers for begin, merge and finish (branch and worktree names, the merge lock)"
         ]
       },
       "model": "opus",
@@ -1986,6 +1987,77 @@
       "model": "sonnet",
       "tier": "design",
       "rung": "stdlib"
+    },
+    {
+      "id": "W24",
+      "deliverable": "Item worktrees live at .harness/wt/<slug>-<item>, and a resume removes only the worktrees of its own slug.",
+      "covers": [
+        "R46"
+      ],
+      "scenarios": [
+        "S9"
+      ],
+      "depends_on": [
+        "W23"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/git-run.mjs",
+          "lib/cmd/begin.mjs",
+          "lib/cmd/merge.mjs",
+          "lib/cmd/check.mjs",
+          "skills/run/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/git-run.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs"
+          },
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/check.mjs"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W9 git-run.mjs itemWorktree"
+        ],
+        "produces": [
+          "lib/git-run.mjs: itemWorktree(root, slug, item)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S9",
+          "path": "test/git-run.test.mjs",
+          "name": "2 specs in flight with the same item id get separate worktrees, and a merge removes only its own (L1)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -1994,8 +2066,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-10T23:30:00Z",
-    "sha256": "da9ded191e467798744e1f5b5abdd6b54bad74fc0084cbfe22a8c2b147a7976f",
+    "at": "2026-10-10T23:50:00Z",
+    "sha256": "48444cd24fb52d3a25fc6186d2ca56415114772c8ac44fb5f7eeec4d71c3f59a",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2033,7 +2105,9 @@
       "R51.Q1",
       "controller: W22 built inline by the controller",
       "R52.Q1",
-      "controller: W23 built inline by the controller"
+      "controller: W23 built inline by the controller",
+      "R53.Q1",
+      "controller: W24 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

@@ -1045,7 +1045,7 @@
     {
       "id": "R46",
       "area": "run",
-      "text": "harness begin creates one git worktree per item from the spec branch head.",
+      "text": "harness begin creates one git worktree per item from the spec branch head at .harness/wt/<slug>-<item>.",
       "source": {
         "quote": "la velocidad de implementación es importante"
       },
@@ -1055,7 +1055,8 @@
       "serves": [
         "O2"
       ],
-      "priority": "must"
+      "priority": "must",
+      "amended_by": "R53.Q1"
     },
     {
       "id": "R47",
@@ -3432,8 +3433,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-10T23:30:00Z",
-    "sha256": "84b189e5981326ff9530fe6d932df800bc2ee73ded954ca05553b4b08de60532",
+    "at": "2026-10-10T23:50:00Z",
+    "sha256": "cbd685c1eac36a8e666ee24913fdf0c78a780c1a91593eba10bef750702d4d32",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3455,9 +3456,10 @@
       "R50.Q1",
       "R50.Q2",
       "R51.Q1",
-      "R52.Q1"
+      "R52.Q1",
+      "R53.Q1"
     ],
-    "previous": "4f0dffafbecd7bd2276e53088aedd561d8acee02cf6e8b35dfca4d2a48b1595f",
+    "previous": "84b189e5981326ff9530fe6d932df800bc2ee73ded954ca05553b4b08de60532",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

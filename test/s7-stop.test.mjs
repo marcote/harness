@@ -108,7 +108,7 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.equal(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l).run).at(-1), 'r1');
 
   // The user resolves the stop: W3's worktree and branch go (harness begin does not reuse them).
-  git(dir, 'worktree', 'remove', '--force', join(dir, '.harness/wt/W3'));
+  git(dir, 'worktree', 'remove', '--force', join(dir, '.harness/wt/s-W3'));
   git(dir, 'branch', '-D', 'harness-wt/s-W3');
   // then 2: the next /run in the same session starts at W3; done comes from the ledger merge records.
   const second = agents(dir);

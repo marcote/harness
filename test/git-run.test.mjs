@@ -31,10 +31,26 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
     assert.equal(code, 0, JSON.stringify(out));
     assert.equal(out.branch, 'harness-wt/s-W1');
-    assert.equal(out.worktree, join(dir, '.harness/wt/W1'));
+    assert.equal(out.worktree, join(dir, '.harness/wt/s-W1'));
     assert.equal(out.base, g(dir, 'rev-parse', 'main'));
-    assert.match(readFileSync(join(out.worktree, 'setup.out'), 'utf8'), /harness git run .*\/\.harness\/wt\/W1\n$/);
+    assert.match(readFileSync(join(out.worktree, 'setup.out'), 'utf8'), /harness git run .*\/\.harness\/wt\/s-W1\n$/);
     assert.equal(g(out.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'), 'harness-wt/s-W1');
+  });
+
+  await t.test('2 specs in flight with the same item id get separate worktrees, and a merge removes only its own (L1)', () => {
+    const { dir, g, cli } = fixture();
+    mkdirSync(join(dir, 'harness/specs/t'), { recursive: true });
+    writeFileSync(join(dir, 'harness/specs/t/plan.json'), readFileSync(join(dir, 'harness/specs/s/plan.json')));
+    g(dir, 'add', '-A');
+    g(dir, 'commit', '-qm', 'spec t');
+    const s = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+    const t2 = cli('begin', 'r2', 'W1', '--from', 'harness/t');
+    assert.equal(t2.code, 0, JSON.stringify(t2.out));
+    assert.notEqual(s.out.worktree, t2.out.worktree);
+    for (const w of [s.out.worktree, t2.out.worktree]) { writeFileSync(join(w, 'w1.txt'), w); g(w, 'add', '-A'); g(w, 'commit', '-qm', 'W1'); }
+    assert.equal(cli('merge', 'r1', 'W1').code, 0);
+    assert.equal(g(t2.out.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'), 'harness-wt/t-W1');
+    assert.equal(readFileSync(join(t2.out.worktree, 'w1.txt'), 'utf8'), t2.out.worktree);
   });
 
   await t.test('a second merge waits on .harness/merge.lock', async () => {
