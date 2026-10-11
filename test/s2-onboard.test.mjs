@@ -36,7 +36,7 @@ test('onboard an existing repo without overwriting its CLAUDE.md or settings', (
   const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
   const cmds = Object.values(c.commands).flatMap((v) => v.split('&&').map((x) => `Bash(${x.trim()})`));
   // 4. J9: plus edits under .harness/ and the git commands a run needs, so a run never waits on a permission prompt.
-  assert.deepEqual(s.permissions.allow.filter((x) => x !== 'Bash(ls)' && !cmds.includes(x)), ['Bash(harness:*)', 'Edit(./.harness/**)', 'Edit(./harness/specs/**)',
+  assert.deepEqual(s.permissions.allow.filter((x) => x !== 'Bash(ls)' && !cmds.includes(x)), ['Bash(harness:*)', 'Edit(./.harness/**)', 'Edit(./harness/specs/**)', 'Edit(./harness/glossary.json)',
     'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(git diff:*)', 'Bash(git show:*)', 'Bash(git log:*)', 'Bash(git status:*)', 'Bash(git worktree:*)', 'Bash(git merge:*)', 'Bash(git hash-object:*)']);
   assert.equal(typeof c.worktree.setup, 'string');                 // 5
   assert.equal(c.run.max_parallel, 4);
@@ -90,7 +90,7 @@ test('onboard sync adds only the missing allow rules to an onboarded repo and ke
   writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify(old));
   const r = cli('onboard', 'sync');
   assert.equal(r.code, 0, JSON.stringify(r.out));
-  assert.deepEqual(r.out.allow_added, ['Edit(./harness/specs/**)', ...['add', 'commit', 'diff', 'show', 'log', 'status', 'worktree', 'merge', 'hash-object'].map((x) => `Bash(git ${x}:*)`)]);
+  assert.deepEqual(r.out.allow_added, ['Edit(./harness/specs/**)', 'Edit(./harness/glossary.json)', ...['add', 'commit', 'diff', 'show', 'log', 'status', 'worktree', 'merge', 'hash-object'].map((x) => `Bash(git ${x}:*)`)]);
   const s = JSON.parse(readFileSync(join(dir, '.claude/settings.json'), 'utf8'));
   assert.deepEqual(s.permissions.allow, [...old.permissions.allow, ...r.out.allow_added]);
   assert.deepEqual([s.permissions.deny, s.env], [old.permissions.deny, old.env]);
