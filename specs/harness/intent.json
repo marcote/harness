@@ -897,6 +897,18 @@
           "answer": "Preguntar si hay specs (Recommended)"
         }
       ]
+    },
+    {
+      "n": 73,
+      "questions": [
+        {
+          "id": "R73.Q1",
+          "phase": "spec",
+          "q": "Review 3, J3: after a re-plan or an amendment, /harness:run resumes an unfinished run of the old plan and maps its merged items to the new plan by id; nothing discards a run. What happens to an unfinished run when the plan changed?",
+          "recommended": "Detect and ask",
+          "answer": "Detectar y preguntar (Recommended)"
+        }
+      ]
     }
   ]
 }

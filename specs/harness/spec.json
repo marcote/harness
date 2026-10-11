@@ -1320,6 +1320,21 @@
       "priority": "must"
     },
     {
+      "id": "R178",
+      "area": "run",
+      "text": "harness begin refuses a run started with another approved plan, /harness:run asks to abandon or cancel such a run, and harness abandon drops its branches and worktrees and keeps its run dir.",
+      "source": {
+        "answer": "R73.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O4"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R67",
       "area": "run",
       "text": "harness pushes trunk only when branching.push is true in the constitution.",
@@ -3647,8 +3662,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T11:20:00Z",
-    "sha256": "d2bf3ac55297c83a23bddfb2267388ac9d4499e4f36aa5b23fdc624f1d70f26e",
+    "at": "2026-10-11T12:00:00Z",
+    "sha256": "39314ee6aeff285eabf0968ed5b576d7639ea0917f338f2e75b4e3430c246593",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3691,9 +3706,10 @@
       "R69.Q1",
       "R70.Q1",
       "R71.Q1",
-      "R72.Q1"
+      "R72.Q1",
+      "R73.Q1"
     ],
-    "previous": "2fc81b6d98dc399747d0c10876e35f74ef3cf68e78f9c0fb7470a85567fcff0f",
+    "previous": "d2bf3ac55297c83a23bddfb2267388ac9d4499e4f36aa5b23fdc624f1d70f26e",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

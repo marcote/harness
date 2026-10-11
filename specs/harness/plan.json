@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "d2bf3ac55297c83a23bddfb2267388ac9d4499e4f36aa5b23fdc624f1d70f26e"
+    "sha256": "39314ee6aeff285eabf0968ed5b576d7639ea0917f338f2e75b4e3430c246593"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3161,6 +3161,71 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W43",
+      "deliverable": "begin stores the plan hash and refuses a changed plan; harness abandon drops a run through the dropRun helper finish shares; the run skill asks abandon or cancel.",
+      "covers": [
+        "R178"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W42"
+      ],
+      "files": {
+        "create": [
+          "lib/cmd/abandon.mjs"
+        ],
+        "modify": [
+          "lib/cmd/begin.mjs",
+          "lib/cmd/finish.mjs",
+          "lib/git-run.mjs",
+          "skills/run/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "git.json state"
+        ],
+        "produces": [
+          "lib/git-run.mjs: dropRun(root, spec, slug)",
+          "lib/cmd/abandon.mjs: harness abandon <run>",
+          "git.json: plan"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/git-run.test.mjs",
+          "name": "begin refuses a run started with another plan, and abandon drops it so a new run can start (J3)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "design",
+      "rung": "stdlib"
     }
   ],
   "final": {
@@ -3169,8 +3234,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T11:20:00Z",
-    "sha256": "c5ac0121d26a877997bd58affc94e7aacfb395b0562e1af6df45173b5cd35b14",
+    "at": "2026-10-11T12:00:00Z",
+    "sha256": "2def918ed4317da69e08a7cf36affc972bde9a92f02b270246bb16bc44de53ec",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3247,7 +3312,9 @@
       "R71.Q1",
       "controller: W41 built inline by the controller",
       "R72.Q1",
-      "controller: W42 built inline by the controller"
+      "controller: W42 built inline by the controller",
+      "R73.Q1",
+      "controller: W43 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

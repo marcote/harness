@@ -117,3 +117,22 @@ test('harness workflow copies a plugin workflow into .harness/workflows so the W
   assert.equal(cli('workflow', '../bin/harness').code, 2);
   assert.equal(cli('workflow', 'nope').code, 2);
 });
+
+test('begin refuses a run started with another plan, and abandon drops it so a new run can start (J3)', () => {
+  const { dir, g, cli } = fixture();
+  const planFile = join(dir, 'harness/specs/s/plan.json');
+  const setPlan = (sha) => { const p = JSON.parse(readFileSync(planFile, 'utf8')); p.approved = { sha256: sha }; writeFileSync(planFile, JSON.stringify(p)); g(dir, 'commit', '-qam', `plan ${sha}`); };
+  setPlan('a'.repeat(64));
+  assert.equal(cli('begin', 'r1', 'W1', '--from', 'harness/s').code, 0);
+  // When: the plan is approved again with other content, and the old run resumes.
+  setPlan('b'.repeat(64));
+  const again = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+  assert.equal(again.code, 1);
+  assert.match(again.out.error, /run r1 was started with another plan: run harness abandon r1/);
+  const ab = cli('abandon', 'r1');
+  assert.equal(ab.code, 0, JSON.stringify(ab.out));
+  assert.deepEqual(ab.out.deleted.sort(), ['harness-wt/s-W1', 'harness/s']);
+  assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness/', 'refs/heads/harness-wt/'), '');
+  assert.ok(readFileSync(join(dir, '.harness/runs/r1/abandoned.json'), 'utf8').includes('harness/s'));
+  assert.equal(cli('begin', 'r2', 'W1', '--from', 'harness/s').code, 0);
+});
