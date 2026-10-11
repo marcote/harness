@@ -25,7 +25,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Workflow
 
 5. Start the Workflow tool with script `${CLAUDE_PLUGIN_ROOT}/workflows/run.mjs` and args:
-   `run`; `plan` = `<dir>/plan.json` without `approved` and `review_focus`; from `<dir>/spec.json`: `goal` = its `goal.text`, `decisions` with only `id` and `text`, `requirements` with only `id`, `text` and `priority`, `outcomes` with only `id` and `text`, `scenarios`, `out_of_scope`; from `plan.json`: `review_focus` (or `[]`); from the constitution: `principles`, `commands`, `max_parallel` = `run.max_parallel`; `levels` = `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` with only the `<level>` entry of each role; `level`; `done` and `prior` from step 4. Each file value is its parsed JSON content, copied exactly: read each file once.
+   `run`; `plan` = `<dir>/plan.json` without `approved` and `review_focus`; from `<dir>/spec.json`: `goal` = its `goal.text`, `decisions` with only `id` and `text`, `requirements` with only `id`, `text` and `priority`, `outcomes` with only `id` and `text`, `scenarios`, `out_of_scope`; from `plan.json`: `review_focus` (or `[]`); from the constitution: `principles`, `commands`, `max_parallel` = `run.max_parallel`; `levels` = `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json` with only the `<level>` entry of each role; `level`; `done` and `prior` from step 4. Each file value is its parsed JSON content, copied exactly: read each file once. The workflow first runs `harness args-check`, which rebuilds these values from the files and fails the run on any difference.
 6. The workflow returns `{status, stop?, summary, phases, retro}`. It renders the report itself.
 
 ## After the workflow

@@ -813,6 +813,18 @@
           "answer": "No, un runner por comando (Recommended)"
         }
       ]
+    },
+    {
+      "n": 66,
+      "questions": [
+        {
+          "id": "R66.Q1",
+          "phase": "spec",
+          "q": "Review 2, T8: /harness:run retypes the approved files as Workflow args (~30k Opus output tokens for 27 items), and a copy error would go unnoticed. How do the approved data reach the workflow and agents?",
+          "recommended": "Args plus an integrity check",
+          "answer": "Args + chequeo de integridad (Recommended)"
+        }
+      ]
     }
   ]
 }

@@ -121,7 +121,7 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.equal(again.result.status, 'done', again.result.summary);
   assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.stop, stop);
   assert.equal(second.calls.find((c) => c.label === 'implement:W3').d.from_items.length, 2);
-  assert.equal(second.log[0].cmd, 'harness begin r1 W3 --from harness/s');
+  assert.equal(second.log.find((l) => l.cmd.startsWith('harness begin')).cmd, 'harness begin r1 W3 --from harness/s');
   assert.deepEqual(second.calls.filter((c) => c.type === 'implementer').map((c) => c.d.item.id), ['W3']);
   // W3's last record has no stop, so the report no longer shows one.
   assert.doesNotMatch(report(), /Stopped at/);

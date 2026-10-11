@@ -83,6 +83,13 @@ function agents(dir, { implement, review, final, adjudicate, explore } = {}) {
   return { log, calls, stub: { agent, budget: { spent: () => (spent += 100) } } };
 }
 
+// The approved files the args come from: harness args-check compares the Workflow args with them (R172).
+function approve(fx, file, obj) {
+  const p = join(fx.dir, file);
+  writeFileSync(p, JSON.stringify(obj));
+  git(fx.dir, 'add', file);
+  git(fx.dir, 'commit', '-qm', `approve ${file}`);
+}
 const args = (fx, extra = {}) => ({ run: 'r1', plan: fx.plan, scenarios: [], principles: [], out_of_scope: [], review_focus: [], commands: fx.commands, levels: LEVELS, level: 'full', max_parallel: 4, done: [], ...extra });
 const ledger = (dir) => readFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 const memory = (dir) => readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
@@ -194,6 +201,7 @@ test('each implementer concern gets a reviewer verdict and only unresolved conce
 test('agents see the text of covered requirements, and a test ratio above the floor is a check finding', async () => {
   const fx = fixture([['W1']]);
   fx.plan.items[0].covers = ['R1'];
+  approve(fx, 'harness/specs/s/plan.json', fx.plan);
   const requirements = [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }, { id: 'R2', text: 'W1 caches.', priority: 'later' }];
   const testFile = (d) => join(d.worktree, 'test/W1.test.mjs');
   const { calls, stub } = agents(fx.dir, {
@@ -205,6 +213,7 @@ test('agents see the text of covered requirements, and a test ratio above the fl
     },
   });
   const goal = 'W1 exports a constant.', decisions = [{ id: 'D1', text: 'Exports are constants.' }];
+  approve(fx, 'harness/specs/s/spec.json', { goal: { text: goal }, decisions, requirements });
   const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions }), stub);
   assert.equal(result.status, 'done', result.summary);
   // D10: the spec goal and decisions reach implementers and reviewers.
@@ -218,7 +227,9 @@ test('agents see the text of covered requirements, and a test ratio above the fl
 test('refuter and adjudicator see the item, the final review diffs from the fork, a blocked final fixer fails the run', async () => {
   const fx = fixture([['W1']]);
   fx.plan.items[0].covers = ['R1'];
+  approve(fx, 'harness/specs/s/plan.json', fx.plan);
   const requirements = [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }];
+  approve(fx, 'harness/specs/s/spec.json', { requirements });
   const { log, calls, stub } = agents(fx.dir, {
     implement: (d) => (d.item.id === 'final' ? { status: 'BLOCKED', concerns: ['cannot reach the file'], skipped: [] } : undefined),
     review: (d) => (calls.filter((c) => c.label === 'review:W1').length === 1 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
@@ -277,6 +288,7 @@ test('Minor findings and notes of an earlier round reach the record and the fina
   const fx = fixture([['W1']]);
   let n = 0;
   const principles = [{ id: 'P1', rule: 'verify', enforced_by: 'verify' }, { id: 'P2', rule: 'review', enforced_by: 'review' }];
+  approve(fx, 'harness/constitution.json', { ...JSON.parse(readFileSync(join(fx.dir, 'harness/constitution.json'), 'utf8')), principles });
   const { calls, stub } = agents(fx.dir, {
     review: () => (n++ === 0 ? { issues: [
       { severity: 'Important', file: 'W1.mjs', line: 1, what: 'bad name' },
@@ -377,4 +389,20 @@ test('a fix-round review gets the previous open findings and reviews only what c
   assert.deepEqual(second.d.previous, ['W1.mjs:1 bad name']);
   assert.equal(second.d.since, first.d.head);
   assert.match(second.prompt, new RegExp(`new issues only in git diff ${first.d.head}\\.\\.${second.d.head}`));
+});
+
+test('Workflow args that differ from the approved files stop the run before any item (R172, T8)', async () => {
+  const fx = fixture([['W1']]);
+  approve(fx, 'harness/specs/s/spec.json', { requirements: [{ id: 'R1', text: 'W1 exports 1.', priority: 'must', area: 'core' }] });
+  // The copied args drop area (step 5 slims it) and keep key order free: still a match.
+  const ok = agents(fx.dir);
+  assert.equal((await runWorkflow(WF, args(fx, { requirements: [{ priority: 'must', text: 'W1 exports 1.', id: 'R1' }] }), ok.stub)).result.status, 'done');
+  // A retyped requirement text is a mismatch.
+  const fy = fixture([['W1']]);
+  approve(fy, 'harness/specs/s/spec.json', { requirements: [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }] });
+  const bad = agents(fy.dir);
+  const { result } = await runWorkflow(WF, args(fy, { requirements: [{ id: 'R1', text: 'W1 exports one.', priority: 'must' }] }), bad.stub);
+  assert.equal(result.status, 'failed');
+  assert.match(result.summary, /the Workflow args differ from the approved files in: requirements\./);
+  assert.equal(bad.log.some((l) => l.cmd.startsWith('harness begin')), false);
 });

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, T8): The main model retypes ~90k chars of approved JSON as Workflow args; a harness brief command per agent would remove it.",
   "files": [

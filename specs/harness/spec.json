@@ -906,6 +906,21 @@
       "priority": "must"
     },
     {
+      "id": "R172",
+      "area": "run",
+      "text": "Before the first item, the run workflow compares a fingerprint of each arg with the approved files through harness args-check and fails the run on any difference.",
+      "source": {
+        "answer": "R66.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R32",
       "area": "run",
       "text": "A worker never asks the user. It returns NEEDS_CONTEXT or BLOCKED.",
@@ -3556,8 +3571,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T03:45:00Z",
-    "sha256": "4cb13541863a1f95161e13824268c5f3c1d5eee69337efec932d87b5fb2a4d54",
+    "at": "2026-10-11T04:00:00Z",
+    "sha256": "6bd1a7c6fc0b92a98f4d7ae2d87b3d7769525b7b939edc5300169b0ff231d03a",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3593,9 +3608,10 @@
       "R62.Q1",
       "R63.Q1",
       "R64.Q1",
-      "R65.Q1"
+      "R65.Q1",
+      "R66.Q1"
     ],
-    "previous": "f113c1f83c1e99dbad8bcfe090c0454466c3c1ba08494d889925e885b71d245e",
+    "previous": "4cb13541863a1f95161e13824268c5f3c1d5eee69337efec932d87b5fb2a4d54",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
