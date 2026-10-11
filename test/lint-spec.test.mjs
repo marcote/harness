@@ -63,6 +63,10 @@ test('each L rule fails on its bad fixture and passes on the good one, including
     const f = fails(mut);
     assert.ok(f.some((x) => x.rule === rule && x.pointer.startsWith(pointer)), `${rule}: ${JSON.stringify(f)}`);
   }
+  // L1 also: every scenario names a surface, and the spec has surfaces (plan lint P5 needs both).
+  assert.ok(fails((s) => { delete s.scenarios[0].surface; }).some((x) => x.rule === 'L1' && x.pointer === '/scenarios/0'));
+  assert.ok(fails((s) => { delete s.surfaces; s.scenarios[0].surface = 'U1'; }).some((x) => x.rule === 'L1' && /surface U1 does not exist/.test(x.message)));
+  assert.ok(fails((s) => { s.surfaces = []; }).some((x) => x.rule === 'L1' && x.pointer === '/surfaces'));
   // L2 also: a second source key breaks "one source".
   assert.ok(fails((s) => { s.decisions[0].source = { answer: 'R1.Q1', quote: 'validar' }; }).some((x) => x.rule === 'L2'));
   // L10 assumption source must be later.

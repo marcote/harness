@@ -9,6 +9,7 @@
     "decisions",
     "assumptions",
     "requirements",
+    "surfaces",
     "scenarios",
     "out_of_scope",
     "approved"
@@ -278,7 +279,8 @@
           }
         },
         "additionalProperties": false
-      }
+      },
+      "minItems": 1
     },
     "requirements": {
       "type": "array",
@@ -396,6 +398,7 @@
         "required": [
           "id",
           "title",
+          "surface",
           "given",
           "when",
           "then"

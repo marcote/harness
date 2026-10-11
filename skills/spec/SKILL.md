@@ -26,6 +26,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Write
 
 9. Write `<dir>/spec.json` to `${CLAUDE_PLUGIN_ROOT}/schemas/spec.schema.json`, with `level` set to this call's level, `constitution_version` from the constitution and `approved: null`.
+   - `surfaces`: each thing a user or another program touches, such as a CLI, a module or an endpoint, as `{"id": "U<n>", "name"}`. Each scenario names its `surface`: its acceptance test runs through it.
    - Each decision, requirement and out-of-scope item has exactly 1 source: a verbatim `quote` of the dictation, an `answer` id, a `fact`, an `assumption` or a `decision`.
    - A quote- or answer-sourced requirement is `must`. An assumption-sourced one is `later` with `add_when`. Only the user moves a requirement to later.
    - A requirement that breaks a principle gets an amendment naming that principle.

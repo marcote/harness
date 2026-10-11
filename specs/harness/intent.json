@@ -849,6 +849,18 @@
           "answer": "Transcripts, con respaldo (Recommended)"
         }
       ]
+    },
+    {
+      "n": 69,
+      "questions": [
+        {
+          "id": "R69.Q1",
+          "phase": "spec",
+          "q": "Smoke 2: plan lint P5 needs a surface for each scenario, but the spec schema, skill and lint treat surfaces as optional, so an approved spec without surfaces blocks the plan. Where is the surface of each scenario decided?",
+          "recommended": "In the spec, required",
+          "answer": "En la spec, obligatorio (Recommended)"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "8a1d965d13d3f4cf4a7fe87e6496f3d144b24dc37229e847c38b0ff53c21bc8a"
+    "sha256": "55a83f7a454dd2994c6d36c6f4384e7c668717a1e0e2933d1ea1da331288edf4"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2936,6 +2936,65 @@
       "model": "sonnet",
       "tier": "design",
       "rung": "stdlib"
+    },
+    {
+      "id": "W39",
+      "deliverable": "The spec schema requires surfaces and a surface per scenario, and the spec skill asks for them.",
+      "covers": [
+        "R175"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W38"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "schemas/spec.schema.json",
+          "skills/spec/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "schemas/spec.schema.json"
+          },
+          {
+            "path": "skills/spec/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "lint plan P5"
+        ],
+        "produces": [
+          "spec.schema.json: surfaces and scenario.surface required"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/lint-spec.test.mjs",
+          "name": "each L rule fails on its bad fixture and passes on the good one, including quoted modals, hyphen compounds and Spanish accents",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2944,8 +3003,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T04:40:00Z",
-    "sha256": "97b89ac9cf5577cb5ee2cfe4122630c3298acba50f53a96410bee9a60c3dc7d1",
+    "at": "2026-10-11T10:00:00Z",
+    "sha256": "95a854331fdd51cbeb4d86565fe3779aa2fe54664e9f4243d00d2e47c5073948",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3014,7 +3073,9 @@
       "R67.Q1",
       "controller: W37 built inline by the controller",
       "R68.Q1",
-      "controller: W38 built inline by the controller"
+      "controller: W38 built inline by the controller",
+      "R69.Q1",
+      "controller: W39 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

@@ -2844,6 +2844,21 @@
         "O1"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R175",
+      "area": "spec",
+      "text": "spec.json lists at least one surface, each scenario names its surface, and spec lint fails before gate 1 when either is missing.",
+      "source": {
+        "answer": "R69.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -3601,8 +3616,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T04:40:00Z",
-    "sha256": "8a1d965d13d3f4cf4a7fe87e6496f3d144b24dc37229e847c38b0ff53c21bc8a",
+    "at": "2026-10-11T10:00:00Z",
+    "sha256": "55a83f7a454dd2994c6d36c6f4384e7c668717a1e0e2933d1ea1da331288edf4",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3641,9 +3656,10 @@
       "R65.Q1",
       "R66.Q1",
       "R67.Q1",
-      "R68.Q1"
+      "R68.Q1",
+      "R69.Q1"
     ],
-    "previous": "73d26bf3a940a31f262b2d4a505a69cf21354d86b8a2279c339f4aa88907eda2",
+    "previous": "8a1d965d13d3f4cf4a7fe87e6496f3d144b24dc37229e847c38b0ff53c21bc8a",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
