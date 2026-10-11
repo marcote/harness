@@ -119,12 +119,18 @@ function implement(item, wt, extra = {}, model) {
   })}`, model ? { ...o, model } : o);
 }
 
-async function assess(item, wt, res) {
+// T3: from fix round 1 on, the reviewer checks the previous open findings and reviews only what changed since the last review.
+async function assess(item, wt, res, previous) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   // R33: a failed check or a file outside the fence is a finding before review.
   if (c.exit) return c.out.data?.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
-  const ctx = { item, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
-  const reviews = [agent(`Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}. ${data(ctx)}`, opts('reviewer', `review:${item.id}`, REVIEW, item))];
+  const since = previous?.length && wt.reviewed;
+  wt.reviewed = c.out.head;
+  const ctx = { item, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns, ...(since && { previous, since }) };
+  const ask = since
+    ? `Re-review work item ${item.id} after a fix round in ${wt.worktree}: check each previous finding against git diff ${wt.base}..${c.out.head}, and look for new issues only in git diff ${since}..${c.out.head}.`
+    : `Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}.`;
+  const reviews = [agent(`${ask} ${data(ctx)}`, opts('reviewer', `review:${item.id}`, REVIEW, item))];
   if (lv('ponytail-reviewer').model) {
     reviews.push(agent(`Review work item ${item.id} for over-engineering only: what to delete, simplify or replace with stdlib or native. ${data(ctx)}`, opts('ponytail-reviewer', `ponytail:${item.id}`, REVIEW, item, 'reviewer')));
   }
@@ -206,7 +212,7 @@ async function runItem(item) {
       await finishItem(item, res, wt, [...findings, ...blocked], { ...adj, ...(stop && { stop }) });
       return stop ? 'stopped' : 'failed';
     }
-    findings = await assess(item, wt, res);
+    findings = await assess(item, wt, res, findings.filter(isOpen).map((f) => f.text));
     if (!findings.some(isOpen)) {
       const m = await harness('merge', run, item.id);
       if (!m.exit) {

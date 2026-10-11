@@ -966,6 +966,21 @@
       "priority": "must"
     },
     {
+      "id": "R171",
+      "area": "run",
+      "text": "From fix round 1 on, the reviewer checks the previous open findings and looks for new issues only in the changes since its last review.",
+      "source": {
+        "answer": "R64.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R35",
       "area": "run",
       "text": "After round 5, or from round 2 on when open findings did not drop for 2 rounds in a row, an adjudicator records one ruling for each open finding.",
@@ -3541,8 +3556,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T03:20:00Z",
-    "sha256": "286a55c3c4a61efc8c66ff130a4f543c20b74c337ace10904a47a5a87e30ca96",
+    "at": "2026-10-11T03:35:00Z",
+    "sha256": "f113c1f83c1e99dbad8bcfe090c0454466c3c1ba08494d889925e885b71d245e",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3576,9 +3591,10 @@
       "R60.Q1",
       "R61.Q1",
       "R62.Q1",
-      "R63.Q1"
+      "R63.Q1",
+      "R64.Q1"
     ],
-    "previous": "8f17a6fcfc2fbe6656b450acac49a08e9cccb041ad97c3e8d3fec42d5d51fda4",
+    "previous": "286a55c3c4a61efc8c66ff130a4f543c20b74c337ace10904a47a5a87e30ca96",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

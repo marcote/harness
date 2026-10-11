@@ -789,6 +789,18 @@
           "answer": "Corte por falta de progreso (Recommended)"
         }
       ]
+    },
+    {
+      "n": 64,
+      "questions": [
+        {
+          "id": "R64.Q1",
+          "phase": "spec",
+          "q": "Review 2, T3: each fix round runs a fresh full review that does not know the previous findings, re-judges round-0 code and keeps finding new issues. What does the reviewer check in fix rounds?",
+          "recommended": "Previous findings plus what changed",
+          "answer": "Hallazgos previos + lo nuevo (Recommended)"
+        }
+      ]
     }
   ]
 }

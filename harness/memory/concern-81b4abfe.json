@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, T3): Each fix round runs a fresh full review instead of checking previous findings and the fix delta (~$3, overlaps T1).",
   "files": [

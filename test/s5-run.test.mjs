@@ -365,3 +365,16 @@ test('a concern without files gets the item fence, so the next spec finds it by 
   const hit = m.open.find((e) => e.text === 'retry on 429 is naive');
   assert.deepEqual(hit?.files, ['W1.mjs', 'test/W1.test.mjs']);
 });
+
+test('a fix-round review gets the previous open findings and reviews only what changed since (T3)', async () => {
+  const fx = fixture([['W1']]);
+  let n = 0;
+  const { calls, stub } = agents(fx.dir, { review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'bad name' }] } : {}) });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'done', result.summary);
+  const [first, second] = calls.filter((c) => c.label === 'review:W1');
+  assert.equal(first.d.previous, undefined);
+  assert.deepEqual(second.d.previous, ['W1.mjs:1 bad name']);
+  assert.equal(second.d.since, first.d.head);
+  assert.match(second.prompt, new RegExp(`new issues only in git diff ${first.d.head}\\.\\.${second.d.head}`));
+});

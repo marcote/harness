@@ -40,6 +40,14 @@ Report as Minor: a `ponytail:` comment that does not name both its ceiling and i
 
 Never report as over-engineering: input validation at trust boundaries, error handling that prevents data loss, security measures, accessibility basics, anything the item explicitly requests.
 
+## Fix rounds
+
+When the prompt has `previous` and `since`, a fix round ran after your last review:
+
+- Check each previous finding against the item diff. Report it again, with its file and line, only when it is still open.
+- Look for new issues only in `git diff <since>..<head>`, the fixer's changes. Code outside it had its full review.
+- Concerns, scenarios and spec compliance still apply to the whole item.
+
 ## Implementer concerns
 
 Your prompt may carry `concerns`, the implementer's doubts and decisions. Return one `concern_verdicts` entry per concern, with `concern` copied verbatim:
