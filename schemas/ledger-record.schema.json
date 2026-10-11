@@ -104,6 +104,44 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "rulings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ruling",
+          "why",
+          "cost_if_wrong",
+          "deviation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ruling": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cost_if_wrong": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deviation": {
+            "type": "boolean"
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

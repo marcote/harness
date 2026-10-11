@@ -1043,6 +1043,21 @@
       "cut_by": "R19.Q2"
     },
     {
+      "id": "R164",
+      "area": "run",
+      "text": "ledger.jsonl records the rulings of each item, report.html reads them there, and a resumed run restores the rulings, concerns and Minor findings of each completed item.",
+      "source": {
+        "answer": "R55.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R46",
       "area": "run",
       "text": "harness begin creates one git worktree per item from the spec branch head at .harness/wt/<slug>-<item>.",
@@ -3434,8 +3449,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T00:10:00Z",
-    "sha256": "b575c56e92fb2013f564e006396c1e24082a98633b8704db06d35b3148890335",
+    "at": "2026-10-11T00:40:00Z",
+    "sha256": "16d94ad80c4f64d1383f5ee710a3e138169e820144556c6dffba7d759891947f",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3459,9 +3474,10 @@
       "R51.Q1",
       "R52.Q1",
       "R53.Q1",
-      "R54.Q1"
+      "R54.Q1",
+      "R55.Q1"
     ],
-    "previous": "cbd685c1eac36a8e666ee24913fdf0c78a780c1a91593eba10bef750702d4d32",
+    "previous": "b575c56e92fb2013f564e006396c1e24082a98633b8704db06d35b3148890335",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

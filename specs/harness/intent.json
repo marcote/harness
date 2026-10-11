@@ -674,6 +674,18 @@
           "answer": "Prohibirla (Recommended)"
         }
       ]
+    },
+    {
+      "n": 55,
+      "questions": [
+        {
+          "id": "R55.Q1",
+          "phase": "spec",
+          "q": "Review C6: a resumed run loses the rulings, concerns and Minor findings of the first session; rulings.json holds only the last session. Where does a resumed run get them?",
+          "recommended": "Ledger plus prior",
+          "answer": "Sí, ledger + prior (Recommended)"
+        }
+      ]
     }
   ]
 }

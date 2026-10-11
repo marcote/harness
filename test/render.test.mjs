@@ -49,8 +49,7 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   assert.match(plan, /Wave 2/); assert.match(plan, /second/); assert.match(plan, /good out/);
   const rd = join(root, '.harness/runs/r1');
   mkdirSync(rd, { recursive: true });
-  writeFileSync(join(rd, 'ledger.jsonl'), JSON.stringify({ item: 'W1', status: 'done', commit: 'abcdef123', concerns: [] }) + '\n');
-  j(join(rd, 'rulings.json'), { rulings: [{ id: 'RU-1', ruling: 'accept', why: 'reason A', cost_if_wrong: 'costs a day', deviation: true }] });
+  writeFileSync(join(rd, 'ledger.jsonl'), JSON.stringify({ item: 'W1', status: 'done', commit: 'abcdef123', concerns: [], rulings: [{ id: 'RU-1', ruling: 'accept', why: 'reason A', cost_if_wrong: 'costs a day', deviation: true }] }) + '\n');
   writeFileSync(join(root, 'harness/lessons.jsonl'), JSON.stringify({ run: 'r1', signals: [{ signal: 'rework', value: 3, threshold: 2, crossed: true }] }) + '\n');
   const rep = readFileSync(renderReport(rd), 'utf8');
   assert.match(rep, /costs a day/);            // R38

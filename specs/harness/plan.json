@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "b575c56e92fb2013f564e006396c1e24082a98633b8704db06d35b3148890335"
+    "sha256": "16d94ad80c4f64d1383f5ee710a3e138169e820144556c6dffba7d759891947f"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2125,6 +2125,78 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W26",
+      "deliverable": "harness record writes rulings to the ledger, the report reads them there, and the workflow restores prior ledger state on resume.",
+      "covers": [
+        "R164"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W25"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "schemas/ledger-record.schema.json",
+          "lib/cmd/record.mjs",
+          "lib/render.mjs",
+          "workflows/run.mjs",
+          "skills/run/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "schemas/ledger-record.schema.json"
+          },
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/render.mjs"
+          },
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W23 run.mjs final phase"
+        ],
+        "produces": [
+          "workflows/run.mjs: args.prior = [{item, concerns, rulings, findings}]",
+          "ledger record: rulings?: [adjudicator ruling]"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/s7-stop.test.mjs",
+          "name": "a resumed run starts from the ledger: rulings reach the report and dependent items, Minor findings reach the final triage (C6)",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "design",
+      "rung": "stdlib"
     }
   ],
   "final": {
@@ -2133,8 +2205,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T00:10:00Z",
-    "sha256": "d206e46c3d2e94474fe6402fdf4ca4a33936cc982be3f38a9882e09b005fc861",
+    "at": "2026-10-11T00:40:00Z",
+    "sha256": "d93130b4ecb93b9bbe2f3e31768615fb18ba64b3feca96c5014750a0c8a434ec",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2176,7 +2248,9 @@
       "R53.Q1",
       "controller: W24 built inline by the controller",
       "R54.Q1",
-      "controller: W25 built inline by the controller"
+      "controller: W25 built inline by the controller",
+      "R55.Q1",
+      "controller: W26 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

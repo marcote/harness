@@ -117,3 +117,39 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.equal(second.log[0].cmd, 'harness begin r1 W3 --from harness/s');
   assert.deepEqual(second.calls.filter((c) => c.type === 'implementer').map((c) => c.d.item.id), ['W3']);
 });
+
+test('a resumed run starts from the ledger: rulings reach the report and dependent items, Minor findings reach the final triage (C6)', async () => {
+  const fx = fixture([['W1'], ['W2', ['W1']]]);
+  const { dir } = fx;
+  const stop = { class: 'irreversible', why: 'W2 drops column users.email' };
+  // Session 1: W1 merges through the breaker with a ruling, a concern and a Minor finding; W2 stops.
+  const first = agents(dir, {
+    implement: (d) => {
+      if (d.item.id === 'W2') return { status: 'BLOCKED', concerns: [], skipped: [], stop };
+      if (!d.fix_round) { writeItem(d); return { status: 'DONE', concerns: ['W1 concern'], skipped: [] }; }
+      return undefined;
+    },
+    review: () => ({ issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'vague name' }, { severity: 'Minor', file: 'W1.mjs', line: 1, what: 'W1 wording' }] }),
+    adjudicate: (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'keep W1', why: 'session 1 ruling', cost_if_wrong: 'a vague name', deviation: false })) }),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'stop');
+  git(dir, 'worktree', 'remove', '--force', join(dir, '.harness/wt/s-W2'));
+  git(dir, 'branch', '-D', 'harness-wt/s-W2');
+
+  // Session 2: done and prior come from the ledger, as run skill step 4 builds them.
+  const recs = ledger(dir);
+  const done = recs.filter((r) => r.commit).map((r) => r.item);
+  const prior = done.map((id) => {
+    const r = recs.filter((x) => x.item === id).at(-1);
+    return { item: r.item, concerns: r.concerns, rulings: r.rulings, findings: r.findings.filter((f) => f.severity === 'Minor') };
+  });
+  const second = agents(dir);
+  const again = await runWorkflow(WF, args(fx, { done, prior }), second.stub);
+  assert.equal(again.result.status, 'done', again.result.summary);
+  const w1 = second.calls.find((c) => c.label === 'implement:W2').d.from_items.find((x) => x.id === 'W1');
+  assert.deepEqual(w1.concerns, ['W1 concern']);
+  assert.equal(w1.rulings[0].why, 'session 1 ruling');
+  assert.ok(second.calls.find((c) => c.label === 'final:review').d.deferred_minor.some((m) => m.item === 'W1' && /W1 wording/.test(m.text)));
+  assert.ok(readFileSync(join(dir, '.harness/runs/r1/report.html'), 'utf8').split('<h2>Rulings</h2>')[1].includes('session 1 ruling'));
+  assert.match(again.result.summary, /\nrulings: 1 \(0 deviation\)\n/);
+});

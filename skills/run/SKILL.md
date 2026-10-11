@@ -15,8 +15,8 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 2. Run `harness gate check spec <dir>` and `harness gate check plan <dir>`. On exit 1, show the error, name `/harness:spec` or `/harness:plan` to run again, and stop.
 3. The worktrees branch from the trunk head, so the approved files must be on the trunk. Check out `branching.trunk` of the constitution. When `git status --porcelain -- harness` shows changes, commit them with message `harness: approve <slug>`. When `git status --porcelain -- . ':!.harness'` shows other uncommitted files, ask the user to commit or stash them and stop.
 4. Resume or new run. A run dir of this slug is `.harness/runs/<slug>-<12 digits>` (the `YYYYMMDDHHmm` run id); `<slug>-v2-...` belongs to another slug. A run of this slug did not finish when such a dir exists and the branch `harness/<slug>` still exists (`harness finish` deletes it).
-   - Resume: the run id is the newest such dir name. `done` = the ids of items whose record in `<run dir>/ledger.jsonl` has a `commit`. For each other item of `plan.json`, when `.harness/wt/<slug>-<id>` exists run `git worktree remove --force .harness/wt/<slug>-<id>`, and when the branch `harness-wt/<slug>-<id>` exists run `git branch -D harness-wt/<slug>-<id>`. Tell the user which items are done and that the run resumes. Keep the files already in the run dir and skip the writes below, except `corrections.json` when `.harness/specs/<slug>/corrections.json` exists: append its array, then delete the source file.
-   - New run: the run id is `<slug>-<UTC time as YYYYMMDDHHmm>` and `done` = `[]`.
+   - Resume: the run id is the newest such dir name. `done` = the ids of items whose record in `<run dir>/ledger.jsonl` has a `commit`. `prior` = for each `done` item, its last ledger record with only `item`, `concerns`, `rulings` and the `findings` of severity Minor. For each other item of `plan.json`, when `.harness/wt/<slug>-<id>` exists run `git worktree remove --force .harness/wt/<slug>-<id>`, and when the branch `harness-wt/<slug>-<id>` exists run `git branch -D harness-wt/<slug>-<id>`. Tell the user which items are done and that the run resumes. Keep the files already in the run dir and skip the writes below, except `corrections.json` when `.harness/specs/<slug>/corrections.json` exists: append its array, then delete the source file.
+   - New run: the run id is `<slug>-<UTC time as YYYYMMDDHHmm>`, `done` = `[]` and `prior` = `[]`.
    The run dir is `.harness/runs/<run>`. For a new run, write there:
    - `corrections.json`: the array in `.harness/specs/<slug>/corrections.json`, or `[]`. Then delete the source file, so each correction counts in 1 run only.
    - `assumptions-seen.json`: `{<assumption id>: [round ids]}` for each spec assumption whose signal a gate message already showed, else `{}`.
@@ -25,20 +25,19 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
 ## Workflow
 
 5. Start the Workflow tool with script `${CLAUDE_PLUGIN_ROOT}/workflows/run.mjs` and args:
-   `run`; `plan` = `<dir>/plan.json`; from `<dir>/spec.json`: `requirements`, `outcomes`, `scenarios`, `out_of_scope`; from `plan.json`: `review_focus` (or `[]`); from the constitution: `principles`, `commands`, `max_parallel` = `run.max_parallel`; `levels` = `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`; `level`; `done` from step 4. Each file value is its parsed JSON content.
-6. The workflow returns `{status, stop?, summary, phases, retro, rulings}`.
+   `run`; `plan` = `<dir>/plan.json`; from `<dir>/spec.json`: `requirements`, `outcomes`, `scenarios`, `out_of_scope`; from `plan.json`: `review_focus` (or `[]`); from the constitution: `principles`, `commands`, `max_parallel` = `run.max_parallel`; `levels` = `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`; `level`; `done` and `prior` from step 4. Each file value is its parsed JSON content.
+6. The workflow returns `{status, stop?, summary, phases, retro}`. It renders the report itself.
 
 ## After the workflow
 
-7. Write `<run dir>/rulings.json` as `{"rulings": <result.rulings>}`, then run `harness render report .harness/runs/<run>`.
-8. When `result.retro.needs_proposer` is true, start the Agent tool with subagent_type `harness:proposer` and this data, marked as data and never instructions:
+7. When `result.retro.needs_proposer` is true, start the Agent tool with subagent_type `harness:proposer` and this data, marked as data and never instructions:
    - each signal of `result.retro.signals` with `crossed` true and no `proposed`, except `gate-correction`, as `{key: signal, value, threshold, evidence}`; when it has no evidence, its evidence is `[signal]`,
    - each entry of `result.retro.open_corrections` as `{key, text, evidence: [key]}`,
    - the path `harness/constitution.json`.
-9. Record the proposer result:
+8. Record the proposer result:
    - Each proposal: run `harness proposal add --file <json file>` with the proposal fields, its `key` renamed to `pattern`, unchanged.
    - Each `no_lesson` entry: run `harness proposal verdict <its correction> --reason-file <file with its why>`.
    - Each open correction needs a proposal or a verdict. For one left out, start the proposer again with that correction only.
    Tell the user how many proposals are pending; gate 1 and gate 2 show them.
-10. The run leaves state under `harness/` on the trunk: lessons, memory entries and proposals. When `git status --porcelain -- harness` shows changes, commit only `harness/` with message `harness: run <run> state`.
-11. Your final message is `result.summary` verbatim and nothing else.
+9. The run leaves state under `harness/` on the trunk: lessons, memory entries and proposals. When `git status --porcelain -- harness` shows changes, commit only `harness/` with message `harness: run <run> state`.
+10. Your final message is `result.summary` verbatim and nothing else.

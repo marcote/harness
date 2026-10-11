@@ -1,13 +1,14 @@
 export const meta = {
   name: 'harness-run',
   description: 'Runs an approved plan: items in parallel worktrees, check, review, refuter, fix loop, breaker, merges, final review, audit, finish, then retro on each exit.',
-  whenToUse: 'Started by /harness:run after gate 2. Returns {status, stop?, summary, phases, retro, rulings}. Renders report.html; the caller writes the run inputs and rulings.json, then renders again (see the end of the script).',
+  whenToUse: 'Started by /harness:run after gate 2. Returns {status, stop?, summary, phases, retro}. Renders report.html; the caller writes the run inputs (see the end of the script).',
 };
 
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
 // The caller passes the approved plan, the spec requirements, outcomes and scenarios, the constitution principles and commands, out_of_scope,
-// review_focus, baseline/levels.json, the level of this call (R115), run.max_parallel and the ids already merged (resume).
-const { run, plan, requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [] } = args;
+// review_focus, baseline/levels.json, the level of this call (R115), run.max_parallel, and on resume the ids already merged and
+// prior: their last ledger records ({item, concerns, rulings, findings}).
+const { run, plan, requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [] } = args;
 const spec = `harness/${plan.spec.id}`;
 
 // Agent output schemas: copies of schemas/agents/*.json, since the script cannot read files.
@@ -79,6 +80,13 @@ async function refute(findings, n, ctx, label) {
 }
 
 const concernsOf = {}, rulingsOf = {}, minors = [], skipped = [], rulings = [];
+// C6: a resumed run starts from the ledger of the first session: its rulings, its concerns for dependent items, its Minor for the final triage.
+for (const r of prior) {
+  concernsOf[r.item] = r.concerns ?? [];
+  rulingsOf[r.item] = r.rulings ?? [];
+  rulings.push(...(r.rulings ?? []).map((x) => ({ ...x, item: r.item })));
+  minors.push(...(r.findings ?? []).filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: r.item, text: f.text })));
+}
 let stopped;
 // Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to plan.base.
 let fork;
@@ -140,7 +148,7 @@ async function finishItem(item, res, wt, findings, extra = {}) {
   minors.push(...findings.filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: item.id, text: f.text })));
   await record(item, {
     status: res.status, findings, concerns: [...res.concerns.filter((c) => !['resolved', 'not_applicable'].includes(wt.verdicts?.get(c))), ...(wt.cannot ?? [])], skipped: res.skipped,
-    ...(wt.observed?.length && { outside_fence: wt.observed }), ...(wt.facts?.length && { facts: wt.facts }), ...extra,
+    ...(wt.observed?.length && { outside_fence: wt.observed }), ...(wt.facts?.length && { facts: wt.facts }), ...(rulingsOf[item.id] && { rulings: rulingsOf[item.id] }), ...extra,
   });
 }
 
@@ -273,11 +281,9 @@ try {
 }
 
 // R85: the retro phase runs on each exit. Its failure never hides the run result.
-// ponytail: PF4 leaves the script no fs and no harness command writes run inputs or rulings.json.
-// The workflow renders report.html on each exit; deviation rulings reach it through `record --outcome {deviations}`.
-// The caller (/harness:run, W14 skills/run/SKILL.md) owns the rest: before the run, <runDir>/corrections.json and assumptions-seen.json
-// (retro reads them); after it, <runDir>/rulings.json = {rulings} from this result, then `harness render report <runDir>` again.
-// Ceiling: without that caller step the report's Rulings table is empty. Upgrade: a `harness record --rulings` command, then render here only.
+// The workflow renders report.html on each exit; rulings reach it through the ledger (record --outcome {rulings}).
+// PF4: the script has no fs, so the caller (/harness:run, skills/run/SKILL.md) writes <runDir>/corrections.json and
+// assumptions-seen.json before the run; retro reads them.
 phase('retro');
 let retro;
 try {
@@ -306,4 +312,4 @@ const summary = [
   ...skipped.slice(0, 3).map((s) => `skipped: ${s.what} (add when ${s.add_when})`),
 ].join('\n');
 
-return { status, ...(stopped && { stop: stopped }), summary, phases, retro, rulings };
+return { status, ...(stopped && { stop: stopped }), summary, phases, retro };
