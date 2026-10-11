@@ -837,6 +837,18 @@
           "answer": "Sonnet si solo hay Minor (Recommended)"
         }
       ]
+    },
+    {
+      "n": 68,
+      "questions": [
+        {
+          "id": "R68.Q1",
+          "phase": "spec",
+          "q": "Review 2, T10: the retro token signal counts output tokens only (~5.6k per item vs ~207k real), so no waste shows up. How does the retro measure tokens?",
+          "recommended": "Transcripts, with a fallback",
+          "answer": "Transcripts, con respaldo (Recommended)"
+        }
+      ]
     }
   ]
 }

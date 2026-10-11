@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, T10): The retro tokens signal counts output tokens only (~5.6k per item vs ~207k real).",
   "files": [

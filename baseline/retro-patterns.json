@@ -86,7 +86,7 @@
   },
   {
    "id": "tokens",
-   "signal": "Output tokens per item",
+   "signal": "Tokens per item (input, cache and output, from the transcripts)",
    "threshold_text": "+50% versus the mean of the last 5 runs",
    "threshold": 50,
    "proposal": "Name the phase that grew. Propose a prompt or tier change."

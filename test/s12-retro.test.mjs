@@ -141,3 +141,33 @@ test('a correction of an earlier run stays open, and a crossed signal carries th
   const p3 = out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([p3.threshold, p3.crossed, p3.rejected], [6, true, [{ change: 'set level = "lite"', reason: 'lite skips the refuter' }]]);
 });
+
+test('harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only (R174, T10)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  put('.harness/runs/r1/ledger.jsonl', ['W1', 'W2', 'final'].map((item) => JSON.stringify({ id: `r1-${item}`, at: '2026-01-02T00:00:00Z', run: 'r1', item, level: 'full', status: 'DONE', findings: [] })).join('\n') + '\n');
+  put('harness/lessons.jsonl', JSON.stringify({ run: 'r0', at: '2026-01-01T00:00:00Z', signals: [{ signal: 'tokens-per-item', value: 1000, threshold: 0, crossed: false }] }) + '\n');
+  // Given: 2 agents; the implementer's message is streamed twice and counts once.
+  const msg = (id, u) => JSON.stringify({ type: 'assistant', message: { id, usage: u } });
+  put('tx/agent-a.meta.json', { agentType: 'harness:implementer', workflowPhase: 'items' });
+  put('tx/agent-a.jsonl', [msg('m1', { input_tokens: 10, cache_creation_input_tokens: 1000, cache_read_input_tokens: 2000, output_tokens: 90 }), msg('m1', { input_tokens: 10, cache_creation_input_tokens: 1000, cache_read_input_tokens: 2000, output_tokens: 90 })].join('\n') + '\n');
+  put('tx/agent-b.meta.json', { agentType: 'harness:runner', workflowPhase: 'retro' });
+  put('tx/agent-b.jsonl', msg('m2', { input_tokens: 5, cache_creation_input_tokens: 500, cache_read_input_tokens: 0, output_tokens: 5 }) + '\n');
+
+  const t = cli('tokens', 'r1', '--transcripts', join(dir, 'tx'));
+  assert.equal(t.code, 0, JSON.stringify(t.out));
+  assert.deepEqual(t.out.total, { input: 15, cache_write: 1500, cache_read: 2000, output: 95 });
+  assert.equal(t.out.per_item, 1805); // 3610 tokens over W1 and W2
+  const growth = t.out.signals.find((s) => s.signal === 'tokens-growth');
+  assert.deepEqual([growth.value, growth.crossed, growth.evidence], [81, true, ['phase items']]);
+  const saved = JSON.parse(readFileSync(join(dir, '.harness/runs/r1/tokens.json'), 'utf8'));
+  assert.deepEqual(saved.by_role.runner, { input: 5, cache_write: 500, cache_read: 0, output: 5 });
+  assert.match(readFileSync(cli('render', 'report', '.harness/runs/r1').out.path, 'utf8'), /1805 tokens per item/);
+
+  // A missing transcript dir: output only, no signal, and the run still goes on (exit 0).
+  const f = cli('tokens', 'r1', '--transcripts', join(dir, 'nope'));
+  assert.deepEqual([f.code, f.out.source, f.out.signals], [0, 'output only', []]);
+  assert.equal(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/tokens.json'), 'utf8')).source, 'output only');
+});
