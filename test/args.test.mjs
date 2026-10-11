@@ -70,12 +70,21 @@ test('harness args run prints the slim run args, which pass args-check; a resume
   ]);
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution', 'W2=R9.Q9').code, 2);
   assert.equal(f.cli('args', 'run', 's', '../x').code, 2);
+  // Items in flight when one stops may stop too: each stopped item carries its own answer.
+  r = f.cli('args', 'run', 's', 's-202610111955', '--resolution', 'W2=R2.Q1', '--resolution', 'W1=R1.Q1');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.deepEqual(r.out.prior.map((p) => p.resolution?.id), ['R1.Q1', 'R2.Q1']);
+  // A mistyped level or an extra word is refused, never replaced by the constitution level.
+  assert.equal(f.cli('args', 'run', 's', 's-202610111955', 'fulll').code, 2);
+  assert.equal(f.cli('args', 'run', 's', 's-202610111955', 'full', 'x').code, 2);
+  assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution').code, 2);
 });
 
 test('harness args spec-check prints each requirement source text, previous verdicts and uncited sentences', () => {
   const f = fixture();
   mkdirSync(join(f.root, '.harness/specs/s'), { recursive: true });
   f.w('.harness/specs/s/fidelity.json', [{ id: 'R1', refuted: false, key: 'k' }]);
+  assert.equal(f.cli('args', 'spec-check', 's', 'fulll').code, 2);
   const r = f.cli('args', 'spec-check', 's');
   assert.equal(r.code, 0, JSON.stringify(r.out));
   const a = r.out;
