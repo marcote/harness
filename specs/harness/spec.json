@@ -2044,6 +2044,21 @@
       "priority": "must"
     },
     {
+      "id": "R181",
+      "area": "memory",
+      "text": "harness approve plan gives each decision and later entry of its spec without files the files of the plan fence.",
+      "source": {
+        "answer": "R76.Q1"
+      },
+      "scenarios": [
+        "S15"
+      ],
+      "serves": [
+        "O7"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R111",
       "area": "memory",
       "text": "Each gate and each report shows open backlog counts by kind.",
@@ -3692,8 +3707,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T12:40:00Z",
-    "sha256": "2a6e82f945e448055d7c236bde8210c86bc6fe3f428d394919e4ea1971d9c351",
+    "at": "2026-10-11T13:00:00Z",
+    "sha256": "02314a473a7a1c61c15fba2b047a20efb01bcd8e1e5f69185848f3913f7573b6",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3739,9 +3754,10 @@
       "R72.Q1",
       "R73.Q1",
       "R74.Q1",
-      "R75.Q1"
+      "R75.Q1",
+      "R76.Q1"
     ],
-    "previous": "3af603f7216cc244e6889697096af395c3763568b4cc5da7eec62265c71b9aa3",
+    "previous": "2a6e82f945e448055d7c236bde8210c86bc6fe3f428d394919e4ea1971d9c351",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -933,6 +933,18 @@
           "answer": "Spec entregada = historia; cambio = spec nueva (Recommended)"
         }
       ]
+    },
+    {
+      "n": 76,
+      "questions": [
+        {
+          "id": "R76.Q1",
+          "phase": "spec",
+          "q": "Review 3, J7: gate 1 writes decision and later entries with no files, so memory match never shows them to the next spec, which needs them to supersede decisions. How do they reach the next spec?",
+          "recommended": "The plan fence at plan approval",
+          "answer": "Cerco del plan al aprobarlo (Recommended)"
+        }
+      ]
     }
   ]
 }

@@ -54,3 +54,21 @@ test('a plan approved for an earlier version of the spec fails the plan gate aft
   const r = cli('gate', 'check', 'plan', 'harness/specs/s');
   assert.deepEqual([r.code, r.out.code, r.out.data], [1, 'SPEC_CHANGED', { spec: v2, plan: v1 }]);
 });
+
+test('gate 2 gives the spec decisions and later entries the plan fence, so the next spec finds them by file (J7)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s8 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
+  writeFileSync(join(dir, 'harness/specs/s/spec.json'), JSON.stringify({ id: 's', goal: 'g', approved: null,
+    decisions: [{ id: 'D1', text: 'stats prints JSON.', source: { answer: 'R1.Q1' } }],
+    requirements: [{ id: 'R1', text: 'Sort by column.', priority: 'later', add_when: 'A user asks.' }] }));
+  const v1 = cli('approve', 'spec', 'harness/specs/s', '--by', 'R1.Q1');
+  assert.equal(v1.code, 0, JSON.stringify(v1.out));
+  writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ spec: { id: 's', sha256: v1.out.approved }, approved: null,
+    items: [{ id: 'W1', files: { create: ['src/stats.mjs'], modify: ['src/cli.mjs'] }, tests: [{ path: 'test/stats.test.mjs' }] }] }));
+  const p = cli('approve', 'plan', 'harness/specs/s', '--by', 'R2.Q1');
+  assert.equal(p.out.filed.length, 2, JSON.stringify(p.out));
+  const m = cli('memory', 'match', 'src/cli.mjs').out;
+  assert.deepEqual(m.decisions.map((e) => e.spec.ref), ['D1']);
+  assert.deepEqual(m.open.filter((e) => e.kind === 'later').map((e) => e.spec.ref), ['R1']);
+});
