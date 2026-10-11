@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The test never asserts the interfig success path: the SVG is inlined and the figure-svg.mjs invocation ('-' out) is correct. PF1 says the script writes to the out path, so the real call is only inferred.",
   "evidence": [
     "test/render.test.mjs:14",
-    "review of W5"
+    "review of W5",
+    "Fixed in the Minor batch 4 (test gaps), checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "test/render.test.mjs"

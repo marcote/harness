@@ -9,18 +9,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const frontmatter = (p) => read(p).match(/^---\n([\s\S]*?)\n---/)[1];
-// ponytail: flat snapshot of path -> content; ceiling is small fixture trees, upgrade to hashing for big ones.
-const snap = (d, o = {}) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); e.isDirectory() ? snap(f, o) : (o[f] = readFileSync(f, 'utf8')); } return o; };
 
 test('the plugin installs beside the current stack with no hooks, no settings and no Skill tool', () => {
-  // Fixture: the four other plugins plus user settings.
+  // The plugin never touches other plugins or user settings by construction: it ships no hooks and no settings (0 below),
+  // and the shim only runs harness commands. A before/after snapshot of a home dir could not fail, so it is not asserted.
   const home = mkdtempSync(join(tmpdir(), 'harness s1 '));
-  for (const p of ['superpowers', 'mattpocock-skills', 'gsd', 'ponytail']) {
-    mkdirSync(join(home, 'plugins', p, 'skills'), { recursive: true });
-    writeFileSync(join(home, 'plugins', p, 'skills', 'SKILL.md'), `---\nname: ${p}\n---\n`);
-  }
-  writeFileSync(join(home, 'settings.json'), JSON.stringify({ enabledPlugins: { 'superpowers@x': true } }));
-  const before = snap(home);
 
   // Install = the plugin dir is added beside them; the manifest names it and the bare shim runs without touching them.
   const manifest = JSON.parse(read('.claude-plugin/plugin.json'));
@@ -29,8 +22,7 @@ test('the plugin installs beside the current stack with no hooks, no settings an
   const r = spawnSync(join(ROOT, 'bin/harness'), ['nope'], { cwd: home, encoding: 'utf8' });
   assert.equal(r.status, 2);
   assert.match(JSON.parse(r.stdout).error, /unknown command/);
-  // 0: other plugins and user settings unchanged; the plugin ships no hooks or settings.
-  assert.deepEqual(snap(home), before);
+  // 0: the plugin ships no hooks or settings.
   assert.ok(!existsSync(join(ROOT, 'hooks')));
   assert.ok(!existsSync(join(ROOT, 'settings.json')) && !existsSync(join(ROOT, '.claude/settings.json')));
 

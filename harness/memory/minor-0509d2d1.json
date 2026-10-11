@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Then 5 passes on any failure under /items/1, because deleting rung makes the schema (L1) fail first. It does not pin the rung rule. Assert the L1 pointer, or P10 /items/1/rung.",
   "evidence": [
     "test/s4-plan.test.mjs:83",
-    "review of W7"
+    "review of W7",
+    "Fixed in the Minor batch 4 (test gaps), checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "test/s4-plan.test.mjs"

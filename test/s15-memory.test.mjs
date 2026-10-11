@@ -43,7 +43,9 @@ test('a new spec sees past decisions and fresh facts', () => {
     decisions: [{ id: 'D2', text: 'Use SQLite.', source: { quote: 'q' }, supersedes: ['D2'] }],
   });
   // R130 reachable from a lint-valid spec: lint raises nothing on the supersedes pointer.
-  assert.deepEqual(lintSpec(join(dir, 'harness/specs/b')).failures.filter((f) => /supersedes/.test(f.pointer ?? '')), []);
+  const lb = lintSpec(join(dir, 'harness/specs/b')).failures;
+  assert.ok(lb.every((f) => typeof f.pointer === 'string'), JSON.stringify(lb)); // every failure has a pointer, so the filter below means something
+  assert.deepEqual(lb.filter((f) => f.pointer.includes('supersedes')), []);
   const b = cli('approve', 'spec', 'harness/specs/b', '--by', 'R1.Q1');
   assert.deepEqual(b.superseded, a.decisions);
   assert.deepEqual(cli('memory', 'match', 'src/db.ts').decisions, []);
@@ -60,5 +62,10 @@ test('a new spec sees past decisions and fresh facts', () => {
   spec('c', true); refuse('c', 0);
   spec('e'); spec('f'); cli('approve', 'spec', 'harness/specs/e', '--by', 'R1.Q1'); cli('approve', 'spec', 'harness/specs/f', '--by', 'R1.Q1');
   spec('g', true); refuse('g', 2);
+  // A cross-spec ref <spec>:<Dn> picks exactly 1 of the 2 active D9 entries.
+  put('harness/specs/h/spec.json', { id: 'h', facts: [], requirements: [], approved: null, decisions: [{ id: 'D1', text: 'y', source: { quote: 'q' }, supersedes: ['e:D9'] }] });
+  const h = cli('approve', 'spec', 'harness/specs/h', '--by', 'R1.Q1');
+  assert.equal(h.superseded.length, 1);
+  assert.equal(JSON.parse(readFileSync(join(dir, 'harness/memory', `${h.superseded[0]}.json`), 'utf8')).spec.id, 'e');
   assert.equal(JSON.parse(readFileSync(join(dir, 'harness/specs/g/spec.json'), 'utf8')).approved, null);
 });

@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The test now uses a lint-valid supersedes ('D2' on spec B's own D2), so R130 is shown end to end. It only proves the same-id restatement case, which reads as self-supersession. The lint assertion at line 46 filters on f.pointer and would also pass if lintSpec returned no pointer field. It is a weak guard.",
   "evidence": [
     "test/s15-memory.test.mjs:43",
-    "review of W4"
+    "review of W4",
+    "Fixed in the Minor batch 4 (test gaps), checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "test/s15-memory.test.mjs"

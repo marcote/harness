@@ -243,3 +243,25 @@ test('a run input with the wrong shape names its file (bad usage, exit 2)', () =
   assert.equal(r.status, 2);
   assert.match(JSON.parse(r.stdout).error, /corrections\.json must be an array of non-empty strings/);
 });
+
+test('fix-rounds counts transcription items with 3+ fix rounds, and backlog-open counts later specs that left an entry open', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  const rec = (run, item, n, at) => JSON.stringify({ id: `${run}-${item}-${n}`, at, run, item, level: 'full', status: 'DONE', findings: [] });
+  // Run a1 of spec a: W1 (transcription) has 4 records = 3 fix rounds; W2 (design) has 4 too but does not count.
+  put('harness/specs/a/plan.json', { items: [{ id: 'W1', tier: 'transcription' }, { id: 'W2', tier: 'design' }] });
+  put('.harness/runs/a1/git.json', { spec: 'harness/a', slug: 'a', base: 'x' });
+  put('.harness/runs/a1/ledger.jsonl', [1, 2, 3, 4].flatMap((n) => [rec('a1', 'W1', n, '2026-01-01T00:00:00Z'), rec('a1', 'W2', n, '2026-01-01T00:00:00Z')]).join('\n') + '\n');
+  // A minor entry left open by run a1; then runs of 2 other specs (b, c).
+  put('harness/memory/minor-0001.json', { id: 'minor-0001', kind: 'minor', status: 'open', text: 't', files: ['x'], evidence: ['e'], origin: { by: 'W1 review', run: 'a1', item: 'W1' } });
+  for (const [run, slug, day] of [['b1', 'b', 2], ['c1', 'c', 3]]) {
+    put(`.harness/runs/${run}/git.json`, { spec: `harness/${slug}`, slug, base: 'x' });
+    put(`.harness/runs/${run}/ledger.jsonl`, rec(run, 'W1', 1, `2026-01-0${day}T00:00:00Z`) + '\n');
+  }
+  const sig = cli('retro', 'c1', '--tokens', '{}').out.signals;
+  const fr = sig.find((s) => s.signal === 'fix-rounds');
+  assert.deepEqual([fr.value, fr.evidence], [1, ['a1-W1-4']]);
+  const bo = sig.find((s) => s.signal === 'backlog-open-minor-0001');
+  assert.deepEqual([bo.value, bo.evidence], [2, ['minor-0001']]);
+});

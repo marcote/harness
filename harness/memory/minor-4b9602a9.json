@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Fixture-unchanged assertion is near-vacuous: the shim runs with cwd=home and nothing writes there, so it cannot fail. The structural checks (3 to 0) are the real assertions.",
   "evidence": [
     "test/s1-install.test.mjs:22",
-    "review of W15"
+    "review of W15",
+    "Fixed in the Minor batch 4 (test gaps), checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "test/s1-install.test.mjs"

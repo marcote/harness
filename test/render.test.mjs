@@ -65,3 +65,20 @@ test('plan, report and constitution pages show waves, rulings, deviations, retro
   const con = readFileSync(renderConstitution(root), 'utf8');
   assert.match(con, /stdlib only/); assert.match(con, /npm test/);
 });
+
+test('render inlines the SVG interfig writes, without its XML prolog (PF1)', () => {
+  const root = mkdtempSync(join(tmpdir(), 'harness render ok '));
+  // A stand-in interfig: scripts/figure-svg.mjs reads the spec from stdin ('-') and writes the SVG to the out path.
+  mkdirSync(join(root, 'fig/scripts'), { recursive: true });
+  writeFileSync(join(root, 'fig/scripts/figure-svg.mjs'), "import { readFileSync, writeFileSync } from 'node:fs';\nconst [, , src, out] = process.argv;\nconst spec = JSON.parse(readFileSync(src === '-' ? 0 : src, 'utf8'));\nwriteFileSync(out, `<?xml version=\"1.0\"?><svg id=\"ok\" data-steps=\"${spec.props.steps.length}\"/>`);\n");
+  mkdirSync(join(root, 'harness/specs/s/figures'), { recursive: true });
+  writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ version: 1 }));
+  writeFileSync(join(root, 'harness/specs/s/figures/f.json'), JSON.stringify({ props: { steps: [{ id: 'S1' }, { id: 'S2' }] } }));
+  writeFileSync(join(root, 'harness/specs/s/spec.json'), JSON.stringify({ id: 's', goal: { text: 'g' }, decisions: [], requirements: [], scenarios: [], figures: ['figures/f.json'], approved: null }));
+  const r = spawnSync(process.execPath, [BIN, 'render', 'spec', 'harness/specs/s'], { cwd: root, encoding: 'utf8', env: { ...process.env, HARNESS_INTERFIG: join(root, 'fig') } });
+  assert.equal(r.status, 0, r.stdout);
+  const html = readFileSync(JSON.parse(r.stdout).path, 'utf8');
+  assert.match(html, /<svg id="ok" data-steps="2"\/>/);
+  assert.doesNotMatch(html, /<\?xml/);
+  assert.doesNotMatch(html, /Figure unavailable/);
+});

@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "fix-rounds and backlog-open are computed in retro.mjs (110, 126) but have no test. Only merge-fail and lite-failures are asserted. Fidelity is also unasserted.",
   "evidence": [
     "test/s12-retro.test.mjs:83",
-    "review of W11"
+    "review of W11",
+    "Fixed in the Minor batch 4 (test gaps), checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "test/s12-retro.test.mjs"

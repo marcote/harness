@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "P1 (stale spec hash), P3 (cycle and shared file), P9 (R41 reason) and the R76 regression-caller branch of P11 have no assertion. waves() has no direct unit assertion beyond the HTML regex.",
   "evidence": [
     "test/s4-plan.test.mjs:50",
-    "review of W7"
+    "review of W7",
+    "Fixed in the Minor batch 4 (test gaps), checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "test/s4-plan.test.mjs"

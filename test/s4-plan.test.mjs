@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { waves } from '../lib/lint-plan.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -78,9 +79,9 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
   assert.ok(r.out.failures.some((x) => x.rule === 'P4' && x.pointer === '/facts/0/blob'));
   writeFileSync(join(f.root, 'ref.txt'), 'one\n');
 
-  // Then 5: an item without a rung fails.
+  // Then 5: an item without a rung fails the schema at that item (the other rules wait for a valid shape).
   f.mutate((p) => { delete p.items[1].rung; });
-  assert.ok(f.lint().out.failures.some((x) => x.pointer === '/items/1' || x.pointer.startsWith('/items/1/')));
+  assert.deepEqual(f.hit('L1').map((x) => [x.pointer, x.message]), [['/items/1', 'missing required property rung']]);
 
   // Then 6: an item that covers a later requirement fails P10.
   f.mutate((p) => { p.items[1].covers.push('R2'); });
@@ -103,6 +104,23 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
   assert.deepEqual(f.hit('P12').map((x) => x.pointer), ['/items/1/files/modify/0']);
   f.mutate((p) => { p.items[1].files.modify = ['lib/W1.mjs']; p.items[0].interfaces.produces = ['lib/W1.mjs: w1()']; });
   assert.deepEqual(f.hit('P12'), []);
+
+  // P1: a plan hash that is not the spec's approved hash fails.
+  f.mutate((p) => { p.spec.sha256 = '0'.repeat(64); });
+  assert.deepEqual(f.hit('P1').map((x) => x.pointer), ['/spec/sha256']);
+  // P3: a dependency cycle, and 2 items touching 1 file with no dependency path.
+  f.mutate((p) => { p.items[0].depends_on = ['W2']; });
+  assert.ok(f.hit('P3').some((x) => /depends on itself through a cycle/.test(x.message)));
+  f.mutate((p) => { p.items[1].files.modify = ['package.json']; });
+  assert.ok(f.hit('P3').some((x) => x.message === 'W2 and W3 both touch package.json with no dependency path'));
+  // P9: a test needs a scenario or a reason (R41).
+  f.mutate((p) => { delete p.items[1].tests[0].reason; });
+  assert.deepEqual(f.hit('P9').map((x) => x.pointer), ['/items/1/tests/0']);
+  // P11 (R76): a regression item lists a caller fact.
+  f.mutate((p) => { p.items[1].tests[0].reason = 'regression'; p.items[1].context.facts = []; });
+  assert.deepEqual(f.hit('P11').map((x) => x.pointer), ['/items/1/context/facts']);
+  // waves(): W1 first, then W2 and W3 in parallel; the critical path has 2 items.
+  assert.deepEqual(waves(f.plan), { waves: [['W1'], ['W2', 'W3']], criticalPath: ['W1', 'W2'], maxWidth: 2 });
 
   // Then 11: P13 fails a plan-phase answer that plan.approved.by does not name.
   f.write(f.plan);
