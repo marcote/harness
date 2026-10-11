@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The spec file is written before the memory writes. If a memory write throws, the spec is approved but memory is incomplete. The has() checks make a re-run idempotent, but re-approval changes approved.at and sets previous to the hash of the same content.",
   "evidence": [
     "lib/cmd/approve.mjs:20",
-    "review of W4"
+    "review of W4",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/approve.mjs"

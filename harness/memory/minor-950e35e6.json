@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "constitution(root) is called twice (verify and max); read once. The try/catch {} around the lessons read swallows all errors silently, including malformed JSON, which silently re-enables verify.",
   "evidence": [
     "lib/cmd/merge.mjs:163",
-    "review of W18"
+    "review of W18",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/merge.mjs"

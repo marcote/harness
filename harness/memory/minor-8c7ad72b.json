@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "When worktree.setup fails, begin throws after the item branch and worktree exist, and the run's git.json is already saved. A second begin of the same item then fails with git's 'already exists' error and does not point to the setup failure. Either remove the worktree on setup failure or say in the error that the worktree remains.",
   "evidence": [
     "lib/cmd/begin.mjs:34",
-    "review of W9"
+    "review of W9",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/begin.mjs"

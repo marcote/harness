@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "`add` passes caller-supplied `reason` and `id` straight through. `status` and `at` are overridden, but `reason` on a pending proposal passes schema validation.",
   "evidence": [
     "lib/cmd/proposal.mjs:50",
-    "review of W11"
+    "review of W11",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/proposal.mjs"

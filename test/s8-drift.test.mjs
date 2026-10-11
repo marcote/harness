@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -71,4 +71,16 @@ test('gate 2 gives the spec decisions and later entries the plan fence, so the n
   const m = cli('memory', 'match', 'src/cli.mjs').out;
   assert.deepEqual(m.decisions.map((e) => e.spec.ref), ['D1']);
   assert.deepEqual(m.open.filter((e) => e.kind === 'later').map((e) => e.spec.ref), ['R1']);
+});
+
+test('approve writes the spec last: a failed memory write leaves it unapproved', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s8 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
+  // A read-only memory dir: reading works, the first memory write fails.
+  mkdirSync(join(dir, 'harness/memory'));
+  chmodSync(join(dir, 'harness/memory'), 0o500);
+  writeFileSync(join(dir, 'harness/specs/s/spec.json'), JSON.stringify({ id: 's', goal: 'g', decisions: [], approved: null, requirements: [{ id: 'R1', text: 't', priority: 'later', add_when: 'w' }] }));
+  assert.notEqual(cli('approve', 'spec', 'harness/specs/s', '--by', 'R1.Q1').code, 0);
+  assert.equal(JSON.parse(readFileSync(join(dir, 'harness/specs/s/spec.json'), 'utf8')).approved, null);
 });

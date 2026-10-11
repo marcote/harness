@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "F14: Several comments are stale and now misdescribe the code (P7 debt that misleads). lint.mjs:8, cmd/memory.mjs:11 and git-run.mjs:20 say the dispatcher ignores err.exit, but bin/harness.mjs:22 honors it. approve.mjs:23-25 says lint accepts only same-spec supersedes ids, but lint-spec.mjs:79-80 accepts `<spec>:<Dn>`. lint-spec.mjs:131 waits for specs to move under harness/specs, which has happened (see F1). spec-check.mjs:17 says the coverage-critic still asks for ref.",
   "evidence": [
     "lib/cmd/lint.mjs:8",
-    "final whole-branch review"
+    "final whole-branch review",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/lint.mjs"

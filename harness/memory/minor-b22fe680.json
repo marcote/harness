@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Stale ponytail comment says the dispatcher ignores err.exit; W1b fixed the dispatcher. Remove the workaround and comment.",
   "evidence": [
     "lib/cmd/lint.mjs:9",
-    "review of W1b"
+    "review of W1b",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/lint.mjs"

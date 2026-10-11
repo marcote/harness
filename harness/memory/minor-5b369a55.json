@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "`last > max` with last undefined is false, correct by accident; make it explicit. The lessons file is read in the merge lock but a verify skipped forever once value > max (acknowledged in ponytail comment).",
   "evidence": [
     "lib/cmd/merge.mjs:167",
-    "review of W18"
+    "review of W18",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/merge.mjs"

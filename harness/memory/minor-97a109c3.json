@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "An unknown item id throws a plain Error, so it exits 1 (failed check). Under P3, a wrong item argument is bad usage and should exit 2.",
   "evidence": [
     "lib/cmd/check.mjs:42",
-    "review of W10"
+    "review of W10",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/check.mjs"

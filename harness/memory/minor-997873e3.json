@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "accept on a project with no constitution.json throws a raw readJson error with no exit code instead of a usage error.",
   "evidence": [
     "lib/cmd/proposal.mjs:66",
-    "review of W11"
+    "review of W11",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/proposal.mjs"

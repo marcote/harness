@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "verdict can be recorded twice, or for a correction that already has a proposal. The extra lessons.jsonl line is harmless but not rejected.",
   "evidence": [
     "lib/cmd/proposal.mjs:96",
-    "review of W11"
+    "review of W11",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/proposal.mjs"

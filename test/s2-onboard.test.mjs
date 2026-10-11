@@ -76,3 +76,11 @@ test('onboard disables only listed plugins and keeps an enabled existing entry',
   assert.deepEqual(s.enabledPlugins, { 'keep@x': true, 'off@x': false, 'new@x': false });
   assert.deepEqual(r.out.plugins_kept_enabled, ['keep@x']);
 });
+
+test('the generated harness/CLAUDE.md stays within 30 lines with many principles (R11)', async () => {
+  const { claudeMd } = await import('../lib/cmd/onboard.mjs');
+  const principles = Array.from({ length: 30 }, (_, i) => ({ id: `P${i + 1}`, enforced_by: 'review', rule: `Rule ${i + 1}.` }));
+  const md = claudeMd({ level: 'full', branching: { trunk: 'main' }, commands: { test: 'npm test', verify: 'npm test' }, principles });
+  assert.ok(md.trimEnd().split('\n').length <= 30, md);
+  assert.match(md, /P1, P2, .*P30: see harness\/constitution.json/);
+});

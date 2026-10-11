@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The -U0 diff parser treats any line that starts with '+++ ' as a file header. An added content line that begins with '++ ' shows up as '+++ ...', which resets `file` and shifts the line numbers.",
   "evidence": [
     "lib/cmd/check.mjs:115",
-    "review of W10"
+    "review of W10",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/check.mjs"

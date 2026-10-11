@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "If writeEntry throws during the debt scan, check exits after it has written the .diff file but before it writes <item>.check.json. Audit then reports 'no check evidence' and the real cause is not shown.",
   "evidence": [
     "lib/cmd/check.mjs:75",
-    "review of W10"
+    "review of W10",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/check.mjs"

@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "A missing item branch, for example when begin was never run for the item, comes back as an integration finding with merged:false and exit 1, the same shape as a real integration failure. The fix loop would get a finding for what is a usage or state error. Run exists(root, branch) before the merge and throw if it fails.",
   "evidence": [
     "lib/cmd/merge.mjs:26",
-    "review of W9"
+    "review of W9",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/merge.mjs"

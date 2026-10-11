@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -79,9 +79,14 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   const wt = begun.json.worktree;
   // Built by join so this file's own added lines carry no debt marker.
   const tag = ['ponytail', ':'].join('');
+  // A ponytail comment that runs onto a second line, and a content line starting with ++ (diff line '+++c;').
   writeFileSync(join(wt, 'sum.mjs'), [
-    `// ${tag} naive loop, upgrade: reduce`,
+    `// ${tag} naive loop, upgrade:`,
+    '// reduce over xs',
     `export const note = 'not a comment ${tag} stays out of debt';`,
+    'let c = 0;',
+    '++c;',
+    `// ${tag} global counter`,
     'export const sum = (xs) => { let s = 0; for (const x of xs) s += x; return s; };',
   ].join('\n') + '\n');
   mkdirSync(join(wt, 't'));
@@ -89,6 +94,13 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   writeFileSync(join(wt, 'stray.txt'), 'x\n');
   g(wt, 'add', '-A');
   g(wt, 'commit', '-qm', 'W1');
+
+  // A failed debt write (read-only memory dir) still leaves the check evidence for audit.
+  mkdirSync(join(root, 'harness/memory'), { recursive: true });
+  chmodSync(join(root, 'harness/memory'), 0o500);
+  assert.notEqual(run('check', 'r1', 'W1', '--base', base).status, 0);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, '.harness/runs/r1/W1.check.json'), 'utf8')).debt, []);
+  chmodSync(join(root, 'harness/memory'), 0o700);
 
   // R33: a file outside the fence is a finding, exit 1.
   const out = run('check', 'r1', 'W1', '--base', base);
@@ -104,14 +116,19 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   // R42: the new acceptance test fails at base.
   assert.deepEqual(ok.json.red_at_base, [{ test: t, failed: true }]);
   // R43: added test and source lines.
-  assert.deepEqual(ok.json.lines, { test: 3, src: 3 });
-  // R107: the comment becomes 1 debt entry; the string literal does not.
-  assert.equal(ok.json.debt.length, 1);
-  const debt = JSON.parse(readFileSync(join(root, 'harness/memory', `${ok.json.debt[0]}.json`), 'utf8'));
+  assert.deepEqual(ok.json.lines, { test: 3, src: 7 });
+  // R107: each comment becomes 1 debt entry, with its continuation line; the string literal does not.
+  // The '++c;' line is content, not a file header, so the second entry keeps its file and line.
+  assert.equal(ok.json.debt.length, 2);
+  const [debt, second] = ok.json.debt.map((id) => JSON.parse(readFileSync(join(root, 'harness/memory', `${id}.json`), 'utf8')));
   assert.equal(debt.kind, 'debt');
-  assert.equal(debt.text, 'naive loop, upgrade: reduce');
+  assert.equal(debt.text, 'naive loop, upgrade: reduce over xs');
+  assert.equal(debt.add_when, 'reduce over xs');
   assert.deepEqual(debt.files, ['sum.mjs']);
-  assert.equal(readdirSync(join(root, 'harness/memory')).length, 1);
+  assert.deepEqual([second.text, second.files, second.evidence[0]], ['global counter', ['sum.mjs'], 'sum.mjs:6']);
+  assert.equal(readdirSync(join(root, 'harness/memory')).length, 2);
+  // An unknown item is bad usage, exit 2 (P3).
+  assert.equal(run('check', 'r1', 'W9', '--base', base).status, 2);
 
   // R37: audit fails while the evidence commit is unmerged and the ledger has no record.
   const bad = run('audit', 'r1');
@@ -120,6 +137,11 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   assert.ok(bad.json.data.problems.some((p) => /no ledger record/.test(p)));
 
   assert.equal(run('merge', 'r1', 'W1').status, 0);
+  // A second merge has no item branch: a state error, not an integration finding.
+  const again = run('merge', 'r1', 'W1');
+  assert.equal(again.status, 1);
+  assert.equal(again.json.finding, undefined);
+  assert.match(again.json.error, /no branch harness-wt\/s-W1: run harness begin r1 W1 first/);
   assert.equal(run('record', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE' })).status, 0);
   const good = run('audit', 'r1');
   assert.equal(good.status, 0, JSON.stringify(good.json));

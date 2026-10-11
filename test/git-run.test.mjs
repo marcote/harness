@@ -85,6 +85,11 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     writeFileSync(join(dir, 'harness/proposals.json'), '[]');
     const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
     assert.equal(code, 0, JSON.stringify(out));
+    // merge ignores them too, in the spec worktree it merges into.
+    const spec = join(dir, '.harness/wt/spec-s');
+    writeFileSync(join(spec, 'harness/lessons.jsonl'), '{}\n');
+    const merged = cli('merge', 'r1', 'W1');
+    assert.equal(merged.code, 0, JSON.stringify(merged.out));
   });
 
   await t.test('begin refuses a spec branch checked out at the root and names where the run keeps it (L2+L3)', () => {
@@ -135,4 +140,17 @@ test('begin refuses a run started with another plan, and abandon drops it so a n
   assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness/', 'refs/heads/harness-wt/'), '');
   assert.ok(readFileSync(join(dir, '.harness/runs/r1/abandoned.json'), 'utf8').includes('harness/s'));
   assert.equal(cli('begin', 'r2', 'W1', '--from', 'harness/s').code, 0);
+});
+
+test('a failed worktree.setup removes the item worktree and branch, so the next begin fails the same clean way', () => {
+  const { dir, g, cli } = fixture();
+  const cf = join(dir, 'harness/constitution.json');
+  writeFileSync(cf, JSON.stringify({ ...JSON.parse(readFileSync(cf, 'utf8')), worktree: { setup: 'exit 3' } }));
+  g(dir, 'commit', '-qam', 'setup fails');
+  for (let i = 0; i < 2; i++) {
+    const r = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+    assert.equal(r.code, 1);
+    assert.match(r.out.error, /worktree.setup `exit 3` exited 3 .*\(worktree removed\)/);
+  }
+  assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness-wt/'), '');
 });

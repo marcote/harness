@@ -194,3 +194,16 @@ test('fidelity refutations count once per spec across runs, and a run dir withou
   assert.deepEqual([fid.value, fid.evidence], [2, ['R1', 'R2']]);
   assert.ok(out.open_corrections.some((c) => c.key === 'gate-s-202601030000-1'));
 });
+
+test('proposal add ignores caller id and reason; a gate correction closes once; accept needs a constitution', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('.harness/runs/r1/corrections.json', ['Gate 1: scope']);
+  const add = cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', id: 'mine', reason: 'already decided', target: 'project', change: 'set level = "lite"', evidence: ['x'], expected_effect: 'e' }));
+  assert.deepEqual([add.code, add.out.id, add.out.reason], [0, 'finding-P3.1', undefined]);
+  assert.equal(cli('proposal', 'accept', 'finding-P3.1').code, 1); // no harness/constitution.json yet
+  assert.equal(cli('proposal', 'verdict', 'gate-r1-1', '--reason', 'one-off').code, 0);
+  const twice = cli('proposal', 'verdict', 'gate-r1-1', '--reason', 'again');
+  assert.deepEqual([twice.code, /already closed/.test(twice.out.error)], [1, true]);
+});

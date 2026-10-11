@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "R11 cap of 30 CLAUDE.md lines is not enforced in claudeMd(); it holds only because the baseline has 8 principles and few commands. More commands or principles would silently exceed 30 lines. The test only checks the default case.",
   "evidence": [
     "lib/cmd/onboard.mjs:43",
-    "review of W8"
+    "review of W8",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/onboard.mjs"

@@ -25,7 +25,7 @@ const opts = (role, label, schema) => {
 };
 const str = { type: 'string', minLength: 1 };
 const FIDELITY = { type: 'object', required: ['id', 'refuted', 'why'], properties: { id: str, refuted: { type: 'boolean' }, why: str }, additionalProperties: false };
-// ref is optional and ignored: agents/coverage-critic.md (W12) still asks for it. The workflow never returns it.
+// ref is optional and ignored: /spec fills it after it writes the item (agents/coverage-critic.md). The workflow never returns it.
 const CRITIC = { type: 'object', required: ['sentence', 'label'], properties: { sentence: str, label: { enum: ['noise', 'lost_intent'] }, ref: str }, additionalProperties: false };
 
 // ponytail: Promise.all fans out every agent at once. Ceiling: the runtime's concurrency cap. Upgrade: parallel() with a limit.

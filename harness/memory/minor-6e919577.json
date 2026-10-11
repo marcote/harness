@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Approve writes the approved spec before it writes the constitution. If the constitution write fails, the spec is approved but the amendments are not applied. A rerun only re-applies them through the changelog check if approve can be run again on an already approved spec. Narrow window, acceptable.",
   "evidence": [
     "lib/cmd/approve.mjs:36",
-    "review of W17"
+    "review of W17",
+    "Fixed in the Minor batch 1 (CLI commands), with tests, checkpoint checkpoint/pre-minors-2026-10-11."
   ],
   "files": [
     "lib/cmd/approve.mjs"
