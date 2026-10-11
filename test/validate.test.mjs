@@ -23,7 +23,8 @@ test('validator reports pointer and message for each failing keyword', () => {
   const cases = [
     [{ id: 3 }, '/id', /expected type string/],
     [{}, '', /missing required property id/],
-    [{ id: 'R1', extra: 1 }, '/extra', /unknown property extra/],
+    // The allowed list lets an agent fix the key without reading the schema (smoke 3: the planner read the plugin source).
+    [{ id: 'R1', extra: 1 }, '/extra', /unknown property extra; allowed: id, kind, v, x\/y, list, either$/],
     [{ id: 'R1', kind: 'c' }, '/kind', /one of/],
     [{ id: 'R1', v: 2 }, '/v', /must equal 1/],
     [{ id: 'R1', 'x/y': 1.5 }, '/x~1y', /expected type integer/],
