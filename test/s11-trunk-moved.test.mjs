@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -24,7 +24,8 @@ function setup() {
   // The finish log is the only one, so a verify that ran before the merge would leave a different head.
   const verify = 'test ! -f trunk.txt || git rev-parse HEAD main >> "$VERIFY_LOG"';
   writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'true', verify }, branching: { trunk: 'main' } }));
-  writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W1', checks: [{ kind: 'command', run: 'test -f w1.txt' }] }] }));
+  // finish audits first (smoke 3), so the item has a fence, check evidence and a ledger record, as in a run.
+  writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W1', files: { create: ['w1.txt'], modify: [] }, tests: [], checks: [{ kind: 'command', run: 'test -f w1.txt' }] }] }));
   g(dir, 'add', '-A');
   g(dir, 'commit', '-qm', 'init');
 
@@ -34,7 +35,9 @@ function setup() {
   g(begun.out.worktree, 'add', '-A');
   g(begun.out.worktree, 'commit', '-qm', 'W1');
   const w1 = g(begun.out.worktree, 'rev-parse', 'HEAD');
-  assert.equal(cli('merge', 'r1', 'W1').code, 0);
+  assert.equal(cli('check', 'r1', 'W1', '--base', begun.out.base).code, 0);
+  const merged = cli('merge', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE', findings: [], concerns: [] }));
+  assert.equal(merged.code, 0, JSON.stringify(merged.out));
   return { dir, log, g, cli, verify, w1 };
 }
 
@@ -92,4 +95,17 @@ test('a conflict with a moved trunk leaves both as they were, and the same merge
   g(dir, 'merge-base', '--is-ancestor', w1, 'main');
   g(dir, 'merge-base', '--is-ancestor', moved, 'main');
   assert.equal(readFileSync(join(dir, 'w1.txt'), 'utf8'), 'W1');
+});
+
+// Smoke 3: finish audits first. A failed audit finishes nothing: trunk stays, the spec is not delivered, the branch stays.
+test('finish refuses on a failed audit and leaves trunk and the spec branch as they were', () => {
+  const { dir, g, cli } = setup();
+  rmSync(join(dir, '.harness/runs/r1/W1.check.json'));
+  const main = g(dir, 'rev-parse', 'main');
+  const { code, out } = cli('finish', 'r1');
+  assert.equal(code, 1);
+  assert.match(out.error, /^audit failed: W1: no check evidence/);
+  assert.equal(g(dir, 'rev-parse', 'main'), main);
+  assert.equal(existsSync(join(dir, 'harness/specs/s/delivered.json')), false);
+  assert.notEqual(g(dir, 'for-each-ref', 'refs/heads/harness/'), '');
 });

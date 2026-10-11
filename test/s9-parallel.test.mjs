@@ -35,7 +35,7 @@ test('independent items run in parallel worktrees and merge one at a time', asyn
   assert.deepEqual(begins.slice(0, 2).map((b) => wt(b.out.worktree)).sort(), ['/.harness/wt/s-W1', '/.harness/wt/s-W2']);
   assert.deepEqual(calls.filter((c) => c.type === 'implementer').slice(0, 2).map((c) => wt(c.d.worktree)).sort(), ['/.harness/wt/s-W1', '/.harness/wt/s-W2']);
   // then 1: W3 starts after the W1 and W2 merges passed their checks.
-  const at = (cmd) => log.findIndex((l) => l.cmd === cmd);
+  const at = (cmd) => log.findIndex((l) => l.cmd === cmd || l.cmd.startsWith(`${cmd} `));
   for (const id of ['W1', 'W2']) {
     const m = log[at(`harness merge r1 ${id}`)];
     assert.deepEqual([m.exit, m.out.merged, m.out.checks.every((c) => c.exit === 0)], [0, true, true]);
@@ -57,6 +57,6 @@ test('a last verify time over merge.verify_max_seconds is skipped and recorded w
   const { log, stub } = agents(dir);
   const { result } = await runWorkflow(WF, args(fx), stub);
   assert.equal(result.status, 'done', result.summary);
-  assert.deepEqual(log.find((l) => l.cmd === 'harness merge r1 W1').out.verify, { skipped: true, measured: 99, max: 60 });
+  assert.deepEqual(log.find((l) => l.cmd.startsWith('harness merge r1 W1 ')).out.verify, { skipped: true, measured: 99, max: 60 });
   assert.deepEqual(lessons(dir).filter((s) => s.signal === 'verify-skipped').map((s) => [s.value, s.threshold]), [[99, 60]]);
 });

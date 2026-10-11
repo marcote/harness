@@ -25,11 +25,11 @@ test('level lite lowers effort and rounds and keeps the same audit', async () =>
   // then 3: ledger.jsonl records level lite.
   assert.deepEqual([...new Set(ledger(lite.dir).map((r) => r.level))], ['lite']);
 
-  // then 2: harness audit runs the same command and checks as at level full.
+  // then 2: harness finish audits first and runs the same command and checks as at level full.
   const full = fixture([['W1']]);
   const f = agents(full.dir);
   assert.equal((await runWorkflow(WF, args(full), f.stub)).result.status, 'done');
-  const audit = (log) => log.filter((x) => x.cmd.startsWith('harness audit')).map((x) => [x.cmd, x.exit, x.out.scenarios, x.out.problems]);
+  const audit = (log) => log.filter((x) => x.cmd.startsWith('harness finish')).map((x) => [x.cmd, x.exit, x.out.audit.scenarios, x.out.audit.problems]);
   assert.deepEqual(audit(l.log), audit(f.log));
-  assert.deepEqual(audit(l.log), [['harness audit r1', 0, [{ test: 'test/W1.test.mjs', exit: 0 }], []]]);
+  assert.deepEqual(audit(l.log), [['harness finish r1', 0, [{ test: 'test/W1.test.mjs', exit: 0 }], []]]);
 });

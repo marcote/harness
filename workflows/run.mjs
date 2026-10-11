@@ -191,15 +191,23 @@ async function adjudicate(item, wt, open, why) {
   return { deviations, parked, ...(s && { stop: { class: 'broken_plan', why: `${s.id}: ${s.ruling}` } }) };
 }
 
-async function finishItem(item, res, wt, last, extra = {}) {
+// The item's last ledger outcome. settle() keeps its concerns, skips and Minor findings for the final phase, once the item is done.
+function outcomeOf(item, res, wt, last, extra = {}) {
   const findings = [...last, ...[...(wt.minor?.values() ?? [])].filter((m) => !last.some((f) => f.text === m.text))];
-  concernsOf[item.id] = res.concerns;
-  skipped.push(...res.skipped);
-  minors.push(...findings.filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: item.id, text: f.text })));
-  await record(item, {
+  return {
     status: res.status, findings, concerns: [...res.concerns.filter((c) => !['resolved', 'not_applicable'].includes(wt.verdicts?.get(c))), ...(wt.cannot ?? [])], skipped: res.skipped,
     ...(wt.observed?.length && { outside_fence: wt.observed }), ...(wt.facts?.length && { facts: wt.facts }), ...(rulingsOf[item.id] && { rulings: rulingsOf[item.id] }), ...extra,
-  });
+  };
+}
+function settle(item, res, o) {
+  concernsOf[item.id] = res.concerns;
+  skipped.push(...res.skipped);
+  minors.push(...o.findings.filter((f) => f.severity === 'Minor' && !f.refuted).map((f) => ({ item: item.id, text: f.text })));
+}
+async function finishItem(item, res, wt, last, extra) {
+  const o = outcomeOf(item, res, wt, last, extra);
+  settle(item, res, o);
+  await record(item, o);
 }
 
 async function runItem(item) {
@@ -237,9 +245,11 @@ async function runItem(item) {
     }
     findings = await assess(item, wt, res, findings.filter(isOpen).map((f) => f.text));
     if (!findings.some(isOpen)) {
-      const m = await harness('merge', run, item.id);
+      // Smoke 3: the merge records the outcome with its head as commit (1 runner, not 2).
+      const o = outcomeOf(item, res, wt, findings);
+      const m = await harness('merge', run, item.id, '--outcome', JSON.stringify({ level, ...o }));
       if (!m.exit) {
-        await finishItem(item, res, wt, findings, { commit: m.out.head });
+        settle(item, res, o);
         return 'merged';
       }
       findings.push(m.out.finding); // R50: a failed merge check is an integration finding for this loop
@@ -339,9 +349,9 @@ async function finalPhase() {
     if (c.exit && !(await fixWave(c.out.data?.findings ?? [{ severity: 'Important', text: `check --final refused: ${c.out.error}` }]))) return null;
   }
   for (let wave = 0; ; wave++) {
-    const a = await harness('audit', run);
-    if (a.exit) await failFinal(`audit failed: ${(a.out.data?.problems ?? [a.out.error]).join('; ')}`);
-    const f = await harness('finish', run);
+    // finish audits first (smoke 3: 1 runner, not 2). An audit failure, like any finish error, is not a finding: the final records it.
+    let f;
+    try { f = await harness('finish', run); } catch (e) { await failFinal(e.message); }
     if (!f.exit) return f.out;
     if (wave) await failFinal(`finish failed after the final fix wave: ${f.out.finding?.text ?? f.out.error}`);
     // R65: the fixer may merge trunk in, so the fence counts from trunk.
@@ -380,17 +390,14 @@ try {
 // PF4: the script has no fs, so the caller (/harness:run, skills/run/SKILL.md) writes <runDir>/corrections.json and
 // assumptions-seen.json before the run; retro reads them.
 phase('retro');
-let retro;
+// retro renders the report too (smoke 3: 1 runner, not 2); when retro fails, a runner of its own renders it.
+let retro, report;
 try {
   retro = (await harness('retro', run, '--tokens', JSON.stringify(Object.fromEntries(phases.map((p) => [p.name, p.tokens]))))).out;
+  report = retro.report;
 } catch (e) {
   retro = { error: e.message };
-}
-let report;
-try {
-  report = (await harness('render', 'report', `.harness/runs/${run}`)).out.path;
-} catch (e) {
-  retro.report_error = e.message;
+  try { report = (await harness('render', 'report', `.harness/runs/${run}`)).out.path; } catch (e2) { retro.report_error = e2.message; }
 }
 tick('retro');
 

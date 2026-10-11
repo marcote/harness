@@ -48,6 +48,8 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.equal(t2.code, 0, JSON.stringify(t2.out));
     assert.notEqual(s.out.worktree, t2.out.worktree);
     for (const w of [s.out.worktree, t2.out.worktree]) { writeFileSync(join(w, 'w1.txt'), w); g(w, 'add', '-A'); g(w, 'commit', '-qm', 'W1'); }
+    // An --outcome that is not JSON is bad usage, refused before the merge (smoke 3 fusion).
+    assert.equal(cli('merge', 'r1', 'W1', '--outcome', '{bad').code, 2);
     assert.equal(cli('merge', 'r1', 'W1').code, 0);
     assert.equal(g(t2.out.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'), 'harness-wt/t-W1');
     assert.equal(readFileSync(join(t2.out.worktree, 'w1.txt'), 'utf8'), t2.out.worktree);

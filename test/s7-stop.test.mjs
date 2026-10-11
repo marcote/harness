@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { runWorkflow } from './support/wf-stub.mjs';
 
@@ -24,8 +24,10 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.equal(first.log.some((l) => /^harness (audit|finish)/.test(l.cmd)), false);
   // then 1: the final message names class irreversible.
   assert.match(result.summary.split('\n')[0], /stop class irreversible at W3/);
-  // then 3: the retro phase runs after the stop, then the report renders.
-  assert.deepEqual(first.log.slice(-2).map((l) => [l.cmd.split(' --')[0], l.exit]), [['harness retro r1', 0], ['harness render report .harness/runs/r1', 0]]);
+  // then 3: the retro phase runs after the stop and renders the report (1 runner, smoke 3).
+  const last = first.log.at(-1);
+  assert.deepEqual([last.cmd.split(' --')[0], last.exit], ['harness retro r1', 0]);
+  assert.match(last.out.report, /\.harness\/runs\/r1\/report\.html$/);
   // The report names the stop, so a later session sees why the run halted.
   const report = () => readFileSync(join(dir, '.harness/runs/r1/report.html'), 'utf8');
   assert.match(report(), /Stopped at W3: irreversible\. W3 drops column users\.email/);
@@ -87,4 +89,17 @@ test('a resumed run starts from the ledger: rulings reach the report and depende
   assert.ok(second.calls.find((c) => c.label === 'final:review').d.deferred_minor.some((m) => m.item === 'W1' && /W1 wording/.test(m.text)));
   assert.ok(readFileSync(join(dir, '.harness/runs/r1/report.html'), 'utf8').split('<h2>Rulings</h2>')[1].includes('session 1 ruling'));
   assert.match(again.result.summary, /\nrulings: 1 \(0 deviation\)\n/);
+});
+
+// Smoke 3 fusion: retro renders the report. A retro that throws still leaves a report, rendered by its own runner.
+test('a failed retro still renders the report', async () => {
+  const fx = fixture([['W1']]);
+  mkdirSync(join(fx.dir, '.harness/runs/r1'), { recursive: true });
+  writeFileSync(join(fx.dir, '.harness/runs/r1/corrections.json'), '{"not": "an array"}');
+  const l = agents(fx.dir);
+  const { result } = await runWorkflow(WF, args(fx), l.stub);
+  assert.equal(result.status, 'done', result.summary);
+  assert.ok(result.retro.error, JSON.stringify(result.retro));
+  assert.equal(l.log.at(-1).cmd, 'harness render report .harness/runs/r1');
+  assert.ok(existsSync(join(fx.dir, '.harness/runs/r1/report.html')));
 });

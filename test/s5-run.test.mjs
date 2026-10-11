@@ -45,14 +45,18 @@ test('an approved plan runs to an audited report with 1 notification', async () 
     assert.deepEqual(ev.red_at_base, [{ test: `test/${id}.test.mjs`, failed: true }]);
   }
 
-  // then 1, 2: harness audit exits 0 and each scenario has 1 green acceptance test.
-  const audit = log.find((l) => l.cmd === 'harness audit r1');
-  assert.equal(audit.exit, 0);
-  assert.deepEqual(audit.out.scenarios, [{ test: 'test/W1.test.mjs', exit: 0 }, { test: 'test/W2.test.mjs', exit: 0 }]);
-
-  // then 5, 6: trunk is the spec branch head; spec branch and worktrees are gone.
+  // then 1, 2: finish audits first and the audit passes: each scenario has 1 green acceptance test.
+  // Smoke 3: 1 runner per fused step. No separate audit runner, and each merged item records through its merge.
   const finish = log.find((l) => l.cmd === 'harness finish r1');
   assert.equal(finish.exit, 0);
+  assert.deepEqual(finish.out.audit.scenarios, [{ test: 'test/W1.test.mjs', exit: 0 }, { test: 'test/W2.test.mjs', exit: 0 }]);
+  assert.equal(log.some((l) => l.cmd.startsWith('harness audit')), false);
+  // W2 merges at its first review; W1 goes through the breaker, which still merges and records apart.
+  const m = log.find((l) => l.cmd.startsWith('harness merge r1 W2 --outcome '));
+  assert.equal(ledger(dir).find((r) => r.id === m.out.recorded.ledger).commit, m.out.head);
+  assert.equal(log.some((l) => l.cmd.startsWith('harness record r1 W2 ')), false);
+
+  // then 5, 6: trunk is the spec branch head; spec branch and worktrees are gone.
   assert.equal(git(dir, 'rev-parse', 'main'), finish.out.head);
   assert.equal(git(dir, 'for-each-ref', 'refs/heads/harness/', 'refs/heads/harness-wt/'), '');
   assert.equal(git(dir, 'worktree', 'list').split('\n').length, 1);
