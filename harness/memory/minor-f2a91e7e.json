@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Unresolved supersedes ids are only listed in the output and exit stays 0, so a typo'd or lint-valid supersedes silently skips the supersede. Consider exit 1 or a warning.",
   "evidence": [
     "lib/cmd/approve.mjs:44",
-    "review of W4"
+    "review of W4",
+    "Resolved: approve throws SUPERSEDES (exit 1) on an unresolved ref before any write (R130)."
   ],
   "files": [
     "lib/cmd/approve.mjs"

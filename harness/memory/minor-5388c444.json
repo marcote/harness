@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Unresolved supersedes entries are now returned in written.unresolved, so the earlier silent-skip is fixed. No test asserts this field, and a lint-valid spec with supersedes ['D1'] will always report it. Approve still exits 0 with these entries, so the signal is easy to miss.",
   "evidence": [
     "lib/cmd/approve.mjs:43",
-    "review of W4"
+    "review of W4",
+    "Resolved: approve throws SUPERSEDES (exit 1) on an unresolved ref before any write (R130)."
   ],
   "files": [
     "lib/cmd/approve.mjs"

@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "A fact without `file`, or with a file that does not exist, makes blobOf/git hash-object throw a raw git error with exit 1. This happens before schema validation, so the caller never sees the clear 'invalid outcome' usage error (exit 2). No partial write happens, because entries are built before any write.",
   "evidence": [
     "lib/cmd/record.mjs:59",
-    "review of W10"
+    "review of W10",
+    "Resolved by D14 (R62.Q1, W33): a fact whose blob cannot be computed is skipped, not a raw git error."
   ],
   "files": [
     "lib/cmd/record.mjs"

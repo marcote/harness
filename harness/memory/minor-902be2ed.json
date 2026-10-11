@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "F17: Step 11 computes the uncited sentences with an inline `node --input-type=module -e` that re-creates lint L12's filtering. This is a file operation outside the CLI (R31). It also prompts for permission and duplicates logic already in lint-spec.mjs:204-209.",
   "evidence": [
     "skills/spec/SKILL.md:40",
-    "final whole-branch review"
+    "final whole-branch review",
+    "Resolved by R80.Q1 (W50): harness coverage uncited replaces the node -e one-liner."
   ],
   "files": [
     "skills/spec/SKILL.md"

@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The test does not run harness gate check on a plan, and no test covers approve plan or the later-requirement entries (R106). Later-entry writing is untested.",
   "evidence": [
     "test/s8-drift.test.mjs:18",
-    "review of W4"
+    "review of W4",
+    "Resolved by J1 and J7 tests (test/s8-drift.test.mjs): gate check plan and approve plan with later entries."
   ],
   "files": [
     "test/s8-drift.test.mjs"

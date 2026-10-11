@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The change grammar `set <path> = <json>` is invented here. The spec only says the proposal 'states change'. Nothing tells the proposer agent to emit this grammar, so accept can reject legitimate free-text project proposals with exit 2. The ponytail comment gives the ceiling.",
   "evidence": [
     "lib/cmd/proposal.mjs:15",
-    "review of W11"
+    "review of W11",
+    "Resolved: agents/proposer.md documents the set <path> = <json> change grammar."
   ],
   "files": [
     "lib/cmd/proposal.mjs"

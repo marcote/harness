@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The coverage critic gets only the requirements (id, text, priority), but agents/coverage-critic.md labels a sentence noise when the spec already carries it as an out-of-scope item or a decision. A sentence covered only by out_of_scope or decisions will be mislabeled lost_intent. Pass out_of_scope and decisions too.",
   "evidence": [
     "workflows/spec-check.mjs:27",
-    "review of W6"
+    "review of W6",
+    "Resolved by T6 (review 2): the coverage critic gets out_of_scope and the later flag."
   ],
   "files": [
     "workflows/spec-check.mjs"

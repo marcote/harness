@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The root schema is an anyOf with no top-level properties. Structured-output tool schemas may reject a root-level anyOf, and if they do, both spec judges fail. Neither this item's check nor the probe exercises it. A separate fidelity schema and coverage schema, or a single object with optional fields, would avoid the risk.",
   "evidence": [
     "schemas/agents/judge.schema.json:5",
-    "review of W12"
+    "review of W12",
+    "Moot: workflows pass inline FIDELITY and CRITIC schemas (no root anyOf); smoke 2 ran both judges."
   ],
   "files": [
     "schemas/agents/judge.schema.json"

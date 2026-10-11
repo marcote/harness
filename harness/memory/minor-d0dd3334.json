@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "The test covers only the superseded path. It has no case for unresolved.",
   "evidence": [
     "test/s15-memory.test.mjs:45",
-    "review of W4"
+    "review of W4",
+    "Resolved: test/s15-memory.test.mjs asserts the unresolved/ambiguous SUPERSEDES case."
   ],
   "files": [
     "test/s15-memory.test.mjs"

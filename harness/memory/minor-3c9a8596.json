@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "F13: The item worktree path `.harness/wt/<item>` is not namespaced by slug or run, while the branches are (`harness-wt/<slug>-<item>`). Two specs running at once both use `.harness/wt/W1`, and `git worktree add` fails for the second one.",
   "evidence": [
     "lib/git-run.mjs:17",
-    "final whole-branch review"
+    "final whole-branch review",
+    "Resolved by L1 (R53.Q1, W24): item worktrees at .harness/wt/<slug>-<item>."
   ],
   "files": [
     "lib/git-run.mjs"

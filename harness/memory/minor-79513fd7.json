@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "minor",
   "text": "Report rulings and retro signals depend on rulings.json and lessons.jsonl being written by other workflows. The ponytail comment notes the first, but R88 'always shows each signal' renders an empty table if no lesson matches the run, with no note.",
   "evidence": [
     "lib/render.mjs:121",
-    "review of W5"
+    "review of W5",
+    "Resolved by C6 (R55.Q1, W26): rulings live in the ledger; rulings.json is gone."
   ],
   "files": [
     "lib/render.mjs"
