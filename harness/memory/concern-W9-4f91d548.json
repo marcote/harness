@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W9-4f91d548",
   "kind": "concern",
   "text": "Branch pushing (branching.push) is not implemented. It is outside W9's covered requirements.",
   "evidence": [
     "workflow wf_5c18ca19-70e",
-    "W9 implementer first pass"
+    "W9 implementer first pass",
+    "Deferred by design: R67 is priority later with add_when; no schema field exists yet."
   ],
   "files": [
     "lib/git-run.mjs",
