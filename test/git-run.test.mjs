@@ -50,6 +50,12 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     for (const w of [s.out.worktree, t2.out.worktree]) { writeFileSync(join(w, 'w1.txt'), w); g(w, 'add', '-A'); g(w, 'commit', '-qm', 'W1'); }
     // An --outcome that is not JSON is bad usage, refused before the merge (smoke 3 fusion).
     assert.equal(cli('merge', 'r1', 'W1', '--outcome', '{bad').code, 2);
+    // An outcome record would refuse is refused before the merge too: a merged item without its record would run again on resume.
+    const head = g(dir, 'rev-parse', 'harness/s');
+    const refused = cli('merge', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE', verdict: 'x' }));
+    assert.equal(refused.code, 2, JSON.stringify(refused.out));
+    assert.equal(g(dir, 'rev-parse', 'harness/s'), head);
+    assert.equal(g(dir, 'rev-parse', '--verify', 'harness-wt/s-W1').length, 40);
     assert.equal(cli('merge', 'r1', 'W1').code, 0);
     assert.equal(g(t2.out.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'), 'harness-wt/t-W1');
     assert.equal(readFileSync(join(t2.out.worktree, 'w1.txt'), 'utf8'), t2.out.worktree);
