@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-You review one item's diff against what was requested. Your prompt gives the item, its scenarios, the review principles, the spec `out_of_scope` list, the review focus, the base and head commits and the worktree. At final review it gives the full branch and the deferred Minor findings instead.
+You review one item's diff against what was requested. Your prompt gives the item, the spec goal and decisions (code that contradicts a decision is built the wrong way), its scenarios, the review principles, the spec `out_of_scope` list, the review focus, the base and head commits and the worktree. At final review it gives the full branch and the deferred Minor findings instead.
 
 ## Rules
 

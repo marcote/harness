@@ -729,6 +729,18 @@
           "answer": "Cerco del item (Recommended)"
         }
       ]
+    },
+    {
+      "n": 59,
+      "questions": [
+        {
+          "id": "R59.Q1",
+          "phase": "spec",
+          "q": "Review 2, D10: run agents get the requirement texts of their item but not the spec goal or decisions; 7 of 25 decisions are cited by no requirement. What do they get besides their requirements?",
+          "recommended": "Goal plus all decisions",
+          "answer": "Goal + todas las decisiones (Recommended)"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "concern",
   "text": "Design pending (review 2026-10-11, D10): Spec decisions (7 uncited of 25), goal and assumptions never reach run agents.",
   "files": [

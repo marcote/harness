@@ -204,8 +204,11 @@ test('agents see the text of covered requirements, and a test ratio above the fl
       return { status: 'DONE', concerns: [], skipped: [] };
     },
   });
-  const { result } = await runWorkflow(WF, args(fx, { requirements }), stub);
+  const goal = 'W1 exports a constant.', decisions = [{ id: 'D1', text: 'Exports are constants.' }];
+  const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions }), stub);
   assert.equal(result.status, 'done', result.summary);
+  // D10: the spec goal and decisions reach implementers and reviewers.
+  for (const label of ['implement:W1', 'review:W1', 'implement:W1:fix1', 'final:review']) assert.deepEqual([calls.find((c) => c.label === label).d.goal, calls.find((c) => c.label === label).d.decisions], [goal, decisions], label);
   const seen = (label) => calls.find((c) => c.label === label).d.requirements;
   for (const label of ['implement:W1', 'review:W1', 'final:review']) assert.deepEqual(seen(label), [{ id: 'R1', text: 'W1 exports 1.' }], label);
   // 49 test lines against 2 source lines: above the 40-line floor, so check sends it to the fix loop.

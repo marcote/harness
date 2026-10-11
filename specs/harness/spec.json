@@ -2724,6 +2724,21 @@
       "priority": "must"
     },
     {
+      "id": "R168",
+      "area": "run",
+      "text": "Each implementer and reviewer of a run gets the spec goal and every spec decision.",
+      "source": {
+        "answer": "R59.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R163",
       "area": "run",
       "text": "After the proposals are recorded, /harness:run commits the changes under harness/ on the trunk with message \"harness: run <run> state\".",
@@ -3494,8 +3509,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T02:20:00Z",
-    "sha256": "c8e809cb53470e04dcea4e502ac19b0440d04ec49fa6305a5a11e791bac8943d",
+    "at": "2026-10-11T02:35:00Z",
+    "sha256": "3c4e0d9892d350b407ddc3c2cecb5b2c247db78813ecc49b2386a7b8bced1702",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3524,9 +3539,10 @@
       "R56.Q1",
       "R56.Q2",
       "R57.Q1",
-      "R58.Q1"
+      "R58.Q1",
+      "R59.Q1"
     ],
-    "previous": "e076259afef1ed134c2a88c14ae6cebc4ed417f4f8db2a2b9b7237e731b24449",
+    "previous": "c8e809cb53470e04dcea4e502ac19b0440d04ec49fa6305a5a11e791bac8943d",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

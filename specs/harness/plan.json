@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "c8e809cb53470e04dcea4e502ac19b0440d04ec49fa6305a5a11e791bac8943d"
+    "sha256": "3c4e0d9892d350b407ddc3c2cecb5b2c247db78813ecc49b2386a7b8bced1702"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2394,6 +2394,73 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W30",
+      "deliverable": "The run skill passes the spec goal and decisions, and the workflow sends them to implementers and reviewers.",
+      "covers": [
+        "R168"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W29"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "skills/run/SKILL.md",
+          "agents/implementer.md",
+          "agents/reviewer.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "agents/reviewer.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W21 run skill args"
+        ],
+        "produces": [
+          "workflow args: goal, decisions"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s5-run.test.mjs",
+          "name": "agents see the text of covered requirements, and a test ratio above the floor is a check finding",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2402,8 +2469,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T02:20:00Z",
-    "sha256": "26d53e144bad3862cd2f071b04ff1c23546cb638fa973eceedccc322cb2f63f3",
+    "at": "2026-10-11T02:35:00Z",
+    "sha256": "a41f9ab25df9bb58fb51a8d705333865d48493ecc891c23f2443473e5847cf3a",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2454,7 +2521,9 @@
       "R57.Q1",
       "controller: W28 built inline by the controller",
       "R58.Q1",
-      "controller: W29 built inline by the controller"
+      "controller: W29 built inline by the controller",
+      "R59.Q1",
+      "controller: W30 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

@@ -7,8 +7,8 @@ export const meta = {
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
 // The caller passes the approved plan, the spec requirements, outcomes and scenarios, the constitution principles and commands, out_of_scope,
 // review_focus, baseline/levels.json, the level of this call (R115), run.max_parallel, and on resume the ids already merged and
-// prior: their last ledger records ({item, concerns, rulings, findings}).
-const { run, plan, requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [] } = args;
+// prior: their last ledger records ({item, concerns, rulings, findings}). D10: the spec goal and decisions reach every implementer and reviewer.
+const { run, plan, goal = '', decisions = [], requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [] } = args;
 const spec = `harness/${plan.spec.id}`;
 
 // Agent output schemas: copies of schemas/agents/*.json, since the script cannot read files.
@@ -103,7 +103,7 @@ const scenariosOf = (item) => {
 function implement(item, wt, extra = {}, model) {
   const o = opts('implementer', `implement:${item.id}${extra.fix_round ? `:fix${extra.fix_round}` : ''}`, IMPL, item);
   return agent(`Implement work item ${item.id} in worktree ${wt.worktree}. Commit with message "${item.id}: <summary>". ${data({
-    item, worktree: wt.worktree, base: wt.base, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
+    item, worktree: wt.worktree, base: wt.base, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
     facts: (plan.facts ?? []).filter((f) => item.context?.facts?.includes(f.id)),
     // S6: concerns and load-bearing rulings of the items this one builds on.
     from_items: deps(item).map((id) => ({ id, concerns: concernsOf[id] ?? [], rulings: rulingsOf[id] ?? [] })),
@@ -117,7 +117,7 @@ async function assess(item, wt, res) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   // R33: a failed check or a file outside the fence is a finding before review.
   if (c.exit) return c.out.data?.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
-  const ctx = { item, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
+  const ctx = { item, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns };
   const reviews = [agent(`Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}. ${data(ctx)}`, opts('reviewer', `review:${item.id}`, REVIEW, item))];
   if (lv('ponytail-reviewer').model) {
     reviews.push(agent(`Review work item ${item.id} for over-engineering only: what to delete, simplify or replace with stdlib or native. ${data(ctx)}`, opts('ponytail-reviewer', `ponytail:${item.id}`, REVIEW, item, 'reviewer')));
@@ -267,7 +267,7 @@ async function failFinal(text) {
   throw new Error(text);
 }
 async function fixWave(findings, base = fork ?? plan.base) {
-  const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
+  const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
     opts('implementer', 'final:fix', IMPL, { model: opts('final-reviewer', '').model }));
   await record({ id: 'final' }, { status: res.status, findings: [], concerns: res.concerns, skipped: res.skipped, ...(res.stop && { stop: res.stop }) });
   skipped.push(...res.skipped);
@@ -280,7 +280,7 @@ async function fixWave(findings, base = fork ?? plan.base) {
 
 async function finalPhase() {
   const base = fork ?? plan.base;
-  const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios })}`,
+  const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios })}`,
     opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
   const fs = await refute(toFindings(r), lv('final-reviewer').refuter, { branch: spec, base }, 'final');
   // R109: the final reviewer's own Minor issues go to the backlog; cannot_verify and outside_fence notes reach memory too.
