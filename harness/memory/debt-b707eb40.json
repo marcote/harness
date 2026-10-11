@@ -1,10 +1,11 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "debt",
   "text": "approve.mjs resolves a restated same Dn as a cross-spec supersede. Remove that rule once lint accepts <spec>:<Dn> (R39.Q1).",
   "evidence": [
     "lib/cmd/approve.mjs ponytail comment",
-    "W4 fix rounds 3-4"
+    "W4 fix rounds 3-4",
+    "Fixed: approve no longer treats a same-id supersedes as a cross-spec restatement; lint and approve refuse a decision that names itself; cross-spec refs use <spec>:<Dn>."
   ],
   "files": [
     "lib/cmd/approve.mjs"

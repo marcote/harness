@@ -40,7 +40,7 @@ test('a new spec sees past decisions and fresh facts', () => {
   // then[2]: spec B contradicts D2; gate 1 marks D2 superseded.
   put('harness/specs/b/spec.json', {
     id: 'b', facts: [], requirements: [], approved: null,
-    decisions: [{ id: 'D2', text: 'Use SQLite.', source: { quote: 'q' }, supersedes: ['D2'] }],
+    decisions: [{ id: 'D2', text: 'Use SQLite.', source: { quote: 'q' }, supersedes: ['a:D2'] }],
   });
   // R130 reachable from a lint-valid spec: lint raises nothing on the supersedes pointer.
   const lb = lintSpec(join(dir, 'harness/specs/b')).failures;
@@ -50,7 +50,7 @@ test('a new spec sees past decisions and fresh facts', () => {
   assert.deepEqual(b.superseded, a.decisions);
   assert.deepEqual(cli('memory', 'match', 'src/db.ts').decisions, []);
 
-  // An unresolved or ambiguous supersedes ref refuses gate 1 and writes nothing.
+  // A decision that names itself fails lint and refuses gate 1; an unresolved ref refuses gate 1 and writes nothing.
   const refuse = (slug, n) => {
     const r = spawnSync(process.execPath, [BIN, 'approve', 'spec', `harness/specs/${slug}`, '--by', 'R1.Q1'], { cwd: dir, encoding: 'utf8' });
     assert.equal(r.status, 1, r.stdout + r.stderr);
@@ -58,10 +58,12 @@ test('a new spec sees past decisions and fresh facts', () => {
     assert.equal(o.code, 'SUPERSEDES');
     assert.equal(o.data[0].candidates.length, n);
   };
-  const spec = (slug, sup) => put(`harness/specs/${slug}/spec.json`, { id: slug, facts: [], requirements: [], approved: null, decisions: [{ id: 'D9', text: 'x', source: { quote: 'q' }, ...(sup && { supersedes: ['D9'] }) }] });
-  spec('c', true); refuse('c', 0);
+  const spec = (slug, sup) => put(`harness/specs/${slug}/spec.json`, { id: slug, facts: [], requirements: [], approved: null, decisions: [{ id: 'D9', text: 'x', source: { quote: 'q' }, ...(sup && { supersedes: [sup] }) }] });
+  spec('c', 'D9');
+  assert.ok(lintSpec(join(dir, 'harness/specs/c')).failures.some((f) => f.pointer === '/decisions/0/supersedes/0' && /supersedes itself/.test(f.message)));
+  refuse('c', 0);
+  spec('g', 'zz:D9'); refuse('g', 0);
   spec('e'); spec('f'); cli('approve', 'spec', 'harness/specs/e', '--by', 'R1.Q1'); cli('approve', 'spec', 'harness/specs/f', '--by', 'R1.Q1');
-  spec('g', true); refuse('g', 2);
   // A cross-spec ref <spec>:<Dn> picks exactly 1 of the 2 active D9 entries.
   put('harness/specs/h/spec.json', { id: 'h', facts: [], requirements: [], approved: null, decisions: [{ id: 'D1', text: 'y', source: { quote: 'q' }, supersedes: ['e:D9'] }] });
   const h = cli('approve', 'spec', 'harness/specs/h', '--by', 'R1.Q1');
