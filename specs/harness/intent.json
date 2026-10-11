@@ -873,6 +873,18 @@
           "answer": "Modo enmienda en /harness:spec (Recommended)"
         }
       ]
+    },
+    {
+      "n": 71,
+      "questions": [
+        {
+          "id": "R71.Q1",
+          "phase": "spec",
+          "q": "Smoke 2: in an interactive session the Workflow tool refuses a scriptPath in the plugin dir, which the session cannot read. How do the plugin workflow scripts reach the Workflow tool?",
+          "recommended": "Copy into .harness/ before use",
+          "answer": "Copiar a .harness/ antes de usarlo (Recommended)"
+        }
+      ]
     }
   ]
 }

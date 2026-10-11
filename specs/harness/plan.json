@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "1094c9f8e28aecdecd51795f08546c12d2c6d8982744be4bcf6c03f020616dfd"
+    "sha256": "2fc81b6d98dc399747d0c10876e35f74ef3cf68e78f9c0fb7470a85567fcff0f"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3046,6 +3046,67 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W41",
+      "deliverable": "harness workflow copies a plugin workflow into .harness/workflows/, and the spec and run skills load it from there.",
+      "covers": [
+        "R177"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W40"
+      ],
+      "files": {
+        "create": [
+          "lib/cmd/workflow.mjs"
+        ],
+        "modify": [
+          "skills/spec/SKILL.md",
+          "skills/run/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "workflows/*.mjs"
+        ],
+        "produces": [
+          "lib/cmd/workflow.mjs: harness workflow <name> prints {path}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/git-run.test.mjs",
+          "name": "harness workflow copies a plugin workflow into .harness/workflows so the Workflow tool can load it",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "stdlib"
     }
   ],
   "final": {
@@ -3054,8 +3115,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T10:30:00Z",
-    "sha256": "7351fcc8604b9d1e6a8369cad47b4b02ca4661d890b24f6d039e65d51b3fe843",
+    "at": "2026-10-11T11:00:00Z",
+    "sha256": "5a773f15c378c7390d56cc3208883ab704bc6daea953c7d73e05168867de3314",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3128,7 +3189,9 @@
       "R69.Q1",
       "controller: W39 built inline by the controller",
       "R70.Q1",
-      "controller: W40 built inline by the controller"
+      "controller: W40 built inline by the controller",
+      "R71.Q1",
+      "controller: W41 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

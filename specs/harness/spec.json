@@ -906,6 +906,21 @@
       "priority": "must"
     },
     {
+      "id": "R177",
+      "area": "run",
+      "text": "harness workflow <name> copies a plugin workflow script into .harness/workflows/, and the skills pass that path as the Workflow scriptPath.",
+      "source": {
+        "answer": "R71.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R172",
       "area": "run",
       "text": "Before the first item, the run workflow compares a fingerprint of each arg with the approved files through harness args-check and fails the run on any difference.",
@@ -3631,8 +3646,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T10:30:00Z",
-    "sha256": "1094c9f8e28aecdecd51795f08546c12d2c6d8982744be4bcf6c03f020616dfd",
+    "at": "2026-10-11T11:00:00Z",
+    "sha256": "2fc81b6d98dc399747d0c10876e35f74ef3cf68e78f9c0fb7470a85567fcff0f",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3673,9 +3688,10 @@
       "R67.Q1",
       "R68.Q1",
       "R69.Q1",
-      "R70.Q1"
+      "R70.Q1",
+      "R71.Q1"
     ],
-    "previous": "55a83f7a454dd2994c6d36c6f4384e7c668717a1e0e2933d1ea1da331288edf4",
+    "previous": "1094c9f8e28aecdecd51795f08546c12d2c6d8982744be4bcf6c03f020616dfd",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -107,3 +107,13 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.match(out.error, /new file\.txt/);
   });
 });
+
+test('harness workflow copies a plugin workflow into .harness/workflows so the Workflow tool can load it', () => {
+  const { dir, cli } = fixture();
+  const { code, out } = cli('workflow', 'run');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.equal(out.path, join(dir, '.harness/workflows/run.mjs'));
+  assert.equal(readFileSync(out.path, 'utf8'), readFileSync(new URL('../workflows/run.mjs', import.meta.url), 'utf8'));
+  assert.equal(cli('workflow', '../bin/harness').code, 2);
+  assert.equal(cli('workflow', 'nope').code, 2);
+});
