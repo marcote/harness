@@ -2270,6 +2270,21 @@
       "priority": "must"
     },
     {
+      "id": "R185",
+      "area": "spec",
+      "text": "harness coverage uncited <dir> prints the uncited dictation and spec-phase answer sentences with the same filter as lint rule L12.",
+      "source": {
+        "answer": "R80.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O9"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R124",
       "area": "spec",
       "text": "Gate 1 shows each lint ignore and its reason in a highlighted block.",
@@ -3752,8 +3767,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T14:30:00Z",
-    "sha256": "39c1f526673870245b1391775a700b89c5c472dca71d99361266a5bfc403b7b3",
+    "at": "2026-10-11T14:50:00Z",
+    "sha256": "10cb9ed3fda4410fe68f4b4f620fbb094cc7be6dcfb8329fbb528b169d7dce21",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3803,9 +3818,10 @@
       "R76.Q1",
       "R77.Q1",
       "R78.Q1",
-      "R79.Q1"
+      "R79.Q1",
+      "R80.Q1"
     ],
-    "previous": "e379af82e1101673fc8d39cc9d95aad10d577a1b4608f247dad2c19994428d24",
+    "previous": "39c1f526673870245b1391775a700b89c5c472dca71d99361266a5bfc403b7b3",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -74,8 +74,10 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   writeSpec(s);
 
   // Then 9 and 10: fidelity judge per requirement, coverage critic per uncited sentence.
-  const todo = uncited(readIntent(), s);
+  // The skill gets them from harness coverage uncited (same phase filter as lint L12).
+  const todo = cli('coverage', 'uncited', rel).json;
   assert.deepEqual(todo, [{ from: 'dictation', sentence: 'Hola a todos.' }, { from: 'dictation', sentence: 'Y que guarde un historial.' }]);
+  assert.deepEqual(todo, uncited(readIntent(), s));
   const agent = async (prompt, o) => {
     const data = JSON.parse(prompt.slice(prompt.indexOf('\n') + 1));
     if (o.agentType === 'harness:fidelity-judge') return { id: data.id, refuted: data.id === 'R2', why: data.id === 'R2' ? 'The assumption names no author.' : 'Source asks about errors.' };

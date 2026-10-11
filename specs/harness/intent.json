@@ -981,6 +981,18 @@
           "answer": "record los cierra al terminar el fix (Recommended)"
         }
       ]
+    },
+    {
+      "n": 80,
+      "questions": [
+        {
+          "id": "R80.Q1",
+          "phase": "spec",
+          "q": "/harness:spec computes the uncited sentences with a hand-built node -e one-liner from the plugin dir: it needs a permission prompt, is fragile to copy, and duplicates the L12 phase filter. How does the skill get them?",
+          "recommended": "A harness coverage uncited command",
+          "answer": "Comando `harness coverage uncited` (Recommended)"
+        }
+      ]
     }
   ]
 }

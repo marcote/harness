@@ -48,7 +48,7 @@ Free text (a dictation, a user reply, a reason, a proposal) never goes into a sh
     - `sources`: for each requirement id, the text its source names (the dictation, the answer, the fact claim, the assumption or the decision text). For a requirement with `amended_by`, append a line `Amended by <id>: <that answer verbatim>`.
     - `out_of_scope`: the spec `out_of_scope`.
     - `previous`: the array in `.harness/specs/<slug>/fidelity.json`, or `[]`. Requirements that passed unchanged are not judged again.
-    - `uncited`: the output of `node --input-type=module -e "import {uncited} from '${CLAUDE_PLUGIN_ROOT}/lib/coverage.mjs'; import {readFileSync as r} from 'node:fs'; const j=(f)=>JSON.parse(r('<dir>/'+f)); const i=j('intent.json'); i.rounds=i.rounds.map((x)=>({...x,questions:x.questions.filter((q)=>q.phase!=='plan')})); console.log(JSON.stringify(uncited(i,j('spec.json'))))"`.
+    - `uncited`: the output of `harness coverage uncited <dir>`.
     - `level`, and `levels` = the parsed levels.json.
 12. Act on the result:
     - Append each entry of `refuted` as `{id, refuted: true, why}` and each entry of `passed` unchanged to `.harness/specs/<slug>/fidelity.json` (an array; create it when missing). Rewrite each refuted requirement so its source supports it, or ask it as a grilling question when the source cannot.

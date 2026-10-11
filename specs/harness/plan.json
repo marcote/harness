@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "39c1f526673870245b1391775a700b89c5c472dca71d99361266a5bfc403b7b3"
+    "sha256": "10cb9ed3fda4410fe68f4b4f620fbb094cc7be6dcfb8329fbb528b169d7dce21"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3599,6 +3599,74 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W50",
+      "deliverable": "harness coverage uncited prints the uncited sentences through specUncited, which lint L12 shares; the spec skill calls it.",
+      "covers": [
+        "R185"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W49"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/coverage.mjs",
+          "lib/lint-spec.mjs",
+          "lib/cmd/coverage.mjs",
+          "skills/spec/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/coverage.mjs"
+          },
+          {
+            "path": "lib/lint-spec.mjs"
+          },
+          {
+            "path": "lib/cmd/coverage.mjs"
+          },
+          {
+            "path": "skills/spec/SKILL.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "lib/coverage.mjs uncited"
+        ],
+        "produces": [
+          "lib/coverage.mjs: specUncited(intent, spec)",
+          "harness coverage uncited <dir>"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/s3-spec.test.mjs",
+          "name": "dictation becomes an approved spec through lint, judges, render and approve",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -3607,8 +3675,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T14:30:00Z",
-    "sha256": "f4ccf074ccb4caf08e9c09457808af64eb4299e21a074145cb99ee6179174067",
+    "at": "2026-10-11T14:50:00Z",
+    "sha256": "9959524367604d3721318cfe4cd96c3c58e3ce996cde22d9ffd8576b47142223",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3699,7 +3767,9 @@
       "R78.Q1",
       "controller: W48 built inline by the controller",
       "R79.Q1",
-      "controller: W49 built inline by the controller"
+      "controller: W49 built inline by the controller",
+      "R80.Q1",
+      "controller: W50 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

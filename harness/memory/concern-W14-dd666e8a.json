@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-dd666e8a",
   "kind": "concern",
   "text": "/spec gets the uncited input for the spec-check workflow from a `node --input-type=module -e` one-liner that imports lib/coverage.mjs `uncited`, filtering out plan-phase answers the way L12 does. No CLI command exposes uncited as data. Upgrade path: a `harness coverage uncited <dir>` command.",
