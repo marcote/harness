@@ -67,6 +67,14 @@ test('each L rule fails on its bad fixture and passes on the good one, including
   assert.ok(fails((s) => { delete s.scenarios[0].surface; }).some((x) => x.rule === 'L1' && x.pointer === '/scenarios/0'));
   assert.ok(fails((s) => { delete s.surfaces; s.scenarios[0].surface = 'U1'; }).some((x) => x.rule === 'L1' && /surface U1 does not exist/.test(x.message)));
   assert.ok(fails((s) => { s.surfaces = []; }).some((x) => x.rule === 'L1' && x.pointer === '/surfaces'));
+  // L2 and L1 cover amendments too: exactly 1 source, and an answer source must exist.
+  const amend = (source) => (s) => { s.amendments = [{ id: 'M1', principle: 'P1', change: 'One dependency is allowed.', source }]; };
+  assert.ok(fails(amend({ answer: 'R1.Q1', quote: 'validar' })).some((x) => x.rule === 'L2' && x.pointer === '/amendments/0/source'));
+  assert.ok(fails(amend({ answer: 'R7.Q7' })).some((x) => x.rule === 'L1' && x.pointer === '/amendments/0/source/answer'));
+  assert.ok(!fails(amend({ answer: 'R1.Q1' })).some((x) => x.pointer.startsWith('/amendments/0/source')));
+  // L1: a requirement or decision source that names a missing answer, decision or assumption fails (it never ran before).
+  assert.ok(fails((s) => { s.requirements[0].source = { answer: 'R9.Q9' }; }).some((x) => x.rule === 'L1' && x.pointer === '/requirements/0/source/answer'));
+  assert.ok(fails((s) => { s.decisions[0].source = { decision: 'D9' }; }).some((x) => x.rule === 'L1' && x.pointer === '/decisions/0/source/decision'));
   // L2 also: a second source key breaks "one source".
   assert.ok(fails((s) => { s.decisions[0].source = { answer: 'R1.Q1', quote: 'validar' }; }).some((x) => x.rule === 'L2'));
   // L10 assumption source must be later.

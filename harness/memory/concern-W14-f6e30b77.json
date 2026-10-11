@@ -1,11 +1,12 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W14-f6e30b77",
   "kind": "concern",
   "text": "plan.schema.json has no amended_by. Gate 2 approves with `--by` = the approval round id plus every plan-phase round id. W18/P13 must accept that, or add amended_by and update skills/plan/SKILL.md.",
   "evidence": [
     "workflow wf_ffce7acf-82a",
-    "W14 implementer first pass"
+    "W14 implementer first pass",
+    "Fixed: plan items accept amended_by (string or array), which P13 reads; test in test/s4-plan.test.mjs."
   ],
   "files": [
     "skills/onboard/SKILL.md",

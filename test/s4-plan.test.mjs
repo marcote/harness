@@ -131,4 +131,10 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
   assert.deepEqual(f.hit('P13').map((x) => x.pointer), ['/approved/by']);
   f.cli('approve', 'plan', 'harness/specs/s', '--by', `R9.Q9,${id}`);
   assert.deepEqual(f.hit('P13'), []);
+  // An item may name the plan-phase answer that changed it instead (amended_by passes the schema and satisfies P13).
+  const amended = structuredClone(f.plan);
+  amended.items[1].amended_by = id;
+  f.write(amended);
+  f.cli('approve', 'plan', 'harness/specs/s', '--by', 'R9.Q9');
+  assert.deepEqual(f.lint().out.failures, []);
 });
