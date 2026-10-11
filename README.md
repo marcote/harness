@@ -1,90 +1,185 @@
 # harness
 
-A Claude Code plugin that turns a dictation into merged, reviewed code through 4 commands:
+**A Claude Code plugin that turns what you say into reviewed, merged code, and keeps you in charge of the design.**
+
+You dictate what you want, in any language and as loosely as you like. harness asks you the questions that matter, writes
+a spec you approve, plans the work and has you approve the plan, then builds it: each work item gets its own git
+worktree, its own tests and its own review before it reaches your trunk. You make two decisions. Everything else is
+recorded, checked and reported.
 
 ```
-/harness:onboard  →  /harness:spec  →  /harness:plan  →  /harness:run
-   constitution        gate 1            gate 2           workflow + report
+/harness:onboard   →   /harness:spec   →   /harness:plan   →   /harness:run
+  once per repo          gate 1: you         gate 2: you          builds, reviews,
+                         approve the spec    approve the plan     merges, reports
 ```
 
-Every artifact is JSON with a schema and a lint. Every file, git and command operation goes through the `harness` CLI, so the
-models decide and the CLI does the bookkeeping. The user approves twice (the spec at gate 1, the plan at gate 2); the run needs no
-one unless an item stops.
+<p align="center"><img src="docs/img/spec-gate.png" width="760" alt="Gate 1: the spec page, with the traceability map from outcomes to scenarios to requirement areas"></p>
 
-## Load it
+## Why
+
+Coding agents drift. Over a long task they forget a detail you said once, decide something you would have decided
+differently, or grade their own homework. harness puts the decisions where you can see them, and gives each one a source:
+
+- **Every requirement cites where it came from**: a quote from your dictation, one of your answers, a fact in the code
+  (file, lines and git blob), an assumption, or an earlier decision. A fidelity judge checks each one against its source,
+  and a coverage critic checks that no sentence you said got lost.
+- **You approve two things, and they are hashed.** If the spec or plan changes after you approve it, the run refuses to
+  start.
+- **The models decide; the CLI keeps the books.** Every file, git and command operation goes through the `harness` CLI,
+  with JSON in and out, a JSON Schema for every artifact and a lint for every rule. A model never edits the ledger by hand.
+- **No item grades its own work.** A reviewer reads each diff cold. At `full` and `ultra`, a refuter tries to knock
+  down each Important finding before anyone fixes it.
+
+## Quick start
+
+Requirements: [Claude Code](https://claude.com/claude-code), Node 22+, git.
+
+```sh
+git clone <this repo> ~/Code/harness
+alias claude-h='claude --plugin-dir ~/Code/harness'   # add to your shell profile
+```
+
+Then, in the repo you want to work on, with its test command green on the trunk:
+
+```sh
+claude-h          # start Claude Code with the plugin, in auto permission mode
+```
 
 ```
-claude --plugin-dir ~/Code/proto
+/harness:onboard
+/harness:spec add a stats command that prints min, max and mean of each numeric CSV column as JSON
+/harness:plan stats
+/harness:run stats
 ```
 
-Requirements: Node 22+, git. Run sessions in **auto** permission mode. The plugin coexists with other plugins: onboard can
-disable some in the project's own settings only when asked, and never touches user settings.
+Run sessions in **auto** permission mode: the run spawns many agents, and a permission prompt stalls one you cannot see.
+harness coexists with other plugins and never changes your user settings.
 
-## The flow
+## A walk through one feature
 
-1. **`/harness:onboard [lite|full|ultra]`** writes `harness/constitution.json` (principles, commands, trunk, level,
-   parallelism) from the plugin baseline, detected repo facts and a few answers. It adds `@harness/CLAUDE.md` to `CLAUDE.md` and the
-   allow rules a run needs to `.claude/settings.json`. On an already onboarded project it only adds missing allow rules
-   (`harness onboard sync`).
-2. **`/harness:spec <dictation | backlog id>`** grills the dictation in rounds of numbered questions with recommended answers,
-   drafts `spec.json` (requirements cite their source: a dictation quote, an answer, a fact, an assumption or a decision),
-   lints it, runs a fidelity judge per requirement and a coverage critic, and shows `spec.html` at **gate 1**. A change to a
-   delivered spec starts a new spec.
-3. **`/harness:plan <slug>`** starts a fresh-context planner. It writes `plan.json`: work items with file fences, interfaces,
-   acceptance tests per scenario, checks, model and tier, and `flags` where the plan departs from a requirement or the spec leaves
-   a gap. Lint, then `plan.html` at **gate 2**, flags first.
-4. **`/harness:run <slug>`** commits the approved files and starts the run workflow. Items run in waves by `depends_on`, each in
-   its own git worktree: implement → check → review (refuters at full and ultra) → fix rounds → breaker → merge into the spec
-   branch. Then a final review and fix wave, `finish` (audit, merge trunk in, verify, fast-forward trunk), retro and
-   `report.html`. A stopped or crashed run resumes from its ledger.
+This is a real session from the test repos (smoke 4: the whole cycle took 8.5 minutes).
+
+**1. Dictate.** `/harness:spec` with one paragraph: *a `stats` command that reads a CSV and prints the min, max and mean
+of each numeric column as JSON; skip values like `n/a` and say on stderr how many were skipped; a `--columns` option; no
+new dependencies.*
+
+**2. Get grilled.** harness reads the code the dictation touches and asks numbered questions, each with a recommended
+answer: *When does a column count as numeric? (a) at least one cell is a number, (b) most cells are, (c) all cells are.
+Recommended: (a).* You can answer "agree with all recommendations". Your answers are stored verbatim, and each one
+becomes a citable source.
+
+**3. Gate 1.** harness writes `spec.json`, lints it, runs the fidelity judge and the coverage critic, and opens
+`spec.html` (the image above). The map shows each outcome you asked for, the scenarios that prove it and the
+requirements behind them. An outcome no scenario reaches is highlighted. You approve, or say what to change.
+
+**4. Gate 2.** `/harness:plan` starts a planner with fresh context. It writes `plan.json`: work items with file fences,
+interfaces, acceptance tests per scenario, checks, model and tier. Wherever the plan departs from a requirement or the
+spec leaves a gap, it says so in `flags`, and `plan.html` shows those first, above the waves:
+
+<p align="center"><img src="docs/img/plan-waves.png" width="760" alt="Gate 2: the plan waves, with the critical path highlighted"></p>
+
+**5. Run.** `/harness:run` builds it. You get `report.html` with every item, ruling, deviation, deferred idea, retro
+signal and token count, and the trunk fast-forwards to the reviewed result.
+
+## What a run does
+
+```mermaid
+flowchart LR
+  A[approved plan] --> W{next wave}
+  W -->|each item, in parallel| B[worktree]
+  B --> I[implement + tests]
+  I --> C[checks]
+  C --> R[review + refuters]
+  R -->|findings| F[fix round]
+  F --> C
+  R -->|clean| M[merge into spec branch]
+  F -->|5 rounds| K[breaker: adjudicator rules]
+  K --> M
+  M --> W
+  W -->|all merged| Z[final review + fix wave]
+  Z --> X[audit, merge trunk in, verify]
+  X --> T[fast-forward trunk]
+  T --> Q[retro + report]
+```
+
+- **Waves** come from `depends_on`. Items in a wave run in parallel, each in `.harness/wt/<slug>-<item>`.
+- **The breaker** stops endless fix loops. After the last fix round an adjudicator rules on what is left. Its rulings
+  and their cost-if-wrong go to the report.
+- **Stops.** An agent stops the run only for an irreversible change, a security issue, work outside its worktree or a
+  broken plan. You answer 1 question per stopped item, and `/harness:run <slug>` resumes from the ledger: merged items
+  do not run again. A finding outside an item's file fence stops nothing: it goes to the backlog.
+- **A failed check undoes the merge.** Each merge runs the item's checks and `commands.verify` on the spec branch (a
+  verify slower than `merge.verify_max_seconds` waits for the end), and `finish` runs verify again after merging the
+  trunk back in.
 
 ## Levels
 
-| level | models | review |
-|---|---|---|
-| lite | sonnet, low effort | no refuters, 3 fix rounds |
-| full | sonnet, opus for design tier | 1 refuter per Important finding, 5 fix rounds |
-| ultra | opus, high effort | 1 refuter per Important finding, 5 fix rounds |
+Pick a level per repo in the constitution, or per command (`/harness:run stats lite`).
 
-Per role values live in `baseline/levels.json`. The constitution sets the default level; each command takes one.
+| level | grilling | planner | reviewer | refuters | fix rounds |
+|---|---|---|---|---|---|
+| `lite` | 1 round | opus, medium effort | sonnet, low effort | none | 3 |
+| `full` | until nothing is open | opus, high effort | sonnet, opus on design items | 1 per Important finding | 5 |
+| `ultra` | until nothing is open, with a refuter | opus, max effort | opus, high effort, plus a simplicity reviewer | 1 per Important finding | 5 |
+
+Per-role values live in [`baseline/levels.json`](baseline/levels.json).
+
+## It learns from its runs
+
+Each run ends with a retro over all past runs: fix rounds, refuted findings, deviations, gate corrections, token growth,
+open backlog and more ([`baseline/retro-patterns.json`](baseline/retro-patterns.json)). When a pattern crosses its
+threshold, a proposer suggests a change to the constitution or to the harness itself. Each proposal waits for your accept
+or reject at the next gate. Nothing changes on its own.
+
+Small things a run decides not to do (a minor finding, a skipped idea, a concern) go to `harness/memory/` with an
+"add when" condition, and the next spec that touches those files sees them.
 
 ## What it leaves in your repo
 
-- `harness/`: committed. `constitution.json`, `CLAUDE.md`, `specs/<slug>/{intent,spec,plan}.json` with their gate pages
-  `spec.html` and `plan.html` (+ `delivered.json`),
-  `memory/` (backlog: minors, concerns, skipped work, facts), `lessons.jsonl`, `proposals.json`.
-- `.harness/`: git-ignored local state. Worktrees, run dirs (`ledger.jsonl`, diffs, `report.html`, `tokens.json`), fidelity
-  verdicts, temp files.
+| path | committed | what |
+|---|---|---|
+| `harness/constitution.json` | yes | principles, commands, trunk, level, parallelism |
+| `harness/specs/<slug>/` | yes | `intent.json` (your words, verbatim), `spec.json`, `plan.json`, `spec.html`, `plan.html`, `delivered.json` |
+| `harness/memory/`, `lessons.jsonl`, `proposals.json` | yes | the backlog, retro lessons and pending proposals |
+| `.harness/` | no (git-ignored) | worktrees, run dirs (ledger, diffs, `report.html`, tokens), temp files |
 
-## Learning loop
-
-The retro checks pattern signals over all runs (fix rounds, refuted findings, deviations, token growth, gate corrections, open
-backlog). A crossed signal starts the proposer; each proposal waits for the user's accept or reject at the next gate. An accepted
-proposal that targets the harness itself writes a dictation under `harness/retro/` for `/harness:spec` in this repo.
+Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a run needs to `.claude/settings.json`.
 
 ## Using it on an existing repo
 
-- `commands.test` must be green on trunk before a run: every merge and `finish` run it.
-- Start with a spec of 3 to 5 items with some `depends_on`, so the first run shows waves, parallel items and the review loop.
-- Facts about existing code go in the spec (`facts`) and the item context; the planner reads only what they point to.
+- `commands.test` must be green on the trunk before a run.
+- Start with a spec of 3 to 5 items with some `depends_on`, so the first run shows waves and the review loop.
+- Facts about existing code go in the spec (`facts`, with file, lines and blob). The planner reads only what they point to.
+- After you update harness, run `/harness:onboard` again: on an onboarded repo it only adds the allow rules the new
+  version needs.
 
-## Layout
+## Repository layout
 
 | path | what |
 |---|---|
 | `skills/` | the 4 slash commands |
-| `agents/` | planner, implementer, reviewer, refuter, adjudicator, explorer, fidelity-judge, coverage-critic, proposer, runner |
-| `workflows/` | `run.mjs` and `spec-check.mjs` Workflow scripts (no fs: they call the CLI through runner agents) |
-| `bin/`, `lib/` | the `harness` CLI; `lib/cmd/<command>.mjs` per command |
+| `agents/` | planner, implementer, reviewer, refuter, adjudicator, explorer, fidelity judge, coverage critic, proposer, runner |
+| `workflows/` | `run.mjs` and `spec-check.mjs` (no file system: they call the CLI through runner agents) |
+| `bin/`, `lib/` | the `harness` CLI: `lib/cmd/<command>.mjs` per command, stdlib only |
 | `schemas/`, `baseline/` | JSON Schemas, lint rules, levels, retro patterns, baseline constitution |
-| `specs/harness/` | the harness's own spec, intent and plan: every decision behind it |
-| `test/` | `npm test` (node:test) |
+| `specs/harness/` | harness's own intent, spec and plan: every decision behind it, built with itself |
+| `test/` | `npm test` (node:test, no dependencies) |
 
-## Known limits
+## Status
 
-- No git remote, no marketplace entry: load with `--plugin-dir`.
-- Default permission mode works, but an agent that writes files through the shell stops for a prompt; auto mode avoids it.
-- Live runs so far had 1 item per spec. Parallel waves, fix rounds, the breaker, stop and resume, and a trunk conflict at
-  finish are covered by workflow tests with stub agents, not yet by a live run.
+Version 0.2.0. Validated by 4 live runs on test repos and 4 review rounds, with 95 tests (see [CHANGELOG](CHANGELOG.md)).
 
-See `CHANGELOG.md` and `NOTICE` (adapted prompts from superpowers, mattpocock-skills and ponytail, MIT).
+Known limits:
+
+- Not in a marketplace yet: load it with `--plugin-dir`.
+- Default permission mode works, but an agent that writes files through the shell stops for a prompt. Use auto mode.
+- So far, live runs had 1 item per spec. Parallel waves, fix rounds, the breaker, stop and resume, and a trunk conflict
+  at finish are covered by workflow tests with stub agents, not yet by a live run.
+
+## Credits and license
+
+Some agent prompts adapt text from [superpowers](https://github.com/obra/superpowers),
+[mattpocock/skills](https://github.com/mattpocock/skills) and [ponytail](https://github.com/DietrichGebert/ponytail),
+all MIT. See [NOTICE](NOTICE).
+
+MIT. See [LICENSE](LICENSE).

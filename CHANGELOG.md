@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0 (2026-10-11)
+
+### Changed
+
+- Gate figures are drawn by `harness render` from the spec and plan data, as inline SVG that follows the page theme. The
+  spec page shows a traceability map (outcomes, scenarios, requirement areas) with an outcome no scenario reaches and a
+  scenario without a requirement highlighted. The plan page shows the waves with the critical path highlighted.
+- harness no longer needs interfig: `tools.interfig`, `schemas/figure.schema.json`, the figure step check in lint L3
+  and the later rule P8 are gone. A `figures` field in an older spec is ignored.
+
+### Fixed
+
+- No gate page ever showed its figure: onboard never set the interfig path, the spec agent wrote figures with only step
+  ids, and the harness's own spec sits outside `harness/specs`. `harness render` now takes the repo root from the CLI.
+
+### Docs
+
+- README rewritten for a public repo: why, quick start, a walk through one feature, what a run does, levels, learning
+  loop. MIT LICENSE added.
+
 ## 0.1.0 (2026-10-11)
 
 First version. Each decision behind it is in `specs/harness/` (intent rounds R1–R85, requirements up to R189, plan items
