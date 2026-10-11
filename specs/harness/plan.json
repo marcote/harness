@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "e379af82e1101673fc8d39cc9d95aad10d577a1b4608f247dad2c19994428d24"
+    "sha256": "39c1f526673870245b1391775a700b89c5c472dca71d99361266a5bfc403b7b3"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3535,6 +3535,70 @@
       "model": "sonnet",
       "tier": "transcription",
       "rung": "one line"
+    },
+    {
+      "id": "W49",
+      "deliverable": "Deferred Minor findings carry ids into the final triage, and record closes the fixed ones after a green final fix wave.",
+      "covers": [
+        "R184"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W48"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "lib/cmd/record.mjs",
+          "agents/reviewer.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "agents/reviewer.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "lib/memory.mjs setStatus"
+        ],
+        "produces": [
+          "final review minor: [{id, to}]",
+          "record outcome fixed: [text]"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s5-run.test.mjs",
+          "name": "a deferred Minor the final fix wave fixes is closed in memory; one sent to the backlog stays open",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -3543,8 +3607,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T14:00:00Z",
-    "sha256": "efc926a06b7fd31f0762e3dc6ab3bd7828ada9acd16b3ea28169357a87890574",
+    "at": "2026-10-11T14:30:00Z",
+    "sha256": "f4ccf074ccb4caf08e9c09457808af64eb4299e21a074145cb99ee6179174067",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3633,7 +3697,9 @@
       "R77.Q1",
       "controller: W47 built inline by the controller",
       "R78.Q1",
-      "controller: W48 built inline by the controller"
+      "controller: W48 built inline by the controller",
+      "R79.Q1",
+      "controller: W49 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

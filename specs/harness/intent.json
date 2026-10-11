@@ -969,6 +969,18 @@
           "answer": "El onboard agrega reglas acotadas (Recommended)"
         }
       ]
+    },
+    {
+      "n": 79,
+      "questions": [
+        {
+          "id": "R79.Q1",
+          "phase": "spec",
+          "q": "Minor findings the final fix wave fixes stay open in memory, because nothing closes a memory entry; the backlog lists problems that no longer exist. How are they closed?",
+          "recommended": "record closes them after the fix",
+          "answer": "record los cierra al terminar el fix (Recommended)"
+        }
+      ]
     }
   ]
 }

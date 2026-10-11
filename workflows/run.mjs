@@ -25,7 +25,7 @@ const ISSUE = obj({ severity: { enum: ['Critical', 'Important', 'Minor'] }, file
 const VERDICT = obj({ concern: S, verdict: { enum: ['resolved', 'finding', 'not_applicable'] }, why: S });
 const REVIEW_PROPS = { concern_verdicts: arr(VERDICT), spec: obj({ missing: arr(S), extra: arr(S), misunderstood: arr(S) }), issues: arr(ISSUE), cannot_verify: arr(S), outside_fence: arr(obj({ file: S, what: S })) };
 const REVIEW = obj(REVIEW_PROPS);
-const FINAL = obj({ ...REVIEW_PROPS, minor: arr(obj({ text: S, to: { enum: ['fix', 'backlog'] } })) });
+const FINAL = obj({ ...REVIEW_PROPS, minor: arr(obj({ id: S, to: { enum: ['fix', 'backlog'] } })) });
 // R37.Q1: 1 refuter call judges all findings of a round, 1 verdict per finding in order.
 const VERDICTS = obj({ verdicts: arr(obj({ refuted: { type: 'boolean' }, why: S })) });
 const RULINGS = obj({ rulings: { ...arr(obj({ id: S, ruling: S, why: S, cost_if_wrong: S, deviation: { type: 'boolean' }, action: { enum: ['accept', 'defer', 'stop'] }, add_when: S, ref: S }, ['id', 'ruling', 'why', 'cost_if_wrong', 'deviation', 'action'])), minItems: 1 } });
@@ -319,15 +319,19 @@ async function fixWave(findings, base = fork ?? plan.base) {
 
 async function finalPhase() {
   const base = fork ?? plan.base;
-  const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each deferred Minor finding: to fix or to backlog. ${data({ deferred_minor: minors, goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios })}`,
+  // Each deferred Minor gets an id, so the triage names it exactly and a fixed one closes its memory entry by its own text.
+  const deferred = minors.map((m, i) => ({ id: `M${i + 1}`, ...m }));
+  const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each deferred Minor finding by its id: to fix or to backlog. ${data({ deferred_minor: deferred, goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios })}`,
     opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
   const fs = await refute(toFindings(r), lv('final-reviewer').refuter, { branch: spec, base }, 'final');
   // R109: the final reviewer's own Minor issues go to the backlog; cannot_verify and outside_fence notes reach memory too.
   await record({ id: 'final' }, { status: 'DONE', findings: fs, concerns: r.cannot_verify.map((t) => `cannot verify: ${t}`), ...(r.outside_fence.length && { outside_fence: r.outside_fence }) });
-  const fix = [...fs.filter(isOpen), ...r.minor.filter((m) => m.to === 'fix').map((m) => ({ severity: 'Minor', text: m.text }))];
-  // ponytail: Minor entries sent to fix stay open in memory; no CLI command closes a memory entry yet. Upgrade: harness memory close <id>.
+  const fixMinor = r.minor.filter((m) => m.to === 'fix').map((m) => deferred.find((d) => d.id === m.id)).filter(Boolean);
+  const fix = [...fs.filter(isOpen), ...fixMinor.map((m) => ({ severity: 'Minor', text: m.text }))];
   if (fix.length) {
     if (!(await fixWave(fix))) return null;
+    // The fix wave passed its checks: the Minor entries it fixed are done in memory.
+    if (fixMinor.length) await record({ id: 'final' }, { status: 'DONE', findings: [], fixed: fixMinor.map((m) => m.text) });
   } else {
     // D4: plan.final.checks run even when the final review sends nothing to fix; red checks go to the fix wave.
     const c = await harness('check', run, '--final', '--base', base);

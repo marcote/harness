@@ -108,7 +108,7 @@ test('an approved plan runs to an audited report with 1 notification', async () 
     // The vague name survives 5 fix rounds, so the breaker rules on it (R35) and the report must list the ruling.
     review: (d) => (d.item.id === 'W1' ? { issues: [vague, wording] } : {}),
     adjudicate: (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'keep the name W1', why: 'the plan names the export W1', cost_if_wrong: 'callers read a vague name', deviation: true })) }),
-    final: { minor: [{ text: 'W1.mjs:1 comment wording', to: 'backlog' }] },
+    final: { minor: [{ id: 'M1', to: 'backlog' }] },
   });
 
   // The caller (/harness:run) writes the retro inputs before the run: 1 gate correction.
@@ -232,8 +232,8 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
   approve(fx, 'harness/specs/s/spec.json', { requirements });
   const { log, calls, stub } = agents(fx.dir, {
     implement: (d) => (d.item.id === 'final' ? { status: 'BLOCKED', concerns: ['cannot reach the file'], skipped: [] } : undefined),
-    review: (d) => (calls.filter((c) => c.label === 'review:W1').length === 1 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
-    final: { minor: [{ text: 'W1.mjs:1 wording', to: 'fix' }] },
+    review: (d) => (calls.filter((c) => c.label === 'review:W1').length === 1 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }, { severity: 'Minor', file: 'W1.mjs', line: 1, what: 'wording' }] } : {}),
+    final: { minor: [{ id: 'M1', to: 'fix' }] },
   });
   const { result } = await runWorkflow(WF, args(fx, { requirements }), stub);
   const refuter = calls.find((c) => c.type === 'refuter');
@@ -299,7 +299,7 @@ test('Minor findings and notes of an earlier round reach the record and the fina
   const last = ledger(fx.dir).filter((r) => r.item === 'W1').at(-1);
   assert.ok(last.findings.some((f) => f.severity === 'Minor' && /round 1 wording/.test(f.text)));
   assert.ok(last.concerns.includes('cannot verify: round 1 perf'));
-  assert.deepEqual(calls.find((c) => c.label === 'final:review').d.deferred_minor, [{ item: 'W1', text: 'W1.mjs:1 round 1 wording' }]);
+  assert.deepEqual(calls.find((c) => c.label === 'final:review').d.deferred_minor, [{ id: 'M1', item: 'W1', text: 'W1.mjs:1 round 1 wording' }]);
   assert.deepEqual(calls.find((c) => c.label === 'review:W1').d.principles.map((p) => p.id), ['P2']);
   assert.deepEqual(calls.find((c) => c.label === 'implement:W1').d.principles.map((p) => p.id), ['P1', 'P2']);
 });
@@ -410,10 +410,23 @@ test('Workflow args that differ from the approved files stop the run before any 
 test('a final fix wave of Minor findings only runs on sonnet; one with an Important finding on the final reviewer model (T9)', async () => {
   const model = async (final) => {
     const fx = fixture([['W1']]);
-    const { calls, stub } = agents(fx.dir, { final, implement: (d) => (d.item.id === 'final' ? (git(join(fx.dir, '.harness/wt/spec-s'), 'commit', '-q', '--allow-empty', '-m', 'final: fix'), { status: 'DONE', concerns: [], skipped: [] }) : undefined) });
+    const { calls, stub } = agents(fx.dir, { final, review: () => ({ issues: [{ severity: 'Minor', file: 'W1.mjs', line: 1, what: 'wording' }] }), implement: (d) => (d.item.id === 'final' ? (git(join(fx.dir, '.harness/wt/spec-s'), 'commit', '-q', '--allow-empty', '-m', 'final: fix'), { status: 'DONE', concerns: [], skipped: [] }) : undefined) });
     await runWorkflow(WF, args(fx), stub);
     return calls.find((c) => c.label === 'final:fix').model;
   };
-  assert.equal(await model({ minor: [{ text: 'W1.mjs:1 wording', to: 'fix' }] }), 'sonnet');
+  assert.equal(await model({ minor: [{ id: 'M1', to: 'fix' }] }), 'sonnet');
   assert.equal(await model({ issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'wrong value' }] }), 'opus');
+});
+
+test('a deferred Minor the final fix wave fixes is closed in memory; one sent to the backlog stays open', async () => {
+  const fx = fixture([['W1']]);
+  const { stub } = agents(fx.dir, {
+    review: () => ({ issues: [{ severity: 'Minor', file: 'W1.mjs', line: 1, what: 'wording' }, { severity: 'Minor', file: 'W1.mjs', line: 2, what: 'naming' }] }),
+    final: { minor: [{ id: 'M1', to: 'fix' }, { id: 'M2', to: 'backlog' }] },
+    implement: (d) => (d.item.id === 'final' ? (git(join(fx.dir, '.harness/wt/spec-s'), 'commit', '-q', '--allow-empty', '-m', 'final: fix'), { status: 'DONE', concerns: [], skipped: [] }) : undefined),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), stub)).result.status, 'done');
+  const status = (text) => memory(fx.dir).filter((e) => e.kind === 'minor' && e.text === text).map((e) => e.status);
+  assert.deepEqual(status('W1.mjs:1 wording'), ['done']);
+  assert.deepEqual(status('W1.mjs:2 naming'), ['open']);
 });

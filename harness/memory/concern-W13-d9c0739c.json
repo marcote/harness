@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "concern-W13-d9c0739c",
   "kind": "concern",
   "text": "Final reviewer: the workflow passes a schema that adds minor:[{text, to: fix|backlog}] to the reviewer schema. Minor findings sent to fix stay open in memory, because no CLI command closes a memory entry (marked ponytail).",
