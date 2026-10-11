@@ -34,7 +34,9 @@ test('an out-of-fence finding becomes an observation entry that the next spec se
   assert.equal(obs[0].status, 'open');
   const ledger = readFileSync(join(root, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n');
   assert.equal(ledger.length, 1);
-  assert.deepEqual(JSON.parse(ledger[0]).memory, [obs[0].id]);
+  // The entry links back to its ledger record; the record does not list entry ids.
+  assert.deepEqual([obs[0].origin.run, obs[0].origin.item, obs[0].evidence], ['r1', 'W2', ['ledger r1/W2']]);
+  assert.equal(JSON.parse(ledger[0]).memory, undefined);
 
   // Then 1: a spec with a fact in src/billing.ts lists the entry in round 1 (harness memory match).
   const m = cli(root, 'memory', 'match', 'src/billing.ts');

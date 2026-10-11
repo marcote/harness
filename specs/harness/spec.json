@@ -1026,6 +1026,21 @@
       "priority": "must"
     },
     {
+      "id": "R165",
+      "area": "run",
+      "text": "report.html names the stop class and reason of each item whose last ledger record carries a stop.",
+      "source": {
+        "answer": "R56.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R39",
       "area": "run",
       "text": "/run resumes from ledger.jsonl and skips each completed item.",
@@ -3449,8 +3464,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T00:40:00Z",
-    "sha256": "16d94ad80c4f64d1383f5ee710a3e138169e820144556c6dffba7d759891947f",
+    "at": "2026-10-11T01:00:00Z",
+    "sha256": "ec9422bf65d3514f2f5808c1432a5e136a5207040ea2d3fd06cbf9887ec64c13",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3475,9 +3490,11 @@
       "R52.Q1",
       "R53.Q1",
       "R54.Q1",
-      "R55.Q1"
+      "R55.Q1",
+      "R56.Q1",
+      "R56.Q2"
     ],
-    "previous": "b575c56e92fb2013f564e006396c1e24082a98633b8704db06d35b3148890335",
+    "previous": "16d94ad80c4f64d1383f5ee710a3e138169e820144556c6dffba7d759891947f",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [
@@ -3738,6 +3755,12 @@
       "sentence": "estamos cubriendo los  \"status\": \"DONE_WITH_CONCERNS\" de los implementadores, no?",
       "label": "covered",
       "ref": "R161, R132"
+    },
+    {
+      "from": "R56.Q2",
+      "sentence": "Borrarlo del ledger (Recommended)",
+      "label": "covered",
+      "ref": "plan W27 (ledger record drops memory ids)"
     }
   ]
 }

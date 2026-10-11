@@ -104,6 +104,9 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.match(result.summary.split('\n')[0], /stop class irreversible at W3/);
   // then 3: the retro phase runs after the stop, then the report renders.
   assert.deepEqual(first.log.slice(-2).map((l) => [l.cmd.split(' --')[0], l.exit]), [['harness retro r1', 0], ['harness render report .harness/runs/r1', 0]]);
+  // The report names the stop, so a later session sees why the run halted.
+  const report = () => readFileSync(join(dir, '.harness/runs/r1/report.html'), 'utf8');
+  assert.match(report(), /Stopped at W3: irreversible\. W3 drops column users\.email/);
   // W18: lessons.jsonl is JSON lines; merge lessons come first, the retro lesson is last.
   assert.equal(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l).run).at(-1), 'r1');
 
@@ -116,6 +119,8 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.equal(again.result.status, 'done', again.result.summary);
   assert.equal(second.log[0].cmd, 'harness begin r1 W3 --from harness/s');
   assert.deepEqual(second.calls.filter((c) => c.type === 'implementer').map((c) => c.d.item.id), ['W3']);
+  // W3's last record has no stop, so the report no longer shows one.
+  assert.doesNotMatch(report(), /Stopped at/);
 });
 
 test('a resumed run starts from the ledger: rulings reach the report and dependent items, Minor findings reach the final triage (C6)', async () => {

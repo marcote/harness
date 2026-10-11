@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "16d94ad80c4f64d1383f5ee710a3e138169e820144556c6dffba7d759891947f"
+    "sha256": "ec9422bf65d3514f2f5808c1432a5e136a5207040ea2d3fd06cbf9887ec64c13"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -2197,6 +2197,77 @@
       "model": "sonnet",
       "tier": "design",
       "rung": "stdlib"
+    },
+    {
+      "id": "W27",
+      "deliverable": "The report names an open stop, and the ledger drops the memory ids that no code reads.",
+      "covers": [
+        "R165"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W26"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "schemas/ledger-record.schema.json",
+          "lib/cmd/record.mjs",
+          "lib/render.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "schemas/ledger-record.schema.json"
+          },
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/render.mjs"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W26 ledger record"
+        ],
+        "produces": [
+          "report.html: a Stopped at <item> line per open stop"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/s7-stop.test.mjs",
+          "name": "an irreversible stop ends the run, runs retro and resumes at W3",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S13",
+          "path": "test/s13-backlog.test.mjs",
+          "name": "an out-of-fence finding becomes an observation entry that the next spec sees",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -2205,8 +2276,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T00:40:00Z",
-    "sha256": "d93130b4ecb93b9bbe2f3e31768615fb18ba64b3feca96c5014750a0c8a434ec",
+    "at": "2026-10-11T01:00:00Z",
+    "sha256": "b108585726f17df7ea70a9b44ed19f9dc0c0baa7369111dd5dbcadba8d553a6a",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -2250,7 +2321,10 @@
       "R54.Q1",
       "controller: W25 built inline by the controller",
       "R55.Q1",
-      "controller: W26 built inline by the controller"
+      "controller: W26 built inline by the controller",
+      "R56.Q1",
+      "R56.Q2",
+      "controller: W27 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }

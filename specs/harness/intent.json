@@ -686,6 +686,25 @@
           "answer": "Sí, ledger + prior (Recommended)"
         }
       ]
+    },
+    {
+      "n": 56,
+      "questions": [
+        {
+          "id": "R56.Q1",
+          "phase": "spec",
+          "q": "The ledger stop field has no reader in code. What happens to it?",
+          "recommended": "Give it a reader: the report",
+          "answer": "Darle lector: el reporte (Recommended)"
+        },
+        {
+          "id": "R56.Q2",
+          "phase": "spec",
+          "q": "The ledger memory field (ids of the entries a record created) has no reader, and each entry already links back through origin and evidence. What happens to it?",
+          "recommended": "Remove it from the ledger",
+          "answer": "Borrarlo del ledger (Recommended)"
+        }
+      ]
     }
   ]
 }
