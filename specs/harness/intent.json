@@ -909,6 +909,18 @@
           "answer": "Detectar y preguntar (Recommended)"
         }
       ]
+    },
+    {
+      "n": 74,
+      "questions": [
+        {
+          "id": "R74.Q1",
+          "phase": "spec",
+          "q": "Review 3, J4: a stopped item reruns on resume with no user decision, so it stops again or works around the irreversible step without consent. How does the user resolve a stop?",
+          "recommended": "Ask at resume",
+          "answer": "Preguntarte al reanudar (Recommended)"
+        }
+      ]
     }
   ]
 }

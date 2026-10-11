@@ -105,7 +105,8 @@ const concernsOf = {}, rulingsOf = {}, minors = [], skipped = [], rulings = [], 
 // D13: an item that failed or stopped reruns from scratch, and its implementer sees that attempt.
 for (const r of prior) {
   if (!done.includes(r.item)) {
-    previousOf[r.item] = { findings: (r.findings ?? []).filter((f) => !f.refuted).map(({ severity, text }) => ({ severity, text })), rulings: r.rulings ?? [], concerns: r.concerns ?? [], ...(r.stop && { stop: r.stop }) };
+    // J4: resolution is the user's answer to that stop at resume.
+    previousOf[r.item] = { findings: (r.findings ?? []).filter((f) => !f.refuted).map(({ severity, text }) => ({ severity, text })), rulings: r.rulings ?? [], concerns: r.concerns ?? [], ...(r.stop && { stop: r.stop }), ...(r.resolution && { resolution: r.resolution }) };
     continue;
   }
   concernsOf[r.item] = r.concerns ?? [];
@@ -304,7 +305,7 @@ async function failFinal(text) {
   throw new Error(text);
 }
 async function fixWave(findings, base = fork ?? plan.base) {
-  const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
+  const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, findings, fix_round: 1, ...(previousOf.final && { previous_attempt: previousOf.final }), goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
     // T9: the final-fix row of levels.json picks the model; tier minor when every finding is Minor.
     opts('final-fix', 'final:fix', IMPL, { tier: findings.every((f) => f.severity === 'Minor') ? 'minor' : 'any' }, 'implementer'));
   await record({ id: 'final' }, { status: res.status, findings: [], concerns: res.concerns, skipped: res.skipped, ...(res.stop && { stop: res.stop }) });

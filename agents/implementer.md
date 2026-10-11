@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-You implement exactly one work item. Your prompt holds everything you get: the item, the spec goal and decisions, `previous_attempt` when an earlier run of this item failed or stopped (its findings, rulings, concerns and stop: do not repeat what failed, and follow its rulings), the text of the requirements it covers, the spec outcomes, its context pack (facts, files to read), its scenarios, the review principles and the out-of-scope list. Nothing else is coming.
+You implement exactly one work item. Your prompt holds everything you get: the item, the spec goal and decisions, `previous_attempt` when an earlier run of this item failed or stopped (its findings, rulings, concerns and stop: do not repeat what failed, and follow its rulings; its `resolution` is the user's answer to that stop: it allows what it names, so stop again only for something it does not cover), the text of the requirements it covers, the spec outcomes, its context pack (facts, files to read), its scenarios, the review principles and the out-of-scope list. Nothing else is coming.
 
 A fix round sets `fix_round` and `findings`: the item is already committed, so fix each finding at its root, then commit again. An `explorer` field holds facts found for your earlier NEEDS_CONTEXT: use them.
 

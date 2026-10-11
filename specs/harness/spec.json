@@ -1149,6 +1149,21 @@
       "priority": "must"
     },
     {
+      "id": "R179",
+      "area": "run",
+      "text": "Before resuming a stopped run, /harness:run asks the user to allow the stop, change the plan or cancel; an allow answer is recorded in intent.json and reaches the rerun item as its resolution.",
+      "source": {
+        "answer": "R74.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
       "id": "R46",
       "area": "run",
       "text": "harness begin creates one git worktree per item from the spec branch head at .harness/wt/<slug>-<item>.",
@@ -3662,8 +3677,8 @@
   ],
   "amendments": [],
   "approved": {
-    "at": "2026-10-11T12:00:00Z",
-    "sha256": "39314ee6aeff285eabf0968ed5b576d7639ea0917f338f2e75b4e3430c246593",
+    "at": "2026-10-11T12:20:00Z",
+    "sha256": "3af603f7216cc244e6889697096af395c3763568b4cc5da7eec62265c71b9aa3",
     "by": [
       "R30.Q1",
       "R32.Q1",
@@ -3707,9 +3722,10 @@
       "R70.Q1",
       "R71.Q1",
       "R72.Q1",
-      "R73.Q1"
+      "R73.Q1",
+      "R74.Q1"
     ],
-    "previous": "d2bf3ac55297c83a23bddfb2267388ac9d4499e4f36aa5b23fdc624f1d70f26e",
+    "previous": "39314ee6aeff285eabf0968ed5b576d7639ea0917f338f2e75b4e3430c246593",
     "hashed": "spec.json with approved = null"
   },
   "outcomes": [

@@ -117,9 +117,13 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   const second = agents(dir);
   // D13: prior holds the last record of every item, as run skill step 4 builds it; W3 reruns knowing why it stopped.
   const prior = [...new Set(recs.map((r) => r.item))].map((id) => recs.filter((r) => r.item === id).at(-1)).map(({ item, concerns, rulings, stop, findings }) => ({ item, concerns, rulings, stop, findings }));
+  // J4: the user allowed the stop at resume; W3 gets that answer as its resolution.
+  const resolution = { id: 'R9.Q1', text: 'Drop users.email: it is a copy of auth.email.' };
+  prior.find((r) => r.item === 'W3').resolution = resolution;
   const again = await runWorkflow(WF, args(fx, { done: recs.filter((r) => r.commit).map((r) => r.item), prior }), second.stub);
   assert.equal(again.result.status, 'done', again.result.summary);
   assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.stop, stop);
+  assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.resolution, resolution);
   assert.equal(second.calls.find((c) => c.label === 'implement:W3').d.from_items.length, 2);
   assert.equal(second.log.find((l) => l.cmd.startsWith('harness begin')).cmd, 'harness begin r1 W3 --from harness/s');
   assert.deepEqual(second.calls.filter((c) => c.type === 'implementer').map((c) => c.d.item.id), ['W3']);

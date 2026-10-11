@@ -1,7 +1,7 @@
 {
   "spec": {
     "id": "harness",
-    "sha256": "39314ee6aeff285eabf0968ed5b576d7639ea0917f338f2e75b4e3430c246593"
+    "sha256": "3af603f7216cc244e6889697096af395c3763568b4cc5da7eec62265c71b9aa3"
   },
   "constitution_version": 2,
   "base": "b8e534ab60c0fd30f8b3c9af7d33f60c1cdda619",
@@ -3226,6 +3226,70 @@
       "model": "sonnet",
       "tier": "design",
       "rung": "stdlib"
+    },
+    {
+      "id": "W44",
+      "deliverable": "The run skill asks how to resolve a stop before resuming, and the rerun item gets the answer as previous_attempt.resolution.",
+      "covers": [
+        "R179"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W43"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/run/SKILL.md",
+          "workflows/run.mjs",
+          "agents/implementer.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "agents/implementer.md"
+          }
+        ],
+        "facts": [],
+        "from_items": []
+      },
+      "interfaces": {
+        "consumes": [
+          "W32 previous_attempt",
+          "W43 harness abandon"
+        ],
+        "produces": [
+          "prior[].resolution {id, text}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/s7-stop.test.mjs",
+          "name": "an irreversible stop ends the run, runs retro and resumes at W3",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line"
     }
   ],
   "final": {
@@ -3234,8 +3298,8 @@
     ]
   },
   "approved": {
-    "at": "2026-10-11T12:00:00Z",
-    "sha256": "2def918ed4317da69e08a7cf36affc972bde9a92f02b270246bb16bc44de53ec",
+    "at": "2026-10-11T12:20:00Z",
+    "sha256": "cf20b031150ec128a5658393559fc029a8299ff52004794e481913f469ee5a41",
     "by": [
       "R32.Q1",
       "R33.Q1",
@@ -3314,7 +3378,9 @@
       "R72.Q1",
       "controller: W42 built inline by the controller",
       "R73.Q1",
-      "controller: W43 built inline by the controller"
+      "controller: W43 built inline by the controller",
+      "R74.Q1",
+      "controller: W44 built inline by the controller"
     ],
     "hashed": "plan.json with approved = null"
   }
