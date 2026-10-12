@@ -46,7 +46,7 @@ try {
     const id = `E-${randomBytes(4).toString('hex')}`;
     appendJsonl(join(process.cwd(), '.harness', 'runs', run, 'errors.jsonl'),
       { id, at: new Date().toISOString(), command: cmd, code, error: e.message, ...(e.data !== undefined && { data: e.data }) });
-    out(withFp({ code, command: cmd, error_id: id }));
+    out(withFp({ code, command: cmd, error_id: id, ...(e.file && { file: e.file }) }));
   } else {
     out(withFp({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) }));
   }
