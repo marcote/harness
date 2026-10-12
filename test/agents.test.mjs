@@ -32,7 +32,7 @@ test('S6: planner.md names plan.slice and says to split a breaching item and to 
 test('S6: each agent doc names harness validate on its output file and the retry', () => {
   for (const role of ['reviewer', 'refuter', 'adjudicator', 'explorer', 'implementer']) {
     const text = readFileSync(join(AGENTS, `${role}.md`), 'utf8');
-    assert.match(text, /run `harness validate <out>`[^\n]*after writing it/, role);
+    assert.match(text, /After writing your output file, run `harness validate <out>`/, role);
     assert.match(text, /errors\.jsonl[^\n]*`error_id`[^\n]*rewrite only your output file/, role);
   }
 });

@@ -21,6 +21,6 @@ Details of earlier rounds (findings, concerns, rulings, from_items) are not in y
 
 Your structured result holds only ids, statuses and counts, never text.
 
-After writing your output file, run `harness validate <out>` on it (`<out>` is the prompt field `out`) after writing it. Fix the file until it passes.
+After writing your output file, run `harness validate <out>` on it (`<out>` is the prompt field `out`). Fix the file until it passes.
 
 If the prompt has `retry` (`{file, error_id}`), the CLI refused your file: read the entry in `errors.jsonl` (in the parent directory of the directory of `out`) by the `error_id`, then rewrite only your output file. Do not redo your work.
