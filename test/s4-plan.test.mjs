@@ -197,3 +197,19 @@ test('S3: constitution plan.slice breach 2 makes the 2-breach item fail; a parti
   writeFileSync(join(f.root, 'harness/constitution.json'), JSON.stringify({ plan: { slice: { covers: 2, breach: 1 } } }));
   assert.deepEqual(f.hit('P15').map((x) => x.message), ['W2 breaches 1 plan.slice limits: covers 6 over 2']);
 });
+
+test('S4: a lint-ignore.json entry drops the W9 P15 failure, lists it under ignored and logs it', () => {
+  const f = fixture();
+  f.mutate((p) => { Object.assign(p.items[1], { id: 'W9', ...sized('W9', 11, 5, 9, 26) }); });
+  assert.equal(f.hit('P15').length, 1);
+  const entry = { rule: 'P15', pointer: '/items/1', reason: 'R3.Q1' };
+  writeFileSync(join(f.dir, 'lint-ignore.json'), JSON.stringify([entry]));
+  const r = f.lint();
+  assert.deepEqual(r.out.failures.filter((x) => x.rule === 'P15'), []);
+  assert.deepEqual(r.out.ignored.map(({ rule, pointer }) => ({ rule, pointer })), [{ rule: 'P15', pointer: '/items/1' }]);
+  const last = readFileSync(join(f.root, '.harness/lint.jsonl'), 'utf8').trim().split('\n').at(-1);
+  assert.deepEqual(JSON.parse(last).ignored.map((x) => x.pointer), ['/items/1']);
+  // An incomplete entry is an L1 failure at /ignore/0.
+  writeFileSync(join(f.dir, 'lint-ignore.json'), JSON.stringify([{ rule: 'P15', pointer: '/items/1' }]));
+  assert.ok(f.hit('L1').some((x) => x.pointer === '/ignore/0'));
+});
