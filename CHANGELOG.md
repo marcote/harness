@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.3 (2026-10-12)
+
+The resume of run trainer-report failed again on W6: the runners decoded the `\u0027` and `\u0060` escapes that 0.2.2
+put in its copy-safe JSON into `'` and a backtick, which broke the shell quoting. Any encoding in a command invites a
+model to normalize it. With this fix the resume finished: 8 items merged, 0 transcription retries.
+
+### Fixed
+
+- A JSON argument reaches the CLI as a file: the runner writes it with the Write tool under `.harness/tmp/`, and the
+  command carries `@.harness/tmp/<hash>.json`. `bin/harness.mjs` checks the hash over the parsed JSON before the
+  command runs, so re-escaped text still matches and any other change is a `TRANSCRIPTION`, retried with a new runner.
+  The runner gets the Write tool, and `harness args` prints `root` for the absolute path.
+
+### Next
+
+- Agents that write free text will save it themselves, so no runner copies it (`harness/memory/later-0fc71396.json`).
+
 ## 0.2.2 (2026-10-12)
 
 From the first run on an existing project: run trainer-report stopped after item W6 was done, because 3 haiku runners
