@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "bin/harness.mjs:57 A run id of `.` or `..` passes /^[\\w.-]+$/, so errors.jsonl can be written outside .harness/runs/<run>. Use a stricter pattern or reject ids made only of dots.",
+  "files": [
+    "bin/harness.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-3ccc212e"
+}

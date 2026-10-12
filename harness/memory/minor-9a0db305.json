@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:75 `current` rebuilds what findingsOf (line 47) already computes, using toFindings, fromConcerns and the check/merge copy inline. `cur.flatMap(findingsOf)` gives the same findings. Only their order differs: concerns would follow each review file instead of coming after all issues.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-9a0db305"
+}

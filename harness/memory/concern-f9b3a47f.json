@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W5"
+  ],
+  "origin": {
+    "by": "W5 implementer",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W5"
+  },
+  "kind": "concern",
+  "text": "cannot verify: Whether the 4 read-only agents' frontmatter lists Write at the right place: the test checks it, but I did not run it.",
+  "files": [
+    "test/agents.test.mjs",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "agents/implementer.md"
+  ],
+  "id": "concern-f9b3a47f"
+}

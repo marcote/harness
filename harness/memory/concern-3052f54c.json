@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W5"
+  ],
+  "origin": {
+    "by": "W5 implementer",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W5"
+  },
+  "kind": "concern",
+  "text": "cannot verify: Whether agents/implementer.md already allowed the Write tool before this item: its frontmatter is not in the diff.",
+  "files": [
+    "test/agents.test.mjs",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "agents/implementer.md"
+  ],
+  "id": "concern-3052f54c"
+}

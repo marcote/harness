@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:82 When the current round names refute files, every Important finding in it gets refuted:false and refutation 'no verdict', including check.json and merge.json findings. In workflows/run.mjs, check findings never got a refutation (assess returns before refute). R8 asks for the same results, so this departs from it. Limit refutation to the review and ponytail findings.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-99d01fb3"
+}

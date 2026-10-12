@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "test/errors.test.mjs:1 Only the `begin` path is tested. No test covers the `args run <x> <run>` run position or a non-run command that keeps its error text. The memory show check covers the second case.",
+  "files": [
+    "test/errors.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-8dfd3156"
+}

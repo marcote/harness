@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W5"
+  ],
+  "origin": {
+    "by": "W5 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W5"
+  },
+  "kind": "minor",
+  "text": "agents/reviewer.md:3 The frontmatter `description` of reviewer, refuter, adjudicator and explorer still says \"Read-only.\" These agents now have Write. The description should say they write only their output file.",
+  "files": [
+    "agents/reviewer.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-873cd14e"
+}

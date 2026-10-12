@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W6"
+  ],
+  "origin": {
+    "by": "W6 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W6"
+  },
+  "kind": "minor",
+  "text": "test/args.test.mjs:56 No test checks that a pair without `=`, an empty key, or a non-numeric token exits 2 for args-check --hashes or retro --tokens. The new parsers in lib/cmd/args-check.mjs:56-58 and lib/cmd/retro.mjs:36-38 are untested for that path.",
+  "files": [
+    "test/args.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-3493b99f"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "bin/harness.mjs:3 The header comment still says a thrown error prints {error, code?, data?}. That is now true only for commands that do not name a run.",
+  "files": [
+    "bin/harness.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-a439daa4"
+}

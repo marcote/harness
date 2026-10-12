@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "/Users/marcote/Code/proto/.harness/wt/no-free-text-in-runner-W2/lib/cmd/merge.mjs:17 A merge.json or finish.json from a failed attempt stays on disk if a later merge or finish retry succeeds without a begin in between. Only begin clears it. Nothing reads it until W11, but W11 should name the file only on failure.",
+  "files": [
+    "/Users/marcote/Code/proto/.harness/wt/no-free-text-in-runner-W2/lib/cmd/merge.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-40d33558"
+}

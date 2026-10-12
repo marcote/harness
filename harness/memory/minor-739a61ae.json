@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "test/s11-trunk-moved.test.mjs:107 The errors.jsonl read-last-line logic is copied into s11, s12 and s13 beside the lastError helper in git-run.test.mjs, instead of one shared helper.",
+  "files": [
+    "test/s11-trunk-moved.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-739a61ae"
+}

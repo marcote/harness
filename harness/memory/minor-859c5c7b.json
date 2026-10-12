@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:33 isOpen is exported, but no other module imports it. merge.mjs uses p.open instead. Drop the export.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-859c5c7b"
+}

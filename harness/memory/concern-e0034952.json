@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "cannot verify: Whether workflows/run.mjs and the skills read errors.jsonl instead of .error/.data, since those files are outside this diff.",
+  "files": [
+    "test/errors.test.mjs",
+    "bin/harness.mjs",
+    "test/git-run.test.mjs",
+    "test/s13-backlog.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s12-retro.test.mjs"
+  ],
+  "id": "concern-e0034952"
+}

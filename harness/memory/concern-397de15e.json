@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "The uncommitted-files finding lists the loose files in `files`.",
+  "files": [
+    "schemas/findings-file.schema.json",
+    "test/findings-file.test.mjs",
+    "lib/cmd/check.mjs",
+    "workflows/run.mjs",
+    "test/s13-backlog.test.mjs"
+  ],
+  "id": "concern-397de15e"
+}

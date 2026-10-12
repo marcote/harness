@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W4"
+  },
+  "kind": "skipped",
+  "text": "A separate record test for each rule (tie refutation, blocked, --error with errors.jsonl, --fixed ids, duplicate ids, missing file). They were checked by hand in a scratch dir, not committed.",
+  "add_when": "W9 rewires the workflow onto these flags, or one of these rules regresses.",
+  "files": [
+    "test/record-files.test.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/merge.mjs",
+    "schemas/agents/reviewer.schema.json",
+    "schemas/agents/refuter.schema.json",
+    "schemas/ledger-record.schema.json"
+  ],
+  "id": "skipped-5f8189ef"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "cannot verify: Agent prompts (agents/reviewer.md, agents/refuter.md) still describe the old shapes: spec entries as strings, and refuter verdicts in finding order with no id. Until a later item updates the prompts, an agent file written to the new schemas will not validate. The controller should check that W5 or W9 updates the prompts.",
+  "files": [
+    "test/record-files.test.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/merge.mjs",
+    "schemas/agents/reviewer.schema.json",
+    "schemas/agents/refuter.schema.json",
+    "schemas/ledger-record.schema.json"
+  ],
+  "id": "concern-96c3080f"
+}

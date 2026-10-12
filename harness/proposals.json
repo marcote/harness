@@ -87,5 +87,16 @@
     "status": "rejected",
     "at": "2026-10-11T16:51:27.807Z",
     "reason": "T1 (fix loop stops when open findings do not drop) and T3 (fix-round reviews check previous findings and the fixer changes) bound the cost W15 paid. The cause is handled by one planner rule (agents/planner.md: a deliverable never asks to verify what a fact already settles), without a fact-to-assumption link or a new lint rule.\n"
+  },
+  {
+    "target": "harness",
+    "change": "Cap per-phase token growth in the harness. When a phase item's token use exceeds the mean of recent runs by more than 50%, the runner records the phase's top token consumers (prompt size, files read, retries) in the ledger. The next phase's dispatch prompt then gets a one-line budget set to the recent mean. Scope the prompt context handed to each phase agent to the item's own files and interfaces, not the whole spec or run history.",
+    "evidence": [
+      "phase items"
+    ],
+    "expected_effect": "Token use per phase stops growing by 100% or more over the recent mean without being noticed. Phase prompts stop accumulating unrelated context from earlier phases.",
+    "id": "tokens-growth.1",
+    "status": "pending",
+    "at": "2026-10-12T18:30:27.771Z"
   }
 ]

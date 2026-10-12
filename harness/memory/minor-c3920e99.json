@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W6"
+  ],
+  "origin": {
+    "by": "W6 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W6"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/retro.mjs:37 split('=') drops anything after a second `=`, so `a=1=2` is accepted as a=1. A whitespace-only value such as ' ' passes Number() as 0. Neither case exits 2. The same applies to args-check.mjs:57, where `k=ab=zz` is accepted.",
+  "files": [
+    "lib/cmd/retro.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-c3920e99"
+}
