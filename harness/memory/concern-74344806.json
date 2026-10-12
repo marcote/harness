@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "Next step once shell approval is granted: run node --test on test/git-run.test.mjs from the worktree, confirm the new test fails before the sh() change and passes after, run the full suite, then commit with message 'W1: ...' (the commit message needs the Co-Authored-By line from the system reminder).",
+  "files": [
+    "lib/git-run.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "id": "concern-74344806"
+}

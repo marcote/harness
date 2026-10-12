@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "test/git-run.test.mjs: added a static import of sh from ../lib/git-run.mjs and a new top-level test with the S1 name. It runs node -e (process.execPath, JSON-quoted) to print 100 lines of 10 characters, expecting lines 60..99 joined by newlines, then 5000 x characters, expecting 2000 x characters. It has not been run red or green.",
+  "files": [
+    "lib/git-run.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "id": "concern-0f446acb"
+}

@@ -77,6 +77,28 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 8,
+      "questions": [
+        {
+          "id": "R8.Q1",
+          "q": "Stop W2: outside_worktree",
+          "answer": "Permitir y reanudar: el bloqueo fue por permisos de shell/git en el worktree, no del plan; esta sesión corre en modo auto. Rehacer W2 en un worktree limpio y commitear.",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "questions": [
+        {
+          "id": "R9.Q1",
+          "q": "Stop W1: broken_plan",
+          "answer": "Permitir y reanudar: el bloqueo fue por permisos de shell en .harness/wt/, no del plan; esta sesión corre en modo auto. Rehacer W1 en un worktree limpio: test rojo/verde, suite completa y commit.",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
