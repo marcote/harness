@@ -14,8 +14,7 @@ test('a run command error prints code, command and error_id and lands in errors.
   execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: dir });
   writeFileSync(join(dir, 'it\'s "é".txt'), 'x');
   const r = cli(dir, 'begin', 'r1', 'W1', '--from', 'harness/s');
-  assert.equal(r.code, 1);
-  assert.deepEqual(Object.keys(r.out).sort(), ['code', 'command', 'error_id']);
+  assert.deepEqual([r.code, Object.keys(r.out).sort()], [1, ['code', 'command', 'error_id']]);
   const line = JSON.parse(readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8'));
   assert.deepEqual([line.id, line.command, line.code], [r.out.error_id, 'begin', 'ERROR']);
   assert.match(line.id, /^E-[0-9a-f]{8}$/);
