@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runWorkflow } from './support/wf-stub.mjs';
 
@@ -65,6 +65,25 @@ test('a defer ruling merges and parks the finding in memory; a stop ruling stops
   assert.match(result.summary, /stop class broken_plan at W2: W2-F1: stop: rename later/);
   assert.equal(stopping.log.some((l) => l.cmd === 'harness merge r1 W2'), false);
   assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'broken_plan', why: 'W2-F1: stop: rename later' });
+});
+
+// Run record-outcome-transcription, W1: shell commands were denied in its worktree; the adjudicator asked the user to allow them,
+// but the stop said broken_plan, and the resume offered to change the plan.
+test('a denied command stops the run with class permission, from the implementer or from the adjudicator', async () => {
+  const stop = { class: 'permission', why: 'node test/W2.test.mjs was denied in .harness/wt/s-W2' };
+  const fx = fixture([['W2']]);
+  const blocked = agents(fx.dir, { implement: () => ({ status: 'BLOCKED', concerns: [], skipped: [], stop }) });
+  assert.deepEqual((await runWorkflow(WF, args(fx), blocked.stub)).result.stop, { item: 'W2', ...stop });
+
+  const fy = fixture([['W2']]);
+  const rule = (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'allow git in .harness/wt', why: 'git commit was denied', cost_if_wrong: 'none', deviation: false, action: 'stop', class: 'permission' })) });
+  const ruled = agents(fy.dir, { implement: () => ({ status: 'BLOCKED', concerns: ['git commit was denied'], skipped: [] }), adjudicate: rule });
+  assert.match((await runWorkflow(WF, args(fy), ruled.stub)).result.summary, /stop class permission at W2/);
+  assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'permission', why: 'W2-F1: allow git in .harness/wt' });
+  // Both agent schemas accept the class.
+  const schema = (n) => JSON.parse(readFileSync(new URL(`../schemas/agents/${n}.schema.json`, import.meta.url), 'utf8'));
+  assert.ok(schema('implementer').properties.stop.properties.class.enum.includes('permission'));
+  assert.deepEqual(schema('adjudicator').properties.rulings.items.properties.class.enum, ['broken_plan', 'permission']);
 });
 
 test('a fix round that returns NEEDS_CONTEXT goes to the adjudicator without another fix round', async () => {

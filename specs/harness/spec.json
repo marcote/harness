@@ -1037,7 +1037,7 @@
     {
       "id": "R166",
       "area": "run",
-      "text": "Each ruling names an action: accept merges the item, defer merges it and parks the finding in memory, and stop ends the run with class broken_plan.",
+      "text": "Each ruling names an action: accept merges the item, defer merges it and parks the finding in memory, and stop ends the run with class broken_plan, or permission when a denied command blocked the item.",
       "source": {
         "answer": "R57.Q1"
       },
@@ -1052,7 +1052,7 @@
     {
       "id": "R36",
       "area": "run",
-      "text": "The run stops only for irreversible, security, outside-worktree or broken-plan conditions.",
+      "text": "The run stops only for irreversible, security, outside-worktree, broken-plan or permission conditions.",
       "source": {
         "quote": "minimizar human in the loop"
       },

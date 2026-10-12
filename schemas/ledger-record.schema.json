@@ -144,6 +144,12 @@
               "stop"
             ]
           },
+          "class": {
+            "enum": [
+              "broken_plan",
+              "permission"
+            ]
+          },
           "add_when": {
             "type": "string",
             "minLength": 1

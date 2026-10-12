@@ -105,9 +105,9 @@ flowchart LR
 - **Waves** come from `depends_on`. Items in a wave run in parallel, each in `.harness/wt/<slug>-<item>`.
 - **The breaker** stops endless fix loops. After the last fix round an adjudicator rules on what is left. Its rulings
   and their cost-if-wrong go to the report.
-- **Stops.** An agent stops the run only for an irreversible change, a security issue, work outside its worktree or a
-  broken plan. You answer 1 question per stopped item, and `/harness:run <slug>` resumes from the ledger: merged items
-  do not run again. A finding outside an item's file fence stops nothing: it goes to the backlog.
+- **Stops.** An agent stops the run only for an irreversible change, a security issue, work outside its worktree, a
+  broken plan or a denied command. You answer 1 question per stopped item, and `/harness:run <slug>` resumes from the
+  ledger: merged items do not run again. A finding outside an item's file fence stops nothing: it goes to the backlog.
 - **A failed check undoes the merge.** Each merge runs the item's checks and `commands.verify` on the spec branch (a
   verify slower than `merge.verify_max_seconds` waits for the end), and `finish` runs verify again after merging the
   trunk back in.

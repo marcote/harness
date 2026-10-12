@@ -56,7 +56,8 @@
             "irreversible",
             "security",
             "outside_worktree",
-            "broken_plan"
+            "broken_plan",
+            "permission"
           ]
         },
         "why": {
