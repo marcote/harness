@@ -1,0 +1,60 @@
+{
+  "dictation": "The plan has no complexity guard, so an item too large to build in one slice passes gate 2 and then breaks the run. Item W9 of no-free-text-in-runner covered 11 of 16 requirements and 3 scenarios, depended on 5 items, modified 8 files and had a deliverable of about 25 separate instructions. lint P7 only warned (\"modifies 8 files, over 5\"). W9 then ran 4 fix rounds and stopped as broken_plan because its fixes needed files outside its fence. A second gap showed when W1-W8 were kept: each passed its own tests, but together they left the trunk unusable for a real run (W5 agent prompts asked for `out` and `prefix` that only W9's workflow passes, and the run skill printed a summary the workflow could not yet feed), because the plan put the wiring of earlier items into one late item. Wanted: lint fails (not warns) on an item that is not a buildable slice (too many requirements, files, dependencies or deliverable instructions), and the planner splits such an item into slices that each build, test and merge on their own and each leave the trunk releasable.\n",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - What triggers the guard: a) fail when an item breaches at least 3 of 4 limits (covers > 6, depends_on > 3, files create+modify > 8, deliverable sentences > 20); b) single hard limits; c) fail on 2 of 4 limits. Recommended: a.\nQ2 - Where the limits live: a) in the constitution (plan.slice with defaults, like tests.max_test_ratio), tunable per project and by retro proposals; b) fixed in the lint code. Recommended: a.\nQ3 - Override for a deliberately large item: a) a plan lint-ignore.json entry the user authorizes at gate 2 with the answer id (the spec mechanism, counted by retro); b) no override. Recommended: a.\nQ4 - How each slice leaves the trunk releasable: a) planner rule (an item that changes a contract such as an agent prompt, schema or CLI output updates every consumer in the same item or keeps the old shape working until the consumer item) plus a per-item reviewer check that a real run on the spec branch still works after the merge, Important when not; b) planner rule only; c) out of scope. Recommended: a.\n",
+          "answer": "Q1 a, Q2 a, Q3 a, Q4 a\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Q5 - What tells retro the limits are too loose: a) a new retro signal broken-plan with threshold 1 (each one), whose evidence carries the item id and its 4 measures (covers, depends_on, files, sentences), so the proposer can propose tighter plan.slice limits; b) no signal, limits tuned by hand. Recommended: a.\n",
+          "answer": "Q5 a\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Q6 - What the guard failure says: each P15 failure points at the item and names each breached measure with its value and its limit (for example `W9: covers 11 over 6, depends_on 5 over 3, files 9 over 8, sentences 26 over 20`), so the planner knows what to cut. Recommended: yes.\nQ7 - How deliverable sentences are counted: with split from lib/ste.mjs, the same sentence cut the L5 style warning uses. Recommended: yes.\nQ8 - How retro counts the broken-plan signal: the items of the run whose last ledger record stops with class broken_plan, with the pattern in baseline/retro-patterns.json at threshold 1 like the other signals. Recommended: yes.\n",
+          "answer": "Q6 sí, Q7 sí, Q8 sí\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 1",
+          "answer": "bien apruebo. el token growth dejemoslo para mas adelante. no es mala. pero primero ataquemos lo que tenemos abierto\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

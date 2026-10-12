@@ -1,0 +1,805 @@
+{
+  "spec": {
+    "id": "plan-slice-guard",
+    "sha256": "8e6b37e7ac7429162521060f78373bdc55d94b1f99409fc41fb3e69920862336"
+  },
+  "base": "2b308cfaefa2d42ec69d33cb005eaffd249a2d4d",
+  "level": "full",
+  "constitution_version": 2,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Plan rule P7 only warns: a deliverable style issue and more than 5 modified files are warnings, never failures.",
+      "file": "lib/lint-plan.mjs",
+      "symbol": "P7",
+      "lines": [
+        155,
+        162
+      ],
+      "blob": "4af38567566530de8a6bc51192b1536aa036f1e2"
+    },
+    {
+      "id": "F2",
+      "claim": "lintPlan runs each active scope=plan rule of baseline/lint-rules.json, and an active rule without a check in CHECKS is itself a failure. It returns {ok, failures, warnings} with no ignored key.",
+      "file": "lib/lint-plan.mjs",
+      "symbol": "lintPlan",
+      "lines": [
+        232,
+        253
+      ],
+      "blob": "4af38567566530de8a6bc51192b1536aa036f1e2"
+    },
+    {
+      "id": "F3",
+      "claim": "lintSpec reads <dir>/lint-ignore.json entries {rule, pointer, reason}, drops matching failures and warnings, reports an incomplete entry as an L1 failure at /ignore/<i>, and returns the dropped ones as ignored.",
+      "file": "lib/lint-spec.mjs",
+      "symbol": "lintSpec",
+      "lines": [
+        227,
+        239
+      ],
+      "blob": "5483156a040383b44c91844b3aba4e585a8831c9"
+    },
+    {
+      "id": "F4",
+      "claim": "harness lint appends each result with result.ignored ?? [] to .harness/lint.jsonl, so a lintPlan result with ignored needs no change in lint.mjs.",
+      "file": "lib/cmd/lint.mjs",
+      "lines": [
+        29,
+        29
+      ],
+      "blob": "4a66e452515713a8e1f8c686d6a526bf94848b99"
+    },
+    {
+      "id": "F5",
+      "claim": "retro turns the ignored entries of the lint log into lint-ignore-<rule> signals.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        85,
+        89
+      ],
+      "blob": "eb4c5155ae231a877a1943f50fc9aa5eeecae924"
+    },
+    {
+      "id": "F6",
+      "claim": "check reads tests.max_test_ratio, tests.test_floor and tests.lines_per_planned_test from the constitution and falls back to defaults when they are missing.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        127,
+        127
+      ],
+      "blob": "a4b650440035b4acb7fa01b55d3db5742903cbc9"
+    },
+    {
+      "id": "F7",
+      "claim": "split cuts a text into sentences at . ? ! followed by whitespace, or at newlines; the L5 style warnings count sentences with it.",
+      "file": "lib/ste.mjs",
+      "symbol": "split",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "5ca28256a2ecc1e7f2eb0aac5c75c25c7ec11b22"
+    },
+    {
+      "id": "F8",
+      "claim": "The planner prompt only says to keep each item's file fence small and that more than 5 files is a warning.",
+      "file": "agents/planner.md",
+      "lines": [
+        20,
+        20
+      ],
+      "blob": "e7de2734707b119a23158fa9a3e32a434db05b3b"
+    },
+    {
+      "id": "F9",
+      "claim": "Plan skill step 5 restarts the planner on lint failures and, after 3 failed passes, asks the user each open failure as a numbered question.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        26,
+        26
+      ],
+      "blob": "25e8919f71c1eee4a1c6b7c9d3394e3e9dab56ac"
+    },
+    {
+      "id": "F10",
+      "claim": "The reviewer prompt defines Important as a finding after which the item cannot be trusted until fixed.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        68,
+        68
+      ],
+      "blob": "81898874c62b518ef560c0ce1fd0007241cbd156"
+    },
+    {
+      "id": "F11",
+      "claim": "retro patterns carry an id, a signal text, a threshold_text, a threshold and a proposal; retro.mjs reads them through T(id).",
+      "file": "baseline/retro-patterns.json",
+      "lines": [
+        1,
+        30
+      ],
+      "blob": "18b78ee04279b3ee8d328e13df440d3a20b07a2f"
+    },
+    {
+      "id": "F12",
+      "claim": "The baseline constitution that onboard copies holds tests defaults such as max_test_ratio.",
+      "file": "baseline/constitution.json",
+      "lines": [
+        74,
+        74
+      ],
+      "blob": "e77abb6a7aabdd49724b36670810f41668330696"
+    },
+    {
+      "id": "F14",
+      "claim": "The constitution schema has additionalProperties false at the top level and in the tests object, so a plan.slice key needs a schema entry.",
+      "file": "schemas/constitution.schema.json",
+      "lines": [
+        104,
+        171
+      ],
+      "blob": "1557b845ed7af462bf897a4e8481ae31ae85a20d"
+    },
+    {
+      "id": "F15",
+      "claim": "The onboard test validates the onboarded copy of baseline/constitution.json against schemas/constitution.schema.json.",
+      "file": "test/s2-onboard.test.mjs",
+      "lines": [
+        32,
+        32
+      ],
+      "blob": "b2afe04ab590c0cc8800dfdf71b1b71736fb1589"
+    },
+    {
+      "id": "F16",
+      "claim": "The s4 fixture builds a temp git repo with an approved spec and a 3-item plan and gives lint, hit(rule), mutate(fn) and write helpers over harness lint plan.",
+      "file": "test/s4-plan.test.mjs",
+      "lines": [
+        11,
+        49
+      ],
+      "blob": "225cf9eb4b6eb9396d8000423c6f18bcefd0b368"
+    },
+    {
+      "id": "F17",
+      "claim": "A ledger record carries an optional top-level stop {class, why}.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        181,
+        196
+      ],
+      "blob": "f81fb755a5547d09b6f63557bb3bdd5df66af64d"
+    },
+    {
+      "id": "F18",
+      "claim": "record sets stop.class from the stop ruling and defaults it to broken_plan.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        127,
+        128
+      ],
+      "blob": "646b6316a63184377bdb52d5bd613edfe13c0be0"
+    },
+    {
+      "id": "F19",
+      "claim": "retro takes the last ledger record per item with lastPerItem, sets each run's slug from its git.json, and reads harness/specs/<slug>/plan.json inside a try for fix-rounds.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        23,
+        134
+      ],
+      "blob": "eb4c5155ae231a877a1943f50fc9aa5eeecae924"
+    },
+    {
+      "id": "F20",
+      "claim": "harness intent append prints {id} with the new answer id R<n>.Q1.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        36,
+        44
+      ],
+      "blob": "1f65f7a687bc64045d25f2e3b779164a47ab27fb"
+    },
+    {
+      "id": "F21",
+      "claim": "paths(root).constitution is <root>/harness/constitution.json.",
+      "file": "lib/io.mjs",
+      "symbol": "paths",
+      "lines": [
+        30,
+        45
+      ],
+      "blob": "0769437b65dad35d3ef1661670e862c1f7fdd968"
+    },
+    {
+      "id": "F22",
+      "claim": "lint-spec tests cover the ignore entries: one silences a failure, one silences a warning, an incomplete one fails and ignored lists the dropped ones.",
+      "file": "test/lint-spec.test.mjs",
+      "lines": [
+        117,
+        152
+      ],
+      "blob": "8e972f168831f28a47a7896f749dd6daa634f473"
+    },
+    {
+      "id": "F23",
+      "claim": "The fix-rounds retro test writes .harness/runs/<run>/git.json with a slug and harness/specs/<slug>/plan.json, then reads retro.json signals.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        250,
+        271
+      ],
+      "blob": "ef7872a1cf9271de6a066614571f93247deca9d5"
+    },
+    {
+      "id": "F24",
+      "claim": "agents.test.mjs reads the agent prompts from the agents dir and asserts their text with regexes.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        1,
+        18
+      ],
+      "blob": "5a940920d8f668f87ade799d2da5cb81a5b3958c"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "Add rule P15 to baseline/lint-rules.json with scope plan, status active and text `Fail an item whose covers, depends_on, files and deliverable sentences exceed plan.slice.breach of their plan.slice limits.` (R1). Add a P15 check to CHECKS in lib/lint-plan.mjs (F2). Export measures(item) from lib/lint-plan.mjs, returning {covers, depends_on, files, sentences}. covers and depends_on are the array lengths, files is files.create plus files.modify, and sentences is split(deliverable).length with split from lib/ste.mjs (R4, F7). P15 takes each limit key from plan.slice of <repo root>/harness/constitution.json, else from plan.slice of the plugin baseline/constitution.json (R3, F21). A missing project constitution file uses the baseline values (R3). A measure breaches when its value is above its limit. P15 fails an item whose breach count is at least plan.slice.breach (R1). Each failure has pointer /items/<k>. Its message names the item id and each breached measure as `<measure> <value> over <limit>`, for example `W9 breaches 4 plan.slice limits: covers 11 over 6, depends_on 5 over 3, files 9 over 8, sentences 26 over 20` (R2). Add plan.slice {covers: 6, depends_on: 3, files: 8, sentences: 20, breach: 3} to baseline/constitution.json (R3). Add an optional plan object with an optional slice object to schemas/constitution.schema.json: integer keys covers, depends_on, files, sentences and breach, additionalProperties false on both (F14, F15). Leave P7 as it is (F1).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/lint-plan.mjs",
+          "baseline/lint-rules.json",
+          "baseline/constitution.json",
+          "schemas/constitution.schema.json",
+          "test/s4-plan.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              1,
+              21
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              155,
+              162
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              232,
+              253
+            ]
+          },
+          {
+            "path": "lib/ste.mjs",
+            "lines": [
+              21,
+              21
+            ]
+          },
+          {
+            "path": "lib/io.mjs",
+            "lines": [
+              30,
+              45
+            ]
+          },
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              127,
+              127
+            ]
+          },
+          {
+            "path": "baseline/lint-rules.json",
+            "lines": [
+              146,
+              158
+            ]
+          },
+          {
+            "path": "baseline/constitution.json",
+            "lines": [
+              60,
+              80
+            ]
+          },
+          {
+            "path": "schemas/constitution.schema.json",
+            "lines": [
+              95,
+              171
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          },
+          {
+            "path": "test/s2-onboard.test.mjs",
+            "lines": [
+              25,
+              35
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F6",
+          "F7",
+          "F12",
+          "F14",
+          "F15",
+          "F16",
+          "F21"
+        ],
+        "from_items": []
+      },
+      "interfaces": {
+        "produces": [
+          "lib/lint-plan.mjs: export measures(item) -> {covers, depends_on, files, sentences} (integers)",
+          "harness lint plan: P15 failure {rule: 'P15', pointer: '/items/<k>', message: '<id> breaches <n> plan.slice limits: <measure> <value> over <limit>, ...'}",
+          "schemas/constitution.schema.json: optional plan.slice {covers, depends_on, files, sentences, breach} integers"
+        ],
+        "consumes": [
+          "lib/ste.mjs: split(text) -> sentences"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/s4-plan.test.mjs",
+          "name": "S1: harness lint plan exits 1 with 1 P15 failure at the pointer of W9 (11 covers, 5 depends_on, 9 files, 26 sentences) naming covers 11 over 6, depends_on 5 over 3, files 9 over 8 and sentences 26 over 20, and none for W4 (5, 2, 6, 36), with a constitution without plan.slice",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/s4-plan.test.mjs",
+          "name": "S2: an item with 22 covers, 5 depends_on, 6 files and 1 sentence breaches 2 limits and gets no P15 failure",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/s4-plan.test.mjs",
+          "name": "S3: with constitution plan.slice {breach: 2} the S2 item exits 1 with a P15 failure naming covers 22 over 6 and depends_on 5 over 3",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s4-plan.test.mjs test/s2-onboard.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "Move the ignore step of lintSpec into an exported applyIgnore(dir, failures, warnings) in lib/lint-spec.mjs that returns {failures, warnings, ignored}, and call it from lintSpec unchanged (F3, F22). Call applyIgnore at the end of lintPlan in lib/lint-plan.mjs with the plan dir, so lintPlan returns {ok, failures, warnings, ignored} (R5). A matching {rule, pointer, reason} entry of <dir>/lint-ignore.json drops the failure or warning and lists it under ignored, and an entry without rule, pointer or reason is an L1 failure at /ignore/<i>, as in lint spec (R5). lib/cmd/lint.mjs already logs result.ignored to .harness/lint.jsonl, so it stays as it is (F4). retro already turns those logged entries into lint-ignore-<rule> signals (F5).",
+      "covers": [
+        "R5"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/lint-spec.mjs",
+          "lib/lint-plan.mjs",
+          "test/s4-plan.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/lint-spec.mjs",
+            "lines": [
+              214,
+              240
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              232,
+              253
+            ]
+          },
+          {
+            "path": "lib/cmd/lint.mjs",
+            "lines": [
+              11,
+              32
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              85,
+              89
+            ]
+          },
+          {
+            "path": "test/lint-spec.test.mjs",
+            "lines": [
+              117,
+              152
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          }
+        ],
+        "facts": [
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F16",
+          "F22"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "lib/lint-spec.mjs: export applyIgnore(dir, failures, warnings) -> {failures, warnings, ignored}",
+          "harness lint plan: result {ok, failures, warnings, ignored}; <dir>/lint-ignore.json entries [{rule, pointer, reason}] apply to plan rules"
+        ],
+        "consumes": [
+          "harness lint plan: P15 failure pointer /items/<k> (W1)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/s4-plan.test.mjs",
+          "name": "S4: with lint-ignore.json {rule: P15, pointer of W9, reason: R3.Q1} harness lint plan reports no P15 failure, lists the W9 failure under ignored, and the appended .harness/lint.jsonl line holds that ignored entry",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s4-plan.test.mjs test/lint-spec.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "rung_facts": [
+        "F3"
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "Add pattern broken-plan to baseline/retro-patterns.json: signal `Item stopped with class broken_plan`, threshold_text `1 item`, threshold 1, proposal `Tighten the plan.slice limits in the constitution` (R10, F11). In lib/cmd/retro.mjs, take the last ledger record per item of this run with lastPerItem and keep those whose stop.class is broken_plan (R10, F17, F18, F19). Add the signal broken-plan through add() with that count as value, so value 1 crosses (R10). Read the items of harness/specs/<slug>/plan.json, with slug from this run's git.json, inside a try as planTier does (F19). Each evidence entry is `<run> <item>: covers <n>, depends_on <n>, files <n>, sentences <n>` with the numbers from measures() of lib/lint-plan.mjs (R11). When the plan or the item is missing, the entry is `<run> <item>` alone.",
+      "covers": [
+        "R10",
+        "R11"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "baseline/retro-patterns.json",
+          "test/s12-retro.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              15,
+              66
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              91,
+              93
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              127,
+              134
+            ]
+          },
+          {
+            "path": "baseline/retro-patterns.json",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "schemas/ledger-record.schema.json",
+            "lines": [
+              181,
+              196
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              127,
+              128
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              12
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              250,
+              271
+            ]
+          }
+        ],
+        "facts": [
+          "F11",
+          "F17",
+          "F18",
+          "F19",
+          "F23"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness retro: retro.json signal {signal: 'broken-plan', value, threshold: 1, crossed, evidence: ['<run> <item>: covers <n>, depends_on <n>, files <n>, sentences <n>']}"
+        ],
+        "consumes": [
+          "lib/lint-plan.mjs: measures(item) -> {covers, depends_on, files, sentences} (W1)",
+          "schemas/ledger-record.schema.json: stop {class, why}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S5: a run whose W2 last ledger record stops with class broken_plan gives signal broken-plan with value 1, crossed true, and evidence naming W2 with covers 4, depends_on 2, files 5 and sentences 7 from the plan",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F11",
+        "F19"
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "In agents/planner.md, replace the file fence line (F8) with these rules. Each item is a slice that builds, tests and merges on its own and leaves the trunk usable for a real run (R7). Plan lint P15 fails an item that exceeds plan.slice.breach of the plan.slice limits of the constitution, by default 3 of covers 6, depends_on 3, files 8 (create plus modify) and deliverable sentences 20 (R7). Split such an item into slices (R7). More than 5 modified files stays a warning. An item that changes an agent prompt, a schema or a CLI output also updates each consumer of it in the same item, or keeps the old shape working (R8). In agents/reviewer.md, add to Important: a real run on the spec branch no longer works after the item merges, for example a changed prompt, schema or CLI output whose consumer was not updated (R9, F10). In skills/plan/SKILL.md step 5, a P15 failure is an item too large for 1 slice: its question offers split (recommended) or keep (F9). When the user keeps the item, append {\"rule\": \"P15\", \"pointer\": <the failure pointer>, \"reason\": <the answer id that harness intent append printed>} to <dir>/lint-ignore.json with the Write tool, creating the array when the file is missing, and run harness lint plan again (R6, F20).",
+      "covers": [
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "scenarios": [
+        "S6"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/planner.md",
+          "agents/reviewer.md",
+          "skills/plan/SKILL.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/planner.md",
+            "lines": [
+              1,
+              27
+            ]
+          },
+          {
+            "path": "agents/reviewer.md",
+            "lines": [
+              60,
+              72
+            ]
+          },
+          {
+            "path": "skills/plan/SKILL.md",
+            "lines": [
+              20,
+              35
+            ]
+          },
+          {
+            "path": "lib/cmd/intent.mjs",
+            "lines": [
+              36,
+              44
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              18
+            ]
+          }
+        ],
+        "facts": [
+          "F8",
+          "F9",
+          "F10",
+          "F20",
+          "F24"
+        ],
+        "from_items": [
+          "W1",
+          "W2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/plan/SKILL.md step 5: appends {rule: 'P15', pointer, reason: '<answer id>'} to <dir>/lint-ignore.json"
+        ],
+        "consumes": [
+          "harness lint plan: P15 failure {pointer, message} (W1) and lint-ignore.json entries {rule, pointer, reason} (W2)",
+          "harness intent append: prints {id}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/agents.test.mjs",
+          "name": "S6: planner.md names plan.slice and says to split a breaching item and to update a contract's consumers in the same item or keep the old shape; reviewer.md makes a real run that no longer works on the spec branch after the merge Important; plan SKILL.md step 5 writes a P15 lint-ignore entry with the answer id when the user keeps the item",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F8",
+        "F9",
+        "F10"
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "an item with each measure exactly at its limit: covers 6, depends_on 3, files 8, sentences 20",
+      "expect": "no P15 failure: a measure breaches only above its limit (R1)",
+      "test_in": "W1"
+    },
+    {
+      "input": "a project constitution with plan.slice {covers: 2} and no other key",
+      "expect": "covers uses 2 and the other limits keep the baseline values (R3)",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R1",
+      "text": "The spec does not define the files measure. The plan counts files.create plus files.modify, since both are the item's fence."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "The spec does not name the P15 pointer. The plan uses /items/<k>, so a lint-ignore entry stops matching when the planner moves the kept item to another index."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R11",
+      "text": "The spec does not say what evidence names when the run has no plan or the plan lacks the item. The plan writes `<run> <item>` alone, and prefixes each entry with the run id so an accepted proposal for one run does not close the same item id of a later run."
+    }
+  ],
+  "final": {
+    "checks": [
+      "npm test"
+    ]
+  },
+  "approved": {
+    "at": "2026-10-12T20:21:25Z",
+    "sha256": "45ca7f44b2e006499945f9fbf36d33480bfe57a9bd9d3a85d32acc4efa554375",
+    "by": [
+      "R5.Q1"
+    ]
+  }
+}

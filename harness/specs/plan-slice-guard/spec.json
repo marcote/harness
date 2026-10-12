@@ -1,0 +1,533 @@
+{
+  "id": "plan-slice-guard",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 2,
+  "goal": {
+    "text": "Each plan item is a slice that builds, tests and merges on its own and leaves the trunk releasable.",
+    "source": {
+      "quote": "the planner splits such an item into slices that each build, test and merge on their own and each leave the trunk releasable."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An item too large to build in one slice fails plan lint before gate 2, instead of breaking the run.",
+      "source": {
+        "quote": "The plan has no complexity guard, so an item too large to build in one slice passes gate 2 and then breaks the run."
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Each merged item leaves the trunk usable for a real run.",
+      "source": {
+        "quote": "each passed its own tests, but together they left the trunk unusable for a real run"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Plan rule P7 only warns: a deliverable style issue and more than 5 modified files are warnings, never failures.",
+      "file": "lib/lint-plan.mjs",
+      "symbol": "P7",
+      "lines": [
+        155,
+        162
+      ],
+      "blob": "4af38567566530de8a6bc51192b1536aa036f1e2"
+    },
+    {
+      "id": "F2",
+      "claim": "lintPlan runs each active scope=plan rule of baseline/lint-rules.json, and an active rule without a check in CHECKS is itself a failure.",
+      "file": "lib/lint-plan.mjs",
+      "symbol": "lintPlan",
+      "lines": [
+        232,
+        253
+      ],
+      "blob": "4af38567566530de8a6bc51192b1536aa036f1e2"
+    },
+    {
+      "id": "F3",
+      "claim": "lintSpec reads <dir>/lint-ignore.json entries {rule, pointer, reason}, drops matching failures and warnings, reports an incomplete entry as an L1 failure, and returns the dropped ones as ignored. lintPlan has no such step.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        227,
+        239
+      ],
+      "blob": "5483156a040383b44c91844b3aba4e585a8831c9"
+    },
+    {
+      "id": "F4",
+      "claim": "harness lint appends each result with its ignored entries to .harness/lint.jsonl.",
+      "file": "lib/cmd/lint.mjs",
+      "lines": [
+        29,
+        29
+      ],
+      "blob": "4a66e452515713a8e1f8c686d6a526bf94848b99"
+    },
+    {
+      "id": "F5",
+      "claim": "retro turns the ignored entries of the lint log into lint-ignore-<rule> signals.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        85,
+        89
+      ],
+      "blob": "eb4c5155ae231a877a1943f50fc9aa5eeecae924"
+    },
+    {
+      "id": "F6",
+      "claim": "check reads tests.max_test_ratio, tests.test_floor and tests.lines_per_planned_test from the constitution and falls back to defaults when they are missing.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        127,
+        127
+      ],
+      "blob": "a4b650440035b4acb7fa01b55d3db5742903cbc9"
+    },
+    {
+      "id": "F7",
+      "claim": "split cuts a text into sentences at . ? ! followed by whitespace, or at newlines; the L5 style warnings count sentences with it.",
+      "file": "lib/ste.mjs",
+      "symbol": "split",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "5ca28256a2ecc1e7f2eb0aac5c75c25c7ec11b22"
+    },
+    {
+      "id": "F8",
+      "claim": "The planner prompt only says to keep each item's file fence small and that more than 5 files is a warning.",
+      "file": "agents/planner.md",
+      "lines": [
+        20,
+        20
+      ],
+      "blob": "e7de2734707b119a23158fa9a3e32a434db05b3b"
+    },
+    {
+      "id": "F9",
+      "claim": "Plan skill step 5 restarts the planner on lint failures and, after 3 failed passes, asks the user each open failure as a numbered question.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        26,
+        26
+      ],
+      "blob": "25e8919f71c1eee4a1c6b7c9d3394e3e9dab56ac"
+    },
+    {
+      "id": "F10",
+      "claim": "The reviewer prompt defines Important as a finding after which the item cannot be trusted until fixed.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        68,
+        68
+      ],
+      "blob": "81898874c62b518ef560c0ce1fd0007241cbd156"
+    },
+    {
+      "id": "F11",
+      "claim": "retro patterns carry an id, a signal text, a threshold and a proposal; gate-correction has threshold 0, meaning each one counts.",
+      "file": "baseline/retro-patterns.json",
+      "lines": [
+        1,
+        30
+      ],
+      "blob": "18b78ee04279b3ee8d328e13df440d3a20b07a2f"
+    },
+    {
+      "id": "F12",
+      "claim": "The baseline constitution that onboard copies holds tests defaults such as max_test_ratio.",
+      "file": "baseline/constitution.json",
+      "lines": [
+        74,
+        74
+      ],
+      "blob": "e77abb6a7aabdd49724b36670810f41668330696"
+    },
+    {
+      "id": "F13",
+      "claim": "A ledger record stop has class broken_plan or permission.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        168,
+        172
+      ],
+      "blob": "f81fb755a5547d09b6f63557bb3bdd5df66af64d"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The guard fails an item that breaches 3 of 4 limits: covers 6, depends_on 3, files 8, deliverable sentences 20.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The 4 limits and the breach count live in the constitution under plan.slice, with defaults, like tests.max_test_ratio.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "The user keeps a deliberately large item through a plan lint-ignore.json entry authorized at gate 2, whose reason holds the answer id.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "One item holds each contract change and its consumers, and the item reviewer checks that a real run still works after the merge.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "A retro signal broken-plan, threshold each one, carries the item id and its 4 measures, so the proposer can propose tighter limits.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The default limits (covers 6, depends_on 3, files 8, sentences 20, breach 3) separate a buildable item from an oversized one; they come from 24 items of 3 plans with 1 failure (W9 of no-free-text-in-runner).",
+      "risk": "The guard lets an oversized item through, or fails items that would build fine and pushes the user into overrides.",
+      "signal": "The broken-plan signal crosses for an item that passed the guard, or the lint-ignore-P15 signal crosses."
+    },
+    {
+      "id": "A2",
+      "text": "P7 warns early and P15 is the rule that fails, so the P7 warnings need no change.",
+      "risk": "Planners keep getting the P7 file warning for items that pass P15 and learn to ignore it.",
+      "signal": "The lint-ignore-P7 signal crosses."
+    },
+    {
+      "id": "A3",
+      "text": "The guard applies to plans the planner writes from now on, so approved plans keep their items.",
+      "risk": "A resumed run of an older approved plan still holds an oversized item.",
+      "signal": "The broken-plan signal crosses on a plan approved before P15."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness lint plan"
+    },
+    {
+      "id": "U2",
+      "name": "harness retro"
+    },
+    {
+      "id": "U3",
+      "name": "agent definitions (agents/planner.md, agents/reviewer.md)"
+    },
+    {
+      "id": "U4",
+      "name": "plan skill (skills/plan/SKILL.md)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "guard",
+      "text": "A new active plan rule P15 fails an item whose covers, depends_on, files and deliverable sentences exceed at least plan.slice.breach of their plan.slice limits.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R2",
+      "area": "guard",
+      "text": "Each P15 failure points at the item and names each breached measure with its value and its limit.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R3",
+      "area": "limits",
+      "text": "P15 takes each limit from the project constitution plan.slice, else from baseline/constitution.json: covers 6, depends_on 3, files 8, sentences 20, breach 3.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R4",
+      "area": "limits",
+      "text": "P15 counts deliverable sentences with split from lib/ste.mjs, the sentence cut of the L5 style warning.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "override",
+      "text": "harness lint plan applies <dir>/lint-ignore.json as lint spec does, so matching entries come back as ignored and an incomplete entry fails.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R6",
+      "area": "override",
+      "text": "When the user keeps an item that P15 fails, plan skill step 5 appends a P15 lint-ignore entry whose reason holds the user's answer id.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R7",
+      "area": "planner",
+      "text": "The planner prompt says each item builds, tests and merges on its own, names the plan.slice limits, and says to split a breaching item.",
+      "source": {
+        "quote": "the planner splits such an item into slices that each build, test and merge on their own and each leave the trunk releasable."
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "R8",
+      "area": "planner",
+      "text": "The planner prompt says an item that changes an agent prompt, schema or CLI output updates its consumers too, or keeps the old shape working.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R9",
+      "area": "review",
+      "text": "The reviewer prompt makes it an Important finding when a real run on the spec branch no longer works after the item merges.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R10",
+      "area": "retro",
+      "text": "retro adds the signal broken-plan, threshold 1 in baseline/retro-patterns.json, counting the run items whose last ledger record stops with class broken_plan.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R11",
+      "area": "retro",
+      "text": "Each broken-plan evidence entry names the item and its 4 measures from the plan: covers, depends_on, files and sentences.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "An oversized item fails the guard",
+      "surface": "U1",
+      "given": [
+        "a plan whose item W9 has 11 covers, 5 depends_on, 9 files and 26 deliverable sentences",
+        "an item W4 in that plan with 5 covers, 2 depends_on, 6 files and 36 sentences",
+        "a constitution without plan.slice"
+      ],
+      "when": "harness lint plan runs",
+      "then": [
+        "it exits 1 with a P15 failure at the pointer of W9",
+        "that failure names covers 11 over 6, depends_on 5 over 3, files 9 over 8 and sentences 26 over 20",
+        "W4 has no P15 failure"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Two breaches pass",
+      "surface": "U1",
+      "given": [
+        "a plan whose only item has 22 covers and 5 depends_on, 6 files and 1 sentence",
+        "a constitution without plan.slice"
+      ],
+      "when": "harness lint plan runs",
+      "then": [
+        "it reports no P15 failure"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Limits come from the constitution",
+      "surface": "U1",
+      "given": [
+        "the plan of S2",
+        "a constitution with plan.slice {breach: 2} and no other key"
+      ],
+      "when": "harness lint plan runs",
+      "then": [
+        "it exits 1 with a P15 failure that names covers 22 over 6 and depends_on 5 over 3"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "A kept item is ignored and logged",
+      "surface": "U1",
+      "given": [
+        "the plan of S1",
+        "a lint-ignore.json in the plan dir with {rule: P15, pointer: the pointer of W9, reason: R3.Q1}"
+      ],
+      "when": "harness lint plan runs",
+      "then": [
+        "it reports no P15 failure and lists the W9 failure under ignored",
+        "the line it appends to .harness/lint.jsonl holds that ignored entry"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "A broken_plan stop reaches retro",
+      "surface": "U2",
+      "given": [
+        "a run whose W2 last ledger record stops with class broken_plan",
+        "a plan where W2 has 4 covers, 2 depends_on, 5 files and 7 sentences"
+      ],
+      "when": "harness retro runs",
+      "then": [
+        "it reports the signal broken-plan with value 1 and crossed true",
+        "its evidence names W2 with covers 4, depends_on 2, files 5 and sentences 7"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Planner, reviewer and plan skill carry the slice rules",
+      "surface": "U3",
+      "given": [
+        "agents/planner.md, agents/reviewer.md and skills/plan/SKILL.md"
+      ],
+      "when": "a test reads them",
+      "then": [
+        "planner.md names plan.slice and tells the planner to split an item that breaches it",
+        "planner.md tells an item that changes a contract to update its consumers in the same item or keep the old shape working",
+        "reviewer.md asks whether a real run on the spec branch still works after the merge, as an Important finding",
+        "skills/plan/SKILL.md step 5 writes a P15 lint-ignore entry with the answer id when the user keeps the item"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "The P7 warnings (deliverable style, more than 5 modified files) stay as they are.",
+      "source": {
+        "assumption": "A2"
+      }
+    },
+    {
+      "text": "Splitting the items of plans that already exist.",
+      "source": {
+        "assumption": "A3"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-12T20:04:36Z",
+    "sha256": "8e6b37e7ac7429162521060f78373bdc55d94b1f99409fc41fb3e69920862336",
+    "by": [
+      "R4.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Item W9 of no-free-text-in-runner covered 11 of 16 requirements and 3 scenarios, depended on 5 items, modified 8 files and had a deliverable of about 25 separate instructions.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "lint P7 only warned (\"modifies 8 files, over 5\").",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "W9 then ran 4 fix rounds and stopped as broken_plan because its fixes needed files outside its fence.",
+      "label": "noise"
+    }
+  ]
+}
