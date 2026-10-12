@@ -17,10 +17,10 @@ test('S6: a runner that drops a field is retried with a new runner', async () =>
   const { log, result } = await run({
     review: () => ({ issues: [{ severity: 'Important', file: 'W2.mjs', line: 2, what: 'vague name' }] }),
     adjudicate: (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'defer: later', why: 'R7', cost_if_wrong: 'a vague name', deviation: false, action: 'defer', add_when: 'A spec renames exports.' })) }),
-    file: (c, sent, n) => (n === 1 && sent.startsWith('harness merge r1 W2 --outcome ') ? c.replace(/,"add_when":"[^"]*"/, '') : c),
+    runner: (sent, n) => (n === 1 && sent.startsWith('harness merge r1 W2 ') ? sent.replace(' --level full', '') : sent),
   });
-  const merges = log.filter((l) => l.cmd.startsWith('harness merge r1 W2 --outcome '));
-  assert.deepEqual(merges.map((l) => [l.exit, l.out.code]), [[2, 'TRANSCRIPTION'], [0, undefined]]);
+  const merges = log.filter((l) => l.cmd.startsWith('harness merge r1 W2 '));
+  assert.deepEqual(merges.slice(0, 2).map((l) => [l.exit, l.out.code]), [[2, 'TRANSCRIPTION'], [1, undefined]]);
   assert.equal(result.status, 'done');
   assert.ok(log.every((l) => /^harness .* --fp [0-9a-f]+$/.test(l.sent)));
 });
@@ -54,21 +54,17 @@ test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another 
   assert.match(retroCmd(log), /--error NOFP:args-check$/);
 });
 
-// Run trainer-report W6: haiku runners rewrote '\'' as '"'"' and dropped the parens around it; on resume they decoded \u0027
-// into ' and broke the shell quoting. A runner that re-escapes the file it writes still matches: the hash is of the parsed JSON.
-const decode = (s) => s.replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
-const escape = (s) => s.replace(/[^\x20-\x7e]|'/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-test('a 2 KB finding with quotes, backticks, newlines and non-ASCII merges intact, with runners that re-quote and decode like haiku', async () => {
+// Run trainer-report W6: haiku runners rewrote quoted text. The text now stays in the agent files: no runner sees it.
+test('a 2 KB hostile round 0 issue reaches the ledger and no runner prompt or output, and every runner argument stays in the alphabet', async () => {
   const what = 'it\'s "quoted" (\'drop once\') `ticks` $HOME! é — → 😀\nnext\tline '.repeat(40);
-  const { log, dir, result } = await run({
-    review: () => ({ issues: [{ severity: 'Minor', file: 'W2.mjs', line: 2, what }] }),
-    runner: (sent) => decode(sent.replace(/\('\\''([^']*)'\\''\)/g, `'"'"'$1'"'"'`)),
-    file: (c) => escape(c),
-  });
+  let n = 0;
+  const { log, dir, result } = await run({ review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W2.mjs', line: 2, what }] } : {}) });
   assert.equal(result.status, 'done');
   assert.ok(what.length > 2000);
-  assert.equal(ledger(dir).find((r) => r.item === 'W2' && r.commit).findings[0].text, `W2.mjs:2 ${what}`);
-  assert.ok(log.some((l) => l.cmd.startsWith('harness merge r1 W2 --outcome ')));
+  assert.ok(ledger(dir).some((r) => r.item === 'W2' && r.findings.some((f) => f.text === `W2.mjs:2 ${what}`)));
+  const seen = log.map((l) => l.prompt + l.stdout).join('\n');
+  for (let i = 0; i + 20 <= what.length; i++) assert.equal(seen.includes(what.slice(i, i + 20)), false, what.slice(i, i + 20));
+  for (const l of log) assert.match(l.sent, /^harness( [A-Za-z0-9_.,=:/-]+)+$/);
 });
 
 test('an argument outside the copy-safe alphabet stops the run before a runner types it', async () => {

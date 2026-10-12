@@ -29,7 +29,8 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   assert.deepEqual(last.findings.filter((f) => f.ruling).map((f) => [f.text, f.ruling]), [['W2.mjs:2 export name W2 says nothing', ruling]]);
   // then 1: the ruling is in the prompt of the item that depends on W2.
   const w3 = calls.find((c) => c.label === 'implement:W3');
-  assert.equal(w3.d.from_items.find((x) => x.id === 'W2').rulings[0].ruling, ruling);
+  const named = w3.d.from_items.find((x) => x.id === 'W2').ledger;
+  assert.equal(ledger(dir).find((r) => r.id === named).rulings[0].ruling, ruling);
   // then 2: the run continues to the end with 0 user questions: only harness agents ran.
   assert.equal(result.status, 'done');
   assert.deepEqual([...new Set(calls.map((c) => c.type))].sort(), ['adjudicator', 'implementer', 'refuter', 'reviewer']);
@@ -63,7 +64,7 @@ test('a defer ruling merges and parks the finding in memory; a stop ruling stops
   const { result } = await runWorkflow(WF, args(fy), stopping.stub);
   assert.equal(result.status, 'stop');
   assert.equal(stopping.log.some((l) => l.cmd === 'harness merge r1 W2'), false);
-  assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'broken_plan', why: 'W2-F1: stop: rename later' });
+  assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'broken_plan', why: 'W2-r2-1: stop: rename later' });
 });
 
 // Run record-outcome-transcription, W1: shell commands were denied in its worktree; the adjudicator asked the user to allow them,
@@ -72,13 +73,13 @@ test('a denied command stops the run with class permission, from the implementer
   const stop = { class: 'permission', why: 'node test/W2.test.mjs was denied in .harness/wt/s-W2' };
   const fx = fixture([['W2']]);
   const blocked = agents(fx.dir, { implement: () => ({ status: 'BLOCKED', concerns: [], skipped: [], stop }) });
-  assert.deepEqual((await runWorkflow(WF, args(fx), blocked.stub)).result.stop, { item: 'W2', ...stop });
+  assert.deepEqual((await runWorkflow(WF, args(fx), blocked.stub)).result.stop, { item: 'W2', class: 'permission' });
 
   const fy = fixture([['W2']]);
   const rule = (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'allow git in .harness/wt', why: 'git commit was denied', cost_if_wrong: 'none', deviation: false, action: 'stop', class: 'permission' })) });
   const ruled = agents(fy.dir, { implement: () => ({ status: 'BLOCKED', concerns: ['git commit was denied'], skipped: [] }), adjudicate: rule });
   await runWorkflow(WF, args(fy), ruled.stub);
-  assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'permission', why: 'W2-F1: allow git in .harness/wt' });
+  assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'permission', why: 'W2-blocked: allow git in .harness/wt' });
   // Both agent schemas accept the class.
   const schema = (n) => JSON.parse(readFileSync(new URL(`../schemas/agents/${n}.schema.json`, import.meta.url), 'utf8'));
   assert.ok(schema('implementer').properties.stop.properties.class.enum.includes('permission'));
