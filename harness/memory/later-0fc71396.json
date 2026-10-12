@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "Agents that author free text write it themselves, so no runner copies it. Today a runner retypes each JSON argument (outcome findings, concerns, rulings) and the stdout it returns; health-data run trainer-report-202610121310 failed twice on that copy (re-quoted shell escapes, then decoded \\u escapes). 0.2.3 makes the copy checkable (Write-tool file hashed over parsed JSON, ofp on output) but the copy remains. Design: implementer, reviewer, refuter, adjudicator and final review write their output to the run dir; the workflow passes only ids, statuses and indexes; merge and record build the outcome from those files. Moves the finding aggregation (toFindings, refutation, rulings, isOpen, outcomeOf) from workflows/run.mjs to the CLI, and the stub tests from structured outputs to files. Then drop the @file arguments in bin/harness.mjs and harness().",
+  "files": [
+    "workflows/run.mjs",
+    "bin/harness.mjs",
+    "lib/cmd/record.mjs",
+    "lib/cmd/merge.mjs",
+    "agents/runner.md"
+  ],
+  "evidence": [
+    "health-data .harness/runs/trainer-report-202610121310/ledger.jsonl",
+    "proto commits d8c4341 and b096076"
+  ],
+  "origin": {
+    "by": "user decision",
+    "run": "trainer-report-202610121310",
+    "item": "W6"
+  },
+  "add_when": "Next spec on proto after health-data trainer-report finishes: /harness:spec on proto, built with harness itself.",
+  "id": "later-0fc71396"
+}
