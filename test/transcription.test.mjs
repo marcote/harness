@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runWorkflow } from './support/wf-stub.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { WF, fixture, agents, args, ledger } from './support/wf-fixture.mjs';
 import { canon, fnv } from '../lib/cmd/args-check.mjs';
 
@@ -70,4 +71,11 @@ test('an argument outside the copy-safe alphabet stops the run before a runner t
   assert.equal(result.status, 'failed');
   assert.match(result.summary, /not copy-safe: Wé/);
   assert.equal(log.some((l) => l.cmd.includes('Wé')), false);
+});
+
+test('harness() is the only place that starts a runner', () => {
+  const dir = new URL('../workflows/', import.meta.url);
+  const src = readdirSync(dir).filter((f) => f.endsWith('.mjs')).map((f) => readFileSync(new URL(f, dir), 'utf8')).join('\n');
+  assert.equal(src.match(/harness:runner/g).length, 1);
+  assert.doesNotMatch(src, /opts\(\s*['"`]runner/);
 });
