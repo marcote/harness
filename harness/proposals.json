@@ -111,5 +111,18 @@
     "id": "fidelity-plan-slice-guard.1",
     "status": "pending",
     "at": "2026-10-12T20:34:17.782Z"
+  },
+  {
+    "target": "project",
+    "change": "set principles.P7.rule = \"ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade. A catch that swallows an error (empty or silent) is a deliberate corner: it carries a ponytail: comment naming what is lost, or it rethrows or records the failure.\"",
+    "evidence": [
+      "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+      "no-free-text-in-runner-202610121752-W9-070ac21c",
+      "wire-agent-files-202610122104-W3-6dda373e"
+    ],
+    "expected_effect": "Reviewers stop finding silent error swallowing as repeat P7 findings. Examples are the empty catch in lib/cmd/summary.mjs that hides corrupt ledger lines, and the empty catch in workflows/run.mjs failFinal that hides a failed record. The implementer must justify each such corner or surface the failure. I could only read the ledger text for W8 and W3 in part, and I did not see the W3 finding's cause. The W3 finding was an out-of-fence agents/implementer.md issue, so this change may not cover it.",
+    "id": "finding-P7.1",
+    "status": "pending",
+    "at": "2026-10-12T22:11:48.505Z"
   }
 ]

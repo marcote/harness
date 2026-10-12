@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "observation",
+  "text": "Modified. Not in files.modify. It holds the S1 test that item.tests names, plus the S6 transcription retry assertions.",
+  "files": [
+    "test/transcription.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/transcription.test.mjs.",
+  "id": "observation-03f95b53"
+}

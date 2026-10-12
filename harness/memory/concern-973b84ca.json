@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "Fix round 2 printed fence_outside on failure so s13 could stay unchanged. The reviewer ruled that extra output (ledger entry W4-be467938). Fix round 3 dropped it and changed s13:108 to read the paths from `.harness/runs/<run>/W1/check.json`. That brought back the 'files outside the W4 fence' finding.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-973b84ca"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "concern",
+  "text": "cannot verify: Whether `harness record --round check.json` and `--round finish.json` for the final item work in lib/cmd/record.mjs. That is W1's interface and was not in this diff.",
+  "files": [
+    "workflows/run.mjs",
+    "skills/run/SKILL.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/transcription.test.mjs",
+    "test/run-error.test.mjs",
+    "test/summary.test.mjs"
+  ],
+  "id": "concern-901acb23"
+}

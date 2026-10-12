@@ -1,0 +1,25 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "Prompts are long and may carry more than each agent needs. Two places: (1) the Workflow args the run skill passes verbatim hold the whole plan (every item deliverable, facts, flags), the spec requirements, scenarios, decisions, principles and levels: 25-63 KB per launch (plan-slice-guard 25 KB, wire-agent-files 31 KB, no-free-text-in-runner 56-63 KB), which the session model types out by hand on each start and resume, with args-check as the only guard against a bad copy. (2) Each agent prompt repeats goal, all decisions, outcomes, all principles, out_of_scope, all review_focus and commands next to its item: implementer prompts average 9 KB (plan-slice-guard) to 16 KB (no-free-text-in-runner resume), reviewer prompts 7-13 KB, refuters 13 KB, and every fix round sends it again. Wanted: measure what each role reads and uses, then send each agent only that (for example the CLI writes a per-item context file the agent reads by path, and the workflow args shrink to ids, dependencies, models and levels), without losing the args-check guarantee.",
+  "files": [
+    "workflows/run.mjs",
+    "lib/cmd/args.mjs",
+    "lib/cmd/args-check.mjs",
+    "skills/run/SKILL.md",
+    "agents/implementer.md",
+    "agents/reviewer.md"
+  ],
+  "evidence": [
+    "workflows/run.mjs implement() and assess() data payloads",
+    "run plan-slice-guard-202610122021 prompt sizes",
+    "run no-free-text-in-runner-202610121752 prompt sizes",
+    "tokens-growth.1"
+  ],
+  "origin": {
+    "by": "user decision",
+    "spec": "wire-agent-files"
+  },
+  "add_when": "After wire-agent-files lands and the plugin is released, together with the pending proposal tokens-growth.1.",
+  "id": "later-ec38c793"
+}

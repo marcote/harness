@@ -1,0 +1,24 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "concern",
+  "text": "Many existing assertion messages still read result.summary, which is now undefined; harmless, left to avoid added test lines.",
+  "files": [
+    "workflows/run.mjs",
+    "skills/run/SKILL.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/transcription.test.mjs",
+    "test/run-error.test.mjs",
+    "test/summary.test.mjs"
+  ],
+  "id": "concern-c563e3d9"
+}

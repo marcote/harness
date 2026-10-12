@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "test/s5-run.test.mjs:1 Some assertion messages still reference result.summary, which is now undefined.",
+  "files": [
+    "test/s5-run.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-73b11937"
+}

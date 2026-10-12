@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W1"
+  },
+  "kind": "observation",
+  "text": "Changed but not listed in item.files.modify (it is the S8 acceptance test the item names, so expected).",
+  "files": [
+    "test/record-files.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/record-files.test.mjs.",
+  "id": "observation-bc120d4d"
+}

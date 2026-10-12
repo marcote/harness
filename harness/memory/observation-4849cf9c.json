@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "observation",
+  "text": "Created, but not in files.create. item.tests names it as the S7 acceptance test.",
+  "files": [
+    "test/agent-files.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/agent-files.test.mjs.",
+  "id": "observation-4849cf9c"
+}

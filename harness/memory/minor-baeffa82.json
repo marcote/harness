@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "workflows/run.mjs:149 The final-phase refuter prompt says 'the files hold their text' and then 'Read each file from the branch with git show <branch>:<path>'. The `files` field now holds absolute paths of untracked agent files under .harness/runs, which `git show` cannot read. The branch instruction should name only the source files the findings cite.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-baeffa82"
+}

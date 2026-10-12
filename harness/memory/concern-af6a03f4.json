@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "The item's own constraints conflict, and fixing one finding reopens the other. test/s13-backlog.test.mjs:108 asserts `out.json.fence_outside` on a failed `harness check`. R9, S3 and the W4 interface allow only `{head?, findings: [{id, severity}]}` in that output.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-af6a03f4"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "Fix: add test/s13-backlog.test.mjs to W4 files.modify. The committed one-line change at s13:108 (HEAD 099a23d) is the minimal fix. With that file in the fence, the item is otherwise done. The item checks pass, and lib/cmd/check.mjs, lib/git-run.mjs and lib/cmd/merge.mjs meet R9.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-48714c10"
+}

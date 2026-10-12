@@ -1,0 +1,26 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "cannot verify: The real agents follow `out` and `prefix` as agents/*.md describe. The stub in test/support/wf-fixture.mjs simulates them. The smoke run after delivery (out of scope) should confirm it.",
+  "files": [
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "agents/adjudicator.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs",
+    "test/transcription.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/agent-files.test.mjs"
+  ],
+  "id": "concern-38914298"
+}

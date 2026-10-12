@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "test/s10-merge-fail.test.mjs:11 The test title says 'with file flags' but the test runs plain 'harness merge' with no file flags. The title overstates what it covers.",
+  "files": [
+    "test/s10-merge-fail.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-6b380f18"
+}

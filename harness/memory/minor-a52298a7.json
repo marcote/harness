@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "test/run-error.test.mjs:13 Stray double semicolon `;;` after the odd-file declaration.",
+  "files": [
+    "test/run-error.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-a52298a7"
+}

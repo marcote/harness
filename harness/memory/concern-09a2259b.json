@@ -1,0 +1,26 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "agents/implementer.md is reverted to base, so the W3 diff touches no file outside the fence. The workflow now sends the implementer `findings` as ids with `files` and `ledger` that hold the text, and `explorer` as a file path. The implementer prompt still says `explorer` holds the facts and does not explain the id-only findings. A later item that is allowed to edit agents/implementer.md should update that sentence.",
+  "files": [
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "agents/adjudicator.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs",
+    "test/transcription.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/agent-files.test.mjs"
+  ],
+  "id": "concern-09a2259b"
+}

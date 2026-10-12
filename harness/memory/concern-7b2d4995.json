@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "test/s13-backlog.test.mjs is not in files.modify, but I changed one assertion in it. It read out.json.fence_outside from a failed check, so it would fail once the field was dropped. It now reads stray.txt from runs/r1/W1/check.json. Round 2 had reverted this file. I changed it here because otherwise npm test fails or the S3 output stays too wide.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-7b2d4995"
+}

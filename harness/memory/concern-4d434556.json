@@ -1,0 +1,26 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "cannot verify: `root` from `harness args run` is absolute, so `out` and memory file paths are absolute. The workflow default root='.' would make them relative. Check the caller in skills/run/SKILL.md.",
+  "files": [
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "agents/adjudicator.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs",
+    "test/transcription.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/agent-files.test.mjs"
+  ],
+  "id": "concern-4d434556"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "observation",
+  "text": "New file, not in item.files. item.tests names it.",
+  "files": [
+    "test/run-error.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/run-error.test.mjs.",
+  "id": "observation-f206d30d"
+}

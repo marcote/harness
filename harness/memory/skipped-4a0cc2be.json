@@ -1,0 +1,27 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "skipped",
+  "text": "Stop class in the run result for adjudicator stop rulings",
+  "add_when": "A caller of the workflow result needs the class without reading the ledger or harness summary",
+  "files": [
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "agents/adjudicator.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs",
+    "test/transcription.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/agent-files.test.mjs"
+  ],
+  "id": "skipped-4a0cc2be"
+}

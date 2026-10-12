@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "test/summary.test.mjs:40 The S9 test builds ledger.jsonl, errors.jsonl and retro.json by hand instead of using retro's own output. It does not prove retro writes the status and error that summary reads. The workflow's --status and --error passing is only asserted in transcription.test.mjs.",
+  "files": [
+    "test/summary.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-8954b1dc"
+}

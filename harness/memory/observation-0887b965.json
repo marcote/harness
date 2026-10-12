@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W2"
+  },
+  "kind": "observation",
+  "text": "Modified, not in item.files. item.tests names it for S9.",
+  "files": [
+    "test/summary.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/summary.test.mjs.",
+  "id": "observation-0887b965"
+}

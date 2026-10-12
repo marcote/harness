@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "agents/implementer.md:11 The implementer prompt still says `explorer` holds the facts and that `findings` carry content. The W3 workflow now sends `explorer` as the path of explore.json and `findings` as ids, with the text in `files` and `ledger`. A real fix round gets an inconsistent prompt. This file is outside the W3 fence, so a follow-up item whose fence includes agents/implementer.md must fix it.",
+  "files": [
+    "agents/implementer.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-5d8d35de"
+}

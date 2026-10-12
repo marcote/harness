@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W5"
+  ],
+  "origin": {
+    "by": "W5 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W5"
+  },
+  "kind": "observation",
+  "text": "Changed but not in item.files.modify; item.tests names it for S4.",
+  "files": [
+    "test/dispatcher.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/dispatcher.test.mjs.",
+  "id": "observation-e2ed6028"
+}

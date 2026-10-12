@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/check.mjs:64 The failure output adds fence_outside (file paths) beyond the {head, findings} contract in the deliverable. Existing test s13 depends on it. Drop the field and have s13 read check.json. The new comment says the paths are 'not text', which is a rationale rather than a requirement.",
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-1e1fc1e3"
+}

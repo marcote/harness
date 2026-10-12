@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "test/s13-backlog.test.mjs is reverted to base, so the diff is inside the fence. That test reads out.json.fence_outside from a failed check. So a failed check now also prints fence_outside, a list of file paths that is not finding text, when it is non-empty. Strictly, the S3 output is head and findings only. A later item that may edit s13 can read <item>.check.json instead and drop this field.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-1d82388c"
+}

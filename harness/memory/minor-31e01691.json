@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "agents/implementer.md:11 The md still says the `explorer` field 'holds facts' and that a fix round sets `findings`. run.mjs:136 now passes the explore.json path, and run.mjs:236 passes finding ids with files and ledger. The md wording no longer matches what the prompt sends.",
+  "files": [
+    "agents/implementer.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-31e01691"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W3"
+  },
+  "kind": "observation",
+  "text": "Modified, but not in files.modify. item.tests names it as the S1 acceptance test.",
+  "files": [
+    "test/transcription.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/transcription.test.mjs.",
+  "id": "observation-3061e4fd"
+}
