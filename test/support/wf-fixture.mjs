@@ -49,18 +49,22 @@ export function writeItem(d) {
 }
 
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
-export function agents(dir, { implement, review, final, adjudicate, explore } = {}) {
-  const log = [], calls = [];
+// runner(sent, attempt) may return the command the stub types instead of sent; attempt counts the runners given the same sent.
+// The log holds cmd (typed, without its trailing --fp) and sent (from the prompt).
+export function agents(dir, { implement, review, final, adjudicate, explore, runner } = {}) {
+  const log = [], calls = [], attempts = {};
   const agent = async (prompt, o) => {
     const type = o.agentType.replace('harness:', '');
     if (type === 'runner') {
-      const cmd = prompt.trim().split('\n').pop();
+      const sent = prompt.trim().split('\n').pop();
+      const typed = runner?.(sent, attempts[sent] = (attempts[sent] ?? 0) + 1) ?? sent;
+      const cmd = typed.replace(/ --fp [0-9a-f]+$/, '');
       // A nested node --test inherits NODE_TEST_CONTEXT and then reports to this runner instead of exiting 1.
       const { NODE_TEST_CONTEXT, ...env } = { ...process.env, NODE: process.execPath, BIN };
       let r;
-      try { r = { exit: 0, stdout: (await pexec('bash', ['-c', `harness() { "$NODE" "$BIN" "$@"; }\n${cmd}`], { cwd: dir, env, maxBuffer: 1 << 26 })).stdout }; }
+      try { r = { exit: 0, stdout: (await pexec('bash', ['-c', `harness() { "$NODE" "$BIN" "$@"; }\n${typed}`], { cwd: dir, env, maxBuffer: 1 << 26 })).stdout }; }
       catch (e) { if (typeof e.code !== 'number') throw e; r = { exit: e.code, stdout: e.stdout }; }
-      log.push({ cmd, exit: r.exit, out: JSON.parse(r.stdout) });
+      log.push({ cmd, sent, exit: r.exit, out: JSON.parse(r.stdout) });
       return r;
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);

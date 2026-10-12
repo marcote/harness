@@ -66,11 +66,22 @@ function opts(role, label, schema, item, agentType = role) {
 // The runner gets the exact command. Exit 1 is a failed check only for these commands; anything else fails the run.
 const CHECKS = new Set(['check', 'merge', 'audit', 'finish']);
 const q = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${String(s).replace(/'/g, `'\\''`)}'`);
+// R2, R6, R7: every call carries --fp, a fingerprint of its arguments that bin/harness.mjs recomputes before it runs the command.
+// A TRANSCRIPTION error or another fp means the runner typed a different command: a new runner, 3 in total. No fp means it ran unchecked: stop.
 async function harness(...a) {
   const cmd = `harness ${a.map(q).join(' ')}`;
-  const r = await agent(`Run this command once, from the project root, exactly as written:\n${cmd}`, { agentType: 'harness:runner', label: a.slice(0, 3).join(' '), schema: RUNNER });
-  let out;
-  try { out = JSON.parse(r.stdout); } catch { throw new Error(`\`${a[0]}\` printed no JSON (exit ${r.exit}): ${String(r.stdout).slice(0, 400)}`); }
+  const fp = fnv(canon(a.map(String)));
+  let r, out;
+  for (let runners = 1; ; runners++) {
+    r = await agent(`Run this command once, from the project root, exactly as written:\n${cmd} --fp ${fp}`, { agentType: 'harness:runner', label: a.slice(0, 3).join(' '), schema: RUNNER });
+    try { out = JSON.parse(r.stdout); } catch { throw new Error(`\`${a[0]}\` printed no JSON (exit ${r.exit}): ${String(r.stdout).slice(0, 400)}`); }
+    if (out?.code === 'TRANSCRIPTION' || (out?.fp !== undefined && out.fp !== fp)) {
+      if (runners >= 3) throw new Error(`transcription failed: ${cmd.slice(0, 200)}`);
+      continue;
+    }
+    if (out?.fp === undefined) throw new Error(`transcription failed: ${cmd.slice(0, 200)} printed no fp`);
+    break;
+  }
   if (r.exit !== 0 && !(r.exit === 1 && CHECKS.has(a[0]))) throw new Error(`\`${cmd.slice(0, 200)}\` exited ${r.exit}: ${out.error ?? r.stdout}`);
   // merge and finish also exit 1 on a thrown error (dirty worktree, lock timeout, no git.json): no finding means an error.
   if (r.exit === 1 && ['merge', 'finish'].includes(a[0]) && !out.finding) throw new Error(`\`${cmd.slice(0, 200)}\` failed: ${out.error ?? r.stdout}`);
