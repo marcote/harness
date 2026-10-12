@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.2 (2026-10-12)
+
+From the first run on an existing project: run trainer-report stopped after item W6 was done, because 3 haiku runners
+rewrote the `'\''` escape of a finding and dropped the parens around it.
+
+### Fixed
+
+- A runner types only printable ASCII without `'`, backticks, `$` or `!`: JSON arguments write any other character as
+  `\uXXXX`, which reads back as the same text, so no argument needs shell escaping. Any other argument outside that
+  alphabet stops the run before a runner types it, and a test keeps `harness()` the only place that starts a runner.
+- With `--fp` the CLI prints its output in the same alphabet, signed with `ofp`. A copy the runner changed stops the
+  run instead of running the command again.
+- A resume keeps the commits of an item whose last attempt ended on a run error: `harness begin` reuses its branch and
+  the implementer finishes from them. Any other leftover branch is replaced, so `/harness:run` no longer removes
+  worktrees by hand.
+
 ## 0.2.1 (2026-10-12)
 
 Built by the first live run of harness on itself (spec `record-outcome-transcription`: 4 items, one parallel wave, fix
