@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
 
-test('check writes its findings to check.json with ids, for a dirty worktree and a failing command', () => {
+test('a check command that prints 3 KB and fails exits 1 and prints head, ids and severities only', () => {
   const root = mkdtempSync(join(tmpdir(), 'findings file '));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
   const run = (...a) => {
@@ -23,7 +23,7 @@ test('check writes its findings to check.json with ids, for a dirty worktree and
   g(root, 'commit', '-qm', 'init');
   const base = g(root, 'rev-parse', 'HEAD');
   writeFileSync(join(root, 'harness/specs/s/plan.json'), JSON.stringify({ base, items: [
-    { id: 'W1', files: { create: ['a.txt'], modify: [] }, tests: [], checks: [{ kind: 'command', run: 'exit 3' }] },
+    { id: 'W1', files: { create: ['a.txt'], modify: [] }, tests: [], checks: [{ kind: 'command', run: 'head -c 3000 /dev/zero | tr "\\0" x; exit 3' }] },
   ] }));
   g(root, 'add', '-A');
   g(root, 'commit', '-qm', 'plan');
@@ -35,8 +35,9 @@ test('check writes its findings to check.json with ids, for a dirty worktree and
   g(wt, 'add', '-A');
   g(wt, 'commit', '-qm', 'W1');
   const failed = run('check', 'r1', 'W1', '--base', base);
-  assert.deepEqual([failed.status, failed.json.checks], [1, [{ run: 'exit 3', exit: 3 }]]);
-  assert.ok(found().id === 'W1-check-1' && found().text.startsWith('check '));
+  assert.equal(failed.status, 1);
+  assert.deepEqual(failed.json, { head: g(wt, 'rev-parse', 'HEAD'), findings: [{ id: 'W1-check-1', severity: 'Important' }] });
+  assert.ok(found().id === 'W1-check-1' && found().text.includes('x'.repeat(1500)));
 });
 
 test('a failed merge writes merge.json with W2-merge, and a second begin empties the item dir', () => {

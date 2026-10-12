@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
 
 import { BIN, WF, LEVELS, git, CLEAN, fixture as baseFixture, writeItem, agents, approve, args, ledger, memory } from './support/wf-fixture.mjs';
@@ -17,13 +18,13 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
 
   // then 0: the workflow ends; ledger.jsonl marks W1 and W2 complete with their merge commit.
   assert.equal(result.status, 'stop');
-  assert.deepEqual(result.stop, { item: 'W3', ...stop });
+  assert.deepEqual(result.stop, { item: 'W3', class: 'irreversible' });
   const recs = ledger(dir);
   assert.deepEqual(recs.filter((r) => r.commit).map((r) => r.item).sort(), ['W1', 'W2']);
   assert.deepEqual(recs.find((r) => r.item === 'W3').stop, stop);
   assert.equal(first.log.some((l) => /^harness (audit|finish)/.test(l.cmd)), false);
   // then 1: the final message names class irreversible.
-  assert.match(result.summary.split('\n')[0], /stop class irreversible at W3/);
+  assert.match(JSON.parse(execFileSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' })).summary.split('\n')[0], /stop class irreversible at W3/);
   // then 3: the retro phase runs after the stop and renders the report (1 runner, smoke 3).
   const last = first.log.at(-1);
   assert.deepEqual([last.cmd.split(' --')[0], last.exit], ['harness retro r1', 0]);
@@ -43,7 +44,7 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   const resolution = { id: 'R9.Q1', text: 'Drop users.email: it is a copy of auth.email.' };
   prior.find((r) => r.item === 'W3').resolution = resolution;
   const again = await runWorkflow(WF, args(fx, { done: recs.filter((r) => r.commit).map((r) => r.item), prior }), second.stub);
-  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(again.result.status, 'done');
   assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.stop, stop);
   assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.resolution, resolution);
   assert.equal(second.calls.find((c) => c.label === 'implement:W3').d.from_items.length, 2);
@@ -80,13 +81,12 @@ test('a resumed run starts from the ledger: rulings reach the report and depende
   });
   const second = agents(dir);
   const again = await runWorkflow(WF, args(fx, { done, prior }), second.stub);
-  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(again.result.status, 'done');
   const w1 = second.calls.find((c) => c.label === 'implement:W2').d.from_items.find((x) => x.id === 'W1');
   assert.deepEqual(w1.concerns, ['W1 concern']);
   assert.equal(w1.rulings[0].why, 'session 1 ruling');
-  assert.ok(second.calls.find((c) => c.label === 'final:review').d.deferred_minor.some((m) => m.item === 'W1' && /W1 wording/.test(m.text)));
+  assert.ok(second.calls.find((c) => c.label === 'final:review').d.minor.some((m) => /W1 wording/.test(readFileSync(m.file, 'utf8'))));
   assert.ok(readFileSync(join(dir, '.harness/runs/r1/report.html'), 'utf8').split('<h2>Rulings</h2>')[1].includes('session 1 ruling'));
-  assert.match(again.result.summary, /\nrulings: 1 \(0 deviation\)\n/);
 });
 
 // Smoke 3 fusion: retro renders the report. A retro that throws still leaves a report, rendered by its own runner.
@@ -96,7 +96,7 @@ test('a failed retro still renders the report', async () => {
   writeFileSync(join(fx.dir, '.harness/runs/r1/corrections.json'), '{"not": "an array"}');
   const l = agents(fx.dir);
   const { result } = await runWorkflow(WF, args(fx), l.stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   assert.ok(result.retro.error, JSON.stringify(result.retro));
   assert.equal(l.log.at(-1).cmd, 'harness render report .harness/runs/r1');
   assert.ok(existsSync(join(fx.dir, '.harness/runs/r1/report.html')));
@@ -106,17 +106,34 @@ test('a failed retro still renders the report', async () => {
 test('an item whose merge failed on a run error resumes from its branch: begin keeps its commits', async () => {
   const fx = fixture([['W2']]);
   const { dir } = fx;
-  const first = agents(dir, { file: (c, sent) => (sent.startsWith('harness merge r1 W2 ') ? c.replace('"status":"DONE"', '"status":"BLOCKED"') : c) });
+  const first = agents(dir, { runner: (sent) => (sent.startsWith('harness merge r1 W2 ') ? sent.replace('--status DONE', '--status BLOCKED') : sent) });
   assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'failed');
   const recs = ledger(dir);
   assert.equal(recs.some((r) => r.commit), false);
-  assert.match(recs.at(-1).findings[0].text, /^run error: transcription failed: harness merge r1 W2/);
+  assert.match(recs.at(-1).findings[0].text, /^run error: TRANSCRIPTION:merge/);
 
   // Session 2: the implementer commits nothing, so W2.mjs on trunk can only come from the kept branch.
   const second = agents(dir, { implement: (d) => (d.fix_round ? undefined : { status: 'DONE', concerns: [], skipped: [] }) });
   const prior = [recs.at(-1)].map(({ item, concerns, rulings, stop, findings }) => ({ item, concerns, rulings, stop, findings }));
   const again = await runWorkflow(WF, args(fx, { prior }), second.stub);
-  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(again.result.status, 'done');
   assert.equal(second.calls.find((c) => c.label === 'implement:W2').d.kept, 1);
   assert.equal(git(dir, 'show', 'main:W2.mjs').includes('export const W2 = 1;'), true);
+});
+
+test('a 0.2.3 ledger resumes: W2 gets previous_attempt with the old finding texts and merges with a commit record', async () => {
+  const fx = fixture([['W1'], ['W2', ['W1']]]);
+  const { dir } = fx;
+  const stop = { class: 'irreversible', why: 'W2 drops a column' };
+  await runWorkflow(WF, args(fx), agents(dir, { implement: (d) => (d.item.id === 'W2' ? { status: 'BLOCKED', concerns: [], skipped: [], stop } : undefined) }).stub);
+  // The 0.2.3 shape: W1 merged with a commit; W2's last record holds findings with text and no ids, and no skipped.
+  const w1 = ledger(dir).find((r) => r.item === 'W1' && r.commit);
+  const old = [{ severity: 'Important', text: 'W2.mjs:2 "old" finding — text' }, { severity: 'Minor', text: 'W2.mjs:1 old wording' }];
+  const w2 = { id: 'r1-W2-0000beef', at: w1.at, run: 'r1', item: 'W2', level: 'full', status: 'DONE', findings: old, concerns: [] };
+  writeFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), [{ ...w1, skipped: undefined }, w2].map((r) => JSON.stringify(r)).join('\n') + '\n');
+  const printed = JSON.parse(execFileSync(process.execPath, [BIN, 'args', 'run', 's', 'r1'], { cwd: dir, encoding: 'utf8' }));
+  const second = agents(dir);
+  assert.equal((await runWorkflow(WF, printed, second.stub)).result.status, 'done');
+  assert.deepEqual(second.calls.find((c) => c.label === 'implement:W2').d.previous_attempt.findings, old);
+  assert.ok(ledger(dir).some((r) => r.item === 'W2' && r.commit));
 });

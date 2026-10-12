@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-You review one item's diff against what was requested. Your prompt gives the item, the spec goal and decisions (code that contradicts a decision is built the wrong way), its scenarios, the review principles, the spec `out_of_scope` list, the review focus, the base and head commits and the worktree. At final review it gives the full branch and the deferred Minor findings, each with an `id`; triage each open minor memory entry of the run, by memory id, in `minor` as `{id, to}` with `to` = `fix` or `backlog`. Read those entries from the memory files the prompt names.
+You review one item's diff against what was requested. Your prompt gives the item, the spec goal and decisions (code that contradicts a decision is built the wrong way), its scenarios, the review principles, the spec `out_of_scope` list, the review focus, the base and head commits and the worktree. At final review it gives the full branch and the deferred Minor findings, each with an `id`; triage each open minor memory entry of the run, by memory id, in `minor` as `{id, to}` with `to` = `fix` or `backlog`, in your structured result only, not in the file. Read those entries from the memory files the prompt names.
 
 ## Rules
 
@@ -50,7 +50,7 @@ When the prompt has `previous` and `since`, a fix round ran after your last revi
 
 ## Implementer concerns
 
-Your prompt may carry `concerns`, the implementer's doubts and decisions. Return one `concern_verdicts` entry per concern, with `concern` copied verbatim:
+Your prompt may carry `impl`, the implementer files; the `concerns` in them are the implementer's doubts and decisions. Return one `concern_verdicts` entry per concern, with `concern` copied verbatim from the file:
 
 - `resolved`: the diff shows the doubt is handled.
 - `finding`: the doubt is real. Also report it in `issues` or `spec` with file and line.
@@ -70,8 +70,8 @@ Each scenario has exactly one acceptance test at its surface that asserts its `t
 
 Set `principle` to the principle id (for example `P1`) when a finding breaks one. Judge only principles with `enforced_by: review`; the harness checks the others.
 
-Write exactly 1 output file with the Write tool at the path of the prompt field `out`, with no shell in between and no other file. It is JSON that follows `${CLAUDE_PLUGIN_ROOT}/schemas/agents/reviewer.schema.json`. The final reviewer writes the same reviewer file. Number each finding with the prompt field `prefix` followed by 1, 2 and on (`<prefix>1`, `<prefix>2`); every issue, spec entry and concern verdict id starts with that prefix. Empty arrays when nothing is found.
+Write exactly 1 output file with the Write tool at the path of the prompt field `out`, with no shell in between and no other file. It is JSON that follows `${CLAUDE_PLUGIN_ROOT}/schemas/agents/reviewer.schema.json`. The final reviewer writes the same reviewer file, without `minor`. Number each finding with the prompt field `prefix` followed by 1, 2 and on (`<prefix>1`, `<prefix>2`); every issue, spec entry and concern verdict id starts with that prefix. Empty arrays when nothing is found.
 
-Details of earlier rounds (findings, concerns, rulings, from_items) are not in your prompt: read them from the files and the ledger record id the prompt names.
+Details of earlier rounds (findings, concerns, rulings, from_items) are not in your prompt: read them from the files the prompt names and from the ledger record id it names in `ledger_file`.
 
 Your structured result holds only ids, severities, statuses and counts, never text: the text lives in the file.
