@@ -98,5 +98,18 @@
     "id": "tokens-growth.1",
     "status": "pending",
     "at": "2026-10-12T18:30:27.771Z"
+  },
+  {
+    "target": "harness",
+    "change": "In the spec-writing step (the agent or skill that turns intent into requirements R1..Rn), add a rule: every requirement may state only what the source text states. A named artifact (P15, baseline/retro-patterns.json), a counting rule or a message wording must not appear unless it is quoted from the source. When it is not quoted, the requirement is split so that the extra detail becomes its own requirement carrying a source citation, or it is dropped. Add a self-check before the fidelity gate that lists each proper noun, file path and number in a requirement and verifies it occurs in the cited source passage. The requirements now refuted as R2, R4 and R10 are first-pass wording that went beyond the source, and each was rewritten and passed on re-check (new keys d65bb468, 6858988f, 7ecb410e). This change moves that fix before the gate.",
+    "evidence": [
+      "R2",
+      "R4",
+      "R10"
+    ],
+    "expected_effect": "Requirements no longer carry details absent from the source (P15 failure wording, retro-patterns.json path, ledger counting rule). The fidelity gate stops refuting them on the first pass and the rewrite round is no longer needed.",
+    "id": "fidelity-plan-slice-guard.1",
+    "status": "pending",
+    "at": "2026-10-12T20:34:17.782Z"
   }
 ]

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger plan-slice-guard-202610122021/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "plan-slice-guard-202610122021",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "cannot verify: I did not run the tests. The controller's check run should confirm that node --test passes on test/s4-plan.test.mjs and test/s2-onboard.test.mjs.",
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "baseline/constitution.json",
+    "schemas/constitution.schema.json",
+    "test/s4-plan.test.mjs"
+  ],
+  "id": "concern-20bc902b"
+}

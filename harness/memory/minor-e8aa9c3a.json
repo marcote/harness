@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger plan-slice-guard-202610122021/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "plan-slice-guard-202610122021",
+    "item": "W1"
+  },
+  "kind": "minor",
+  "text": "test/s4-plan.test.mjs:196 S3 test folds the two review_focus cases (all measures at limit, partial covers-only slice) into the S3 acceptance test. They pass, but a failure would blur which scenario broke. Split them out if wanted.",
+  "files": [
+    "test/s4-plan.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-e8aa9c3a"
+}

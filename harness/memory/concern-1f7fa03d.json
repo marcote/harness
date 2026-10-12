@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger plan-slice-guard-202610122021/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "plan-slice-guard-202610122021",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "cannot verify: Step 5 asks for the answer id from `harness intent append`, but the text says step 7 records the reply. The controller should check that the answer id exists by the time the skill writes the P15 lint-ignore entry. This follows the deliverable wording.",
+  "files": [
+    "agents/planner.md",
+    "agents/reviewer.md",
+    "skills/plan/SKILL.md",
+    "test/agents.test.mjs"
+  ],
+  "id": "concern-1f7fa03d"
+}
