@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "kind": "later",
+  "origin": {
+    "by": "user decision",
+    "spec": "wire-agent-files"
+  },
+  "text": "An 'allow' resolution cannot clear a broken_plan stop caused by a short fence: harness check reads files.modify from plan.json, so the resumed item hits the same fence again (wire-agent-files W4 stopped twice on test/s13-backlog.test.mjs and the resume spent about 286k tokens). Wanted: the run skill offers 'allow' only for stop classes a resolution can clear (permission, irreversible), and for a fence stop names the file and offers a plan amendment (add the file to the item fence, approve the plan again, resume without abandoning merged items) or abandon.",
+  "files": [
+    "skills/run/SKILL.md",
+    "lib/cmd/check.mjs",
+    "lib/cmd/args.mjs"
+  ],
+  "evidence": [
+    "wire-agent-files-202610122104 W4 stop",
+    ".harness/runs/wire-agent-files-202610122104/ledger.jsonl"
+  ],
+  "add_when": "Next spec that touches the run skill resume step or the plan approval of a running spec.",
+  "id": "later-6362ac0a"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "kind": "later",
+  "origin": {
+    "by": "user decision",
+    "spec": "wire-agent-files"
+  },
+  "text": "On a resume that reaches the final phase again, harness memory minors returns the Minor findings the earlier session's final reviewer created (R109 sent them to the backlog), so the final reviewer triages them again. Also, an agent file that fails its schema fails the item or the final with no retry of that agent; on 0.2.3 the Workflow structured-output schema made the agent retry. Wanted: memory minors leaves out final-origin minors of the run, and the workflow re-asks an agent once when record or merge exits 2 on its file.",
+  "files": [
+    "lib/cmd/memory.mjs",
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "final review of harness/wire-agent-files (c6bd56d)",
+    "workflows/run.mjs finalPhase"
+  ],
+  "add_when": "A run fails on an invalid agent file, or a resumed run re-triages final minors.",
+  "id": "later-c336ef6f"
+}
