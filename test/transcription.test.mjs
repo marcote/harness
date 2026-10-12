@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runWorkflow } from './support/wf-stub.mjs';
-import { WF, fixture, agents, args } from './support/wf-fixture.mjs';
+import { WF, fixture, agents, args, ledger } from './support/wf-fixture.mjs';
 import { canon, fnv } from '../lib/cmd/args-check.mjs';
 
-const run = async (hooks) => {
-  const fx = fixture([['W2']], 'transcription');
+const run = async (hooks, items = [['W2']]) => {
+  const fx = fixture(items, 'transcription');
   const { log, stub } = agents(fx.dir, hooks);
-  return { log, ...(await runWorkflow(WF, args(fx), stub)) };
+  return { log, dir: fx.dir, ...(await runWorkflow(WF, args(fx), stub)) };
 };
 const argsChecks = (log) => log.filter((l) => l.cmd.startsWith('harness args-check'));
 
@@ -50,4 +50,24 @@ test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another 
   assert.deepEqual(argsChecks(log).map((l) => l.out.code ?? l.out.fp ?? 'no fp'), ['TRANSCRIPTION', fnv(canon(other)), 'no fp']);
   assert.equal(result.status, 'failed');
   assert.match(result.summary, /transcription failed: .* printed no fp/);
+});
+
+// Run trainer-report W6: 3 haiku runners rewrote '\'' as '"'"' and dropped the parens around it, so a finished item never merged.
+test('a 2 KB finding with quotes, backticks, newlines and non-ASCII merges intact, with runners that re-quote like haiku', async () => {
+  const what = 'it\'s "quoted" (\'drop once\') `ticks` $HOME! é — → 😀\nnext\tline '.repeat(40);
+  const { log, dir, result } = await run({
+    review: () => ({ issues: [{ severity: 'Minor', file: 'W2.mjs', line: 2, what }] }),
+    runner: (sent) => sent.replace(/\('\\''([^']*)'\\''\)/g, `'"'"'$1'"'"'`),
+  });
+  assert.equal(result.status, 'done', result.summary);
+  assert.ok(what.length > 2000);
+  assert.equal(ledger(dir).find((r) => r.item === 'W2' && r.commit).findings[0].text, `W2.mjs:2 ${what}`);
+  assert.ok(log.some((l) => l.cmd.startsWith('harness merge r1 W2 --outcome ')));
+});
+
+test('an argument outside the copy-safe alphabet stops the run before a runner types it', async () => {
+  const { log, result } = await run({}, [['Wé']]);
+  assert.equal(result.status, 'failed');
+  assert.match(result.summary, /not copy-safe: Wé/);
+  assert.equal(log.some((l) => l.cmd.includes('Wé')), false);
 });

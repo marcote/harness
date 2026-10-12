@@ -65,10 +65,19 @@ function opts(role, label, schema, item, agentType = role) {
 
 // The runner gets the exact command. Exit 1 is a failed check only for these commands; anything else fails the run.
 const CHECKS = new Set(['check', 'merge', 'audit', 'finish']);
-const q = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${String(s).replace(/'/g, `'\\''`)}'`);
+// Copy-safe (run trainer-report W6: 3 runners rewrote '\'' and dropped the text around it): a runner types only printable
+// ASCII without ' ` $ !, so q() never escapes and nothing invites a rewrite. json() writes any other character as \uXXXX,
+// which JSON.parse reads back as the same text.
+const UNSAFE = /[^\x20-\x7e]|['`$!]/;
+const json = (x) => JSON.stringify(x).replace(new RegExp(UNSAFE, 'g'), (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+const q = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s}'`);
 // R2, R6, R7: every call carries --fp, a fingerprint of its arguments that bin/harness.mjs recomputes before it runs the command.
 // A TRANSCRIPTION error or another fp means the runner typed a different command: a new runner, 3 in total. No fp means it ran unchecked: stop.
-async function harness(...a) {
+// An object argument goes through json(); any argument still outside the copy-safe alphabet stops the run before a runner types it.
+async function harness(...raw) {
+  const a = raw.map((x) => (typeof x === 'string' ? x : json(x)));
+  const bad = a.find((s) => UNSAFE.test(s));
+  if (bad !== undefined) throw new Error(`not copy-safe: ${bad.slice(0, 200)}`);
   const cmd = `harness ${a.map(q).join(' ')}`;
   const fp = fnv(canon(a.map(String)));
   let r, out;
@@ -88,7 +97,7 @@ async function harness(...a) {
   return { exit: r.exit, out };
 }
 
-const record = (item, outcome) => harness('record', run, item.id, '--outcome', JSON.stringify({ level, ...outcome }));
+const record = (item, outcome) => harness('record', run, item.id, '--outcome', { level, ...outcome });
 const isOpen = (f) => f.severity !== 'Minor' && !f.refuted && !f.ruling;
 const toFindings = (r) => [
   ...r.issues.map((i) => ({ severity: i.severity, text: `${i.file}:${i.line} ${i.what}`, files: [i.file], ...(i.principle && { principle: i.principle }) })),
@@ -254,7 +263,7 @@ async function runItem(item) {
     if (!findings.some(isOpen)) {
       // Smoke 3: the merge records the outcome with its head as commit (1 runner, not 2).
       const o = outcomeOf(item, res, wt, findings);
-      const m = await harness('merge', run, item.id, '--outcome', JSON.stringify({ level, ...o }));
+      const m = await harness('merge', run, item.id, '--outcome', { level, ...o });
       if (!m.exit) {
         settle(item, res, o);
         return 'merged';
@@ -280,7 +289,7 @@ async function runItem(item) {
   }
   // The merge records the outcome too, so a merged item never lacks its commit record (review 4).
   const o = outcomeOf(item, res, wt, findings, adj);
-  const m = await harness('merge', run, item.id, '--outcome', JSON.stringify({ level, ...o }));
+  const m = await harness('merge', run, item.id, '--outcome', { level, ...o });
   if (!m.exit) {
     settle(item, res, o);
     return 'merged';
@@ -381,7 +390,7 @@ let status = 'done', error, finished, state = {};
 try {
   phase('items');
   // R172: the args the caller copied match the approved files, or the run stops before any item.
-  await harness('args-check', plan.spec.id, level, '--hashes', JSON.stringify(fingerprint(args)));
+  await harness('args-check', plan.spec.id, level, '--hashes', fingerprint(args));
   state = await schedule();
   tick('items');
   if (!stopped && plan.items.every((i) => state[i.id] === 'merged')) {
@@ -406,7 +415,7 @@ phase('retro');
 // retro renders the report too (smoke 3: 1 runner, not 2); when retro fails, a runner of its own renders it.
 let retro, report;
 try {
-  retro = (await harness('retro', run, '--tokens', JSON.stringify(Object.fromEntries(phases.map((p) => [p.name, p.tokens]))))).out;
+  retro = (await harness('retro', run, '--tokens', Object.fromEntries(phases.map((p) => [p.name, p.tokens])))).out;
   report = retro.report;
 } catch (e) {
   retro = { error: e.message };

@@ -57,6 +57,9 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
     const type = o.agentType.replace('harness:', '');
     if (type === 'runner') {
       const sent = prompt.trim().split('\n').pop();
+      // Copy-safe (run trainer-report W6): every runner gets the harness() prompt with printable ASCII and no ` $ !;
+      // the only ' are the ones q() wraps around an argument, never an escaped one.
+      if (prompt !== `Run this command once, from the project root, exactly as written:\n${sent}` || !/^harness [ -~]+ --fp [0-9a-f]+$/.test(sent) || /[`$!]|'\\''/.test(sent)) throw new Error(`runner prompt not copy-safe: ${prompt.slice(0, 300)}`);
       const typed = runner?.(sent, attempts[sent] = (attempts[sent] ?? 0) + 1) ?? sent;
       const cmd = typed.replace(/ --fp [0-9a-f]+$/, '');
       // A nested node --test inherits NODE_TEST_CONTEXT and then reports to this runner instead of exiting 1.
