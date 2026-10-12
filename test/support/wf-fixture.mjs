@@ -1,6 +1,6 @@
 // Shared fixture for the workflow tests (s5, s6, s7, s9, s14): a temp git repo with a constitution and a plan, an
 // agent stub where the runner really runs the harness CLI and the implementer really commits, and the run args.
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, execFile } from 'node:child_process';
@@ -51,22 +51,16 @@ export function writeItem(d) {
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
 // runner(sent, attempt) may return the command the stub types instead of sent; attempt counts the runners given the same sent.
 // The log holds cmd (typed, without its trailing --fp) and sent (from the prompt).
-// file(content, sent, attempt) may return the content the stub writes for a file the prompt gives.
 // reply(stdout, sent) may return the stdout the runner reports instead of the one the CLI printed.
-export function agents(dir, { implement, review, final, adjudicate, explore, runner, file, reply } = {}) {
+export function agents(dir, { implement, review, final, adjudicate, explore, runner, reply } = {}) {
   const log = [], calls = [], attempts = {};
   const agent = async (prompt, o) => {
     const type = o.agentType.replace('harness:', '');
     if (type === 'runner') {
       const sent = prompt.trim().split('\n').pop();
-      // Copy-safe (run trainer-report W6): every runner gets the harness() prompt, a command of printable ASCII with no ` $ !
-      // and no escaped ', and each JSON argument as a file under .harness/tmp to write first.
-      const files = [...prompt.matchAll(/^File: (.+)\nContent: (.*)$/gm)].map(([, path, content]) => ({ path, content }));
-      const head = files.length ? `Write each file below with the Write tool, with exactly the content shown, then run the command.\n${files.map((f) => `File: ${f.path}\nContent: ${f.content}\n`).join('')}` : '';
-      if (prompt !== `${head}Run this command once, from the project root, exactly as written:\n${sent}` || !/^harness [ -~]+ --fp [0-9a-f]+$/.test(sent) || /[`$!]|'\\''/.test(sent)
-        || files.some((f) => ![dir, realpathSync(dir)].some((d) => f.path.startsWith(`${d}/.harness/tmp/`) && sent.includes(` @${f.path.slice(d.length + 1)}`)))) throw new Error(`runner prompt not copy-safe: ${prompt.slice(0, 300)}`);
+      // Copy-safe: every runner gets the harness() prompt, a command of printable ASCII with no ` $ ! and no escaped '.
+      if (prompt !== `Run this command once, from the project root, exactly as written:\n${sent}` || !/^harness [ -~]+ --fp [0-9a-f]+$/.test(sent) || /[`$!]|'\\''/.test(sent)) throw new Error(`runner prompt not copy-safe: ${prompt.slice(0, 300)}`);
       const n = attempts[sent] = (attempts[sent] ?? 0) + 1;
-      for (const f of files) { mkdirSync(join(f.path, '..'), { recursive: true }); writeFileSync(f.path, file?.(f.content, sent, n) ?? f.content); }
       const typed = runner?.(sent, n) ?? sent;
       const cmd = typed.replace(/ --fp [0-9a-f]+$/, '');
       // A nested node --test inherits NODE_TEST_CONTEXT and then reports to this runner instead of exiting 1.
