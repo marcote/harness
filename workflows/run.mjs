@@ -171,24 +171,20 @@ async function assess(item, wt, res, previous) {
 }
 
 // R35: 1 ruling per open finding or blocked item. Rulings reach dependent items and the report.
-// D1: the action is executed: accept merges, defer merges and parks the finding in memory (R105), stop stops the run.
+// D1: the action is executed: accept merges, defer merges and parks the finding in memory (R105, record derives the entry from the ruling and the finding id), stop stops the run.
 async function adjudicate(item, wt, open, why) {
   const ids = open.map((f, i) => ({ id: `${item.id}-F${i + 1}`, ...f }));
   const r = await agent(`Rule on each of these ${why}. ${data({ item, requirements: requirementsOf(item), worktree: wt.worktree, base: wt.base, findings: ids })}`, opts('adjudicator', `adjudicate:${item.id}`, RULINGS, item));
   for (const f of ids) {
     const x = r.rulings.find((y) => y.id === f.id);
     if (!x) throw new Error(`adjudicator gave no ruling for ${f.id}: ${f.text}`);
-    open[ids.indexOf(f)].ruling = x.ruling;
+    Object.assign(open[ids.indexOf(f)], { id: f.id, ruling: x.ruling });
   }
   rulingsOf[item.id] = r.rulings;
   rulings.push(...r.rulings.map((x) => ({ ...x, item: item.id })));
   const deviations = r.rulings.filter((x) => x.deviation).map((x) => ({ text: `${x.id}: ${x.ruling}. ${x.why}`, files: [], ...(x.ref && { ref: x.ref }) }));
-  const parked = r.rulings.filter((x) => x.action === 'defer').map((x) => {
-    const f = ids.find((y) => y.id === x.id);
-    return { text: `${f.text} (${x.ruling})`, files: f.files ?? [], add_when: x.add_when ?? `A spec changes ${(f.files ?? []).join(', ') || `work item ${item.id}`}.` };
-  });
   const s = r.rulings.find((x) => x.action === 'stop');
-  return { deviations, parked, ...(s && { stop: { class: 'broken_plan', why: `${s.id}: ${s.ruling}` } }) };
+  return { deviations, ...(s && { stop: { class: 'broken_plan', why: `${s.id}: ${s.ruling}` } }) };
 }
 
 // The item's last ledger outcome. settle() keeps its concerns, skips and Minor findings for the final phase, once the item is done.

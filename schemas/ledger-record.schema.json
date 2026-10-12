@@ -55,6 +55,10 @@
           "text"
         ],
         "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "severity": {
             "enum": [
               "Critical",
