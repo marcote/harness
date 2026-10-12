@@ -241,7 +241,7 @@ test('a run input with the wrong shape names its file (bad usage, exit 2)', () =
   writeFileSync(join(dir, '.harness/runs/r1/corrections.json'), JSON.stringify([{ text: 'Gate 1: scope' }]));
   const r = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', '{}'], { cwd: dir, encoding: 'utf8' });
   assert.equal(r.status, 2);
-  assert.match(JSON.parse(r.stdout).error, /corrections\.json must be an array of non-empty strings/);
+  assert.match(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').at(-1)).error, /corrections\.json must be an array of non-empty strings/);
 });
 
 test('fix-rounds counts transcription items with 3+ fix rounds, and backlog-open counts later specs that left an entry open', () => {
