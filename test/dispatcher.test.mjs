@@ -84,3 +84,17 @@ test('with --fp the real CLI prints copy-safe ASCII signed with ofp, the fingerp
   assert.equal(body.fp, fp);
   assert.equal(ofp, await fpOf(body));
 });
+
+// R7: an @file argument is no longer resolved; it reaches the command as typed.
+test('harness memory show @.harness/tmp/<hash>.json exits 2 with invalid memory id, with and without a matching --fp', async () => {
+  const cwd = project();
+  mkdirSync(join(cwd, '.harness/tmp'), { recursive: true });
+  const arg = '@.harness/tmp/abc123.json';
+  writeFileSync(join(cwd, '.harness/tmp/abc123.json'), '{}');
+  const plain = realCli(cwd, 'memory', 'show', arg);
+  assert.equal(plain.status, 2);
+  assert.equal(plain.json.error, `invalid memory id: ${arg}`);
+  const signed = realCli(cwd, 'memory', 'show', arg, '--fp', await fpOf('memory', 'show', arg));
+  assert.equal(signed.status, 2);
+  assert.equal(signed.json.error, `invalid memory id: ${arg}`);
+});
