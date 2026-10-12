@@ -7,6 +7,19 @@ import { fileURLToPath } from 'node:url';
 const out = (obj) => process.stdout.write(JSON.stringify(obj) + '\n');
 const [cmd, ...args] = process.argv.slice(2);
 
+// R3: --fp is the fingerprint a runner computed for the command it meant to type; a different command is refused before it loads.
+let fp;
+const at = args.lastIndexOf('--fp');
+if (at >= 0) {
+  fp = args.splice(at, 2)[1];
+  const { canon, fnv } = await import('../lib/cmd/args-check.mjs');
+  if (fp !== fnv(canon([cmd, ...args]))) {
+    out({ error: 'the command arguments differ from the fingerprint sent with --fp', code: 'TRANSCRIPTION' });
+    process.exit(2);
+  }
+}
+const withFp = (o) => (fp === undefined ? o : { ...o, fp });
+
 // Command name is a trust boundary: only plain names, no path segments.
 const file = cmd && /^[a-z][a-z0-9-]*$/.test(cmd) && fileURLToPath(new URL(`../lib/cmd/${cmd}.mjs`, import.meta.url));
 if (!file || !existsSync(file)) {
@@ -16,8 +29,8 @@ if (!file || !existsSync(file)) {
 
 try {
   const { run } = await import(file);
-  out(await run(args, { root: process.cwd() }));
+  out(withFp(await run(args, { root: process.cwd() })));
 } catch (e) {
-  out({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) });
+  out(withFp({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) }));
   process.exitCode = e.exit ?? 1;
 }
