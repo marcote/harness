@@ -1,0 +1,3 @@
+[
+  { "term": "fingerprint", "avoid": ["hash", "checksum", "huella"] }
+]

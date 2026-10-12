@@ -1,0 +1,26 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "record-outcome-transcription",
+    "ref": "D5"
+  },
+  "evidence": [],
+  "files": [
+    "lib/git-run.mjs",
+    "test/git-run.test.mjs",
+    "test/record-parked.test.mjs",
+    "lib/cmd/record.mjs",
+    "schemas/ledger-record.schema.json",
+    "workflows/run.mjs",
+    "bin/harness.mjs",
+    "test/dispatcher.test.mjs",
+    "test/transcription.test.mjs",
+    "test/support/wf-fixture.mjs"
+  ],
+  "origin": {
+    "by": "R4.Q1",
+    "spec": "record-outcome-transcription"
+  },
+  "id": "decision-158aa732"
+}

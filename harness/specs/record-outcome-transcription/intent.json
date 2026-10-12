@@ -1,0 +1,82 @@
+{
+  "dictation": "Bug: a run aborts when `harness record` rejects a parked memory entry with no add_when. Cause: lib/cmd/merge.mjs:44 (and lib/cmd/check.mjs:96) put the full output of the failing check (about 9 KB of pytest coverage report) into the finding text. workflows/run.mjs:186-189 builds the parked entry correctly with text, files and add_when, but the harness:runner agent re-types the whole outcome (about 17 KB) into a shell argument `--outcome '...'`, and in that transcription it dropped files and add_when, so memory-entry.schema.json rejected /entries/9(parked)/add_when and the run stopped with exit 2. Fix: (1) trim check output in merge.mjs:44 and check.mjs:96 to its last ~40 lines, which hold the pytest TOTAL and FAILED lines; (2) in lib/cmd/record.mjs:62 default a missing parked add_when to the same text the workflow uses (`A spec changes <files or work item>.`); (3) optionally pass the outcome through a file (`--outcome-file`) instead of an LLM-transcribed shell argument. Add a test: a parked entry without add_when records with the default, and a check output over the limit is trimmed. Expected effect: A failing integration check with long output no longer aborts a run at record time; the finding stays short enough for the runner to transcribe, and record tolerates a parked entry that lost add_when.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - Where and how much to trim**: The dictation trims in `merge.mjs:44` and `check.mjs:96`. Both read `r.output` from `sh()`. Options:\n(a) trim inside `sh()` to the last 40 lines, keeping a character cap, so every caller and the `check.json` evidence get the same short text;\n(b) trim only in the two finding texts, so the evidence keeps 4000 chars;\n(c) just lower the character cap.\n\nRecommended: (a), with the last 40 lines and a 2000-char cap.\n\n**Q2 - `--outcome-file`, fix (3)**: `workflows/run.mjs` reaches the CLI only through the `harness:runner` agent (Bash only, haiku). The workflow script can't write a file itself. Options:\n(a) leave it out of scope, with add_when \"the workflow can write a file without an agent\";\n(b) add `--outcome-file` anyway.\n\nRecommended: (a).\n",
+          "answer": "Q1: (a) tal cual: recortar dentro de sh() a las últimas 40 líneas con tope de 2000 caracteres.\n\nQ2: no lo dejemos fuera de alcance. El problema de fondo es que la transcripción del runner es silenciosa: si pierde un campo, el CLI recibe un JSON válido distinto y nadie se entera. Hacemos las dos cosas:\n1. Huella y reintento: harness() en workflows/run.mjs calcula una huella de sus argumentos (reusando el código canon + fnv que ya usa args-check) y la agrega al comando como --fp <hash>. bin/harness.mjs recalcula la huella de los argumentos recibidos antes de despachar; si no coincide, sale sin ejecutar nada, con code TRANSCRIPTION. harness() reintenta ese caso con un runner nuevo hasta 2 veces; si sigue fallando, el run frena con un error que dice que la transcripción falló. Cubre las 12 llamadas al CLI, no solo record.\n2. Achicar el payload: una entrada parked referencia al finding en vez de copiar su texto (hoy el mismo texto viaja dos veces en el outcome).\n\nSin --outcome-file.\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q3 - What the parked reference looks like**: (a) drop `parked` from the outcome; each adjudicated finding gets its id (`W5-F1`) in `findings` (`id` added to the finding in `ledger-record.schema.json`); `record` builds each parked entry from the `defer` ruling plus its finding: text = `finding.text (ruling)`, files from the finding, `add_when` from the ruling or the default `A spec changes <files or work item>.`; that also covers fix (2). (b) keep `parked` as `[{finding: \"W5-F1\", add_when?}]` and `record` looks up the text. Recommended: (a).\n\n**Q4 - A runner that drops `--fp` itself**: (a) when `--fp` is present, the CLI echoes it back as `fp` in its JSON output; `harness()` treats a missing or different `fp` in the output as a transcription failure too, and retries. (b) accept that gap. Recommended: (a).\n\n**Q5 - Exit code for `TRANSCRIPTION`**: 2 (bad usage, as P3 defines it) or 1. Recommended: 2; the retry checks the code before the exit-2 error.\n",
+          "answer": "de acuerdo con las recomendaciones\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Assumptions to confirm:\nA1: \"up to 2 times\" means 3 runners in total.\nA2: the fingerprint covers `[cmd, ...args]` without `--fp`.\n",
+          "answer": "Las escrituras ya están permitidas: el proyecto ahora tiene reglas allow para Edit(./harness/specs/**) y Edit(./harness/glossary.json). Escribí spec.json y glossary.json y seguí con lint, fidelidad y cobertura hasta el gate 1. A1 y A2 están bien.\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo; confirmo A1 y A2\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Amend. R7, a runner that drops `--fp`: the command already ran without the check, and a retry runs `record`, `merge`, `begin` or `finish` twice.\n(a) Keep R7 as written and accept that risk.\n(b) Change R7: a missing `fp` stops the run with a transcription error instead of retrying, because there's no telling what the runner actually ran. A different `fp` and a `TRANSCRIPTION` error still retry, since in those cases nothing ran.\nRecommended: (b).\n",
+          "answer": "la b\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

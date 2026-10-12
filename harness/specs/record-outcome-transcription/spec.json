@@ -1,0 +1,518 @@
+{
+  "id": "record-outcome-transcription",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 2,
+  "goal": {
+    "text": "A failing integration check with long output no longer aborts a run at record time, and a runner that changes a harness command while typing it is caught and retried instead of passing silently.",
+    "source": {
+      "answer": "R1.Q1"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A failing integration check with long output no longer aborts a run at record time.",
+      "source": {
+        "quote": "A failing integration check with long output no longer aborts a run at record time"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "A runner that drops or changes any part of a harness command is detected before the command runs, and the call is retried with a new runner instead of the CLI receiving a different valid JSON.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "O3",
+      "text": "A deferred finding's text travels once in an outcome, not twice.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "sh() already keeps only the last 4000 characters of a command's stdout plus stderr; merge and check findings take their output from it.",
+      "file": "lib/git-run.mjs",
+      "symbol": "sh",
+      "lines": [
+        56,
+        59
+      ],
+      "blob": "3e4434efc3583f071fe216e17cf84c65fe89f6ce"
+    },
+    {
+      "id": "F2",
+      "claim": "merge puts the full sh() output of a failing check into the integration finding text.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        42,
+        45
+      ],
+      "blob": "0378f0d1c92ed3fd61f0eb2e72fd2135a914af51"
+    },
+    {
+      "id": "F3",
+      "claim": "check puts the full sh() output of a failing command into its finding text.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        96,
+        96
+      ],
+      "blob": "063c5bc23bb848b34a3f1605b441272116989b8b"
+    },
+    {
+      "id": "F4",
+      "claim": "record maps outcome.parked to memory entries and passes add_when through as given; memory-entry.schema.json then rejects a parked entry without add_when.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        62,
+        62
+      ],
+      "blob": "fb70ac8bb221a18d7a17607920be374f0308aad5"
+    },
+    {
+      "id": "F5",
+      "claim": "adjudicate builds each parked entry as the finding text plus the ruling, files from the finding, and add_when from the ruling or `A spec changes <files or work item>.`; the same finding also stays in findings with its ruling, so its text travels twice.",
+      "file": "workflows/run.mjs",
+      "symbol": "adjudicate",
+      "lines": [
+        174,
+        192
+      ],
+      "blob": "2b0329b96bd01e2516e2ef92f4cb817eb5f8bb09"
+    },
+    {
+      "id": "F6",
+      "claim": "harness() turns its arguments into one shell command string and hands it to a harness:runner agent, which types it into Bash; exit 2 throws before any retry.",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        66,
+        78
+      ],
+      "blob": "2b0329b96bd01e2516e2ef92f4cb817eb5f8bb09"
+    },
+    {
+      "id": "F7",
+      "claim": "args-check exports canon (JSON with sorted keys) and fnv (FNV-1a); workflows/run.mjs keeps a copy of both because it cannot import.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        13,
+        17
+      ],
+      "blob": "61e1a738514116630395b507b02fcf7439211fab"
+    },
+    {
+      "id": "F8",
+      "claim": "bin/harness.mjs loads lib/cmd/<cmd>.mjs and calls run(args) without checking the arguments it received.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        17,
+        23
+      ],
+      "blob": "08158a6545ec23d79e7ed5b0e8bf518d677eaacc"
+    },
+    {
+      "id": "F9",
+      "claim": "In health-data run trainer-report-202610112203, each integration finding was about 4000 characters (the sh() cap); ledger record 11 is 9747 characters because it holds the W5 finding twice, in findings and as parked text."
+    },
+    {
+      "id": "F10",
+      "claim": "A ledger finding has severity, text, principle, files, refuted, refutation and ruling; it has no id.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        49,
+        92
+      ],
+      "blob": "cf59fa40213c90cae3ca829d8fcfb6887b266f2d"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Check output is trimmed once, inside sh(), instead of at the two finding sites in merge.mjs and check.mjs, so every caller and the check.json evidence get the same short text.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The transcription check is a fingerprint of the command's arguments, built with the canon and fnv code args-check already uses, sent as `--fp <fingerprint>` and recomputed by bin/harness.mjs before it dispatches.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "There is no --outcome-file option.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The outcome has no parked key: record derives each parked memory entry from a ruling with action defer and the finding it rules on, joined by the finding id.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "--fp is optional: a call without it, from a skill or a person, runs unchecked as today.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D6",
+      "text": "\"Retries up to 2 times\" means the first runner plus 2 new ones, 3 runners in total, before the run stops.",
+      "source": {
+        "answer": "R3.Q1"
+      }
+    },
+    {
+      "id": "D7",
+      "text": "The fingerprint covers the command name and every argument after it, in order, without `--fp` and its value: fnv(canon([cmd, ...args])).",
+      "source": {
+        "answer": "R3.Q1"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness CLI dispatcher (bin/harness.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "harness record"
+    },
+    {
+      "id": "U3",
+      "name": "run workflow (workflows/run.mjs)"
+    },
+    {
+      "id": "U4",
+      "name": "sh() in lib/git-run.mjs"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "output",
+      "text": "sh() keeps the last 40 lines of a command's output, capped at the last 2000 characters.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R2",
+      "area": "transcription",
+      "text": "harness() in workflows/run.mjs computes a fingerprint of its arguments with the canon and fnv code args-check uses and appends `--fp <fingerprint>` to the command it gives the runner.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R3",
+      "area": "transcription",
+      "text": "When the arguments hold `--fp`, bin/harness.mjs removes it and its value, recomputes the fingerprint of the arguments it received, and on a mismatch prints an error with code TRANSCRIPTION without running the command.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R4",
+      "area": "transcription",
+      "text": "A TRANSCRIPTION error exits 2.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "transcription",
+      "text": "When `--fp` matches, the command runs as before and its JSON output also carries `fp` with that value.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R6",
+      "area": "transcription",
+      "text": "harness() retries a call that fails with code TRANSCRIPTION with a new runner up to 2 times; when it still fails, the run stops with an error that says the transcription failed.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6",
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R7",
+      "area": "transcription",
+      "text": "harness() retries an output whose `fp` differs from the one it sent, like a TRANSCRIPTION error. An output with no `fp` stops the run with a transcription error and no retry, since the command already ran unchecked.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "amended_by": "R5.Q1",
+      "priority": "must",
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R8",
+      "area": "transcription",
+      "text": "The check covers every CLI call the run workflow makes through harness(), not only record.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R9",
+      "area": "parked",
+      "text": "The outcome has no parked key. Each finding the adjudicator rules on carries its id (such as W5-F1) in the outcome findings, and ledger-record.schema.json allows `id` on a finding.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O3"
+      ]
+    },
+    {
+      "id": "R10",
+      "area": "parked",
+      "text": "record writes one parked memory entry per ruling with action defer: text `<finding text> (<ruling>)`, files from the finding, add_when from the ruling.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "id": "R11",
+      "area": "parked",
+      "text": "A defer ruling without add_when gets the text the workflow uses today: `A spec changes <files of the finding>.`, or `A spec changes work item <item>.` when the finding has no files.",
+      "source": {
+        "quote": "default a missing parked add_when to the same text the workflow uses (`A spec changes <files or work item>.`)"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Long check output is trimmed",
+      "surface": "U4",
+      "given": [
+        "a command that prints 100 lines of 10 characters",
+        "a command that prints 1 line of 5000 characters"
+      ],
+      "when": "sh() runs each command",
+      "then": [
+        "the first output is the last 40 lines",
+        "the second output is the last 2000 characters"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "A deferred finding becomes a parked entry with the default add_when",
+      "surface": "U2",
+      "given": [
+        "an outcome with finding W5-F1 (text `t`, no files) and a ruling W5-F1 with action defer, ruling `r` and no add_when"
+      ],
+      "when": "harness record runs with that outcome",
+      "then": [
+        "it exits 0",
+        "memory holds a parked entry with text `t (r)` and add_when `A spec changes work item W5.`",
+        "with files a.mjs and b.mjs on the finding, add_when is `A spec changes a.mjs, b.mjs.`"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "A changed command is refused before it runs",
+      "surface": "U1",
+      "given": [
+        "a harness record command whose --fp was computed for an outcome that held more fields than the one passed"
+      ],
+      "when": "the CLI runs it",
+      "then": [
+        "it prints an error with code TRANSCRIPTION and exits 2",
+        "no ledger record or memory entry is written"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "A faithful command runs and echoes its fingerprint",
+      "surface": "U1",
+      "given": [
+        "a harness command with a matching --fp"
+      ],
+      "when": "the CLI runs it",
+      "then": [
+        "the command's own result is printed with `fp` equal to the sent value"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "A runner that drops a field is retried",
+      "surface": "U3",
+      "given": [
+        "a runner that drops the add_when of a ruling from the outcome on its first attempt and types the command exactly on the second"
+      ],
+      "when": "the run workflow records the item",
+      "then": [
+        "the first call fails with TRANSCRIPTION",
+        "a new runner runs the command and the run goes on",
+        "every harness command the workflow built holds --fp"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Repeated transcription failure stops the run",
+      "surface": "U3",
+      "given": [
+        "a runner that changes the command on every attempt"
+      ],
+      "when": "the run workflow calls the CLI",
+      "then": [
+        "3 runners are started for that call",
+        "the run stops with an error that says the transcription failed"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "A runner that drops --fp stops the run",
+      "surface": "U3",
+      "given": [
+        "a runner that leaves out --fp"
+      ],
+      "when": "the run workflow calls the CLI",
+      "then": [
+        "the output has no fp",
+        "no new runner starts for that call",
+        "the run stops with an error that says the transcription failed"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "An --outcome-file option for record and merge.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Checking calls that come without --fp, from skills or people.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-12T03:48:35Z",
+    "sha256": "fa313a0a5d4312c53f41d8fb3a6d21720301576cd0e8889e452cb079b0cb5a0e",
+    "by": [
+      "R6.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Bug: a run aborts when `harness record` rejects a parked memory entry with no add_when.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Cause: lib/cmd/merge.mjs:44 (and lib/cmd/check.mjs:96) put the full output of the failing check (about 9 KB of pytest coverage report) into the finding text.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "workflows/run.mjs:186-189 builds the parked entry correctly with text, files and add_when, but the harness:runner agent re-types the whole outcome (about 17 KB) into a shell argument `--outcome '...'`, and in that transcription it dropped files and add_when, so memory-entry.schema.json rejected /entries/9(parked)/add_when and the run stopped with exit 2.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Add a test: a parked entry without add_when records with the default, and a check output over the limit is trimmed.",
+      "label": "noise"
+    },
+    {
+      "from": "R4.Q1",
+      "sentence": "apruebo; confirmo A1 y A2",
+      "label": "noise"
+    }
+  ]
+}
