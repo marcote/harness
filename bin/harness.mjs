@@ -23,7 +23,7 @@ const withFp = (o) => (fp === undefined ? o : { ...o, fp });
 // Command name is a trust boundary: only plain names, no path segments.
 const file = cmd && /^[a-z][a-z0-9-]*$/.test(cmd) && fileURLToPath(new URL(`../lib/cmd/${cmd}.mjs`, import.meta.url));
 if (!file || !existsSync(file)) {
-  out({ error: cmd ? `unknown command: ${cmd}` : 'usage: harness <cmd> ...args' });
+  out(withFp({ error: cmd ? `unknown command: ${cmd}` : 'usage: harness <cmd> ...args' }));
   process.exit(2);
 }
 

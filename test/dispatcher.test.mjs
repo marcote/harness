@@ -60,3 +60,11 @@ test('the real CLI runs harness record r1 W5 with a matching --fp: exit 0, its l
   assert.equal(r.json.memory.length, 1);
   assert.equal(existsSync(join(cwd, '.harness/runs/r1/ledger.jsonl')), true);
 });
+
+// R5: an unknown command with a matching --fp still echoes fp, so the workflow reports the real error, not "printed no fp".
+test('the real CLI answers an unknown command sent with a matching --fp with its error and the fp', async () => {
+  const fp = await fpOf('nope', 'x');
+  const r = realCli(project(), 'nope', 'x', '--fp', fp);
+  assert.equal(r.status, 2);
+  assert.deepEqual(r.json, { error: 'unknown command: nope', fp });
+});
