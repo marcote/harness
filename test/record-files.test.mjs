@@ -111,3 +111,19 @@ test('merge whose current round holds only a refuted Important and a Minor findi
   const mem = readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
   assert.deepEqual(mem.map((e) => [e.kind, e.text]), [['minor', 'b.mjs:1 drop the helper']]);
 });
+
+test('record final with --round finish.json and --fixed <minor id> records final-finish and closes the minor entry', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record final '));
+  put(dir, { 'ponytail-0.json': review([minor]) });
+  const first = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'ponytail-0.json');
+  assert.equal(first.code, 0, JSON.stringify(first.out));
+  const { out: m } = cli(dir, 'memory', 'minors', 'r1');
+  assert.equal(m.ids.length, 1);
+  mkdirSync(join(dir, '.harness/runs/r1/final'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/final/finish.json'), JSON.stringify({ findings: [{ id: 'final-finish', severity: 'Important', text: 'finish failed', files: [] }] }));
+  const { code, out } = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--round', 'finish.json', '--fixed', m.ids[0]);
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.deepEqual(out.closed, m.ids);
+  assert.deepEqual(ledger(dir).at(-1).findings.map((f) => f.id), ['final-finish']);
+  assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out.ids, []);
+});
