@@ -110,6 +110,9 @@
         },
         "test_floor": {
           "type": "integer"
+        },
+        "lines_per_planned_test": {
+          "type": "integer"
         }
       },
       "additionalProperties": false

@@ -1481,7 +1481,7 @@
     {
       "id": "R44",
       "area": "tests",
-      "text": "harness check reports an Important finding when an item adds more test lines than tests.test_floor and its test-to-source ratio is above tests.max_test_ratio.",
+      "text": "harness check reports an Important finding when an item adds more test lines than tests.test_floor, or than tests.lines_per_planned_test times the tests the plan names for it if that is more, and its test-to-source ratio is above tests.max_test_ratio.",
       "source": {
         "quote": "no quiero escribir 80% tests 20% implementacion real"
       },

@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
-import { lineKind } from '../lib/cmd/check.mjs';
+import { lineKind, ratio } from '../lib/cmd/check.mjs';
 
 import { BIN, WF, LEVELS, git, CLEAN, fixture as baseFixture, writeItem, agents, approve, args, ledger, memory } from './support/wf-fixture.mjs';
 const fixture = (items) => baseFixture(items, 's5');
@@ -202,6 +202,17 @@ test('fixtures and data under a test dir are neither test nor source lines', () 
   const paths = new Set(['spec/x.mjs']);
   assert.deepEqual(['test/a.test.mjs', 'test/support/h.mjs', 'spec/x.mjs', 'test/fixtures/big.json', 'test/data/rows.csv', 'test/notes.md', 'lib/a.mjs', 'harness/memory/m.json'].map((f) => lineKind(f, paths)),
     ['test', 'test', 'test', null, null, null, 'src', null]);
+});
+
+// Run record-outcome-transcription, W4: 3 planned tests and 1 review focus took 47 test lines against 14 source lines.
+// A 40-line floor sent it to the fix loop, which cut the review focus test the plan asked for.
+test('the test floor grows with the tests the plan names for the item', () => {
+  const plan = { review_focus: [{ test_in: 'W4' }, { test_in: 'W1' }] };
+  const item = { id: 'W4', tests: [{}, {}, {}] };
+  assert.deepEqual(ratio({}, plan, item, { test: 47, src: 14 }), []); // 4 planned tests: 60 lines
+  assert.match(ratio({}, plan, item, { test: 61, src: 14 })[0].text, /^test-to-source ratio 61:14 is above 1 \(tests\.max_test_ratio\)/);
+  assert.equal(ratio({ tests: { lines_per_planned_test: 10 } }, plan, item, { test: 47, src: 14 }).length, 1); // 40 lines
+  assert.equal(ratio({}, plan, { id: 'W2', tests: [{}] }, { test: 49, src: 16 }).length, 1); // 1 planned test: the 40-line floor
 });
 
 // Second review (data between steps): each test pins one handoff the review found lost.
