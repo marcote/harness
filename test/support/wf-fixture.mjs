@@ -51,6 +51,7 @@ export function writeItem(d) {
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
 // runner(sent, attempt) may return the command the stub types instead of sent; attempt counts the runners given the same sent.
 // The log holds cmd (typed, without its trailing --fp) and sent (from the prompt).
+// A hook sees d.retry when the workflow asks its agent again for a refused file.
 // reply(stdout, sent) may return the stdout the runner reports instead of the one the CLI printed.
 export function agents(dir, { implement, review, final, adjudicate, explore, runner, reply } = {}) {
   const log = [], calls = [], attempts = {};
@@ -86,7 +87,10 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       return { status: r.status, ...(r.stop && { stop: r.stop.class }) };
     }
     if (type === 'reviewer') {
-      const { minor = [], ...c } = { ...CLEAN, ...(o.label === 'final:review' ? (typeof final === 'function' ? final(d) : final) : review?.(d)) };
+      const h = o.label === 'final:review' ? (typeof final === 'function' ? final(d) : final) : review?.(d);
+      // A hook returning {raw} gets raw written as the file as is, e.g. one without issues.
+      if (h?.raw) { put(h.raw); return { findings: [] }; }
+      const { minor = [], ...c } = { ...CLEAN, ...h };
       let k = 0;
       const id = () => `${d.prefix}${++k}`;
       const issues = c.issues.map((i) => ({ id: id(), ...i }));
