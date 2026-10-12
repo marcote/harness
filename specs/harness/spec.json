@@ -1144,7 +1144,7 @@
     {
       "id": "R170",
       "area": "run",
-      "text": "On resume, the implementer of an item that failed or stopped gets the findings, rulings, concerns and stop of its last attempt.",
+      "text": "On resume, the implementer of an item that failed or stopped gets the findings, rulings, concerns and stop of its last attempt. When that attempt ended on a run error after commits of its own, harness begin keeps its branch and the implementer finishes from those commits.",
       "source": {
         "answer": "R61.Q1"
       },

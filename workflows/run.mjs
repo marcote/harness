@@ -164,6 +164,7 @@ function implement(item, wt, extra = {}, model) {
     // D9: what the explorer found reaches the fix rounds too.
     ...(wt.explorer && { explorer: wt.explorer }),
     ...(previousOf[item.id] && !extra.fix_round && { previous_attempt: previousOf[item.id] }),
+    ...(wt.kept && !extra.fix_round && { kept: wt.kept }),
     ...extra,
   })}`, model ? { ...o, model } : o);
 }

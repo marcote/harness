@@ -34,9 +34,7 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   // W18: lessons.jsonl is JSON lines; merge lessons come first, the retro lesson is last.
   assert.equal(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l).run).at(-1), 'r1');
 
-  // The user resolves the stop: W3's worktree and branch go (harness begin does not reuse them).
-  git(dir, 'worktree', 'remove', '--force', join(dir, '.harness/wt/s-W3'));
-  git(dir, 'branch', '-D', 'harness-wt/s-W3');
+  // The user resolves the stop. W3's worktree and branch stay: harness begin replaces them, since W3 stopped (no run error).
   // then 2: the next /run in the same session starts at W3; done comes from the ledger merge records.
   const second = agents(dir);
   // D13: prior holds the last record of every item, as run skill step 4 builds it; W3 reruns knowing why it stopped.
@@ -102,4 +100,23 @@ test('a failed retro still renders the report', async () => {
   assert.ok(result.retro.error, JSON.stringify(result.retro));
   assert.equal(l.log.at(-1).cmd, 'harness render report .harness/runs/r1');
   assert.ok(existsSync(join(fx.dir, '.harness/runs/r1/report.html')));
+});
+
+// Run trainer-report W6: the item was done when its merge failed on a run error, and the resume redid the whole item.
+test('an item whose merge failed on a run error resumes from its branch: begin keeps its commits', async () => {
+  const fx = fixture([['W2']]);
+  const { dir } = fx;
+  const first = agents(dir, { runner: (sent) => (sent.startsWith('harness merge r1 W2 ') ? sent.replace('"status":"DONE"', '"status":"BLOCKED"') : sent) });
+  assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'failed');
+  const recs = ledger(dir);
+  assert.equal(recs.some((r) => r.commit), false);
+  assert.match(recs.at(-1).findings[0].text, /^run error: transcription failed: harness merge r1 W2/);
+
+  // Session 2: the implementer commits nothing, so W2.mjs on trunk can only come from the kept branch.
+  const second = agents(dir, { implement: (d) => (d.fix_round ? undefined : { status: 'DONE', concerns: [], skipped: [] }) });
+  const prior = [recs.at(-1)].map(({ item, concerns, rulings, stop, findings }) => ({ item, concerns, rulings, stop, findings }));
+  const again = await runWorkflow(WF, args(fx, { prior }), second.stub);
+  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(second.calls.find((c) => c.label === 'implement:W2').d.kept, 1);
+  assert.equal(git(dir, 'show', 'main:W2.mjs').includes('export const W2 = 1;'), true);
 });
