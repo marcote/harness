@@ -17,6 +17,8 @@ test('sh() of a command that prints 100 lines of 10 characters returns the last 
   assert.equal(long.output, 'x'.repeat(2000));
 });
 
+const lastError = (dir, run) => { const l = readFileSync(join(dir, '.harness/runs', run, 'errors.jsonl'), 'utf8').trim().split('\n'); return JSON.parse(l.at(-1)).error; };
+
 function fixture() {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'harness git run ')));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
@@ -114,7 +116,7 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     g(dir, 'switch', '-qc', 'harness/s');
     const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
     assert.equal(code, 1, JSON.stringify(out));
-    assert.match(out.error, /harness\/s is checked out at .*: switch that checkout to main, the run keeps harness\/s in .*\.harness\/wt\/spec-s/);
+    assert.match(lastError(dir, 'r1'), /harness\/s is checked out at .*: switch that checkout to main, the run keeps harness\/s in .*\.harness\/wt\/spec-s/);
     assert.equal(g(dir, 'worktree', 'list').split('\n').length, 1);
   });
 
@@ -126,10 +128,11 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     writeFileSync(join(dir, 'harness/specs/s/intent.json'), '{}');
     const { code, out } = cli('begin', 'r1', 'W1', '--from', 'harness/s');
     assert.equal(code, 1);
-    assert.match(out.error, /dirty tree/);
-    assert.match(out.error, /harness\/specs\/s\/plan\.json/);
-    assert.match(out.error, /new file\.txt/);
-    assert.doesNotMatch(out.error, /intent\.json/);
+    const text = lastError(dir, 'r1');
+    assert.match(text, /dirty tree/);
+    assert.match(text, /harness\/specs\/s\/plan\.json/);
+    assert.match(text, /new file\.txt/);
+    assert.doesNotMatch(text, /intent\.json/);
   });
 });
 
@@ -153,7 +156,7 @@ test('begin refuses a run started with another plan, and abandon drops it so a n
   setPlan('b'.repeat(64));
   const again = cli('begin', 'r1', 'W1', '--from', 'harness/s');
   assert.equal(again.code, 1);
-  assert.match(again.out.error, /run r1 was started with another plan: run harness abandon r1/);
+  assert.match(lastError(dir, 'r1'), /run r1 was started with another plan: run harness abandon r1/);
   const ab = cli('abandon', 'r1');
   assert.equal(ab.code, 0, JSON.stringify(ab.out));
   assert.deepEqual(ab.out.deleted.sort(), ['harness-wt/s-W1', 'harness/s']);
@@ -170,7 +173,7 @@ test('a failed worktree.setup removes the item worktree and branch, so the next 
   for (let i = 0; i < 2; i++) {
     const r = cli('begin', 'r1', 'W1', '--from', 'harness/s');
     assert.equal(r.code, 1);
-    assert.match(r.out.error, /worktree.setup `exit 3` exited 3 .*\(worktree removed\)/);
+    assert.match(lastError(dir, 'r1'), /worktree.setup `exit 3` exited 3 .*\(worktree removed\)/);
   }
   assert.equal(g(dir, 'for-each-ref', 'refs/heads/harness-wt/'), '');
 });
@@ -182,7 +185,7 @@ test('dirty names a renamed file correctly, and a stale lock from a dead pid is 
   g(dir, 'mv', 'old-name.txt', 'new-name.txt');
   const r = cli('begin', 'r1', 'W1', '--from', 'harness/s');
   assert.equal(r.code, 1);
-  assert.match(r.out.error, /dirty tree, commit or stash first: new-name\.txt$/);
+  assert.match(lastError(dir, 'r1'), /dirty tree, commit or stash first: new-name\.txt$/);
   const { withLock } = await import('../lib/git-run.mjs');
   mkdirSync(join(dir, '.harness'), { recursive: true });
   writeFileSync(join(dir, '.harness/merge.lock'), '999999'); // no such pid

@@ -2,6 +2,8 @@
 // Dispatcher: harness <cmd> ...args -> lib/cmd/<cmd>.mjs run(args, {root}).
 // A command signals a failed check with process.exitCode = 1. A thrown error prints {error, code?, data?} and exits e.exit, default 1 (P3).
 import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 // With --fp a runner copies the output back: it is copy-safe and signed with ofp, the fingerprint of the rest of it.
@@ -43,10 +45,23 @@ if (!file || !existsSync(file)) {
   process.exit(2);
 }
 
+const RUN_COMMANDS = ['begin', 'check', 'record', 'merge', 'finish', 'audit', 'retro', 'abandon', 'tokens', 'summary', 'args'];
+
 try {
   const { run } = await import(file);
   out(withFp(await run(args, { root: process.cwd() })));
 } catch (e) {
-  out(withFp({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) }));
+  const code = e.code ?? (e.exit === 2 ? 'USAGE' : 'ERROR');
+  // R11: an error of a command that names a run goes to the run dir; the runner sees only its code and id.
+  const run = RUN_COMMANDS.includes(cmd) ? (cmd === 'args' ? args[0] === 'run' && args[2] : args[0]) : undefined;
+  if (run && /^[\w.-]+$/.test(run)) {
+    const { appendJsonl } = await import('../lib/io.mjs');
+    const id = `E-${randomBytes(4).toString('hex')}`;
+    appendJsonl(join(process.cwd(), '.harness', 'runs', run, 'errors.jsonl'),
+      { id, at: new Date().toISOString(), command: cmd, code, error: e.message, ...(e.data !== undefined && { data: e.data }) });
+    out(withFp({ code, command: cmd, error_id: id }));
+  } else {
+    out(withFp({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) }));
+  }
   process.exitCode = e.exit ?? 1;
 }
