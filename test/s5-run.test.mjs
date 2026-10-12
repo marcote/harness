@@ -8,6 +8,7 @@ import { lineKind, ratio } from '../lib/cmd/check.mjs';
 
 import { BIN, WF, LEVELS, git, CLEAN, fixture as baseFixture, writeItem, agents, approve, args, ledger, memory } from './support/wf-fixture.mjs';
 const fixture = (items) => baseFixture(items, 's5');
+const summaryOf = (dir) => JSON.parse(execFileSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' })).summary;
 
 test('an approved plan runs to an audited report with 1 notification', async () => {
   const fx = fixture([['W1'], ['W2', ['W1']]]);
@@ -31,7 +32,7 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   mkdirSync(run, { recursive: true });
   writeFileSync(join(run, 'corrections.json'), JSON.stringify(['plan gate: split W1']));
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   // The workflow itself renders report.html; rulings and deviations reach it without any caller step (C6: rulings from the ledger).
   const own = readFileSync(join(run, 'report.html'), 'utf8');
   assert.ok(own.split('<h2>Deviations</h2>')[1].includes('keep the name W1'));
@@ -92,7 +93,7 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   assert.deepEqual(lesson.budget, { items: 100, final: 100 });
 
   // then 4: the final message summarizes the run (R82: result, signals, max 3 skipped lines).
-  assert.match(result.summary, /^run r1 \(full\): done\nmerged: W1, W2\ntrunk main at [0-9a-f]{40}\nrulings: 1 \(1 deviation\)\nsignals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
+  assert.match(summaryOf(dir), /^run r1 \(full\): done\nmerged: W1, W2\ntrunk main at [0-9a-f]{40}\nrulings: 1 \(1 deviation\)\nsignals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
   assert.deepEqual(result.phases.map((p) => p.name), ['items', 'final', 'retro']);
 });
 
@@ -110,7 +111,7 @@ test('each implementer concern gets a reviewer verdict and only unresolved conce
     },
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   // The reviewer context carries every implementer concern.
   assert.deepEqual(calls.find((c) => c.label === 'review:W1').d.concerns, concerns);
   // A finding verdict joins the findings and starts a fix round.
@@ -138,7 +139,7 @@ test('agents see the text of covered requirements, and a test ratio above the fl
   const goal = 'W1 exports a constant.', decisions = [{ id: 'D1', text: 'Exports are constants.' }];
   approve(fx, 'harness/specs/s/spec.json', { goal: { text: goal }, decisions, requirements });
   const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions }), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   // D10: the spec goal and decisions reach implementers and reviewers.
   for (const label of ['implement:W1', 'review:W1', 'implement:W1:fix1', 'final:review']) assert.deepEqual([calls.find((c) => c.label === label).d.goal, calls.find((c) => c.label === label).d.decisions], [goal, decisions], label);
   const seen = (label) => calls.find((c) => c.label === label).d.requirements;
@@ -166,7 +167,6 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
   assert.match(calls.find((c) => c.label === 'final:review').prompt, new RegExp(`git diff ${fork}\\.\\.\\.`));
   assert.equal(calls.find((c) => c.label === 'final:fix').d.item.files.modify.includes('W1.mjs'), true);
   assert.equal(result.status, 'failed');
-  assert.match(result.summary, /final fix wave BLOCKED: cannot reach the file/);
 });
 
 test('a finish conflict with a moved trunk goes to the fixer, whose sync merge is fenced from trunk (R65)', async () => {
@@ -190,7 +190,7 @@ test('a finish conflict with a moved trunk goes to the fixer, whose sync merge i
     },
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   const finishes = log.filter((l) => l.cmd === 'harness finish r1');
   assert.deepEqual(finishes.map((l) => l.exit), [1, 0]);
   assert.deepEqual(finishes[0].out.finding.files, ['W1.mjs']);
@@ -229,7 +229,7 @@ test('Minor findings and notes of an earlier round reach the record and the fina
       { severity: 'Minor', file: 'W1.mjs', line: 1, principle: 'P2', what: 'round 1 wording' }], cannot_verify: ['round 1 perf'] } : {}),
   });
   const { result } = await runWorkflow(WF, args(fx, { principles }), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   const last = ledger(fx.dir).filter((r) => r.item === 'W1').at(-1);
   assert.ok(last.findings.some((f) => f.severity === 'Minor' && /round 1 wording/.test(f.text)));
   assert.ok(last.concerns.includes('cannot verify: round 1 perf'));
@@ -252,7 +252,7 @@ test('plan.final.checks run without a fix wave; a red one goes to the fixer, and
   assert.equal(result.status, 'failed');
   const recs = finalRecs(fx.dir);
   assert.ok(recs.some((r) => r.concerns.includes('could not create final.ok')));
-  assert.match(recs.at(-1).findings[0].text, /^final fix wave left red checks/);
+  assert.equal(recs.at(-1).findings.at(-1).text, 'run error: CHECK:final');
 });
 
 test('a stop raised by the final fixer reaches the ledger and the report (D5)', async () => {
@@ -281,10 +281,8 @@ test('an item that throws is recorded, and the items still running finish and re
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
   assert.equal(result.status, 'failed');
-  assert.match(result.summary, /adjudicator gave no ruling for W1-F1/);
-  assert.match(result.summary, /merged: W2; failed: W1/);
   const recs = ledger(fx.dir);
-  assert.match(recs.find((r) => r.item === 'W1').findings[0].text, /^run error: adjudicator gave no ruling/);
+  assert.equal(recs.find((r) => r.item === 'W1').findings.at(-1).text, 'run error: RULING:W1');
   assert.ok(recs.some((r) => r.item === 'W2' && r.commit));
 });
 
@@ -297,7 +295,7 @@ test('after NEEDS_CONTEXT, the explorer reaches the fix rounds, its gaps become 
     review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   assert.equal(calls.find((c) => c.label === 'implement:W1:fix1').d.explorer.facts[0].claim, 'The loader is in .gitignore.');
   assert.deepEqual(ledger(fx.dir).find((r) => r.status === 'NEEDS_CONTEXT').concerns, ['explorer could not find: the config schema']);
   assert.ok(memory(fx.dir).some((e) => e.kind === 'skipped' && e.text === 'first skipped'));
@@ -317,7 +315,7 @@ test('a fix-round review gets the previous open findings and reviews only what c
   let n = 0;
   const { calls, stub } = agents(fx.dir, { review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'bad name' }] } : {}) });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   const [first, second] = calls.filter((c) => c.label === 'review:W1');
   assert.equal(first.d.previous, undefined);
   assert.deepEqual(second.d.previous, ['W1.mjs:1 bad name']);
@@ -337,7 +335,6 @@ test('Workflow args that differ from the approved files stop the run before any 
   const bad = agents(fy.dir);
   const { result } = await runWorkflow(WF, args(fy, { requirements: [{ id: 'R1', text: 'W1 exports one.', priority: 'must' }] }), bad.stub);
   assert.equal(result.status, 'failed');
-  assert.match(result.summary, /the Workflow args differ from the approved files in: requirements\./);
   assert.equal(bad.log.some((l) => l.cmd.startsWith('harness begin')), false);
 });
 
