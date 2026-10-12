@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -29,4 +29,17 @@ test('a deferred finding becomes a parked entry with the default add_when', () =
   const b = record(['a.mjs', 'b.mjs']);
   assert.equal(b.r.status, 0, b.r.stdout + b.r.stderr);
   assert.deepEqual(b.parked.map((e) => e.add_when), ['A spec changes a.mjs, b.mjs.']);
+});
+
+test('an outcome with a parked key or a defer ruling that matches no finding exits 2 and writes nothing', () => {
+  const ruling = { id: 'W5-F2', ruling: 'r', why: 'w', cost_if_wrong: 'c', deviation: false, action: 'defer' };
+  for (const extra of [{ parked: [] }, { rulings: [ruling] }]) {
+    const dir = mkdtempSync(join(tmpdir(), 'harness parked '));
+    mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+    const outcome = { level: 'full', status: 'DONE', findings: [{ id: 'W5-F1', severity: 'Important', text: 't' }], ...extra };
+    const r = spawnSync(process.execPath, [BIN, 'record', 'r1', 'W5', '--outcome', JSON.stringify(outcome)], { cwd: dir, encoding: 'utf8' });
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+    assert.equal(existsSync(join(dir, '.harness/runs/r1/ledger.jsonl')), false);
+    assert.equal(existsSync(join(dir, 'harness/memory')), false);
+  }
 });
