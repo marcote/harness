@@ -1,0 +1,654 @@
+{
+  "id": "no-free-text-in-runner",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 2,
+  "goal": {
+    "text": "No free text passes through a runner, so a finished item always merges and records, whatever its findings say.",
+    "source": {
+      "quote": "Expected effect: no free text passes through a runner, so a finished item always merges and records, whatever its findings say."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Agents that author free text write it to the run dir themselves, so no runner agent copies free text in either direction.",
+      "source": {
+        "quote": "Agents that author free text write it to the run dir themselves, so no runner agent copies free text in either direction."
+      }
+    },
+    {
+      "id": "O2",
+      "text": "A finished item always merges and records, whatever its findings say.",
+      "source": {
+        "quote": "Expected effect: no free text passes through a runner, so a finished item always merges and records, whatever its findings say."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness() turns each object argument into a .harness/tmp/<hash>.json file that the runner writes with the Write tool, passes it as @<path>, and parses the stdout the runner copies back.",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        77,
+        112
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F2",
+      "claim": "The workflow builds findings, refutation verdicts, rulings and the outcome itself: record, isOpen, toFindings, refute, adjudicate and outcomeOf.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        114,
+        232
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F3",
+      "claim": "The workflow writes free text into record commands: `check refused: <error>`, `NEEDS_CONTEXT: <concerns>` or `BLOCKED: <concerns>`, `run error: <message>` and the final-phase failure texts.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        183,
+        353
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F4",
+      "claim": "The workflow summary holds stop.why and up to 3 skipped lines with add_when; run skill step 10 prints result.summary verbatim.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        444,
+        452
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F5",
+      "claim": "bin/harness.mjs resolves each @.harness/tmp/<hash>.json argument by reading the file and checking its hash before dispatch.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        23,
+        35
+      ],
+      "blob": "27b79eb5227a148d9e054bb3c0f730e01f6977be"
+    },
+    {
+      "id": "F6",
+      "claim": "record parses the outcome from the --outcome JSON argument; merge --outcome reuses prepare from record.",
+      "file": "lib/cmd/record.mjs",
+      "symbol": "prepare",
+      "lines": [
+        31,
+        37
+      ],
+      "blob": "a102c94d2e19cfe380de007c69f5f44c8ffe99f0"
+    },
+    {
+      "id": "F7",
+      "claim": "A failed merge returns an integration finding whose text holds the check output.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        37,
+        45
+      ],
+      "blob": "0378f0d1c92ed3fd61f0eb2e72fd2135a914af51"
+    },
+    {
+      "id": "F8",
+      "claim": "A failed check throws CHECK_FAILED with its evidence and its findings, which hold the command output, in data.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        95,
+        101
+      ],
+      "blob": "bd970839f086fa8d194010f49f67173e7a3f9cf6"
+    },
+    {
+      "id": "F9",
+      "claim": "retro prints signals, assumptions, corrections, open_corrections, needs_proposer and the report path.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        199,
+        206
+      ],
+      "blob": "50c0f438015a128bd648b0f8338c7a8fb807a4b0"
+    },
+    {
+      "id": "F10",
+      "claim": "reviewer, refuter, adjudicator and explorer have only Read, Bash, Glob and Grep.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "c78c0a6a1da517662aa0b0073ed9716d301846a9"
+    },
+    {
+      "id": "F11",
+      "claim": "The implementer works only inside its worktree and never touches files outside it.",
+      "file": "agents/implementer.md",
+      "lines": [
+        15,
+        15
+      ],
+      "blob": "9e1bad4bc53eb955de3990e068db6e8ea496b9d7"
+    },
+    {
+      "id": "F12",
+      "claim": "begin keeps an item's commits when its last record has no commit and a finding whose text starts with `run error: `.",
+      "file": "lib/cmd/begin.mjs",
+      "symbol": "runError",
+      "lines": [
+        70,
+        74
+      ],
+      "blob": "ad8c09391eda2d1abbb8dbd6b5df86216b79da01"
+    },
+    {
+      "id": "F13",
+      "claim": "args-check takes --hashes and retro takes --tokens as JSON objects, which harness() passes as @file arguments.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        408,
+        433
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Each agent writes its output file with the Write tool, exactly 1 file at the path its prompt gives, with no shell in between.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "No free text covers more than agent output: findings and errors the CLI produces go to the run dir too.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "The merge or record command names the files of its outcome, the workflow picks those files and rounds, and the CLI only aggregates them.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The run summary comes from a new command, `harness summary <run>`, that the run skill runs with no runner in between.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The workflow gives each agent an id prefix, and the agent numbers each finding it writes with that prefix, so finding ids are unique within an item attempt.",
+      "risk": "Two files of the same outcome hold the same finding id, and a ruling or verdict lands on the wrong finding.",
+      "signal": "record or merge refuses an outcome whose files repeat a finding id."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run workflow (workflows/run.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "harness record"
+    },
+    {
+      "id": "U3",
+      "name": "harness merge"
+    },
+    {
+      "id": "U4",
+      "name": "harness CLI dispatcher (bin/harness.mjs)"
+    },
+    {
+      "id": "U5",
+      "name": "harness check"
+    },
+    {
+      "id": "U6",
+      "name": "harness retro"
+    },
+    {
+      "id": "U7",
+      "name": "harness summary",
+      "new": true
+    },
+    {
+      "id": "U8",
+      "name": "agent definitions (agents/*.md)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "agent-files",
+      "text": "The implementer, reviewer, refuter, adjudicator and final reviewer each write their output as a JSON file under .harness/runs/<run>/.",
+      "source": {
+        "quote": "implementer, reviewer, refuter, adjudicator and final review write their output as JSON files under .harness/runs/<run>/"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1",
+        "S9"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R2",
+      "area": "agent-files",
+      "text": "The explorer writes its facts and its missing context as a JSON file under .harness/runs/<run>/, like the other agents.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R3",
+      "area": "agent-files",
+      "text": "reviewer, refuter, adjudicator and explorer get the Write tool for their 1 output file only, and the implementer writes that 1 file outside its worktree.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R4",
+      "area": "agent-files",
+      "text": "Each agent's structured output to the workflow carries only what the workflow decides on: ids, severities, statuses and counts.",
+      "source": {
+        "quote": "Their structured output to the workflow carries only what it decides on (ids, severities, statuses, counts)."
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "outcome",
+      "text": "harness merge and harness record build the outcome from the agent files instead of an --outcome argument, so a runner command carries only run ids, item ids, file names and statuses.",
+      "source": {
+        "quote": "harness merge and harness record build the outcome from those files, so a runner command carries only run ids, item ids, file names and statuses"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "R6",
+      "area": "outcome",
+      "text": "A merge or record command names the files of its outcome, and the CLI reads only those files.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R7",
+      "area": "output",
+      "text": "The output a runner copies back carries no free text, and later agents read details from the files.",
+      "source": {
+        "quote": "the output a runner copies back carries no free text either (later agents read details from the files)"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R8",
+      "area": "outcome",
+      "text": "The finding aggregation in workflows/run.mjs (toFindings, refutation verdicts, rulings, isOpen, outcomeOf) moves to the CLI, where tests exercise it directly.",
+      "source": {
+        "quote": "The finding aggregation in workflows/run.mjs (toFindings, refutation verdicts, rulings, isOpen, outcomeOf) moves to the CLI, where it is tested directly."
+      },
+      "priority": "must",
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R9",
+      "area": "arguments",
+      "text": "The @file arguments in bin/harness.mjs and harness() go away.",
+      "source": {
+        "quote": "The @file arguments in bin/harness.mjs and harness() go away."
+      },
+      "priority": "must",
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R10",
+      "area": "cli-findings",
+      "text": "Each finding the CLI produces (check, fence, ratio, red at base, merge, finish) goes to a run-dir file with an id, and the output names only that id.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "R11",
+      "area": "errors",
+      "text": "An error from a CLI command that names a run prints only its code, the command name and an error id, and errors.jsonl in the run dir holds its text.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R12",
+      "area": "errors",
+      "text": "Each failure record the workflow writes cites an error id or an agent file instead of free text.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "R13",
+      "area": "retro",
+      "text": "retro writes its full result to .harness/runs/<run>/retro.json, prints only signal fields, needs_proposer and the report path, and run skill step 7 reads retro.json.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R14",
+      "area": "summary",
+      "text": "`harness summary <run>` prints the run summary from the ledger and run-dir files, and run skill step 10 prints its output instead of a workflow summary.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R15",
+      "area": "resume",
+      "text": "A run started with 0.2.3 resumes under the new version.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S10"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R16",
+      "area": "test",
+      "text": "A test runs an item whose findings hold 2 KB of quotes, backticks, newlines and non-ASCII, and the item merges and records while no runner prompt or output contains that text.",
+      "source": {
+        "quote": "Test: an item whose findings hold 2 KB of quotes, backticks, newlines and non-ASCII merges and records, and no runner prompt or runner output contains any of that text."
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Hostile finding text never reaches a runner",
+      "surface": "U1",
+      "given": [
+        "a reviewer whose first-round issues hold 2 KB of quotes, backticks, newlines and non-ASCII, and a fix round after which the review is clean"
+      ],
+      "when": "the run workflow runs the item",
+      "then": [
+        "the item merges and its ledger records hold that text",
+        "no runner prompt and no runner output contains any of that text",
+        "every runner command holds only run ids, item ids, file names, statuses and --fp"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "record builds the outcome from the named files",
+      "surface": "U2",
+      "given": [
+        "an implementer file with 1 concern and 1 skipped",
+        "2 review files with an Important and a Minor issue",
+        "a refuter file that refutes nothing",
+        "a rulings file that defers the Important finding"
+      ],
+      "when": "harness record runs with the run, the item, status DONE and those file names",
+      "then": [
+        "the ledger record holds both findings with their text, the refutation and the ruling",
+        "memory holds a concern, a skipped, a minor and a parked entry",
+        "a file of the item dir that the command does not name is not read",
+        "the output carries only ids and counts"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A failed merge returns a finding id",
+      "surface": "U3",
+      "given": [
+        "an item whose merge check fails with output that holds quotes and non-ASCII"
+      ],
+      "when": "harness merge runs with the run, the item and the outcome file names",
+      "then": [
+        "it exits 1",
+        "the integration finding is in a run-dir file with an id",
+        "the output names that id and holds none of the check output"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "A failed check returns finding ids",
+      "surface": "U5",
+      "given": [
+        "an item whose check command prints 3 KB of output and fails"
+      ],
+      "when": "harness check runs",
+      "then": [
+        "it exits 1",
+        "the output carries head, the finding ids and their severities, and none of the command output",
+        "the finding text is in a run-dir file"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "No @file arguments",
+      "surface": "U4",
+      "given": [
+        "a call whose argument is @.harness/tmp/<hash>.json"
+      ],
+      "when": "the CLI runs each",
+      "then": [
+        "the @ argument reaches the command unchanged, as a plain string"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "An error is recorded by id",
+      "surface": "U1",
+      "given": [
+        "a begin that fails with an error message holding quotes and non-ASCII"
+      ],
+      "when": "the run workflow runs the item",
+      "then": [
+        "the CLI output holds only the code, the command name and an error id",
+        ".harness/runs/<run>/errors.jsonl holds the full message under that id",
+        "the run error record cites that id and no runner command holds the message",
+        "begin keeps the commits of an item whose last record is that run error"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "retro prints no free text",
+      "surface": "U6",
+      "given": [
+        "a run dir whose corrections.json holds a correction with quotes and non-ASCII"
+      ],
+      "when": "harness retro runs",
+      "then": [
+        "retro.json holds the corrections, assumptions and signal evidence",
+        "the output holds only signals with name, value, threshold, crossed and proposed, needs_proposer and the report path"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "summary shows the stop reason and skipped work",
+      "surface": "U7",
+      "given": [
+        "a run whose item W1 stopped with class broken_plan and a why, and whose item W2 skipped 4 things"
+      ],
+      "when": "harness summary runs",
+      "then": [
+        "it prints the stop class, item W1 and its why",
+        "it prints 3 skipped lines with their add_when"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Agents write their own output file",
+      "surface": "U8",
+      "given": [
+        "the agent definitions in agents/"
+      ],
+      "when": "a test reads reviewer, refuter, adjudicator, explorer and implementer",
+      "then": [
+        "each lists the Write tool",
+        "each says to write exactly 1 output file at the path the prompt gives"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "A 0.2.3 run resumes",
+      "surface": "U1",
+      "given": [
+        "a run dir with a 0.2.3 ledger: W1 merged, W2 failed with findings that hold text"
+      ],
+      "when": "the run workflow resumes with that prior",
+      "then": [
+        "W2 reruns with its previous findings in the implementer prompt",
+        "W2 merges and records"
+      ]
+    }
+  ],
+  "out_of_scope": [],
+  "approved": {
+    "at": "2026-10-12T15:16:30Z",
+    "sha256": "8bb147334718c96a2b2a53b0252fe58ef6b77c6fc29effa7abba88765fd202a5",
+    "by": [
+      "R4.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Today a harness:runner retypes each JSON argument (outcome findings, concerns, skipped, rulings) and copies back the stdout of each command.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Run trainer-report-202610121310 in health-data stopped twice on that copy: haiku runners rewrote a '\\'' shell escape, then decoded \\u0027 into '.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "0.2.3 makes the copy checkable (a Write-tool file hashed over its parsed JSON, ofp on the output), but the copy remains, and a model that changes it the same way every time still stops the run after 3 runners.",
+      "label": "noise"
+    }
+  ]
+}

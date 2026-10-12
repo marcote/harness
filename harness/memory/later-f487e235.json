@@ -1,0 +1,39 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "Implementers use concerns as a status log (\"Committed as <sha>\", \"full suite passes\", \"fix round 2 was already committed\"), the reviewer leaves those concerns without a resolved or not_applicable verdict, and record turns each one into an open concern memory entry: run record-outcome-transcription-202610120355 left 19 open concerns, most of them status notes. Wanted: concerns hold only what a later item or the user must act on, status notes go elsewhere or nowhere, and the existing noise entries close.",
+  "files": [
+    "agents/implementer.md",
+    "agents/reviewer.md",
+    "lib/cmd/record.mjs",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355",
+    "concern-0f446acb",
+    "concern-138484d6",
+    "concern-2ea6e0be",
+    "concern-51bdd438",
+    "concern-5554356d",
+    "concern-567eafda",
+    "concern-59600e59",
+    "concern-5f687a7c",
+    "concern-74344806",
+    "concern-84f0be7b",
+    "concern-89f27ee8",
+    "concern-8dfe609e",
+    "concern-a26ed025",
+    "concern-a5daf85b",
+    "concern-b79fe7bc",
+    "concern-be0220c1",
+    "concern-bee54a56",
+    "concern-bfbeadab",
+    "concern-d895bf84"
+  ],
+  "origin": {
+    "by": "user decision",
+    "spec": "no-free-text-in-runner"
+  },
+  "add_when": "A spec changes how implementers report concerns or how record writes concern entries, or the open concern count blocks reading the backlog.",
+  "id": "later-f487e235"
+}

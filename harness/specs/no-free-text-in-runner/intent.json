@@ -1,0 +1,82 @@
+{
+  "dictation": "Agents that author free text write it to the run dir themselves, so no runner agent copies free text in either direction. Today a harness:runner retypes each JSON argument (outcome findings, concerns, skipped, rulings) and copies back the stdout of each command. Run trainer-report-202610121310 in health-data stopped twice on that copy: haiku runners rewrote a '\\'' shell escape, then decoded \\u0027 into '. 0.2.3 makes the copy checkable (a Write-tool file hashed over its parsed JSON, ofp on the output), but the copy remains, and a model that changes it the same way every time still stops the run after 3 runners. Wanted: implementer, reviewer, refuter, adjudicator and final review write their output as JSON files under .harness/runs/<run>/. Their structured output to the workflow carries only what it decides on (ids, severities, statuses, counts). harness merge and harness record build the outcome from those files, so a runner command carries only run ids, item ids, file names and statuses, and the output a runner copies back carries no free text either (later agents read details from the files). The finding aggregation in workflows/run.mjs (toFindings, refutation verdicts, rulings, isOpen, outcomeOf) moves to the CLI, where it is tested directly. The @file arguments in bin/harness.mjs and harness() go away. Test: an item whose findings hold 2 KB of quotes, backticks, newlines and non-ASCII merges and records, and no runner prompt or runner output contains any of that text. Expected effect: no free text passes through a runner, so a finished item always merges and records, whatever its findings say.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Writing: reviewer, refuter and adjudicator are read-only (no Write tool) and the implementer writes only inside its worktree. How does each agent write its JSON under .harness/runs/<run>/? Options: Write tool with 1 file at the path the prompt gives (recommended); Bash heredoc; only the implementer writes files.\nQ2 - Errors: CLI error messages (out.error) and the records 'run error: <message>', 'check refused: <error>' and 'NEEDS_CONTEXT: <concerns>' are free text through a runner too. What does \"no free text\" cover? Options: everything to the run dir - each CLI finding (check, merge, finish, refused check) is a run-dir file with an id; an error that stops the run prints only code and command name, its full text goes to .harness/runs/<run>/errors.jsonl and the run error record cites that id (recommended); findings to files but error text stays in the output; only agent outputs.\nQ3 - Explorer: the dictation names implementer, reviewer, refuter, adjudicator and final review. The explorer also produces free text (fact claims, missing) that reaches record. Include it? Options: yes (recommended); no, out of scope.\nQ4 - Retro: harness retro output holds free text (corrections, assumptions, signal evidence) that the workflow returns to /harness:run for the proposer. Options: retro writes its full result to .harness/runs/<run>/retro.json and prints only signals (name, value, threshold, crossed), needs_proposer and the report path; run skill step 7 reads retro.json (recommended); retro unchanged.\n",
+          "answer": "Q1: Write, 1 archivo (Recommended)\nQ2: Todo al run dir (Recommended)\nQ3: Sí, incluirlo (Recommended)\nQ4: retro.json (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Q5 - Summary: the run summary (final message of /harness:run) shows stop.why and up to 3 skipped lines with add_when; the workflow no longer holds that text. Options: the workflow returns only structured data and run skill step 10 runs `harness summary <run>` (no runner), which builds the text from the ledger and the run-dir files (recommended); summary shows only stop class, item and counts and points at report.html; implementer and adjudicator keep stop.why and skipped in structured output for the summary only.\nQ6 - Files: how do merge and record know which files build the outcome? Options: the command names them - the workflow passes the file names of this outcome (e.g. impl-2.json review-1.json review-2.json refute-2.json rulings.json), the workflow picks the rounds and the CLI only aggregates (recommended); the command carries only run, item and status and the CLI reads every file in .harness/runs/<run>/<item>/ by fixed rules.\nQ7 - Resume: run trainer-report-202610121310 in health-data stopped. Must a run started with 0.2.3 resume under the new version? Options: yes - the old ledger prior reaches the workflow through the skill args, unfinished items rerun from scratch (D13), and a test covers resuming from an old-format ledger (recommended); no, abandon it.\n",
+          "answer": "Q5: harness summary (Recommended)\nQ6: El comando los nombra (Recommended)\nQ7: Sí, debe reanudar (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "i like the spec, but this confuses me: Open backlog: 19 concern, 1 debt, 1 later, 1 skipped.\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 1",
+          "answer": "approve, and file the concern noise as a later entry\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 2",
+          "answer": "no me queda claro el tema de los flags reportados. necesitas algo de mi o pudiste resolverlos?\n",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 2",
+          "answer": "me los vuelves a listar y explicar asi los reviso bien?\n",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Gate 2",
+          "answer": "estan muy bien. apruebo el plan. solo en en cuenta de tener bien fijado el checkpoint por si sale todo mal\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

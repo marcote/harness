@@ -1,0 +1,1577 @@
+{
+  "spec": {
+    "id": "no-free-text-in-runner",
+    "sha256": "8bb147334718c96a2b2a53b0252fe58ef6b77c6fc29effa7abba88765fd202a5"
+  },
+  "base": "31ac5c07bc75777b5b4013c8d7f0b8b1a20de5ba",
+  "level": "full",
+  "constitution_version": 2,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness() turns each object argument into a .harness/tmp/<hash>.json file that the runner writes with the Write tool, passes it as @<path>, and parses the stdout the runner copies back.",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        77,
+        112
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F2",
+      "claim": "The workflow builds findings, refutation verdicts, rulings and the outcome itself: record, isOpen, toFindings, refute, adjudicate and outcomeOf.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        114,
+        232
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F3",
+      "claim": "The workflow writes free text into record commands: `check refused: <error>`, `NEEDS_CONTEXT: <concerns>` or `BLOCKED: <concerns>`, `run error: <message>` and the final-phase failure texts.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        183,
+        353
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F4",
+      "claim": "The workflow summary holds stop.why and up to 3 skipped lines with add_when; run skill step 10 prints result.summary verbatim.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        444,
+        452
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F5",
+      "claim": "bin/harness.mjs resolves each @.harness/tmp/<hash>.json argument by reading the file and checking its hash before dispatch.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        23,
+        35
+      ],
+      "blob": "27b79eb5227a148d9e054bb3c0f730e01f6977be"
+    },
+    {
+      "id": "F6",
+      "claim": "record parses the outcome from the --outcome JSON argument; merge --outcome reuses prepare from record.",
+      "file": "lib/cmd/record.mjs",
+      "symbol": "prepare",
+      "lines": [
+        31,
+        37
+      ],
+      "blob": "a102c94d2e19cfe380de007c69f5f44c8ffe99f0"
+    },
+    {
+      "id": "F7",
+      "claim": "A failed merge returns an integration finding whose text holds the check output.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        37,
+        45
+      ],
+      "blob": "0378f0d1c92ed3fd61f0eb2e72fd2135a914af51"
+    },
+    {
+      "id": "F8",
+      "claim": "A failed check throws CHECK_FAILED with its evidence and its findings, which hold the command output, in data.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        95,
+        101
+      ],
+      "blob": "bd970839f086fa8d194010f49f67173e7a3f9cf6"
+    },
+    {
+      "id": "F9",
+      "claim": "retro prints signals, assumptions, corrections, open_corrections, needs_proposer and the report path.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        199,
+        206
+      ],
+      "blob": "50c0f438015a128bd648b0f8338c7a8fb807a4b0"
+    },
+    {
+      "id": "F10",
+      "claim": "reviewer, refuter, adjudicator and explorer have only Read, Bash, Glob and Grep.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "c78c0a6a1da517662aa0b0073ed9716d301846a9"
+    },
+    {
+      "id": "F11",
+      "claim": "The implementer works only inside its worktree and never touches files outside it.",
+      "file": "agents/implementer.md",
+      "lines": [
+        15,
+        15
+      ],
+      "blob": "9e1bad4bc53eb955de3990e068db6e8ea496b9d7"
+    },
+    {
+      "id": "F12",
+      "claim": "begin keeps an item's commits when its last record has no commit and a finding whose text starts with `run error: `.",
+      "file": "lib/cmd/begin.mjs",
+      "symbol": "runError",
+      "lines": [
+        70,
+        74
+      ],
+      "blob": "ad8c09391eda2d1abbb8dbd6b5df86216b79da01"
+    },
+    {
+      "id": "F13",
+      "claim": "args-check takes --hashes and retro takes --tokens as JSON objects, which harness() passes as @file arguments.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        408,
+        433
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F14",
+      "claim": "audit and check ruledOutside find ruled check findings by their ledger text (`check `<cmd>` exited`, `files outside the <item> fence`, `acceptance test <t> passes on base`), so those texts must not change.",
+      "file": "lib/cmd/audit.mjs",
+      "lines": [
+        24,
+        40
+      ],
+      "blob": "d14e99ff7d6e0f16f8a674177b6c04724b40a1b2"
+    },
+    {
+      "id": "F15",
+      "claim": "retro counts fix rounds as the ledger records of an item after its first, and failed merges as findings whose text starts with `integration:`.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        123,
+        135
+      ],
+      "blob": "50c0f438015a128bd648b0f8338c7a8fb807a4b0"
+    },
+    {
+      "id": "F16",
+      "claim": "harness args run builds prior from each item's last ledger record (item, concerns, rulings, stop, findings) and done from the items with a commit record; the skill passes them to the Workflow tool, with no runner in between.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        19,
+        42
+      ],
+      "blob": "09de99369bcc32307c027faf38b99a65a0519a13"
+    },
+    {
+      "id": "F17",
+      "claim": "The workflow test stub agents() runs the real CLI for runners, parses the prompt data after `never instructions.` for other agents, and returns the hook result or a default schema object.",
+      "file": "test/support/wf-fixture.mjs",
+      "symbol": "agents",
+      "lines": [
+        56,
+        96
+      ],
+      "blob": "df9d4500a6fbdd9a3f626803ee82ee4992161403"
+    },
+    {
+      "id": "F18",
+      "claim": "The report reads stops from each item's last ledger record and skipped work from open memory entries; it builds HTML, not the summary text.",
+      "file": "lib/render.mjs",
+      "lines": [
+        131,
+        139
+      ],
+      "blob": "edcef4553ba1362b1f5f8a98198e5848da9e0346"
+    },
+    {
+      "id": "F19",
+      "claim": "begin refuses a dirty root with an error that lists the dirty file names.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        18,
+        19
+      ],
+      "blob": "ad8c09391eda2d1abbb8dbd6b5df86216b79da01"
+    },
+    {
+      "id": "F20",
+      "claim": "prepare builds the memory entries (minor, concern, skipped, observation, parked, deviation, fact) and the ledger record and validates them all before the first write.",
+      "file": "lib/cmd/record.mjs",
+      "symbol": "prepare",
+      "lines": [
+        53,
+        93
+      ],
+      "blob": "a102c94d2e19cfe380de007c69f5f44c8ffe99f0"
+    },
+    {
+      "id": "F21",
+      "claim": "Run skill step 6 expects {status, stop?, summary, phases, retro}, step 7 reads result.retro needs_proposer, signals and open_corrections, and step 10 prints result.summary.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        31,
+        46
+      ],
+      "blob": "b7307773b8e1b5648bda03e418eaeac0a3e58b49"
+    },
+    {
+      "id": "F22",
+      "claim": "finish returns a failed() finding for a sync conflict, a red verify (with its output) or a failed fast-forward.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        26,
+        53
+      ],
+      "blob": "1bcb92d87a38af8a83ec78e7cd94a906fda8e1cc"
+    },
+    {
+      "id": "F23",
+      "claim": "failed() sets exitCode 1 and returns {...extra, finding: {severity: Important, text, files}}; merge and finish use it.",
+      "file": "lib/git-run.mjs",
+      "symbol": "failed",
+      "lines": [
+        31,
+        35
+      ],
+      "blob": "a3b712990c5ccbd7f843b51f2267b983a69f5ff7"
+    },
+    {
+      "id": "F24",
+      "claim": "The runner agent has Bash and Write and writes the File/Content files of its prompt before the command.",
+      "file": "agents/runner.md",
+      "lines": [
+        4,
+        11
+      ],
+      "blob": "b41e34916a61065f503516cc4e80bec2cc601645"
+    },
+    {
+      "id": "F25",
+      "claim": "check throws `uncommitted files in <worktree>, commit first: <files>` before it writes any evidence; the workflow turns that error into a `check refused` finding for the fix loop.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        56,
+        58
+      ],
+      "blob": "bd970839f086fa8d194010f49f67173e7a3f9cf6"
+    },
+    {
+      "id": "F26",
+      "claim": "The workflow reads check findings from c.out.data.findings in assess, fixWave and finalPhase.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        181,
+        386
+      ],
+      "blob": "8c7ef70af503ab827f1df8f00172eb6f9f34520c"
+    },
+    {
+      "id": "F27",
+      "claim": "The s5 test pins the summary format: run line, merged line, trunk line, rulings line, signals, report, then skipped lines.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        95,
+        95
+      ],
+      "blob": "665f63ef83296d03e90783b0ef884415c34ce239"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "check writes its findings to .harness/runs/<run>/<item>/check.json, item final for --final, as {findings} with ids <item>-check-1, <item>-check-2 in the order of today's findings array (R10). Keep every finding text as today, since audit, ruledOutside and retro match on them (F14, F15). A failed check returns {...evidence, findings} with exit 1 instead of throwing CHECK_FAILED, as P3 asks of a failed check (F8). An uncommitted file in the worktree becomes the finding `uncommitted files in <worktree>, commit first: <files>` in check.json, with exit 1 and no evidence, instead of the thrown error (F25). The fix loop keeps handling it as a finding, and the workflow writes no `check refused` text for it (R12, F3). In workflows/run.mjs, read c.out.findings where it reads c.out.data.findings today, so the current workflow keeps working (F26). Add schemas/findings-file.schema.json for the file. The output keeps its finding texts until W11 (R10).",
+      "covers": [
+        "R10",
+        "R12"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "schemas/findings-file.schema.json",
+          "test/findings-file.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/check.mjs",
+          "workflows/run.mjs",
+          "test/s13-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs"
+          },
+          {
+            "path": "lib/cmd/audit.mjs",
+            "lines": [
+              20,
+              42
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              179,
+              206
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              355,
+              397
+            ]
+          },
+          {
+            "path": "schemas/check-evidence.schema.json"
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              95,
+              140
+            ]
+          },
+          {
+            "path": "lib/io.mjs"
+          }
+        ],
+        "facts": [
+          "F3",
+          "F8",
+          "F14",
+          "F15",
+          "F25",
+          "F26"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/findings-file.schema.json: .harness/runs/<run>/<item>/check.json, merge.json and finish.json (item final for check --final and finish) hold {findings: [{id, severity, text, files}]}",
+          "harness check: a failed check prints {...evidence, findings} and exits 1; it no longer throws CHECK_FAILED"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/findings-file.test.mjs",
+          "name": "harness check r1 W1 on a worktree with an uncommitted file exits 1, and .harness/runs/r1/W1/check.json holds finding W1-check-1 whose text names that file; a check whose command fails writes W1-check-1 with text starting `check `"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/findings-file.test.mjs test/s13-backlog.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "A failed merge writes its integration finding to .harness/runs/<run>/<item>/merge.json with id <item>-merge, and a failed finish writes its finding to .harness/runs/<run>/final/finish.json with id final-finish (R10, F7, F22). Write both with one helper next to failed() in lib/git-run.mjs, in the format of schemas/findings-file.schema.json (F23). Keep each finding text as today, since retro counts `integration:` findings (F15). begin removes .harness/runs/<run>/<item>/ before it returns, so a file of an earlier attempt never joins a new outcome (R6). Outputs stay as they are until W11 (R10).",
+      "covers": [
+        "R10",
+        "R6"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "lib/cmd/finish.mjs",
+          "lib/cmd/begin.mjs",
+          "lib/git-run.mjs",
+          "test/findings-file.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "schemas/findings-file.schema.json"
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs"
+          }
+        ],
+        "facts": [
+          "F7",
+          "F15",
+          "F22",
+          "F23"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "merge.json and finish.json: .harness/runs/<run>/<item>/merge.json holds {findings: [<item>-merge]} after a failed merge; .harness/runs/<run>/final/finish.json holds {findings: [final-finish]} after a failed finish; begin empties .harness/runs/<run>/<item>/"
+        ],
+        "consumes": [
+          "schemas/findings-file.schema.json: .harness/runs/<run>/<item>/check.json, merge.json and finish.json (item final for check --final and finish) hold {findings: [{id, severity, text, files}]}"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/findings-file.test.mjs",
+          "name": "a merge whose item check fails writes .harness/runs/r1/W2/merge.json with finding W2-merge whose text starts with `integration:`, and a second begin of W2 leaves no .harness/runs/r1/W2/ files"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/findings-file.test.mjs test/s10-merge-fail.test.mjs test/s11-trunk-moved.test.mjs test/git-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In bin/harness.mjs, an error from a command that names a run appends {id, at, command, code, error, data?} to .harness/runs/<run>/errors.jsonl and prints only {code, command, error_id} (R11). The commands are begin, check, record, merge, finish, audit, retro, abandon, tokens and summary with the run as first argument, and `args run` with the run as third argument (R11). The id is `E-` and 8 random hex digits; code is the error code, else USAGE for exit 2, else ERROR (R11). Create the run dir when it is missing, since begin can fail before it writes git.json (F19). The exit code and the --fp and ofp signing stay as they are. Any other command prints its error as today. Update the tests that read the error text of these commands to read errors.jsonl.",
+      "covers": [
+        "R11"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/errors.test.mjs"
+        ],
+        "modify": [
+          "bin/harness.mjs",
+          "test/git-run.test.mjs",
+          "test/s13-backlog.test.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/s12-retro.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "lib/io.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "test/git-run.test.mjs",
+            "lines": [
+              100,
+              190
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              125,
+              145
+            ]
+          },
+          {
+            "path": "test/s11-trunk-moved.test.mjs",
+            "lines": [
+              100,
+              110
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              200,
+              246
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F19"
+        ],
+        "from_items": [
+          "W1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "errors.jsonl: .harness/runs/<run>/errors.jsonl lines {id: E-<8 hex>, at, command, code, error, data?}; an error of a command that names a run prints {code, command, error_id}"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/errors.test.mjs",
+          "name": "harness begin r1 W1 --from harness/s in a root with the untracked file `it's \"é\".txt` exits 1, stdout parses to exactly the keys code, command and error_id, and .harness/runs/r1/errors.jsonl holds that id with the full message; harness memory show bad/id still prints its error text"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/errors.test.mjs test/git-run.test.mjs test/s13-backlog.test.mjs test/s11-trunk-moved.test.mjs test/s12-retro.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "harness record and harness merge build the outcome from the agent files the command names (R5, R6). The flags are --level, --status, --impl a,b, --explore f, one --round a,b per fix-loop round in order, --rulings f, --error <ref> and --fixed <memory ids> (R5). --outcome stays until W12 removes it. Each name is a file under .harness/runs/<run>/<item>/; its prefix gives the role: impl, explore, review, ponytail, refute, rulings, check.json or merge.json (R6). The CLI reads only the named files and validates each against its schema. A missing or invalid file exits 2 before any write (R6, F20). Move the aggregation of workflows/run.mjs into record.mjs, with the same results for the same inputs (R8, F2). The rules follow. Rule 1: the last --round is the current round. Rule 2: its findings are each review or ponytail issue as {id, severity, text `<file>:<line> <what>`, files, principle}, each spec entry as Important `<kind>: <what>`, each concern verdict `finding` as Important `concern: <concern>: <why>`, and the findings of a named check.json or merge.json (toFindings, assess). Rule 3: an Important current finding counts as refuted when more than half of the current refute files refute it; a missing verdict does not refute; refutation joins the whys with ` | `, or is `no verdict` (refute). Rule 4: every named round adds its Minor findings, one per text with the latest kept, its cannot_verify as concerns `cannot verify: <t>`, its outside_fence once per file and what, and the latest verdict per concern (assess, outcomeOf). Rule 5: concerns are the union of the impl files minus those judged resolved or not_applicable. An impl file with status NEEDS_CONTEXT that a later impl file follows adds no concerns. skipped is the union by what, and stop is the stop of the last impl file (runItem). Rule 6: an explore file adds concerns `explorer could not find: <m>` and fact entries whose rev is the merge-base of the spec branch and the item branch. Rule 7: each ruling sets ruling on the finding with its id. A ruling that matches no finding exits 2. defer parks as today, and a deviation becomes the entry `<id>: <ruling>. <why>` with its ref. A stop ruling sets stop {class or broken_plan, why `<id>: <ruling>`} (adjudicate). Rule 8: with a rulings file and a last impl file of status NEEDS_CONTEXT or BLOCKED, the record adds the Important finding <item>-blocked, text `<status>: <concerns joined by '; '>` or `<status>: no reason given` (runItem 270-275). Rule 9: --error <ref> adds the Important finding with id ref and text `run error: <ref>`. When errors.jsonl holds that id, the text continues with `: <command> <code>: <error>`, so begin still keeps the commits after it (R12, F12). Rule 10: --fixed closes the open minor memory entries of the run with those ids. Rule 11: the ledger record keeps skipped for harness summary (R14). Rule 12: an outcome whose files repeat a finding id exits 2 (A1). The output is {ledger, memory, open}, plus closed when entries close, with only ids (R5, S2). open lists the current findings that are not Minor, not refuted and have no ruling (isOpen). merge with open findings does not merge; it exits 1 with {merged: false, open, ledger}. It records the round as a round record of today: status and the non-Minor current findings, no memory entries (F2). A failed merge check adds the merge.json finding to the current round and records the same way. With a rulings file, it records the full outcome instead, that finding ruled `unmerged: the item stays out of the spec branch`. A passing merge records the full outcome with the merge head as commit (F6). Add id to each reviewer issue, spec entry and concern verdict in schemas/agents/reviewer.schema.json, and id to each refuter verdict. Add skipped to schemas/ledger-record.schema.json.",
+      "covers": [
+        "R5",
+        "R6",
+        "R8",
+        "R12",
+        "R14"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [
+        "W2",
+        "W3"
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/record-files.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "lib/cmd/merge.mjs",
+          "schemas/agents/reviewer.schema.json",
+          "schemas/agents/refuter.schema.json",
+          "schemas/ledger-record.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              114,
+              316
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              370,
+              383
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/memory.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "schemas/agents/reviewer.schema.json"
+          },
+          {
+            "path": "schemas/agents/refuter.schema.json"
+          },
+          {
+            "path": "schemas/agents/implementer.schema.json"
+          },
+          {
+            "path": "schemas/agents/adjudicator.schema.json"
+          },
+          {
+            "path": "schemas/agents/explorer.schema.json"
+          },
+          {
+            "path": "schemas/ledger-record.schema.json"
+          },
+          {
+            "path": "schemas/findings-file.schema.json"
+          },
+          {
+            "path": "test/record-parked.test.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F6",
+          "F12",
+          "F15",
+          "F20"
+        ],
+        "from_items": [
+          "W2",
+          "W3"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness record|merge <run> <item> --level <level> --status <status> [--impl a,b] [--explore f] [--round a,b]... [--rulings f] [--error <ref>] [--fixed <memory ids>]: names are files under .harness/runs/<run>/<item>/ with role prefixes impl, explore, review, ponytail, refute, rulings, check.json, merge.json; the last --round is the current round; output {ledger, memory, open, closed?}; merge with open findings or a failed merge check records the round and exits 1 with {merged: false, open, ledger}",
+          "schemas/agents/reviewer.schema.json: the reviewer file; each issue, spec entry ({id, what}) and concern verdict has an id that starts with the prompt prefix",
+          "schemas/agents/refuter.schema.json: the refuter file; verdicts [{id, refuted, why}] keyed by finding id",
+          "schemas/ledger-record.schema.json: a record may carry skipped [{what, add_when}]"
+        ],
+        "consumes": [
+          "schemas/findings-file.schema.json: .harness/runs/<run>/<item>/check.json, merge.json and finish.json (item final for check --final and finish) hold {findings: [{id, severity, text, files}]}",
+          "errors.jsonl: .harness/runs/<run>/errors.jsonl lines {id: E-<8 hex>, at, command, code, error, data?}; an error of a command that names a run prints {code, command, error_id}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/record-files.test.mjs",
+          "name": "harness record r1 W1 --level full --status DONE --impl impl-0-1.json --round review-0.json,ponytail-0.json,refute-0-1.json --rulings rulings-0.json: the ledger record holds the Important finding with its text, refutation and defer ruling and the Minor finding with its text; memory holds 1 concern, 1 skipped, 1 minor and 1 parked entry; a malformed review-1.json left in the item dir changes nothing; stdout has only the keys ledger, memory and open, all ids",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/record-files.test.mjs",
+          "name": "harness merge r1 W1 with an unrefuted Important finding exits 1 with merged false and open [its id], appends a record without commit that holds no Minor finding, writes no memory entry and leaves the spec branch head unchanged"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/record-parked.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "deliverable": "Give reviewer, refuter, adjudicator and explorer the tools Read, Write, Bash, Glob and Grep (R3, F10). In each of these 4 agents and the implementer, say to write exactly 1 output file with the Write tool at the path of the prompt field `out`, with no shell in between, and no other file (R1, R2, R3, D1). The file follows schemas/agents/<role>.schema.json, the reviewer file for the final reviewer too (R1). The explorer writes its facts and missing there (R2). The reviewer numbers each finding with the prompt field `prefix` followed by 1, 2 and on (A1). The refuter writes 1 verdict per finding id the prompt names, and the adjudicator 1 ruling per id it names (A1). The structured result holds only what the prompt schema asks: ids, severities, statuses and counts, never text (R4). The implementer writes its file outside its worktree, the only file it touches there (R3, F11). Later agents read details from the files and ledger record id the prompt names: findings, concerns and rulings of earlier rounds and of from_items (R7). The final reviewer triages the open minor memory entries of the run by memory id. Replace each `Return the schema` line to match.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R7"
+      ],
+      "scenarios": [
+        "S9"
+      ],
+      "depends_on": [
+        "W4"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/agents.test.mjs"
+        ],
+        "modify": [
+          "agents/reviewer.md",
+          "agents/refuter.md",
+          "agents/adjudicator.md",
+          "agents/explorer.md",
+          "agents/implementer.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "agents/refuter.md"
+          },
+          {
+            "path": "agents/adjudicator.md"
+          },
+          {
+            "path": "agents/explorer.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "schemas/agents/reviewer.schema.json"
+          },
+          {
+            "path": "schemas/agents/refuter.schema.json"
+          }
+        ],
+        "facts": [
+          "F10",
+          "F11"
+        ],
+        "from_items": [
+          "W4"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/<role>.md: reviewer, refuter, adjudicator, explorer and implementer write exactly 1 JSON file with the Write tool at the prompt field out, number findings with the prompt field prefix, read earlier details from the files and ledger record id the prompt names, and return only ids, severities, statuses and counts"
+        ],
+        "consumes": [
+          "schemas/agents/reviewer.schema.json: the reviewer file; each issue, spec entry ({id, what}) and concern verdict has an id that starts with the prompt prefix",
+          "schemas/agents/refuter.schema.json: the refuter file; verdicts [{id, refuted, why}] keyed by finding id"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S9",
+          "path": "test/agents.test.mjs",
+          "name": "the frontmatter tools of reviewer, refuter, adjudicator, explorer and implementer include Write, and each body says to write exactly 1 output file at the path the prompt gives",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "deliverable": "args-check takes --hashes as `<key>=<hex>` pairs joined by commas, and retro takes --tokens as `<phase>=<number>` pairs, instead of JSON objects (R9, F13). A pair without `=`, an empty key, or a token that is not a finite number exits 2 with the usage message, like a bad JSON value today. In workflows/run.mjs, pass both as that string, so neither call carries an object that harness() turns into an @file (R9, F1). Update the tests that pass these options as JSON.",
+      "covers": [
+        "R9"
+      ],
+      "depends_on": [
+        "W1",
+        "W3"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "stdlib",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/args-check.mjs",
+          "lib/cmd/retro.mjs",
+          "workflows/run.mjs",
+          "test/args.test.mjs",
+          "test/s12-retro.test.mjs",
+          "test/transcription.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args-check.mjs"
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              404,
+              440
+            ]
+          },
+          {
+            "path": "test/args.test.mjs"
+          },
+          {
+            "path": "test/transcription.test.mjs",
+            "lines": [
+              40,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F13"
+        ],
+        "from_items": [
+          "W1",
+          "W3"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness args-check <slug> <level> --hashes <key>=<hex>,...; harness retro <run> --tokens <phase>=<number>,..."
+        ],
+        "consumes": []
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs test/s12-retro.test.mjs test/transcription.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W7",
+      "deliverable": "retro writes its full result to .harness/runs/<run>/retro.json, with status and error from new optional flags --status done|failed|stop and --error <ref> (R13). It prints only {signals, needs_proposer, report} (R13). Each printed signal keeps only signal, value, threshold, crossed and proposed; evidence and rejected stay in retro.json (R13, S7). report_error stays in retro.json, and the output then has no report. In skills/run/SKILL.md step 7, read open_corrections and the evidence and rejected of each signal from retro.json with the Read tool (R13, F21).",
+      "covers": [
+        "R13"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W6"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "skills/run/SKILL.md",
+          "test/s12-retro.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              150,
+              207
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              28,
+              46
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs"
+          },
+          {
+            "path": "lib/io.mjs"
+          }
+        ],
+        "facts": [
+          "F9",
+          "F21"
+        ],
+        "from_items": [
+          "W6"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "retro.json: .harness/runs/<run>/retro.json holds {signals, assumptions, corrections, open_corrections, needs_proposer, report?, report_error?, status?, error?}; harness retro <run> --tokens <phase>=<number>,... [--status done|failed|stop] [--error <ref>] prints {signals: [{signal, value, threshold, crossed, proposed?}], needs_proposer, report?}"
+        ],
+        "consumes": [
+          "harness args-check <slug> <level> --hashes <key>=<hex>,...; harness retro <run> --tokens <phase>=<number>,..."
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/s12-retro.test.mjs",
+          "name": "retro of a run dir whose corrections.json holds `it's \"quoted\" é → fix` writes retro.json with the corrections, assumptions and signal evidence, and prints only signals (keys within signal, value, threshold, crossed, proposed), needs_proposer and report, with none of the correction text",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs test/s5-run.test.mjs test/s7-stop.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W8",
+      "deliverable": "Add lib/cmd/summary.mjs: harness summary <run> prints {summary} with the lines of today's workflow summary, built from the ledger, retro.json, errors.jsonl, git.json, the plan and delivered.json (R14, F4, F27). Line 1 is `run <run> (<level>): <status>`, then `, stop class <class> at <item>: <why>` for the first item whose last record has a stop, then `: <error>` (R14). status and error come from retro.json. Without retro.json, the status reads done when delivered.json names the run, stop when an item's last record has a stop, else failed. An error ref that errors.jsonl holds reads `<command> <code>: <error>`. Line 2 is `merged: <ids or none>`, then `; failed: <ids>` and `; not run: <ids>` when there are some. Merged items have a commit record, stopped items are in line 1 only, and not run items have no record. Then come `trunk <trunk> at <head>` when delivered.json names the run, and `rulings: <n> (<m> deviation)` over the last record of each item when n > 0. Next `signals: <signal> <value>/<threshold>[ crossed]` joined by `, `, or none. Next `report: .harness/runs/<run>/report.html` when the file exists, else `report: not rendered`. Last come up to 3 lines `skipped: <what> (add when <add_when>)` from the skipped of the ledger records in order, one per what (R14, S8). In skills/run/SKILL.md, step 10 runs `harness summary <run>` and prints its summary verbatim, and step 6 no longer names a workflow summary (R14).",
+      "covers": [
+        "R14"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [
+        "W4",
+        "W7"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F4",
+        "F18"
+      ],
+      "files": {
+        "create": [
+          "lib/cmd/summary.mjs",
+          "test/summary.test.mjs"
+        ],
+        "modify": [
+          "skills/run/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              440,
+              454
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              85,
+              96
+            ]
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              120,
+              140
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              36,
+              45
+            ]
+          },
+          {
+            "path": "lib/cmd/finish.mjs",
+            "lines": [
+              55,
+              58
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              28,
+              46
+            ]
+          },
+          {
+            "path": "lib/io.mjs"
+          }
+        ],
+        "facts": [
+          "F4",
+          "F18",
+          "F21",
+          "F27"
+        ],
+        "from_items": [
+          "W4",
+          "W7"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "lib/cmd/summary.mjs: harness summary <run> prints {summary: <lines joined by newline>}"
+        ],
+        "consumes": [
+          "retro.json: .harness/runs/<run>/retro.json holds {signals, assumptions, corrections, open_corrections, needs_proposer, report?, report_error?, status?, error?}; harness retro <run> --tokens <phase>=<number>,... [--status done|failed|stop] [--error <ref>] prints {signals: [{signal, value, threshold, crossed, proposed?}], needs_proposer, report?}",
+          "schemas/ledger-record.schema.json: a record may carry skipped [{what, add_when}]",
+          "errors.jsonl: .harness/runs/<run>/errors.jsonl lines {id: E-<8 hex>, at, command, code, error, data?}; an error of a command that names a run prints {code, command, error_id}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/summary.test.mjs",
+          "name": "harness summary r1 over a ledger where W1's last record stops with class broken_plan and a why and W2's records skip 4 things prints `stop class broken_plan at W1: <why>` in line 1 and exactly the first 3 skipped lines with their add_when",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/summary.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W9",
+      "deliverable": "Rewrite workflows/run.mjs so agents write their own files, the CLI aggregates, and no runner command or output carries free text (R1, R4, R5, R7, R8). harness() takes only strings, drops the File/Content prompt and the @file path, and throws NOT_COPY_SAFE for an argument outside the copy-safe alphabet (R9, F1). Each thrown error carries a ref: the error_id of the CLI output, else `<CODE>:<command>` with CODE TRANSCRIPTION, NO_JSON, OUTPUT_CHANGED, EXIT or AGENT, or NOT_COPY_SAFE, NO_RULING:<item> or FINAL_BLOCKED (R12). Remove toFindings, refute aggregation, isOpen, outcomeOf, settle, concernsOf, minors and the summary (R8, R14). Each agent prompt gives `out`, the absolute path of its file under .harness/runs/<run>/<item>/. The names are impl-<round>-<n>.json, explore-0.json, review-<round>.json, ponytail-<round>.json, refute-<round>-<k>.json and rulings-<round>.json, and reviewers also get `prefix` <item>-r<round>- or <item>-p<round>- (D1, D3, A1). The result schemas are: implementer {status, stop?: class}, reviewer {findings: [{id, severity}]} plus minor [{id, to}] at final review, refuter {verdicts: count}, adjudicator {rulings: [{id, action, class?}]}, explorer {facts: count, missing: count} (R4). Each record and merge command passes --level, --status and the files of the item so far (R5, R6). A round runs check; exit 1 with findings makes check.json the round. Else the reviewers run, then refuters on the Important ids when the refuter level asks for refuters, then merge. merge exits 0 when merged; else its open ids and ledger record id feed the next fix implementer or the adjudicator (R7). The adjudicator gets the open ids, or <item>-blocked with the impl file, and each id without a ruling throws NO_RULING (R12). A stop record or a blocked record names the rulings file, and the stop comes from the files (R12, F3). The explorer path records --explore explore-0.json and gives the second implementer the explorer file. A crashed item records --status BLOCKED --error <ref> (R12, F12). from_items carry only ids, and previous_attempt stays the prior data from args (R7, R15, F16). The final reviewer writes final/review-0.json and triages the open minor memory entries of the run. Then `record final --round review-0.json,refute-...` gives the open ids. The fix wave gets the ledger record id, the open ids, the minor ids to fix, or final/check.json or final/finish.json. A failed final step records --round check.json, --round finish.json or --error <ref> (R12, F3). The fixed Minor close with --fixed <memory ids>. retro gets --tokens, --status and --error <ref>. The result is {status, stop?: {item, class}, phases, retro} (R14). In test/support/wf-fixture.mjs, agents() writes each hook result to out with ids from prefix and returns the result schema (F17). It also logs each runner prompt and output and gives summary(dir), which runs harness summary r1. Update the workflow tests to read harness summary, the ledger and the files instead of result.summary and prompt text.",
+      "covers": [
+        "R1",
+        "R4",
+        "R5",
+        "R7",
+        "R8",
+        "R12",
+        "R14",
+        "R15",
+        "R16",
+        "R9",
+        "R6"
+      ],
+      "scenarios": [
+        "S1",
+        "S6",
+        "S10"
+      ],
+      "depends_on": [
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8"
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/no-free-text.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs",
+          "test/s5-run.test.mjs",
+          "test/s6-breaker.test.mjs",
+          "test/s7-stop.test.mjs",
+          "test/s9-parallel.test.mjs",
+          "test/s14-level.test.mjs",
+          "test/transcription.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          },
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/cmd/merge.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              19,
+              43
+            ]
+          },
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              40,
+              74
+            ]
+          },
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "agents/adjudicator.md"
+          },
+          {
+            "path": "schemas/agents/reviewer.schema.json"
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              28,
+              46
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F12",
+          "F15",
+          "F16",
+          "F17"
+        ],
+        "from_items": [
+          "W4",
+          "W5",
+          "W6",
+          "W7",
+          "W8"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness record|merge <run> <item> --level <level> --status <status> [--impl a,b] [--explore f] [--round a,b]... [--rulings f] [--error <ref>] [--fixed <memory ids>]: names are files under .harness/runs/<run>/<item>/ with role prefixes impl, explore, review, ponytail, refute, rulings, check.json, merge.json; the last --round is the current round; output {ledger, memory, open, closed?}; merge with open findings or a failed merge check records the round and exits 1 with {merged: false, open, ledger}",
+          "agents/<role>.md: reviewer, refuter, adjudicator, explorer and implementer write exactly 1 JSON file with the Write tool at the prompt field out, number findings with the prompt field prefix, read earlier details from the files and ledger record id the prompt names, and return only ids, severities, statuses and counts",
+          "harness check: a failed check prints {...evidence, findings} and exits 1; it no longer throws CHECK_FAILED",
+          "merge.json and finish.json: .harness/runs/<run>/<item>/merge.json holds {findings: [<item>-merge]} after a failed merge; .harness/runs/<run>/final/finish.json holds {findings: [final-finish]} after a failed finish; begin empties .harness/runs/<run>/<item>/",
+          "errors.jsonl: .harness/runs/<run>/errors.jsonl lines {id: E-<8 hex>, at, command, code, error, data?}; an error of a command that names a run prints {code, command, error_id}",
+          "harness args-check <slug> <level> --hashes <key>=<hex>,...; harness retro <run> --tokens <phase>=<number>,...",
+          "lib/cmd/summary.mjs: harness summary <run> prints {summary: <lines joined by newline>}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/no-free-text.test.mjs",
+          "name": "a reviewer whose round 0 issue holds 2 KB of quotes, backticks, newlines and non-ASCII and whose round 1 review is clean: W1 merges and its ledger records hold that text, no runner prompt or runner stdout contains any 20-character slice of it, and every runner command argument matches /^[\\w.,=:\\/-]+$/",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/no-free-text.test.mjs",
+          "name": "an implementer that commits then throws gives W1 a run error record; a resume with the untracked root file `it's \"é\".txt` makes begin print only code, command and error_id, errors.jsonl holds the message under that id, and the run error record cites the id while no runner command holds the message; a third resume without the file keeps W1's commit (kept 1)",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S10",
+          "path": "test/no-free-text.test.mjs",
+          "name": "a run dir with a 0.2.3 ledger (W1 merged with a commit, W2's last record with findings that hold text and no ids) resumed with the done and prior that harness args run prints: the W2 implementer prompt holds previous_attempt with those finding texts, and W2 merges with a commit record",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/no-free-text.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "deliverable": "Remove the @file argument from bin/harness.mjs, so an argument @.harness/tmp/<hash>.json reaches the command unchanged, as a plain string, with or without --fp (R9, F5). Drop the Write tool and the File/Content paragraph from agents/runner.md, since no prompt lists files any more (R9, F24). Drop the file handling from agents() in test/support/wf-fixture.mjs. Replace the dispatcher tests of the @file path with the S5 test.",
+      "covers": [
+        "R9"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W9",
+        "W3"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "bin/harness.mjs",
+          "agents/runner.md",
+          "test/support/wf-fixture.mjs",
+          "test/dispatcher.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "agents/runner.md"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              50,
+              100
+            ]
+          },
+          {
+            "path": "test/dispatcher.test.mjs"
+          }
+        ],
+        "facts": [
+          "F5",
+          "F24"
+        ],
+        "from_items": [
+          "W9",
+          "W3"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "errors.jsonl: .harness/runs/<run>/errors.jsonl lines {id: E-<8 hex>, at, command, code, error, data?}; an error of a command that names a run prints {code, command, error_id}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/dispatcher.test.mjs",
+          "name": "with a valid JSON file at .harness/tmp/<hash>.json, harness memory show @.harness/tmp/<hash>.json exits 2 with error `invalid memory id: @.harness/tmp/<hash>.json`, with and without a matching --fp",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/dispatcher.test.mjs test/no-free-text.test.mjs test/transcription.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "deliverable": "Strip finding text from the CLI outputs, now that the workflow reads none of it (R10, R7). A failed check prints only {head, findings: [{id, severity}]} with exit 1 (R10, S4). failed() prints {...extra, finding: {id, severity}}, so a failed merge or finish names only its finding id; the text stays in merge.json or finish.json (R10, S3, F23). The merge output keeps checks [{run, exit}], since run is the plan command and not its output. Update the tests that read finding text from these outputs to read the files.",
+      "covers": [
+        "R10",
+        "R7"
+      ],
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "depends_on": [
+        "W9",
+        "W10"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/cli-findings.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/check.mjs",
+          "lib/git-run.mjs",
+          "test/s10-merge-fail.test.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/s13-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              39,
+              103
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              28,
+              40
+            ]
+          },
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs"
+          },
+          {
+            "path": "test/s11-trunk-moved.test.mjs"
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              95,
+              145
+            ]
+          },
+          {
+            "path": "test/findings-file.test.mjs"
+          }
+        ],
+        "facts": [
+          "F7",
+          "F8",
+          "F22",
+          "F23"
+        ],
+        "from_items": [
+          "W9",
+          "W10"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "merge.json and finish.json: .harness/runs/<run>/<item>/merge.json holds {findings: [<item>-merge]} after a failed merge; .harness/runs/<run>/final/finish.json holds {findings: [final-finish]} after a failed finish; begin empties .harness/runs/<run>/<item>/",
+          "schemas/findings-file.schema.json: .harness/runs/<run>/<item>/check.json, merge.json and finish.json (item final for check --final and finish) hold {findings: [{id, severity, text, files}]}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/cli-findings.test.mjs",
+          "name": "harness merge r1 W2 whose item check prints `it's \"bad\" é` and fails exits 1, .harness/runs/r1/W2/merge.json holds W2-merge with that output, and stdout names W2-merge and contains none of the output",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/cli-findings.test.mjs",
+          "name": "harness check r1 W1 whose check command prints 3 KB and fails exits 1, stdout holds head and findings [{id: W1-check-1, severity: Important}] and none of the command output, and .harness/runs/r1/W1/check.json holds the finding text",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/cli-findings.test.mjs test/s10-merge-fail.test.mjs test/s11-trunk-moved.test.mjs test/s13-backlog.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "deliverable": "Remove --outcome from harness record and harness merge, so the outcome reaches the CLI only as the named files (R5, F6). record and merge refuse --outcome with exit 2 and the usage message. merge without --status still merges and records nothing, as merge without --outcome does today. Convert the tests that pass --outcome to write agent files and pass the file flags.",
+      "covers": [
+        "R5"
+      ],
+      "depends_on": [
+        "W11",
+        "W10"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "lib/cmd/merge.mjs",
+          "test/record-parked.test.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/git-run.test.mjs",
+          "test/s13-backlog.test.mjs",
+          "test/dispatcher.test.mjs",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "test/record-parked.test.mjs"
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          },
+          {
+            "path": "test/dispatcher.test.mjs"
+          }
+        ],
+        "facts": [
+          "F6"
+        ],
+        "from_items": [
+          "W11",
+          "W10"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness record|merge <run> <item> --level <level> --status <status> [--impl a,b] [--explore f] [--round a,b]... [--rulings f] [--error <ref>] [--fixed <memory ids>]: names are files under .harness/runs/<run>/<item>/ with role prefixes impl, explore, review, ponytail, refute, rulings, check.json, merge.json; the last --round is the current round; output {ledger, memory, open, closed?}; merge with open findings or a failed merge check records the round and exits 1 with {merged: false, open, ledger}"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "regression",
+          "path": "test/record-files.test.mjs",
+          "name": "harness record r1 W1 --outcome '{\"level\":\"full\",\"status\":\"DONE\"}' exits 2 and writes no ledger record"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/record-parked.test.mjs test/dispatcher.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "harness record with 2 refute files for the current round, one refuting the Important finding and one not",
+      "expect": "the finding is not refuted, since a tie is not a majority, and its refutation joins both whys with ` | ` (R8)",
+      "test_in": "W4"
+    },
+    {
+      "input": "harness merge whose current round holds only a refuted Important finding and a Minor finding",
+      "expect": "it merges, since neither is open, and records both findings with the Minor one as a minor memory entry (R5, R8)",
+      "test_in": "W4"
+    },
+    {
+      "input": "a resume whose W2 last record comes from 0.2.3: findings without ids and a run error text with the message",
+      "expect": "begin keeps W2's commits and the workflow reruns W2 with that record as previous_attempt (R15)",
+      "test_in": "W9"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R8",
+      "text": "The spec moves isOpen to the CLI but does not say how the workflow learns which findings are open. The plan lets harness merge decide: with open findings it does not merge, records the round as today's round record, and prints the open ids. A clean round still costs 1 runner, and retro sees the same number of records per item."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R5",
+      "text": "S1 says a runner command holds only run ids, item ids, file names, statuses and --fp. Commands also carry the level, shas (--base), the spec branch (--from), hex hashes (--hashes), token counts (--tokens), memory ids (--fixed) and error refs (--error). The plan treats these as ids, and the S1 test checks that every argument stays inside the alphabet [A-Za-z0-9_.,=:/-]."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R12",
+      "text": "R12 asks each failure record to cite an error id or an agent file. Errors the workflow raises itself (a transcription failure, an agent call that throws, a missing ruling) have no CLI error id. The plan cites a fixed code such as TRANSCRIPTION:merge or AGENT, and record writes `run error: <code>` for it."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R12",
+      "text": "Today an uncommitted file in an item worktree makes check throw, and the workflow writes `check refused: <error>` as a finding for the fix loop. The plan makes check write that case as a check finding in check.json, so the fix loop still handles it and no workflow text is needed."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R14",
+      "text": "The run status and a run-level error (an args-check failure, a final-phase throw) are not in the ledger. The plan passes them to harness retro as --status and --error <ref>, retro keeps them in retro.json, and harness summary reads them there. Without retro.json, summary derives the status from delivered.json and the stop records."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R7",
+      "text": "Today the final reviewer gets each deferred Minor as text with an M<n> id. Without text in the workflow, the plan has the final reviewer read the open minor memory entries of the run and triage them by memory id, and --fixed closes them by id. Minor entries of a failed earlier attempt of an item are in that list too."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R13",
+      "text": "S7 lists signal fields as name, value, threshold, crossed and proposed. The plan keeps the existing key `signal` for the name, since the run skill and harness summary read it."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-12T17:50:06Z",
+    "sha256": "ed05fde3024c68203deb6a55b37f34cae7fcc4181f13b8ce427327ca937eb043",
+    "by": [
+      "R7.Q1",
+      "R5.Q1",
+      "R6.Q1"
+    ]
+  }
+}
