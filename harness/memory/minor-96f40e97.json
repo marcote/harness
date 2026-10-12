@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "manual final review of harness/no-free-text-in-runner W1-W8, merge af83741"
+  ],
+  "origin": {
+    "by": "manual final review",
+    "spec": "no-free-text-in-runner"
+  },
+  "kind": "minor",
+  "text": "skills/run/SKILL.md step 7 reads .harness/runs/<run>/retro.json, which retro writes only when it succeeds. On a resumed run whose retro fails, step 7 reads the earlier session's retro.json and can send already closed corrections to the proposer again. Read retro.json only when result.retro.signals exists.",
+  "files": [
+    "skills/run/SKILL.md",
+    "lib/cmd/retro.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-96f40e97"
+}

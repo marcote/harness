@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "manual final review of harness/no-free-text-in-runner W1-W8, merge af83741"
+  ],
+  "origin": {
+    "by": "manual final review",
+    "spec": "no-free-text-in-runner"
+  },
+  "kind": "minor",
+  "text": "workflows/run.mjs:183,364,386 After W3, a thrown check error comes back as {code, command, error_id} with exit 1, so c.out.findings is undefined and the fix loop gets `check refused: undefined` (the final wave gets `left red checks: undefined` or `check --final refused: undefined`). Use the error id in those findings until W9 replaces them.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "add_when": "The spec that finishes W9-W12 of no-free-text-in-runner rewrites these lines; check they cite the error id.",
+  "id": "minor-ecd307da"
+}
