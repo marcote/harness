@@ -1,0 +1,547 @@
+{
+  "id": "agent-file-retry",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 2,
+  "goal": {
+    "text": "A bad agent output file costs one retry of that agent, not the run. A resumed final phase does not triage the same minor entries again.",
+    "source": {
+      "quote": "Wanted: memory minors leaves out final-origin minors of the run, and the workflow re-asks an agent once when record or merge exits 2 on its file."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An agent file that record or merge refuses gets that agent asked again once before the item or the final fails.",
+      "source": {
+        "quote": "the workflow re-asks an agent once when record or merge exits 2 on its file"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "On a resume, the final reviewer gets only the open minor entries of the run that no final reviewer of the run has triaged.",
+      "source": {
+        "quote": "memory minors leaves out final-origin minors of the run"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness memory minors <run> returns every open minor entry whose origin.run is the run, final-origin entries included.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        13,
+        13
+      ],
+      "blob": "3913dba238500bab100ca9d860776d3b1f7989b1"
+    },
+    {
+      "id": "F2",
+      "claim": "finalPhase reads memory minors before the final review, then records the final round, which writes the final reviewer's own Minor findings as minor entries; only the ids sent to fix are passed on, as --fixed.",
+      "file": "workflows/run.mjs",
+      "symbol": "finalPhase",
+      "lines": [
+        314,
+        331
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F3",
+      "claim": "Each memory entry record writes has origin {by, run, item}, so the final reviewer's minor entries have origin.item final.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        168,
+        168
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    },
+    {
+      "id": "F4",
+      "claim": "record and merge refuse a named file with exit 2 when its name has no role, it cannot be read, or it fails its role schema, when a finding id repeats across the named files, and when a ruling matches no finding id.",
+      "file": "lib/cmd/record.mjs",
+      "symbol": "fromFiles",
+      "lines": [
+        48,
+        122
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    },
+    {
+      "id": "F5",
+      "claim": "For a command that names a run, the dispatcher writes the error text to errors.jsonl and prints only code, command and error_id.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        41,
+        50
+      ],
+      "blob": "e0d96ef9a84a61ab4dc13e3b2c0dc19954d81153"
+    },
+    {
+      "id": "F6",
+      "claim": "harness() in the workflow throws on any exit other than 0, or 1 from a check command, so a record or merge that exits 2 fails the item.",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        92,
+        95
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F7",
+      "claim": "harness() already starts a new runner, up to 3, when a runner changed the command (TRANSCRIPTION or another fp).",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        74,
+        90
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F8",
+      "claim": "The reviewer writes exactly 1 output file with the Write tool, with no shell in between; the implementer, refuter, adjudicator and explorer docs say the same.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        73,
+        73
+      ],
+      "blob": "2598e72a7b67f0d6ac316e1f25caa0b70b334347"
+    },
+    {
+      "id": "F9",
+      "claim": "record --fixed sets the named minor entries to done; no ledger field records which minor entries the final reviewer sent to backlog.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        228,
+        228
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Both guards hold. The CLI names the failing file and the workflow asks its agent again once. Each agent checks its own file with harness validate after writing it.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "memory minors leaves out the minor entries the final reviewer created and the ones any final reviewer of the run already sent to backlog.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "When the CLI refuses the retried agent's file again, the item or the final fails as today, with a BLOCKED record that cites the error ref.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The retry sends the same prompt plus retry {file, error_id}. The agent rewrites only its output file and does not redo its work, so an implementer's commit stands. It reads the error text from errors.jsonl by its id.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "harness record <run> final --backlog <ids> writes the minor ids the final reviewer sent to backlog into the final ledger record, field backlog.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D6",
+      "text": "A file is at fault when it fails its schema or is missing. It is also at fault when the CLI cannot read it, when it holds a ruling for no finding id, or when it repeats a finding id of an earlier named file.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D7",
+      "text": "The self-check is harness validate <path> [--prefix <p>]. It takes the role from the file name and checks that role's schema. With --prefix, it checks that each id starts with the prefix.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Only the agent whose file was refused runs again; refuters that judged a retried reviewer's earlier ids are not rerun, and a finding without a verdict stays open as today.",
+      "risk": "A retried reviewer's new ids get no refutation, so the item spends an extra fix round.",
+      "signal": "The fix-rounds signal crosses for an item of a run that retried an agent."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run workflow (workflows/run.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "harness record and harness merge"
+    },
+    {
+      "id": "U3",
+      "name": "harness validate"
+    },
+    {
+      "id": "U4",
+      "name": "agent docs (agents/*.md)"
+    },
+    {
+      "id": "U5",
+      "name": "harness memory minors"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "When record or merge refuses a named agent file, its output names that file in field file, next to code and error_id.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R2",
+      "area": "workflow",
+      "text": "When record or merge exits 2 with a file, the workflow asks the agent that wrote that file again, once, then runs the same record or merge again.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R3",
+      "area": "workflow",
+      "text": "When the repeated record or merge refuses a file again, the item or the final fails. Its BLOCKED record cites the error ref, and no third attempt runs.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "harness validate <path> [--prefix <p>] exits 0 when the file passes the schema of the role its name gives and each id starts with the prefix. Otherwise it exits 2 with the errors.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "agents",
+      "text": "The implementer, reviewer, refuter, adjudicator and explorer docs tell the agent to run harness validate on its output file after writing it. The agent adds --prefix when the prompt gives one, and fixes the file until it passes.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R6",
+      "area": "agents",
+      "text": "The agent docs cover a prompt with retry. The agent reads the error from errors.jsonl by its id and rewrites only its output file, without redoing its work.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R7",
+      "area": "cli",
+      "text": "harness record <run> final --backlog <ids> writes those ids into the final ledger record, field backlog.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R8",
+      "area": "workflow",
+      "text": "The final phase passes the minor ids the final reviewer sent to backlog to record with --backlog.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R9",
+      "area": "cli",
+      "text": "harness memory minors <run> leaves out minor entries whose origin.item is final.",
+      "source": {
+        "quote": "memory minors leaves out final-origin minors of the run"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S7",
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R10",
+      "area": "cli",
+      "text": "harness memory minors <run> also leaves out minor ids that a final ledger record of the run lists in backlog.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S7",
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ]
+    },
+    {
+      "id": "R11",
+      "area": "workflow",
+      "text": "The retry prompt is the agent's same prompt plus retry {file, error_id}.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R12",
+      "area": "cli",
+      "text": "record and merge name the file at fault: one that fails its schema, is missing or unreadable, holds a ruling for no finding id, or repeats an earlier file's finding id.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R13",
+      "area": "cli",
+      "text": "record final --backlog exits 2 and writes nothing when an id is not an open minor entry of the run.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "priority": "must",
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A reviewer file that fails its schema is named",
+      "surface": "U2",
+      "given": [
+        "a run dir whose W1 dir holds review-0.json without issues"
+      ],
+      "when": "harness record runs for W1 with --level full --status DONE --round review-0.json",
+      "then": [
+        "it exits 2 and prints file review-0.json with code USAGE and an error_id",
+        "errors.jsonl holds that error_id with the schema error",
+        "record writes no ledger record and no memory entry"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "A bad ruling and a repeated id blame the right file",
+      "surface": "U2",
+      "given": [
+        "review-0.json with finding W1-r0-1 and rulings.json with a ruling for W1-r0-9",
+        "review-0.json and ponytail-0.json that both hold finding id W1-r0-1"
+      ],
+      "when": "harness record runs once with --round review-0.json --rulings rulings.json, and once with --round review-0.json,ponytail-0.json",
+      "then": [
+        "the first exits 2 with file rulings.json",
+        "the second exits 2 with file ponytail-0.json"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A reviewer is asked again once and the item merges",
+      "surface": "U1",
+      "given": [
+        "a reviewer whose first file for W1 has no issues key and whose second file is valid"
+      ],
+      "when": "the run workflow runs W1",
+      "then": [
+        "the workflow asks the reviewer twice, and the second prompt has retry with file review-0.json and the error_id",
+        "W1 merges",
+        "the workflow asks no other agent of W1 again"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "A file refused twice fails the item",
+      "surface": "U1",
+      "given": [
+        "an implementer whose file for W1 fails its schema on every attempt"
+      ],
+      "when": "the run workflow runs W1",
+      "then": [
+        "the workflow asks the implementer exactly twice",
+        "W1 fails with a BLOCKED record whose finding cites the error ref",
+        "the run ends with status failed"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "harness validate checks schema and prefix",
+      "surface": "U3",
+      "given": [
+        "a valid reviewer file review-0.json whose issue id is W1-r0-1"
+      ],
+      "when": "harness validate runs on it with --prefix W1-r0-, then with --prefix W1-p0-, then on a copy without issues",
+      "then": [
+        "the first exits 0",
+        "the second exits 2 and names W1-r0-1",
+        "the third exits 2 and names the missing issues key"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Agent docs name the self-check and the retry",
+      "surface": "U4",
+      "given": [
+        "agents/implementer.md, reviewer.md, refuter.md, adjudicator.md and explorer.md"
+      ],
+      "when": "a test reads the docs",
+      "then": [
+        "each tells the agent to run harness validate on its output file after writing it",
+        "each tells an agent with retry to read errors.jsonl by the error_id and rewrite only its output file"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "memory minors leaves out triaged and final-origin entries",
+      "surface": "U5",
+      "given": [
+        "open minor entries M1 and M2 of run r1 from item W1, and M3 of run r1 from item final",
+        "harness record r1 final --level full --status DONE --backlog M2 has run"
+      ],
+      "when": "harness memory minors r1 runs",
+      "then": [
+        "it prints ids [M1]",
+        "the final ledger record lists backlog [M2]",
+        "record final --backlog with an id that is not an open minor entry of r1 exits 2"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "A resumed final phase does not triage again",
+      "surface": "U1",
+      "given": [
+        "a run whose final reviewer sent M1 to backlog and found 1 Minor of its own, and whose final finish then failed"
+      ],
+      "when": "the run resumes and reaches the final phase again",
+      "then": [
+        "the first final record passed --backlog with M1",
+        "the second final reviewer prompt lists neither M1 nor the final-origin minor entry"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Retrying a runner, which harness() already does on a changed command.",
+      "source": {
+        "fact": "F7"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-12T23:31:47Z",
+    "sha256": "832f2aea57ff1a08020eac7f0fa3c14a29790a4ca4a3ee6ebcb2912428127591",
+    "by": [
+      "R4.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "On a resume that reaches the final phase again, harness memory minors returns the Minor findings the earlier session's final reviewer created (R109 sent them to the backlog), so the final reviewer triages them again.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Also, an agent file that fails its schema fails the item or the final with no retry of that agent; on 0.2.3 the Workflow structured-output schema made the agent retry.",
+      "label": "lost_intent",
+      "ref": "R2"
+    }
+  ]
+}

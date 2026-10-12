@@ -1,0 +1,33 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "agent-file-retry",
+    "ref": "D7"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/record.mjs",
+    "bin/harness.mjs",
+    "test/record-files.test.mjs",
+    "lib/cmd/validate.mjs",
+    "test/validate.test.mjs",
+    "agents/implementer.md",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "test/agents.test.mjs",
+    "lib/cmd/memory.mjs",
+    "schemas/ledger-record.schema.json",
+    "test/agent-file-retry.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/final-backlog.test.mjs"
+  ],
+  "origin": {
+    "by": "R4.Q1",
+    "spec": "agent-file-retry"
+  },
+  "id": "decision-037111d1"
+}

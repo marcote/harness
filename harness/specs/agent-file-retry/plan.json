@@ -1,0 +1,675 @@
+{
+  "spec": {
+    "id": "agent-file-retry",
+    "sha256": "832f2aea57ff1a08020eac7f0fa3c14a29790a4ca4a3ee6ebcb2912428127591"
+  },
+  "base": "79493d71975e816a1a05f2b1160bb3f2d4fd7294",
+  "level": "full",
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness memory minors <run> returns every open minor entry whose origin.run is the run, final-origin entries included.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        13,
+        13
+      ],
+      "blob": "3913dba238500bab100ca9d860776d3b1f7989b1"
+    },
+    {
+      "id": "F2",
+      "claim": "finalPhase reads memory minors before the final review, then records the final round, which writes the final reviewer's own Minor findings as minor entries; only the ids sent to fix are passed on, as --fixed.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        314,
+        331
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F3",
+      "claim": "Each memory entry record writes has origin {by, run, item}, so the final reviewer's minor entries have origin.item final.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        168,
+        168
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    },
+    {
+      "id": "F4",
+      "claim": "record and merge refuse a named file with exit 2 when its name has no role, it cannot be read, or it fails its role schema, when a finding id repeats across the named files, and when a ruling matches no finding id.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        48,
+        122
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    },
+    {
+      "id": "F5",
+      "claim": "For a command that names a run, the dispatcher writes the error text to errors.jsonl and prints only code, command and error_id.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        41,
+        50
+      ],
+      "blob": "e0d96ef9a84a61ab4dc13e3b2c0dc19954d81153"
+    },
+    {
+      "id": "F6",
+      "claim": "harness() in the workflow throws on any exit other than 0, or 1 from a check command, so a record or merge that exits 2 fails the item.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        92,
+        95
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F7",
+      "claim": "harness() already starts a new runner, up to 3, when a runner changed the command (TRANSCRIPTION or another fp).",
+      "file": "workflows/run.mjs",
+      "lines": [
+        74,
+        90
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F8",
+      "claim": "The reviewer writes exactly 1 output file with the Write tool, with no shell in between; the implementer, refuter, adjudicator and explorer docs say the same.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        73,
+        73
+      ],
+      "blob": "2598e72a7b67f0d6ac316e1f25caa0b70b334347"
+    },
+    {
+      "id": "F9",
+      "claim": "record --fixed sets the named minor entries to done; no ledger field records which minor entries the final reviewer sent to backlog.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        228,
+        228
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    },
+    {
+      "id": "F10",
+      "claim": "ROLE maps an agent file name to its role and SCHEMA maps the role to its schema under schemas/; neither is exported, so no other command can check a file the way record does.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        33,
+        35
+      ],
+      "blob": "30f611f46c11acbca3931807972822b507d832ce"
+    },
+    {
+      "id": "F11",
+      "claim": "The dispatcher loads lib/cmd/<cmd>.mjs by name and refuses a name with no file there with exit 2; lib/cmd has no validate.mjs, so harness validate is an unknown command today. A command outside RUN_COMMANDS prints its error text as {error}.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        28,
+        53
+      ],
+      "blob": "e0d96ef9a84a61ab4dc13e3b2c0dc19954d81153"
+    },
+    {
+      "id": "F12",
+      "claim": "validate(schema, value) returns [{pointer, message}]; a missing key gives the message 'missing required property <key>'.",
+      "file": "lib/validate.mjs",
+      "lines": [
+        15,
+        47
+      ],
+      "blob": "b8f47be7690b70d5da1f10f10c1d8c09c91a341f"
+    },
+    {
+      "id": "F13",
+      "claim": "merge calls record's prepare before it merges, so a file merge refuses goes through the same fromFiles error path as record.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        15,
+        16
+      ],
+      "blob": "6d3fc81a4c4de2b8c2be06e4bf70a221af41421a"
+    },
+    {
+      "id": "F14",
+      "claim": "The workflow puts each agent file at <root>/.harness/runs/<run>/<item>/<name> (fileOf) and the dispatcher appends errors at .harness/runs/<run>/errors.jsonl, so errors.jsonl sits in the parent of the dir of the prompt field out.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        99,
+        102
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F15",
+      "claim": "An item that throws gets harness record <run> <item> --status BLOCKED --error <ref> (guarded in schedule), and a final-phase command that throws gets the same final record through finalCli and failFinal; the run then ends failed.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        257,
+        297
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F16",
+      "claim": "Agents ask with agent(`<text> ${data(payload)}`, opts): implementNext (impl-N.json), the explorer (explore.json), assess (review-N.json, ponytail-N.json), refute (refute-N-k.json), adjudicate (rulings.json), fixWave (final impl-N.json) and finalPhase (final review-0.json).",
+      "file": "workflows/run.mjs",
+      "lines": [
+        130,
+        320
+      ],
+      "blob": "9c15c8babcd80e9fc24ab2517ffbe1eb75c82776"
+    },
+    {
+      "id": "F17",
+      "claim": "The workflow test stub parses each agent prompt's data into d, logs every agent call in calls and every runner in log, and builds the reviewer file with c.issues.map, so a reviewer hook cannot return a file without issues today.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        56,
+        120
+      ],
+      "blob": "a643c547dcb355fe947642cffca243662e344006"
+    },
+    {
+      "id": "F18",
+      "claim": "Every issue, spec entry and concern verdict id of a reviewer file starts with the prompt field prefix; only reviewer prompts carry a prefix.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        73,
+        73
+      ],
+      "blob": "2598e72a7b67f0d6ac316e1f25caa0b70b334347"
+    },
+    {
+      "id": "F19",
+      "claim": "The ledger record schema has additionalProperties false, so a backlog field needs its own property.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        199,
+        199
+      ],
+      "blob": "f81fb755a5547d09b6f63557bb3bdd5df66af64d"
+    },
+    {
+      "id": "F20",
+      "claim": "The existing test of a final reviewer file that fails its schema expects the run to fail with a BLOCKED final record; its stub returns the bad file on every call.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        176,
+        184
+      ],
+      "blob": "c79fb3710c422994f321b5585ab70334042548d2"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "record and merge name the file at fault on the usage error they throw, and the dispatcher prints it as file (R1, R12).",
+      "covers": [
+        "R1",
+        "R12"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "bin/harness.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F13"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "record and merge exit 2 output {code, command, error_id, file?}"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/record-files.test.mjs",
+          "name": "S1: a reviewer file without issues exits 2 with file review-0.json and writes nothing",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/record-files.test.mjs",
+          "name": "S2: a ruling for no finding id blames rulings.json and a repeated id blames the later file",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/errors.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "New lib/cmd/validate.mjs checks a file with the ROLE and SCHEMA that record.mjs exports, and checks reviewer ids against --prefix (R4).",
+      "covers": [
+        "R4"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "new code",
+      "files": {
+        "create": [
+          "lib/cmd/validate.mjs"
+        ],
+        "modify": [
+          "lib/cmd/record.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/validate.mjs"
+          },
+          {
+            "path": "bin/harness.mjs"
+          }
+        ],
+        "facts": [
+          "F10",
+          "F11",
+          "F12",
+          "F18"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness validate <path> [--prefix <p>]"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/validate.test.mjs",
+          "name": "S5: harness validate checks the role schema and the id prefix",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/validate.test.mjs"
+        }
+      ],
+      "rung_facts": [
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "Each of the 5 agent docs gets a harness validate self-check and a retry paragraph that reads errors.jsonl by error_id (R5, R6).",
+      "covers": [
+        "R5",
+        "R6"
+      ],
+      "scenarios": [
+        "S6"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/implementer.md",
+          "agents/reviewer.md",
+          "agents/refuter.md",
+          "agents/adjudicator.md",
+          "agents/explorer.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "test/agents.test.mjs"
+          }
+        ],
+        "facts": [
+          "F8",
+          "F14",
+          "F18"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness validate <path> [--prefix <p>]"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/agents.test.mjs",
+          "name": "S6: each agent doc names harness validate on its output file and the retry",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "record final takes --backlog with open minor ids of the run, and memory minors drops final-origin and backlog ids (R7, R9, R10, R13).",
+      "covers": [
+        "R7",
+        "R9",
+        "R10",
+        "R13"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "lib/cmd/memory.mjs",
+          "schemas/ledger-record.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "lib/cmd/memory.mjs"
+          },
+          {
+            "path": "lib/memory.mjs"
+          },
+          {
+            "path": "lib/io.mjs"
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F3",
+          "F9",
+          "F19"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness record <run> final --backlog <ids>",
+          "schemas/ledger-record.schema.json backlog"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/record-files.test.mjs",
+          "name": "S7: memory minors leaves out entries the final triaged and final-origin entries",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "deliverable": "harness() asks the agent that wrote a refused file once more with retry {file, error_id}, then repeats the same record or merge (R2, R3, R11).",
+      "covers": [
+        "R2",
+        "R3",
+        "R11"
+      ],
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/agent-file-retry.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs"
+          }
+        ],
+        "facts": [
+          "F6",
+          "F7",
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F20"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "record and merge exit 2 output {code, command, error_id, file?}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/agent-file-retry.test.mjs",
+          "name": "S3: a reviewer whose first file has no issues is asked again once and W1 merges",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/agent-file-retry.test.mjs",
+          "name": "S4: an implementer file refused twice fails W1 with a BLOCKED record",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agent-file-retry.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "deliverable": "finalPhase passes the minor ids the final reviewer sent to backlog to the final round record as --backlog (R8).",
+      "covers": [
+        "R8"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [
+        "W4",
+        "W5"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [
+          "test/final-backlog.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/s7-stop.test.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F15",
+          "F17"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness record <run> final --backlog <ids>"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/final-backlog.test.mjs",
+          "name": "S8: a resumed final phase does not triage the backlog or final-origin minors again",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/final-backlog.test.mjs"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "text": "The spec names record final --backlog only; the plan makes --backlog on any other item exit 2 with nothing written.",
+      "requirement": "R7"
+    }
+  ],
+  "approved": {
+    "at": "2026-10-12T23:40:32Z",
+    "sha256": "9be51712626c1e3c35074f59e51830261b7cbadf466fda00e4bc3b1c5be594ae",
+    "by": [
+      "R5.Q1"
+    ]
+  }
+}

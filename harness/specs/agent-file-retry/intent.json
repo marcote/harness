@@ -1,0 +1,60 @@
+{
+  "dictation": "On a resume that reaches the final phase again, harness memory minors returns the Minor findings the earlier session's final reviewer created (R109 sent them to the backlog), so the final reviewer triages them again. Also, an agent file that fails its schema fails the item or the final with no retry of that agent; on 0.2.3 the Workflow structured-output schema made the agent retry. Wanted: memory minors leaves out final-origin minors of the run, and the workflow re-asks an agent once when record or merge exits 2 on its file.\n",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - How an agent whose output file fails is retried: (a) the CLI names the failing file in its output (a file name, not free text) and the workflow re-asks the agent that wrote it once, then repeats the record or merge; (b) each agent self-checks its file with `harness file check <path>` after writing it and fixes it; (c) both. Recommended: a.\nQ2 - Which minors harness memory minors leaves out on a resume: (a) only those the final reviewer created (origin.item final); (b) also item minors an earlier session's final reviewer already sent to backlog, which needs that triage recorded in the ledger. Recommended: a.\nQ3 - When the retry fails too: (a) the item or the final fails as today, with a BLOCKED record citing the error ref; (b) it goes to the adjudicator. Recommended: a.\n",
+          "answer": "Q1 c, Q2 b, Q3 a\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Q4 - What the agent gets on the retry: (a) the same prompt plus `retry: {file, error_id}` and the rule to rewrite only its output file without redoing the work (an implementer's commit stands); it reads the error text from errors.jsonl by id, text the CLI wrote, never through a runner; (b) a short prompt that only asks to fix the file, without the item context. Recommended: a.\nQ5 - Where the final reviewer's backlog triage is recorded: (a) `harness record <run> final --backlog <ids>` writes it into the final ledger record (field backlog), and memory minors leaves out the ids any final record of the run lists, besides origin.item final; (b) a mark on the memory entry (triaged_by: <run>), which changes the memory schema. Recommended: a.\nQ6 - Which record or merge errors count as a file's fault and start the retry: (a) invalid schema, unreadable or missing file, a ruling whose id matches no finding (the adjudicator file), and a repeated finding id (blamed on the file named later); (b) only invalid schema and unreadable or missing file. Recommended: a.\nQ7 - Name and scope of the self-check command: (a) `harness validate <path>`: takes the role from the file name, validates that role's schema and, with --prefix, that each id starts with the prefix; implementer, reviewer, refuter, adjudicator and explorer run it after their Write; (b) `harness file check <path>`, schema only. Recommended: a.\n",
+          "answer": "q4 a, q5 a, q6 a, q7 a\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Q8 - Does `harness record <run> final --backlog <ids>` refuse ids that are not open minor entries of the run: (a) yes, it exits 2 and writes nothing, since a miscopied id would hide an entry from triage for good; (b) no, it writes what it gets. Recommended: a.\n",
+          "answer": "q8 a\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 1",
+          "answer": "si, apruebo. luego seguimos con el resto\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}
