@@ -105,6 +105,13 @@
    "threshold_text": "1 skipped merge in a run",
    "threshold": 1,
    "proposal": "Speed up the verify or raise merge.verify_max_seconds"
+  },
+  {
+   "id": "broken-plan",
+   "signal": "Item stopped with class broken_plan",
+   "threshold_text": "1 item",
+   "threshold": 1,
+   "proposal": "Tighten the plan.slice limits in the constitution"
   }
  ]
 }
