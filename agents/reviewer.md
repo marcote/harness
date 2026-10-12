@@ -65,7 +65,7 @@ Each scenario has exactly one acceptance test at its surface that asserts its `t
 ## Severity
 
 - `Critical`: wrong behavior, data loss or a security hole.
-- `Important`: this item cannot be trusted until fixed: incorrect or fragile behavior, a missed requirement, the ladder findings above, swallowed errors, verbatim duplication of a logic block.
+- `Important`: this item cannot be trusted until fixed: incorrect or fragile behavior, a missed requirement, the ladder findings above, swallowed errors, verbatim duplication of a logic block, a real run on the spec branch that no longer works after the item merges (for example a changed prompt, schema or CLI output whose consumer was not updated).
 - `Minor`: polish. Broader coverage is Minor.
 
 Set `principle` to the principle id (for example `P1`) when a finding breaks one. Judge only principles with `enforced_by: review`; the harness checks the others.

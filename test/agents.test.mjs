@@ -16,3 +16,15 @@ test('the frontmatter tools of reviewer, refuter, adjudicator, explorer and impl
     assert.match(text, new RegExp(`schemas/agents/${role}\\.schema\\.json`), role);
   }
 });
+
+test('S6: planner.md names plan.slice and says to split a breaching item and to update a contract\'s consumers in the same item or keep the old shape; reviewer.md makes a real run that no longer works on the spec branch after the merge Important; plan SKILL.md step 5 writes a P15 lint-ignore entry with the answer id when the user keeps the item', () => {
+  const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
+  assert.match(planner, /`plan\.slice`/);
+  assert.match(planner, /Split such an item into slices/);
+  assert.match(planner, /updates each consumer of it in the same item, or keeps the old shape working/);
+  const reviewer = readFileSync(join(AGENTS, 'reviewer.md'), 'utf8');
+  assert.match(reviewer, /`Important`:[^\n]*a real run on the spec branch that no longer works after the item merges/);
+  const skill = readFileSync(join(AGENTS, '..', 'skills', 'plan', 'SKILL.md'), 'utf8');
+  assert.match(skill, /P15 failure[^\n]*split \(recommended\) or keep/);
+  assert.match(skill, /"rule": "P15"[^\n]*the answer id that harness intent append printed[^\n]*lint-ignore\.json/);
+});
