@@ -25,7 +25,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   const ids = recs.map((r) => r.id);
 
   // when: the retro phase runs.
-  const retro = cli('retro', 'r1', '--tokens', '{"implement":3000,"review":900}');
+  const retro = cli('retro', 'r1', '--tokens', 'implement=3000,review=900');
   assert.equal(retro.code, 0, JSON.stringify(retro.out));
   const p3 = retro.out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([p3.value, p3.threshold, p3.crossed, p3.evidence], [3, 3, true, ids]);
@@ -37,7 +37,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
 
   // then[4]: each assumption is held, broken or unseen.
   assert.deepEqual(retro.out.assumptions.map((a) => [a.id, a.status]), [['A1', 'held'], ['A2', 'broken'], ['A3', 'held']]);
-  assert.equal(cli('retro', 'empty', '--tokens', '{}').out.assumptions[0].status, 'unseen');
+  assert.equal(cli('retro', 'empty', '--tokens', '').out.assumptions[0].status, 'unseen');
 
   // then[0], then[1]: 1 pending proposal for P3 citing the 3 ledger ids.
   const added = cli('proposal', 'add', JSON.stringify({
@@ -54,7 +54,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.equal(cli('proposal', 'verdict', 'gate-r1-2').code, 2); // no reason
   assert.equal(cli('proposal', 'verdict', 'gate-r1-9', '--reason', 'x').code, 2); // no such correction
   assert.equal(cli('proposal', 'verdict', 'gate-r1-2', '--reason', 'one-off scope call').code, 0);
-  const closed = cli('retro', 'r1', '--tokens', '{}').out;
+  const closed = cli('retro', 'r1', '--tokens', '').out;
   assert.deepEqual(closed.open_corrections, []);
   assert.equal(closed.needs_proposer, true); // A2 is broken and has no proposal yet
 
@@ -68,7 +68,7 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
 
   // An accepted proposal is remembered: with A2 unseen, the proposer is not re-triggered for P3.
   put('.harness/runs/r1/assumptions-seen.json', {});
-  assert.equal(cli('retro', 'r1', '--tokens', '{}').out.needs_proposer, false);
+  assert.equal(cli('retro', 'r1', '--tokens', '').out.needs_proposer, false);
 
   // R94, R95: harness accept writes a dictation; a rejection stores its reason and doubles the threshold.
   cli('proposal', 'add', JSON.stringify({ target: 'harness', change: 'Tighten the reviewer rubric.', evidence: ['x'], expected_effect: 'Fewer refuted findings.' }));
@@ -79,13 +79,13 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.equal(cli('proposal', 'reject', 'finding-P3.2').code, 2); // no reason
   writeFileSync(join(dir, '.harness/reason.txt'), '- review is $(fine)');
   assert.equal(cli('proposal', 'reject', 'finding-P3.2', '--reason-file', '.harness/reason.txt').out.reason, '- review is $(fine)');
-  const again = cli('retro', 'r1', '--tokens', '{}').out.signals.find((s) => s.signal === 'finding-P3');
+  const again = cli('retro', 'r1', '--tokens', '').out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([again.threshold, again.crossed], [6, false]);
 
   // R87: merge-fail and lite-failures are computed over the ledgers.
   const bad = { severity: 'Important', text: 'integration: merging x failed: conflicts' };
   put('.harness/runs/r2/ledger.jsonl', ['W1', 'W2'].map((item) => JSON.stringify({ id: `r2-${item}`, at: '2026-02-01T00:00:00Z', run: 'r2', item, level: 'lite', status: 'DONE', findings: [bad] })).join('\n') + '\n');
-  const sig = cli('retro', 'r2', '--tokens', '{}').out.signals;
+  const sig = cli('retro', 'r2', '--tokens', '').out.signals;
   const m = sig.find((x) => x.signal === 'merge-fail');
   assert.deepEqual([m.value, m.crossed, m.evidence], [2, true, ['r2-W1', 'r2-W2']]);
   assert.deepEqual([sig.find((x) => x.signal === 'lite-failures').value], [1]);
@@ -97,7 +97,7 @@ test('retro flags a verify-seconds jump of 50% over the last runs and any verify
   mkdirSync(join(dir, 'harness'), { recursive: true });
   const les = (run, signal, value) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed: false }] });
   writeFileSync(join(dir, 'harness/lessons.jsonl'), [les('merge-a-W1', 'verify-seconds', 10), les('merge-b-W1', 'verify-seconds', 10), les('merge-c-W1', 'verify-seconds', 20), les('merge-c-W2', 'verify-seconds', 20), les('merge-d-W1', 'verify-skipped', 99)].join('\n') + '\n');
-  const sig = (r) => cli('retro', r, '--tokens', '{}').out.signals;
+  const sig = (r) => cli('retro', r, '--tokens', '').out.signals;
   const v = sig('c').find((s) => s.signal === 'verify-seconds');
   assert.deepEqual([v.value, v.threshold, v.crossed], [100, 50, true]); // 20 vs mean(10, 10)
   assert.equal(sig('d').find((s) => s.signal === 'verify-skipped-merges').crossed, true);
@@ -119,11 +119,11 @@ test('the retro counts findings and NEEDS_CONTEXT from every round, and marks a 
   ].map((x, k) => ({ id: `r1-${item}-${k}`, at: `2026-01-0${i + 1}T00:0${k}:00Z`, run: 'r1', item, level: 'full', ...x })));
   put('.harness/runs/r1/ledger.jsonl', recs.map((x) => JSON.stringify(x)).join('\n') + '\n');
   const sig = (out, name) => out.signals.find((s) => s.signal === name);
-  let out = cli('retro', 'r1', '--tokens', '{}').out;
+  let out = cli('retro', 'r1', '--tokens', '').out;
   assert.deepEqual([sig(out, 'finding-P3').value, sig(out, 'finding-P3').crossed, sig(out, 'finding-P3').proposed], [3, true, undefined]);
   assert.equal(sig(out, 'needs-context').value, 33);
   assert.equal(cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'c', evidence: ['r1-W1-2'], expected_effect: 'e' })).code, 0);
-  out = cli('retro', 'r1', '--tokens', '{}').out;
+  out = cli('retro', 'r1', '--tokens', '').out;
   assert.equal(sig(out, 'finding-P3').proposed, true);
 });
 
@@ -139,7 +139,7 @@ test('a correction of an earlier run stays open, and a crossed signal carries th
   put('.harness/runs/r1/ledger.jsonl', ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'].map((item) => JSON.stringify({ id: `r1-${item}`, at: '2026-01-02T00:00:00Z', run: 'r1', item, level: 'full', status: 'DONE', findings: [finding] })).join('\n') + '\n');
   put('harness/proposals.json', [{ id: 'finding-P3.1', status: 'rejected', target: 'project', change: 'set level = "lite"', reason: 'lite skips the refuter', evidence: [], expected_effect: 'e' }]);
 
-  const out = cli('retro', 'r1', '--tokens', '{}').out;
+  const out = cli('retro', 'r1', '--tokens', '').out;
   assert.deepEqual(out.open_corrections, [{ key: 'gate-r0-1', text: 'Gate 2: split W3' }]);
   const p3 = out.signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([p3.threshold, p3.crossed, p3.rejected], [6, true, [{ change: 'set level = "lite"', reason: 'lite skips the refuter' }]]);
@@ -189,7 +189,7 @@ test('fidelity refutations count once per spec across runs, and a run dir withou
   // A run that failed before any ledger record, with 1 gate correction.
   put('.harness/runs/s-202601030000/corrections.json', ['Gate 2: split W1']);
 
-  const out = cli('retro', 's-202601020000', '--tokens', '{}').out;
+  const out = cli('retro', 's-202601020000', '--tokens', '').out;
   const fid = out.signals.find((x) => x.signal === 'fidelity-s');
   assert.deepEqual([fid.value, fid.evidence], [2, ['R1', 'R2']]);
   assert.ok(out.open_corrections.some((c) => c.key === 'gate-s-202601030000-1'));
@@ -215,7 +215,7 @@ test('verify signals compare with earlier runs only and verify-skipped goes thro
   const les = (run, signal, value) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed: false }] });
   // Run a merged at 20 s, then run b at 40 s and run c at 10 s with 1 skipped verify.
   put('harness/lessons.jsonl', [les('merge-a-W1', 'verify-seconds', 20), les('merge-b-W1', 'verify-seconds', 40), les('merge-c-W1', 'verify-seconds', 10), les('merge-c-W2', 'verify-skipped', 99)].join('\n') + '\n');
-  const sig = (r) => cli('retro', r, '--tokens', '{}').out.signals;
+  const sig = (r) => cli('retro', r, '--tokens', '').out.signals;
   // Retro of b compares with a only (+100%), not with c that came later.
   assert.equal(sig('b').find((s) => s.signal === 'verify-seconds').value, 100);
   const sk = sig('c').find((s) => s.signal === 'verify-skipped-merges');
@@ -239,7 +239,7 @@ test('a run input with the wrong shape names its file (bad usage, exit 2)', () =
   const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
   mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
   writeFileSync(join(dir, '.harness/runs/r1/corrections.json'), JSON.stringify([{ text: 'Gate 1: scope' }]));
-  const r = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', '{}'], { cwd: dir, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', ''], { cwd: dir, encoding: 'utf8' });
   assert.equal(r.status, 2);
   assert.match(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').at(-1)).error, /corrections\.json must be an array of non-empty strings/);
 });
@@ -259,7 +259,7 @@ test('fix-rounds counts transcription items with 3+ fix rounds, and backlog-open
     put(`.harness/runs/${run}/git.json`, { spec: `harness/${slug}`, slug, base: 'x' });
     put(`.harness/runs/${run}/ledger.jsonl`, rec(run, 'W1', 1, `2026-01-0${day}T00:00:00Z`) + '\n');
   }
-  const sig = cli('retro', 'c1', '--tokens', '{}').out.signals;
+  const sig = cli('retro', 'c1', '--tokens', '').out.signals;
   const fr = sig.find((s) => s.signal === 'fix-rounds');
   assert.deepEqual([fr.value, fr.evidence], [1, ['a1-W1-4']]);
   const bo = sig.find((s) => s.signal === 'backlog-open-minor-0001');

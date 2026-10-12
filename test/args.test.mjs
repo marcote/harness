@@ -53,7 +53,7 @@ test('harness args run prints the slim run args, which pass args-check; a resume
   assert.deepEqual([a.done, a.prior], [[], []]);
   // levels keep only this level's column.
   assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
-  r = f.cli('args-check', 's', 'lite', '--hashes', JSON.stringify(fingerprint(a, 'lite')));
+  r = f.cli('args-check', 's', 'lite', '--hashes', Object.entries(fingerprint(a, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
   assert.equal(r.code, 0, JSON.stringify(r.out));
 
   mkdirSync(join(f.root, '.harness/runs/s-202610111955'), { recursive: true });

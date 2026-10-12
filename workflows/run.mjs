@@ -405,7 +405,7 @@ let status = 'done', error, finished, state = {};
 try {
   phase('items');
   // R172: the args the caller copied match the approved files, or the run stops before any item.
-  await harness('args-check', plan.spec.id, level, '--hashes', fingerprint(args));
+  await harness('args-check', plan.spec.id, level, '--hashes', Object.entries(fingerprint(args)).map(([k, v]) => `${k}=${v}`).join(','));
   state = await schedule();
   tick('items');
   if (!stopped && plan.items.every((i) => state[i.id] === 'merged')) {
@@ -430,7 +430,7 @@ phase('retro');
 // retro renders the report too (smoke 3: 1 runner, not 2); when retro fails, a runner of its own renders it.
 let retro, report;
 try {
-  retro = (await harness('retro', run, '--tokens', Object.fromEntries(phases.map((p) => [p.name, p.tokens])))).out;
+  retro = (await harness('retro', run, '--tokens', phases.map((p) => `${p.name}=${p.tokens}`).join(','))).out;
   report = retro.report;
 } catch (e) {
   retro = { error: e.message };
