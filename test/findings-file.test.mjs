@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -37,4 +37,28 @@ test('check writes its findings to check.json with ids, for a dirty worktree and
   const failed = run('check', 'r1', 'W1', '--base', base);
   assert.deepEqual([failed.status, failed.json.checks], [1, [{ run: 'exit 3', exit: 3 }]]);
   assert.ok(found().id === 'W1-check-1' && found().text.startsWith('check '));
+});
+
+test('a failed merge writes merge.json with W2-merge, and a second begin empties the item dir', () => {
+  const root = mkdtempSync(join(tmpdir(), 'merge file '));
+  const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+  const run = (...a) => spawnSync(process.execPath, [bin, ...a], { cwd: root, encoding: 'utf8' });
+  g(root, 'init', '-q', '-b', 'main');
+  g(root, 'config', 'user.email', 't@example.com');
+  g(root, 'config', 'user.name', 't');
+  mkdirSync(join(root, 'harness/specs/s'), { recursive: true });
+  writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'node', verify: 'true' }, branching: { trunk: 'main' } }));
+  writeFileSync(join(root, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W2', checks: [{ kind: 'command', run: 'exit 3' }] }] }));
+  g(root, 'add', '-A');
+  g(root, 'commit', '-qm', 'init');
+  const wt = JSON.parse(run('begin', 'r1', 'W2', '--from', 'harness/s').stdout).worktree;
+  writeFileSync(join(wt, 'a.txt'), 'x\n');
+  g(wt, 'add', '-A');
+  g(wt, 'commit', '-qm', 'W2');
+  assert.equal(run('merge', 'r1', 'W2').status, 1);
+  const file = join(root, '.harness/runs/r1/W2/merge.json');
+  const f = JSON.parse(readFileSync(file, 'utf8')).findings;
+  assert.ok(f.length === 1 && f[0].id === 'W2-merge' && f[0].text.startsWith('integration:'));
+  run('begin', 'r1', 'W2', '--from', 'harness/s');
+  assert.equal(existsSync(file), false);
 });
