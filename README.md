@@ -167,14 +167,17 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.2.0. Validated by 4 live runs on test repos and 4 review rounds, with 95 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.2.0. Validated by 5 live runs and 4 review rounds, with 107 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Known limits:
 
 - Not in a marketplace yet: load it with `--plugin-dir`.
-- Default permission mode works, but an agent that writes files through the shell stops for a prompt. Use auto mode.
-- So far, live runs had 1 item per spec. Parallel waves, fix rounds, the breaker, stop and resume, and a trunk conflict
-  at finish are covered by workflow tests with stub agents, not yet by a live run.
+- Use auto mode. In default mode an agent that writes files through the shell stops for a prompt, and in headless
+  `claude -p` nobody answers it: the command is denied and the run stops with class `permission`.
+- To run harness on its own repo, load the plugin from a separate clone, so a run's merges never change the plugin it
+  is running.
+- The 5th live run, on harness itself, covered a parallel wave, fix rounds, adjudicator rulings, and stop and resume.
+  A trunk conflict at finish is covered only by workflow tests with stub agents.
 
 ## Credits and license
 
