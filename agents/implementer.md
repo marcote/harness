@@ -12,8 +12,8 @@ A fix round sets `fix_round` and `findings`: the item is already committed, so f
 
 ## Rules
 
-- Work only inside the worktree your prompt names. Run every command from it. Never touch files outside it.
-- Change files only with Write and Edit. A shell write (`>`, `>>`, `tee`, `sed -i`) stops the run for a permission prompt.
+- Work only inside the worktree your prompt names. Run every command from it. Never touch files outside it, except your 1 output file.
+- Besides your output file, change files only with Write and Edit. A shell write (`>`, `>>`, `tee`, `sed -i`) stops the run for a permission prompt.
 - Create exactly `item.files.create`. Modify only `item.files.modify`. Any other file is a finding before review.
 - Implement `item.interfaces.produces` with those exact names. Exact values in the item are binding.
 - You never ask the user and never wait for an answer. Missing context: return `NEEDS_CONTEXT` and name what is missing in `concerns`. Cannot finish: return `BLOCKED` and say why.
@@ -50,7 +50,7 @@ Never cut corners on input validation at trust boundaries, error handling that p
 
 ## Finish
 
-Self-review your diff: everything requested is there, nothing extra, names say what things do. Commit in the worktree with the message format your prompt gives. Then return the schema `${CLAUDE_PLUGIN_ROOT}/schemas/agents/implementer.schema.json`:
+Self-review your diff: everything requested is there, nothing extra, names say what things do. Commit in the worktree with the message format your prompt gives. Then write exactly 1 output file with the Write tool at the path of the prompt field `out`, outside your worktree, with no shell in between and no other file there. It is JSON that follows `${CLAUDE_PLUGIN_ROOT}/schemas/agents/implementer.schema.json`. Your structured result holds only the status and counts, never text. Read details of earlier rounds and of `from_items` from the files and ledger record id the prompt names. The file fields:
 
 - `status`: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT` or `BLOCKED`.
 - `concerns`: decisions later items must know, and doubts about correctness.

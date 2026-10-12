@@ -1,6 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "reviewer agent result",
+  "title": "reviewer agent file: each finding has an id that starts with the prompt prefix",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[\\w.-]+$" },
+    "entry": {
+      "type": "object",
+      "required": ["id", "what"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "what": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
   "type": "object",
   "required": [
     "concern_verdicts",
@@ -15,11 +27,13 @@
       "items": {
         "type": "object",
         "required": [
+          "id",
           "concern",
           "verdict",
           "why"
         ],
         "properties": {
+          "id": { "$ref": "#/$defs/id" },
           "concern": {
             "type": "string",
             "minLength": 1
@@ -49,24 +63,15 @@
       "properties": {
         "missing": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+          "items": { "$ref": "#/$defs/entry" }
         },
         "extra": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+          "items": { "$ref": "#/$defs/entry" }
         },
         "misunderstood": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+          "items": { "$ref": "#/$defs/entry" }
         }
       },
       "additionalProperties": false
@@ -76,12 +81,14 @@
       "items": {
         "type": "object",
         "required": [
+          "id",
           "severity",
           "file",
           "line",
           "what"
         ],
         "properties": {
+          "id": { "$ref": "#/$defs/id" },
           "severity": {
             "enum": [
               "Critical",

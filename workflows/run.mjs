@@ -180,7 +180,7 @@ function implement(item, wt, extra = {}, model) {
 async function assess(item, wt, res, previous) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   // R33: a failed check or a file outside the fence is a finding before review.
-  if (c.exit) return c.out.data?.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
+  if (c.exit) return c.out.findings ?? [{ severity: 'Important', text: `check refused: ${c.out.error}` }];
   const since = previous?.length && wt.reviewed;
   wt.reviewed = c.out.head;
   const ctx = { item, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, concerns: res.concerns, ...(since && { previous, since }) };
@@ -361,7 +361,7 @@ async function fixWave(findings, base = fork ?? plan.base) {
   if (res.stop) { stopped = { item: 'final', ...res.stop }; return false; }
   if (['NEEDS_CONTEXT', 'BLOCKED'].includes(res.status)) throw new Error(`final fix wave ${res.status}: ${res.concerns.join('; ') || 'no reason given'}`);
   const c = await harness('check', run, '--final', '--base', base);
-  if (c.exit) await failFinal(`final fix wave left red checks: ${(c.out.data?.findings ?? []).map((f) => f.text).join('; ') || c.out.error}`);
+  if (c.exit) await failFinal(`final fix wave left red checks: ${(c.out.findings ?? []).map((f) => f.text).join('; ') || c.out.error}`);
   return true;
 }
 
@@ -383,7 +383,7 @@ async function finalPhase() {
   } else {
     // D4: plan.final.checks run even when the final review sends nothing to fix; red checks go to the fix wave.
     const c = await harness('check', run, '--final', '--base', base);
-    if (c.exit && !(await fixWave(c.out.data?.findings ?? [{ severity: 'Important', text: `check --final refused: ${c.out.error}` }]))) return null;
+    if (c.exit && !(await fixWave(c.out.findings ?? [{ severity: 'Important', text: `check --final refused: ${c.out.error}` }]))) return null;
   }
   for (let wave = 0; ; wave++) {
     // finish audits first (smoke 3: 1 runner, not 2). An audit failure, like any finish error, is not a finding: the final records it.
@@ -405,7 +405,7 @@ let status = 'done', error, finished, state = {};
 try {
   phase('items');
   // R172: the args the caller copied match the approved files, or the run stops before any item.
-  await harness('args-check', plan.spec.id, level, '--hashes', fingerprint(args));
+  await harness('args-check', plan.spec.id, level, '--hashes', Object.entries(fingerprint(args)).map(([k, v]) => `${k}=${v}`).join(','));
   state = await schedule();
   tick('items');
   if (!stopped && plan.items.every((i) => state[i.id] === 'merged')) {
@@ -430,7 +430,7 @@ phase('retro');
 // retro renders the report too (smoke 3: 1 runner, not 2); when retro fails, a runner of its own renders it.
 let retro, report;
 try {
-  retro = (await harness('retro', run, '--tokens', Object.fromEntries(phases.map((p) => [p.name, p.tokens])))).out;
+  retro = (await harness('retro', run, '--tokens', phases.map((p) => `${p.name}=${p.tokens}`).join(','))).out;
   report = retro.report;
 } catch (e) {
   retro = { error: e.message };

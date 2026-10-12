@@ -1,0 +1,113 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
+const cli = (dir, ...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+const put = (dir, files) => {
+  mkdirSync(join(dir, '.harness/runs/r1/W1'), { recursive: true });
+  for (const [name, v] of Object.entries(files)) writeFileSync(join(dir, '.harness/runs/r1/W1', name), typeof v === 'string' ? v : JSON.stringify(v));
+};
+const review = (issues) => ({ concern_verdicts: [], spec: { missing: [], extra: [], misunderstood: [] }, issues, cannot_verify: [], outside_fence: [] });
+const important = { id: 'W1-r0-1', severity: 'Important', file: 'a.mjs', line: 3, what: 'bad name' };
+const minor = { id: 'W1-p0-1', severity: 'Minor', file: 'b.mjs', line: 1, what: 'drop the helper' };
+const impl = { status: 'DONE', concerns: ['c1'], skipped: [{ what: 's1', add_when: 'a1' }] };
+const ledger = (dir) => readFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+
+test('record builds the outcome from the named files only and prints only ids', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record files '));
+  put(dir, {
+    'impl-0-1.json': impl,
+    'review-0.json': review([important]),
+    'ponytail-0.json': review([minor]),
+    'refute-0-1.json': { verdicts: [{ id: 'W1-r0-1', refuted: false, why: 'it is real' }] },
+    'rulings-0.json': { rulings: [{ id: 'W1-r0-1', ruling: 'later', why: 'w', cost_if_wrong: 'c', deviation: false, action: 'defer' }] },
+    'review-1.json': 'not json',
+  });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json',
+    '--round', 'review-0.json,ponytail-0.json,refute-0-1.json', '--rulings', 'rulings-0.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.deepEqual(Object.keys(out).sort(), ['ledger', 'memory', 'open']);
+  assert.match(out.ledger, /^r1-W1-[0-9a-f]{8}$/);
+  assert.ok(out.memory.every((id) => /^[a-z]+-[0-9a-f]{8}$/.test(id)), out.memory.join());
+  assert.deepEqual(out.open, []);
+  assert.deepEqual(ledger(dir)[0].findings, [
+    { id: 'W1-r0-1', severity: 'Important', text: 'a.mjs:3 bad name', files: ['a.mjs'], refuted: false, refutation: 'it is real', ruling: 'later' },
+    { id: 'W1-p0-1', severity: 'Minor', text: 'b.mjs:1 drop the helper', files: ['b.mjs'] },
+  ]);
+  const mem = readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
+  assert.deepEqual(mem.map((e) => e.kind).sort(), ['concern', 'minor', 'parked', 'skipped']);
+});
+
+test('a tie of 2 refuters does not refute and joins both whys', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record tie '));
+  put(dir, {
+    'impl-0-1.json': impl,
+    'review-0.json': review([important]),
+    'refute-0-1.json': { verdicts: [{ id: 'W1-r0-1', refuted: true, why: 'yes' }] },
+    'refute-0-2.json': { verdicts: [{ id: 'W1-r0-1', refuted: false, why: 'no' }] },
+  });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json',
+    '--round', 'review-0.json,refute-0-1.json,refute-0-2.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.deepEqual(out.open, ['W1-r0-1']);
+  assert.deepEqual(ledger(dir)[0].findings, [
+    { id: 'W1-r0-1', severity: 'Important', text: 'a.mjs:3 bad name', files: ['a.mjs'], refuted: false, refutation: 'yes | no' },
+  ]);
+});
+
+const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+const begun = (prefix) => {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  g(dir, 'init', '-q', '-b', 'main');
+  g(dir, 'config', 'user.email', 't@example.com');
+  g(dir, 'config', 'user.name', 't');
+  mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
+  writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'true' }, branching: { trunk: 'main' } }));
+  writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W1', checks: [] }] }));
+  g(dir, 'add', '-A');
+  g(dir, 'commit', '-qm', 'init');
+  const b = cli(dir, 'begin', 'r1', 'W1', '--from', 'harness/s');
+  writeFileSync(join(b.out.worktree, 'a.mjs'), 'x\n');
+  g(b.out.worktree, 'add', '-A');
+  g(b.out.worktree, 'commit', '-qm', 'W1');
+  return dir;
+};
+
+test('merge with an unrefuted Important finding records the round, writes no memory and does not merge', () => {
+  const dir = begun('harness merge files ');
+  const head = g(dir, 'rev-parse', 'harness/s');
+  put(dir, { 'impl-0-1.json': impl, 'review-0.json': review([important, { ...minor, id: 'W1-r0-2' }]) });
+
+  const { code, out } = cli(dir, 'merge', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json', '--round', 'review-0.json');
+  assert.equal(code, 1, JSON.stringify(out));
+  assert.deepEqual(out, { merged: false, open: ['W1-r0-1'], ledger: out.ledger });
+  const rec = ledger(dir)[0];
+  assert.equal(rec.id, out.ledger);
+  assert.equal(rec.commit, undefined);
+  assert.deepEqual(rec.findings.map((f) => f.id), ['W1-r0-1']);
+  assert.equal(existsSync(join(dir, 'harness/memory')), false);
+  assert.equal(g(dir, 'rev-parse', 'harness/s'), head);
+});
+
+test('merge whose current round holds only a refuted Important and a Minor finding merges and records both', () => {
+  const dir = begun('harness merge refuted ');
+  put(dir, {
+    'impl-0-1.json': { status: 'DONE', concerns: [], skipped: [] },
+    'review-0.json': review([important, { ...minor, id: 'W1-r0-2' }]),
+    'refute-0-1.json': { verdicts: [{ id: 'W1-r0-1', refuted: true, why: 'not real' }] },
+  });
+  const { code, out } = cli(dir, 'merge', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json',
+    '--round', 'review-0.json,refute-0-1.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.equal(out.merged, true);
+  const rec = ledger(dir)[0];
+  assert.equal(rec.commit, g(dir, 'rev-parse', 'harness/s'));
+  assert.deepEqual(rec.findings.map((f) => [f.id, f.refuted]), [['W1-r0-1', true], ['W1-r0-2', undefined]]);
+  const mem = readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
+  assert.deepEqual(mem.map((e) => [e.kind, e.text]), [['minor', 'b.mjs:1 drop the helper']]);
+});

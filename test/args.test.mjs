@@ -53,7 +53,7 @@ test('harness args run prints the slim run args, which pass args-check; a resume
   assert.deepEqual([a.done, a.prior], [[], []]);
   // levels keep only this level's column.
   assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
-  r = f.cli('args-check', 's', 'lite', '--hashes', JSON.stringify(fingerprint(a, 'lite')));
+  r = f.cli('args-check', 's', 'lite', '--hashes', Object.entries(fingerprint(a, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
   assert.equal(r.code, 0, JSON.stringify(r.out));
 
   mkdirSync(join(f.root, '.harness/runs/s-202610111955'), { recursive: true });
@@ -103,4 +103,10 @@ test('harness args spec-check prints each requirement source text, previous verd
   assert.deepEqual(a.previous, [{ id: 'R1', refuted: false, key: 'k' }]);
   assert.ok(Array.isArray(a.uncited));
   assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
+});
+
+test('args-check --hashes and retro --tokens refuse a pair without =, with an empty key or a non-number', () => {
+  const f = fixture();
+  for (const h of ['a', '=ab', 'a=xyz', 'a=']) assert.equal(f.cli('args-check', 's', 'lite', '--hashes', h).code, 2, h);
+  for (const t of ['a', '=1', 'a=x', 'a=', 'a=Infinity']) assert.equal(f.cli('retro', 'r1', '--tokens', t).code, 2, t);
 });
