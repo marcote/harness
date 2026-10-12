@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "refuter agent result: 1 verdict per finding, in finding order",
+  "title": "refuter agent file: 1 verdict per finding, keyed by finding id",
   "type": "object",
   "required": [
     "verdicts"
@@ -11,10 +11,15 @@
       "items": {
         "type": "object",
         "required": [
+          "id",
           "refuted",
           "why"
         ],
         "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "refuted": {
             "type": "boolean"
           },
