@@ -59,11 +59,11 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.equal(t2.code, 0, JSON.stringify(t2.out));
     assert.notEqual(s.out.worktree, t2.out.worktree);
     for (const w of [s.out.worktree, t2.out.worktree]) { writeFileSync(join(w, 'w1.txt'), w); g(w, 'add', '-A'); g(w, 'commit', '-qm', 'W1'); }
-    // An --outcome that is not JSON is bad usage, refused before the merge (smoke 3 fusion).
-    assert.equal(cli('merge', 'r1', 'W1', '--outcome', '{bad').code, 2);
-    // An outcome record would refuse is refused before the merge too: a merged item without its record would run again on resume.
+    // R10: --outcome is bad usage, refused before the merge.
     const head = g(dir, 'rev-parse', 'harness/s');
-    const refused = cli('merge', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE', verdict: 'x' }));
+    assert.equal(cli('merge', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE' })).code, 2);
+    // An outcome record would refuse is refused before the merge too: a merged item without its record would run again on resume.
+    const refused = cli('merge', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-9.json');
     assert.equal(refused.code, 2, JSON.stringify(refused.out));
     assert.equal(g(dir, 'rev-parse', 'harness/s'), head);
     assert.equal(g(dir, 'rev-parse', '--verify', 'harness-wt/s-W1').length, 40);

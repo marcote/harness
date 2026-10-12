@@ -31,19 +31,24 @@ test('a command that throws with exit 2 makes the CLI exit 2; one without exit m
 // The real CLI in a throwaway project root.
 const real = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 const lib = new URL('../lib/cmd/args-check.mjs', import.meta.url);
-const outcome = JSON.stringify({ level: 'lite', status: 'DONE', concerns: ['c'] });
-const bigger = JSON.stringify({ level: 'lite', status: 'DONE', concerns: ['c'], skipped: [] });
-const project = () => mkdtempSync(join(tmpdir(), 'fp-'));
+const rec = ['record', 'r1', 'W5', '--level', 'lite', '--status', 'DONE', '--impl', 'impl-0-1.json'];
+// A project whose W5 implementer file carries 1 concern, so record writes 1 memory entry.
+const project = () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'fp-'));
+  mkdirSync(join(cwd, '.harness/runs/r1/W5'), { recursive: true });
+  writeFileSync(join(cwd, '.harness/runs/r1/W5/impl-0-1.json'), JSON.stringify({ status: 'DONE', concerns: ['c'], skipped: [] }));
+  return cwd;
+};
 const realCli = (cwd, ...a) => {
   const r = spawnSync(process.execPath, [real, ...a], { encoding: 'utf8', cwd });
   return { status: r.status, json: JSON.parse(r.stdout) };
 };
 const fpOf = async (...a) => { const { canon, fnv } = await import(lib); return fnv(canon(a.length === 1 && typeof a[0] === 'object' ? a[0] : a)); };
 
-test('the real CLI refuses harness record r1 W5 whose --fp was computed for an outcome with one more field: code TRANSCRIPTION, exit 2, no ledger and no memory entry', async () => {
+test('the real CLI refuses harness record r1 W5 whose --fp was computed for one more flag: code TRANSCRIPTION, exit 2, no ledger and no memory entry', async () => {
   const cwd = project();
-  const fp = await fpOf('record', 'r1', 'W5', '--outcome', bigger);
-  const r = realCli(cwd, 'record', 'r1', 'W5', '--outcome', outcome, '--fp', fp);
+  const fp = await fpOf(...rec, '--fixed', 'x');
+  const r = realCli(cwd, ...rec, '--fp', fp);
   assert.equal(r.status, 2);
   assert.equal(r.json.code, 'TRANSCRIPTION');
   assert.equal(existsSync(join(cwd, '.harness/runs/r1/ledger.jsonl')), false);
@@ -52,8 +57,8 @@ test('the real CLI refuses harness record r1 W5 whose --fp was computed for an o
 
 test('the real CLI runs harness record r1 W5 with a matching --fp: exit 0, its ledger and memory result, and fp equal to the sent value', async () => {
   const cwd = project();
-  const fp = await fpOf('record', 'r1', 'W5', '--outcome', outcome);
-  const r = realCli(cwd, 'record', 'r1', 'W5', '--outcome', outcome, '--fp', fp);
+  const fp = await fpOf(...rec);
+  const r = realCli(cwd, ...rec, '--fp', fp);
   assert.equal(r.status, 0);
   assert.equal(r.json.fp, fp);
   assert.match(r.json.ledger, /^r1-W5-/);
@@ -74,10 +79,11 @@ test('the real CLI answers an unknown command sent with a matching --fp with its
 // The return path: the runner copies stdout back, so the CLI signs it (ofp) and prints it copy-safe, like the arguments.
 test('with --fp the real CLI prints copy-safe ASCII signed with ofp, the fingerprint of the rest of the output', async () => {
   const cwd = project();
-  const odd = JSON.stringify({ level: 'lite', status: 'DONE', concerns: ["it's é — → 😀 `$HOME`!"] });
-  const fp = await fpOf('record', 'r1', 'W5', '--outcome', odd);
-  const r = spawnSync(process.execPath, [real, 'record', 'r1', 'W5', '--outcome', odd, '--fp', fp], { encoding: 'utf8', cwd });
-  assert.equal(r.status, 0, r.stdout);
+  // A bad --error ref is a usage error; since W2 it prints an error ref, so the odd text must not reach stdout raw.
+  const odd = [...rec, '--error', "it's é — → 😀 `$HOME`!"];
+  const fp = await fpOf(...odd);
+  const r = spawnSync(process.execPath, [real, ...odd, '--fp', fp], { encoding: 'utf8', cwd });
+  assert.equal(r.status, 2, r.stdout);
   assert.match(r.stdout, /^[ -&(-_a-~]*\n$/);
   assert.doesNotMatch(r.stdout, /[`$!]/);
   const { ofp, ...body } = JSON.parse(r.stdout);

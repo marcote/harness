@@ -127,3 +127,12 @@ test('record final with --round finish.json and --fixed <minor id> records final
   assert.deepEqual(ledger(dir).at(-1).findings.map((f) => f.id), ['final-finish']);
   assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out.ids, []);
 });
+
+// S10, R10: the outcome only comes from files.
+test('record with --outcome and a JSON object exits 2 and writes no ledger record', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record outcome '));
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  const { code } = cli(dir, 'record', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE' }));
+  assert.equal(code, 2);
+  assert.equal(existsSync(join(dir, '.harness/runs/r1/ledger.jsonl')), false);
+});

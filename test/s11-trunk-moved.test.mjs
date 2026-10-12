@@ -36,7 +36,7 @@ function setup() {
   g(begun.out.worktree, 'commit', '-qm', 'W1');
   const w1 = g(begun.out.worktree, 'rev-parse', 'HEAD');
   assert.equal(cli('check', 'r1', 'W1', '--base', begun.out.base).code, 0);
-  const merged = cli('merge', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE', findings: [], concerns: [] }));
+  const merged = cli('merge', 'r1', 'W1', '--level', 'full', '--status', 'DONE');
   assert.equal(merged.code, 0, JSON.stringify(merged.out));
   return { dir, log, g, cli, verify, w1 };
 }

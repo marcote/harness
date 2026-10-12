@@ -15,14 +15,12 @@ test('an out-of-fence finding becomes an observation entry that the next spec se
   const root = mkdtempSync(join(tmpdir(), 's13-'));
   spawnSync('git', ['init', '-q'], { cwd: root });
   const what = 'Rounding drops the last cent when a refund splits across 3 invoices.';
-  const outcome = {
-    level: 'full', status: 'DONE',
-    findings: [],
-    outside_fence: [{ file: 'src/billing.ts', what }],
-  };
+  mkdirSync(join(root, '.harness/runs/r1/W2'), { recursive: true });
+  const review = { concern_verdicts: [], spec: { missing: [], extra: [], misunderstood: [] }, issues: [], cannot_verify: [], outside_fence: [{ file: 'src/billing.ts', what }] };
+  writeFileSync(join(root, '.harness/runs/r1/W2/review-0.json'), JSON.stringify(review));
 
   // When: harness record W2 runs with the W2 reviewer output.
-  const rec = cli(root, 'record', 'r1', 'W2', '--outcome', JSON.stringify(outcome));
+  const rec = cli(root, 'record', 'r1', 'W2', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json');
   assert.equal(rec.status, 0, JSON.stringify(rec.json));
 
   // Then 0: harness/memory has 1 observation entry with files src/billing.ts.
@@ -143,7 +141,7 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   assert.equal(again.status, 1);
   assert.equal(again.json.finding, undefined);
   assert.match(JSON.parse(readFileSync(join(root, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').at(-1)).error, /no branch harness-wt\/s-W1: run harness begin r1 W1 first/);
-  assert.equal(run('record', 'r1', 'W1', '--outcome', JSON.stringify({ level: 'full', status: 'DONE' })).status, 0);
+  assert.equal(run('record', 'r1', 'W1', '--level', 'full', '--status', 'DONE').status, 0);
   const good = run('audit', 'r1');
   assert.equal(good.status, 0, JSON.stringify(good.json));
   assert.deepEqual(good.json.scenarios, [{ test: t, exit: 0 }]);
