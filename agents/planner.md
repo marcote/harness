@@ -17,7 +17,8 @@ Each work item declares `covers`, `scenarios`, `depends_on`, `files`, `context`,
 - A deliverable or check never asks to verify what a fact already settles: cite that fact in the item facts instead.
 - Each scenario has exactly one acceptance test at its surface. Each acceptance test lists the `then` items it asserts. Tests call the real surface. Mocks replace external systems only.
 - A test without a scenario needs reason `non_trivial_logic` or `regression`.
-- Keep each item's file fence small. More than 5 files is a warning.
+- Each item is a slice that builds, tests and merges on its own and leaves the trunk usable for a real run (R7). Plan lint P15 fails an item that exceeds `plan.slice.breach` of the `plan.slice` limits of the constitution, by default 3 of: covers 6, depends_on 3, files 8 (create plus modify) and deliverable sentences 20 (R7). Split such an item into slices (R7). More than 5 modified files stays a warning.
+- An item that changes an agent prompt, a schema or a CLI output also updates each consumer of it in the same item, or keeps the old shape working (R8).
 - Set the item `rung` to the ponytail ladder rung it stops at: reuse, stdlib, native, installed, one line, new code. Rung new code lists the facts that rule out reuse. A new dependency is marked for gate 2.
 
 ## Rules
