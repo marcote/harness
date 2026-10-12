@@ -145,7 +145,10 @@ test('agents see the text of covered requirements, and a test ratio above the fl
   const seen = (label) => calls.find((c) => c.label === label).d.requirements;
   for (const label of ['implement:W1', 'review:W1', 'final:review']) assert.deepEqual(seen(label), [{ id: 'R1', text: 'W1 exports 1.' }], label);
   // 49 test lines against 2 source lines: above the 40-line floor, so check sends it to the fix loop.
-  assert.match(readFileSync(calls.find((c) => c.label === 'implement:W1:fix1').d.files[0], 'utf8'), /ratio 49:2 is above 1/);
+  const fix1 = calls.find((c) => c.label === 'implement:W1:fix1').d;
+  assert.match(readFileSync(fix1.files[0], 'utf8'), /ratio 49:2 is above 1/);
+  // The ledger record the fix round names is in ledger_file.
+  assert.ok(readFileSync(fix1.ledger_file, 'utf8').split('\n').some((l) => l.includes(`"id":"${fix1.ledger}"`)));
 });
 
 test('refuter and adjudicator see the item, the final review diffs from the fork, a blocked final fixer fails the run', async () => {
@@ -167,6 +170,17 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
   assert.match(calls.find((c) => c.label === 'final:review').prompt, new RegExp(`git diff ${fork}\\.\\.\\.`));
   assert.equal(calls.find((c) => c.label === 'final:fix').d.item.files.modify.includes('W1.mjs'), true);
   assert.equal(result.status, 'failed');
+  assert.match(summaryOf(fx.dir), /^run r1 \(full\): failed: FIXWAVE:final\n/);
+});
+
+test('a final reviewer file that fails its schema fails the run with a final record', async () => {
+  const fx = fixture([['W1']]);
+  const { stub } = agents(fx.dir, { final: { bogus: 1 } });
+  const { result } = await runWorkflow(WF, args(fx), stub);
+  assert.equal(result.status, 'failed');
+  const fin = ledger(fx.dir).filter((r) => r.item === 'final').at(-1);
+  assert.equal(fin.status, 'BLOCKED');
+  assert.match(fin.findings.at(-1).text, /^run error: /);
 });
 
 test('a finish conflict with a moved trunk goes to the fixer, whose sync merge is fenced from trunk (R65)', async () => {
@@ -284,6 +298,8 @@ test('an item that throws is recorded, and the items still running finish and re
   const recs = ledger(fx.dir);
   assert.equal(recs.find((r) => r.item === 'W1').findings.at(-1).text, 'run error: RULING:W1');
   assert.ok(recs.some((r) => r.item === 'W2' && r.commit));
+  // The run error cites the same ref as the item record.
+  assert.match(summaryOf(fx.dir), /^run r1 \(full\): failed: RULING:W1\nmerged: W2; failed: W1\n/);
 });
 
 test('after NEEDS_CONTEXT, the explorer reaches the fix rounds, its gaps become concerns, and the first skipped list is kept (D8, D9)', async () => {
@@ -298,6 +314,10 @@ test('after NEEDS_CONTEXT, the explorer reaches the fix rounds, its gaps become 
   assert.equal(result.status, 'done');
   assert.equal(JSON.parse(readFileSync(calls.find((c) => c.label === 'implement:W1:fix1').d.explorer, 'utf8')).facts[0].claim, 'The loader is in .gitignore.');
   assert.ok(ledger(fx.dir).find((r) => r.commit).concerns.includes('explorer could not find: the config schema'));
+  // The NEEDS_CONTEXT record names no file: the answered question never reaches memory and impl-0's skipped list lands once.
+  assert.deepEqual(ledger(fx.dir).find((r) => r.status === 'NEEDS_CONTEXT').concerns, []);
+  assert.equal(memory(fx.dir).some((e) => e.text === 'where is the loader?'), false);
+  assert.equal(memory(fx.dir).filter((e) => e.kind === 'skipped' && e.text === 'first skipped').length, 1);
   assert.ok(memory(fx.dir).some((e) => e.kind === 'skipped' && e.text === 'first skipped'));
 });
 
@@ -335,6 +355,7 @@ test('Workflow args that differ from the approved files stop the run before any 
   const bad = agents(fy.dir);
   const { result } = await runWorkflow(WF, args(fy, { requirements: [{ id: 'R1', text: 'W1 exports one.', priority: 'must' }] }), bad.stub);
   assert.equal(result.status, 'failed');
+  assert.match(summaryOf(fy.dir), /the Workflow args differ from the approved files in: requirements\./);
   assert.equal(bad.log.some((l) => l.cmd.startsWith('harness begin')), false);
 });
 

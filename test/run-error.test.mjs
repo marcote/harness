@@ -7,6 +7,7 @@ import { WF, fixture, git, writeItem, agents, args, ledger } from './support/wf-
 test('an implementer that commits then throws, then a begin that fails on a dirty root, are recorded by id and the commit survives', async () => {
   const fx = fixture([['W1']], 'run-error'), { dir } = fx, prior = () => ledger(dir).slice(-1);
   await runWorkflow(WF, args(fx), agents(dir, { implement: (d) => { writeItem(d); throw new Error('crash'); } }).stub);
+  assert.equal(ledger(dir).at(-1).findings.at(-1).text, 'run error: AGENT:W1');
   const odd = `${dir}/it's "é".txt`;; writeFileSync(odd, 'x\n');
   const second = agents(dir);
   await runWorkflow(WF, args(fx, { prior: prior() }), second.stub);

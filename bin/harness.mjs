@@ -32,7 +32,7 @@ if (!file || !existsSync(file)) {
   process.exit(2);
 }
 
-const RUN_COMMANDS = ['begin', 'check', 'record', 'merge', 'finish', 'audit', 'retro', 'abandon', 'tokens', 'summary', 'args'];
+const RUN_COMMANDS = ['begin', 'check', 'record', 'merge', 'finish', 'audit', 'retro', 'abandon', 'tokens', 'summary', 'args', 'args-check'];
 
 try {
   const { run } = await import(file);

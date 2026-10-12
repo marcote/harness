@@ -26,7 +26,7 @@ test('S6: a runner that drops a field is retried with a new runner', async () =>
 });
 
 test('S7: 3 runners that change the command stop the run', async () => {
-  const { log, result } = await run({ runner: (sent) => sent.replace('args-check s full', 'args-check s lite') });
+  const { log, result } = await run({ runner: (sent) => sent.replace('args-check r1 s full', 'args-check r1 s lite') });
   assert.equal(argsChecks(log).length, 3);
   assert.equal(result.status, 'failed');
   assert.match(retroCmd(log), /--error TRANSCRIPTION:args-check$/);
@@ -42,14 +42,14 @@ test('S8: a runner that drops --fp stops the run with no new runner', async () =
 
 // Review focus: the runner count holds across mixed failures. The second runner types another command with its own fp.
 test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another new runner, then a stop', async () => {
-  const other = ['args-check', 's', 'lite', '--hashes', 'plan=ab'];
+  const other = ['args-check', 'r1', 's', 'lite', '--hashes', 'plan=ab'];
   const { log, result } = await run({
     runner: (sent, n) => (!sent.startsWith('harness args-check') ? sent
-      : n === 1 ? sent.replace('args-check s full', 'args-check s lite')
-        : n === 2 ? `harness args-check s lite --hashes plan=ab --fp ${fnv(canon(other))}`
+      : n === 1 ? sent.replace('args-check r1 s full', 'args-check r1 s lite')
+        : n === 2 ? `harness args-check r1 s lite --hashes plan=ab --fp ${fnv(canon(other))}`
           : sent.replace(/ --fp [0-9a-f]+$/, '')),
   });
-  assert.deepEqual(argsChecks(log).map((l) => l.out.code ?? l.out.fp ?? 'no fp'), ['TRANSCRIPTION', fnv(canon(other)), 'no fp']);
+  assert.deepEqual(argsChecks(log).map((l) => (l.out.code === 'TRANSCRIPTION' ? l.out.code : l.out.fp ?? 'no fp')), ['TRANSCRIPTION', fnv(canon(other)), 'no fp']);
   assert.equal(result.status, 'failed');
   assert.match(retroCmd(log), /--error NOFP:args-check$/);
 });

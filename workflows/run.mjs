@@ -98,6 +98,8 @@ async function harness(...a) {
 
 // R1: the absolute path of an agent file. begin empties the item dir, so no file of an earlier attempt joins an outcome.
 const fileOf = (id, name) => `${root}/.harness/runs/${run}/${id}/${name}`;
+// Agents read a named ledger record id from this file.
+const ledger_file = `${root}/.harness/runs/${run}/ledger.jsonl`;
 
 // C6: a resumed run starts from the ledger of the first session: the concerns and rulings of the items done before it reach dependent items.
 // D13, R12: an item that failed or stopped reruns from scratch, and its implementer sees that attempt (a 0.2.3 record has texts and no ids).
@@ -117,7 +119,7 @@ let fork;
 const reviewPrinciples = principles.filter((p) => p.enforced_by === 'review');
 const deps = (item) => [...new Set([...(item.depends_on ?? []), ...(item.context?.from_items ?? [])])];
 // S6, R1: a dependency merged in this session is named by its ledger record; one done before a resume keeps its prior concerns and rulings.
-const fromItem = (id) => (ledgerOf[id] ? { id, ledger: ledgerOf[id] } : { id, ...priorOf[id] });
+const fromItem = (id) => (ledgerOf[id] ? { id, ledger: ledgerOf[id], ledger_file } : { id, ...priorOf[id] });
 // R162: each agent sees the text of the requirements its item covers, not only their ids.
 const requirementsOf = (item) => requirements.filter((r) => item.covers?.includes(r.id)).map(({ id, text }) => ({ id, text }));
 const scenariosOf = (item) => {
@@ -195,8 +197,9 @@ async function runItem(item) {
   let res = await implementNext();
   if (res.status === 'NEEDS_CONTEXT' && !res.stop) {
     await agent(`Find the context work item ${item.id} is missing: its implementer named it in the concerns of its file. ${data({ item, worktree: wt.worktree, impl: fileOf(item.id, 'impl-0.json'), out: fileOf(item.id, 'explore.json') })}`, opts('explorer', `explore:${item.id}`, EXPLORE, item));
-    // The retro needs-context signal counts this record. The explorer file joins the item's last record or merge (R2).
-    await harness('record', run, item.id, '--level', level, '--status', res.status, '--impl', 'impl-0.json');
+    // The retro needs-context signal counts this record. impl-0.json and the explorer file join the item's last record or merge (R2),
+    // so this one names no file: its question would reach memory as a concern and its skipped entries twice.
+    await harness('record', run, item.id, '--level', level, '--status', res.status);
     wt.explorer = fileOf(item.id, 'explore.json');
     res = await implementNext();
   }
@@ -227,7 +230,7 @@ async function runItem(item) {
     // R50: a failed merge check is an integration finding of this round; merge.json holds it.
     if (m.out.open.includes(`${item.id}-merge`)) rounds.at(-1).push('merge.json');
     open = m.out.open;
-    previous = { findings: open, files: rounds.at(-1).map((n) => fileOf(item.id, n)), ledger: m.out.ledger };
+    previous = { findings: open, files: rounds.at(-1).map((n) => fileOf(item.id, n)), ledger: m.out.ledger, ledger_file };
     // T1: no fewer open findings for 2 rounds in a row means the loop is not converging: the adjudicator rules now.
     counts.push(open.length);
     stalled = round >= 2 && counts[round] >= counts[round - 1] && counts[round - 1] >= counts[round - 2];
@@ -236,7 +239,7 @@ async function runItem(item) {
     res = await implementNext({ fix_round: round + 1, ...previous }, round + 1 >= 4 ? UP[item.model] : undefined);
   }
   // Breaker (R35).
-  const stop = await adjudicate(item, wt, open, `findings still open after fix round ${round}${stalled ? ', with no fewer open findings for 2 rounds' : ''}`, { files: previous.files, ledger: previous.ledger });
+  const stop = await adjudicate(item, wt, open, `findings still open after fix round ${round}${stalled ? ', with no fewer open findings for 2 rounds' : ''}`, { files: previous.files, ledger: previous.ledger, ledger_file });
   if (stop) {
     stopped = { item: item.id };
     await harness('record', run, item.id, ...flags(res.status, '--rulings', 'rulings.json'));
@@ -256,8 +259,10 @@ async function schedule() {
   const running = new Map();
   let crash;
   const guarded = (i) => runItem(i).catch(async (e) => {
-    crash ??= e;
-    try { await harness('record', run, i.id, '--level', level, '--status', 'BLOCKED', '--error', e.ref ?? `AGENT:${i.id}`); } catch {}
+    // The run error cites the ref the item record cites.
+    const ref = e?.ref ?? `AGENT:${i.id}`;
+    crash ??= Object.assign(e instanceof Error ? e : new Error(String(e)), { ref });
+    try { await harness('record', run, i.id, '--level', level, '--status', 'BLOCKED', '--error', ref); } catch {}
     return 'failed';
   });
   for (;;) {
@@ -288,7 +293,9 @@ async function failFinal(ref, round) {
   try { await harness('record', run, 'final', '--level', level, '--status', 'BLOCKED', '--error', ref, ...(round ? ['--round', round] : [])); } catch {}
   throw fail(ref);
 }
-const finalCheck = (base) => harness('check', run, '--final', '--base', base).catch((e) => failFinal(e.ref ?? 'ERROR:check'));
+// A final-phase command that fails (a bad agent file, a run error) records the final too.
+const finalCli = (...a) => harness(...a).catch((e) => failFinal(e.ref ?? `ERROR:${a[0]}`));
+const finalCheck = (base) => finalCli('check', run, '--final', '--base', base);
 let finalImpls = 0;
 // R3: the fix wave gets finding ids and the files, ledger record and memory files that hold their text.
 async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
@@ -296,7 +303,7 @@ async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
   const res = await agent(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding the ids and files below name, and each minor entry its memory file holds, then commit with message "final: <summary>". ${data({ item: FINAL_ITEM, ...input, out: fileOf('final', name), fix_round: 1, ...(previousOf.final && { previous_attempt: previousOf.final }), goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands })}`,
     // T9: the final-fix row of levels.json picks the model; tier minor when the wave fixes only minor entries.
     opts('final-fix', 'final:fix', IMPL, { tier }, 'implementer'));
-  await harness('record', run, 'final', '--level', level, '--status', res.status, '--impl', name);
+  await finalCli('record', run, 'final', '--level', level, '--status', res.status, '--impl', name);
   if (res.stop) { stopped = { item: 'final', class: res.stop }; return false; }
   if (['NEEDS_CONTEXT', 'BLOCKED'].includes(res.status)) throw fail('FIXWAVE:final');
   const c = await finalCheck(base);
@@ -307,20 +314,20 @@ async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
 async function finalPhase() {
   const base = fork ?? plan.base;
   // R3: the final reviewer triages the open minor entries of the run by memory id; each memory file holds the text.
-  const { ids } = (await harness('memory', 'minors', run)).out;
+  const { ids } = (await finalCli('memory', 'minors', run)).out;
   const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
   const r = await agent(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog. ${data({ minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-', goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios })}`,
     opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
   const files = ['review-0.json'];
   files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));
   // R109: the final reviewer's own Minor findings go to the backlog; cannot_verify and outside_fence notes reach memory too.
-  const rec = (await harness('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','))).out;
+  const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','))).out;
   const fixed = r.minor.filter((m) => m.to === 'fix' && ids.includes(m.id)).map((m) => m.id);
   if (rec.open.length || fixed.length) {
-    const input = { findings: rec.open, files: files.map((f) => fileOf('final', f)), ledger: rec.ledger, minor: minor.filter((m) => fixed.includes(m.id)) };
+    const input = { findings: rec.open, files: files.map((f) => fileOf('final', f)), ledger: rec.ledger, ledger_file, minor: minor.filter((m) => fixed.includes(m.id)) };
     if (!(await fixWave(input, rec.open.length ? 'any' : 'minor'))) return null;
     // The fix wave passed its checks: the minor entries it fixed are done in memory.
-    if (fixed.length) await harness('record', run, 'final', '--level', level, '--status', 'DONE', '--fixed', fixed.join(','));
+    if (fixed.length) await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--fixed', fixed.join(','));
   } else {
     // D4: plan.final.checks run even when the final review sends nothing to fix; red checks go to the fix wave.
     const c = await finalCheck(base);
@@ -346,7 +353,7 @@ let status = 'done', error, finished, state = {};
 try {
   phase('items');
   // R172: the args the caller copied match the approved files, or the run stops before any item.
-  await harness('args-check', plan.spec.id, level, '--hashes', Object.entries(fingerprint(args)).map(([k, v]) => `${k}=${v}`).join(','));
+  await harness('args-check', run, plan.spec.id, level, '--hashes', Object.entries(fingerprint(args)).map(([k, v]) => `${k}=${v}`).join(','));
   state = await schedule();
   tick('items');
   if (!stopped && plan.items.every((i) => state[i.id] === 'merged')) {

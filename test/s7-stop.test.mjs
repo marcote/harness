@@ -24,6 +24,7 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   assert.deepEqual(recs.find((r) => r.item === 'W3').stop, stop);
   assert.equal(first.log.some((l) => /^harness (audit|finish)/.test(l.cmd)), false);
   // then 1: the final message names class irreversible.
+  assert.match(JSON.parse(execFileSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' })).summary.split('\n')[0], /stop class irreversible at W3/);
   // then 3: the retro phase runs after the stop and renders the report (1 runner, smoke 3).
   const last = first.log.at(-1);
   assert.deepEqual([last.cmd.split(' --')[0], last.exit], ['harness retro r1', 0]);
