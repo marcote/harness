@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "The thrown message holds the command without ` --fp <hex>`, cut to 200 characters.",
+  "files": [
+    "test/transcription.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs"
+  ],
+  "id": "concern-2ea6e0be"
+}

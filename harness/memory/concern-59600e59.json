@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "In test/support/wf-fixture.mjs, the runner(sent, attempt) hook counts attempts per identical sent string. The log holds cmd (typed, trailing --fp removed) and sent (from the prompt).",
+  "files": [
+    "test/transcription.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs"
+  ],
+  "id": "concern-59600e59"
+}

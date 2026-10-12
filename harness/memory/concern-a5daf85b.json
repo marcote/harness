@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "An exit-2 error that prints no fp, such as an unknown command, now throws 'transcription failed: <command> printed no fp' instead of the CLI's own error text. Mismatch errors carry no fp either, so this is how R7 and R6 stay apart.",
+  "files": [
+    "test/transcription.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs"
+  ],
+  "id": "concern-a5daf85b"
+}

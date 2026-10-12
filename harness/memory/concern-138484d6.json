@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "Fix round 2 was already committed as 2d1cdb7: test/transcription.test.mjs now holds only the three acceptance tests (S6, S7, S8), 38 lines. I made no new changes this round.",
+  "files": [
+    "test/transcription.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs"
+  ],
+  "id": "concern-138484d6"
+}

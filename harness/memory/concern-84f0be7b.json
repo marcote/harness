@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "The ratio finding may stay open. The 3 tests are required by the item and the source change is small (about 14 lines in run.mjs), so the file cannot get much shorter.",
+  "files": [
+    "test/transcription.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs"
+  ],
+  "id": "concern-84f0be7b"
+}

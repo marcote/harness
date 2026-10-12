@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "bin/harness.mjs:24 The unknown-command and usage error output does not go through withFp. A matching --fp on an unknown command therefore prints no fp, although R5 says fp is added to an error output too.",
+  "files": [
+    "bin/harness.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-5634a78a"
+}

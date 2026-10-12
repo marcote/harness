@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W1"
+  },
+  "kind": "skipped",
+  "text": "Storing the full command output as evidence, so a cut failure can still be read in full",
+  "add_when": "a fix round or a reviewer needs output beyond the last 40 lines or 2000 characters",
+  "files": [
+    "lib/git-run.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "id": "skipped-78fe4334"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W2"
+  ],
+  "origin": {
+    "by": "W2 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W2"
+  },
+  "kind": "skipped",
+  "text": "Test for a defer ruling that matches no finding (exit 2, no write)",
+  "add_when": "A later item changes the join between rulings and findings in record.",
+  "files": [
+    "test/record-parked.test.mjs",
+    "lib/cmd/record.mjs",
+    "schemas/ledger-record.schema.json",
+    "workflows/run.mjs"
+  ],
+  "id": "skipped-ad6ee9a7"
+}

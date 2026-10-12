@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "test/transcription.test.mjs:13 Review focus asks for one sequence: TRANSCRIPTION, then another fp, then no fp. The expected result is a new runner, another new runner, then a stop with no further runner. S6, S7 and S8 each cover one branch, and the mixed sequence in workflows/run.mjs:76-82 has no test. Reading the code, the behavior is correct: runners 1 and 2 continue, and runner 3 throws 'printed no fp'.",
+  "files": [
+    "test/transcription.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-46f5d956"
+}

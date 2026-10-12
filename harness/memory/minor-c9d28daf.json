@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "/Users/marcote/Code/proto/.harness/wt/record-outcome-transcription-W2/test/record-parked.test.mjs:38 No test for a defer ruling whose id matches no finding, which must exit 2 with no write (record.mjs:65). The test file also lacks the explicit assertion that merge --outcome produces parked entries, but that path shares prepare().",
+  "files": [
+    "/Users/marcote/Code/proto/.harness/wt/record-outcome-transcription-W2/test/record-parked.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-c9d28daf"
+}

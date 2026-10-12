@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-cd5d601c",
+  "kind": "debt",
+  "text": "last 40 lines, capped at 2000 chars. Ceiling: longer failure output is cut. Upgrade: keep the full output as evidence.",
+  "files": [
+    "lib/git-run.mjs"
+  ],
+  "evidence": [
+    "lib/git-run.mjs:58",
+    "W1 at 9b9f21324ae8f573a0c1a8b58e8f49c178247f62"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W1"
+  },
+  "add_when": "keep the full output as evidence."
+}
