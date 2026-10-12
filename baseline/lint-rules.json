@@ -156,6 +156,12 @@
     "status": "active"
   },
   {
+    "id": "P15",
+    "scope": "plan",
+    "rule": "Fail an item whose covers, depends_on, files and deliverable sentences exceed plan.slice.breach of their plan.slice limits.",
+    "status": "active"
+  },
+  {
     "id": "L14",
     "scope": "spec",
     "rule": "A guard requirement is must (R72).",

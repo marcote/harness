@@ -75,6 +75,15 @@
     "test_floor": 40,
     "lines_per_planned_test": 15
   },
+  "plan": {
+    "slice": {
+      "covers": 6,
+      "depends_on": 3,
+      "files": 8,
+      "sentences": 20,
+      "breach": 3
+    }
+  },
   "level": "full",
   "changelog": [
     {
