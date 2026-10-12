@@ -16,7 +16,7 @@ test('S6: a runner that drops a field is retried with a new runner', async () =>
   const { log, result } = await run({
     review: () => ({ issues: [{ severity: 'Important', file: 'W2.mjs', line: 2, what: 'vague name' }] }),
     adjudicate: (d) => ({ rulings: d.findings.map((f) => ({ id: f.id, ruling: 'defer: later', why: 'R7', cost_if_wrong: 'a vague name', deviation: false, action: 'defer', add_when: 'A spec renames exports.' })) }),
-    runner: (sent, n) => (n === 1 && sent.startsWith('harness merge r1 W2 --outcome ') ? sent.replace(/,"add_when":"[^"]*"/, '') : sent),
+    file: (c, sent, n) => (n === 1 && sent.startsWith('harness merge r1 W2 --outcome ') ? c.replace(/,"add_when":"[^"]*"/, '') : c),
   });
   const merges = log.filter((l) => l.cmd.startsWith('harness merge r1 W2 --outcome '));
   assert.deepEqual(merges.map((l) => [l.exit, l.out.code]), [[2, 'TRANSCRIPTION'], [0, undefined]]);
@@ -53,12 +53,16 @@ test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another 
   assert.match(result.summary, /transcription failed: .* printed no fp/);
 });
 
-// Run trainer-report W6: 3 haiku runners rewrote '\'' as '"'"' and dropped the parens around it, so a finished item never merged.
-test('a 2 KB finding with quotes, backticks, newlines and non-ASCII merges intact, with runners that re-quote like haiku', async () => {
+// Run trainer-report W6: haiku runners rewrote '\'' as '"'"' and dropped the parens around it; on resume they decoded \u0027
+// into ' and broke the shell quoting. A runner that re-escapes the file it writes still matches: the hash is of the parsed JSON.
+const decode = (s) => s.replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+const escape = (s) => s.replace(/[^\x20-\x7e]|'/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+test('a 2 KB finding with quotes, backticks, newlines and non-ASCII merges intact, with runners that re-quote and decode like haiku', async () => {
   const what = 'it\'s "quoted" (\'drop once\') `ticks` $HOME! é — → 😀\nnext\tline '.repeat(40);
   const { log, dir, result } = await run({
     review: () => ({ issues: [{ severity: 'Minor', file: 'W2.mjs', line: 2, what }] }),
-    runner: (sent) => sent.replace(/\('\\''([^']*)'\\''\)/g, `'"'"'$1'"'"'`),
+    runner: (sent) => decode(sent.replace(/\('\\''([^']*)'\\''\)/g, `'"'"'$1'"'"'`)),
+    file: (c) => escape(c),
   });
   assert.equal(result.status, 'done', result.summary);
   assert.ok(what.length > 2000);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Dispatcher: harness <cmd> ...args -> lib/cmd/<cmd>.mjs run(args, {root}).
 // A command signals a failed check with process.exitCode = 1. A thrown error prints {error, code?, data?} and exits e.exit, default 1 (P3).
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // With --fp a runner copies the output back: it is copy-safe and signed with ofp, the fingerprint of the rest of it.
@@ -19,6 +19,19 @@ if (at >= 0) {
   if (fp !== fnv(canon([cmd, ...args]))) {
     out({ error: 'the command arguments differ from the fingerprint sent with --fp', code: 'TRANSCRIPTION' });
     process.exit(2);
+  }
+  // R31: @.harness/tmp/<hash>.json is a JSON argument the runner wrote with the Write tool. The hash is of the parsed JSON,
+  // so re-escaped text still matches; a missing file or other content means the runner copied it wrong, and nothing runs.
+  for (const [i, s] of args.entries()) {
+    const m = /^@(\.harness\/tmp\/([0-9a-f]+)\.json)$/.exec(s);
+    if (!m) continue;
+    let v;
+    try { v = JSON.parse(readFileSync(m[1], 'utf8')); } catch {}
+    if (v === undefined || fnv(canon(v)) !== m[2]) {
+      out({ error: `${m[1]} is missing or its content differs from its hash`, code: 'TRANSCRIPTION' });
+      process.exit(2);
+    }
+    args[i] = JSON.stringify(v);
   }
 }
 const withFp = (o) => (fp === undefined ? o : { ...o, fp });

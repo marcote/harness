@@ -106,7 +106,7 @@ test('a failed retro still renders the report', async () => {
 test('an item whose merge failed on a run error resumes from its branch: begin keeps its commits', async () => {
   const fx = fixture([['W2']]);
   const { dir } = fx;
-  const first = agents(dir, { runner: (sent) => (sent.startsWith('harness merge r1 W2 ') ? sent.replace('"status":"DONE"', '"status":"BLOCKED"') : sent) });
+  const first = agents(dir, { file: (c, sent) => (sent.startsWith('harness merge r1 W2 ') ? c.replace('"status":"DONE"', '"status":"BLOCKED"') : c) });
   assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'failed');
   const recs = ledger(dir);
   assert.equal(recs.some((r) => r.commit), false);
