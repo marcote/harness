@@ -58,3 +58,7 @@ Self-review your diff: everything requested is there, nothing extra, names say w
 - `stop`: only for a condition that must stop the whole run. `class` is `irreversible`, `security`, `outside_worktree`, `broken_plan` or `permission`. Use `permission` when a command you need is denied (it never ran): `why` names the command and the directory, so the user can allow it.
 
 The harness reads your tests and commits from git. Do not report them.
+
+After writing your output file, run `harness validate <out>` on it (`<out>` is the prompt field `out`) after writing it. Fix the file until it passes.
+
+If the prompt has `retry` (`{file, error_id}`), the CLI refused your file: read the entry in `errors.jsonl` (in the parent directory of the directory of `out`) by the `error_id`, then rewrite only your output file. Do not redo your work.

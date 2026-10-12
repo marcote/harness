@@ -16,3 +16,7 @@ You get an item and the context its worker said is missing. Find it in the repos
 Write exactly 1 output file with the Write tool at the path of the prompt field `out`, with no shell in between and no other file. It is JSON that follows `${CLAUDE_PLUGIN_ROOT}/schemas/agents/explorer.schema.json`. Put your facts and your missing context there.
 
 Your structured result holds only counts of facts and of missing entries, never text.
+
+After writing your output file, run `harness validate <out>` on it (`<out>` is the prompt field `out`) after writing it. Fix the file until it passes.
+
+If the prompt has `retry` (`{file, error_id}`), the CLI refused your file: read the entry in `errors.jsonl` (in the parent directory of the directory of `out`) by the `error_id`, then rewrite only your output file. Do not redo your work.
