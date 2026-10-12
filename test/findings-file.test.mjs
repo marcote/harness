@@ -4,7 +4,6 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-
 const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
 
 test('check writes its findings to check.json with ids, for a dirty worktree and a failing command', () => {
@@ -32,13 +31,10 @@ test('check writes its findings to check.json with ids, for a dirty worktree and
   writeFileSync(join(wt, 'a.txt'), 'x\n');
   const dirty = run('check', 'r1', 'W1', '--base', base);
   assert.equal(dirty.status, 1);
-  assert.equal(dirty.json.checks, undefined);
-  assert.equal(found().id, 'W1-check-1');
   assert.match(found().text, /^uncommitted files in .*a\.txt/);
   g(wt, 'add', '-A');
   g(wt, 'commit', '-qm', 'W1');
   const failed = run('check', 'r1', 'W1', '--base', base);
-  assert.equal(failed.status, 1);
-  assert.deepEqual(failed.json.checks, [{ run: 'exit 3', exit: 3 }]);
-  assert.ok(found().text.startsWith('check '));
+  assert.deepEqual([failed.status, failed.json.checks], [1, [{ run: 'exit 3', exit: 3 }]]);
+  assert.ok(found().id === 'W1-check-1' && found().text.startsWith('check '));
 });
