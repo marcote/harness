@@ -74,21 +74,50 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       let r;
       try { r = { exit: 0, stdout: (await pexec('bash', ['-c', `harness() { "$NODE" "$BIN" "$@"; }\n${typed}`], { cwd: dir, env, maxBuffer: 1 << 26 })).stdout }; }
       catch (e) { if (typeof e.code !== 'number') throw e; r = { exit: e.code, stdout: e.stdout }; }
-      log.push({ cmd, sent, exit: r.exit, out: JSON.parse(r.stdout) });
+      log.push({ cmd, sent, exit: r.exit, out: JSON.parse(r.stdout), prompt, stdout: r.stdout });
       return { ...r, stdout: reply?.(r.stdout, sent) ?? r.stdout };
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);
     calls.push({ type, label: o.label, model: o.model, effort: o.effort, d, prompt });
+    // As agents/*.md say: each hook returns the file content, written at d.out with ids from d.prefix; the result holds only ids and counts.
+    const put = (content) => { mkdirSync(join(d.out, '..'), { recursive: true }); writeFileSync(d.out, JSON.stringify(content)); };
     if (type === 'implementer') {
-      if (implement) { const r = await implement(d); if (r) return r; }
-      if (d.fix_round) git(d.worktree, 'commit', '-q', '--allow-empty', '-m', `${d.item.id}: fix`);
-      else writeItem(d);
-      return { status: 'DONE', concerns: [], skipped: [] };
+      let r = implement && (await implement(d));
+      if (!r) {
+        if (d.fix_round) git(d.worktree, 'commit', '-q', '--allow-empty', '-m', `${d.item.id}: fix`);
+        else writeItem(d);
+        r = { status: 'DONE', concerns: [], skipped: [] };
+      }
+      put(r);
+      return { status: r.status, ...(r.stop && { stop: r.stop.class }) };
     }
-    if (type === 'reviewer') return o.label === 'final:review' ? { ...CLEAN, minor: [], ...final } : { ...CLEAN, ...review?.(d) };
-    if (type === 'refuter') return { verdicts: d.findings.map(() => ({ refuted: false, why: 'stands: read the cited line' })) };
-    if (type === 'adjudicator') return adjudicate?.(d) ?? { rulings: d.findings.map((f) => ({ id: f.id, ruling: 'accept the code as it is', why: 'R1 holds', cost_if_wrong: 'a vague name', deviation: false })) };
-    if (type === 'explorer') return explore?.(d) ?? { facts: [], missing: [] };
+    if (type === 'reviewer') {
+      const { minor = [], ...c } = { ...CLEAN, ...(o.label === 'final:review' ? (typeof final === 'function' ? final(d) : final) : review?.(d)) };
+      let k = 0;
+      const id = () => `${d.prefix}${++k}`;
+      const issues = c.issues.map((i) => ({ id: id(), ...i }));
+      const spec = Object.fromEntries(Object.entries(c.spec).map(([key, l]) => [key, l.map((what) => ({ id: id(), what }))]));
+      const concern_verdicts = c.concern_verdicts.map((v) => ({ id: id(), ...v }));
+      put({ ...c, issues, spec, concern_verdicts });
+      const findings = [...issues, ...Object.values(spec).flat().map((s) => ({ ...s, severity: 'Important' })), ...concern_verdicts.filter((v) => v.verdict === 'finding').map((v) => ({ ...v, severity: 'Important' }))];
+      return { findings: findings.map((f) => ({ id: f.id, severity: f.severity })), ...(o.label === 'final:review' && { minor }) };
+    }
+    if (type === 'refuter') {
+      put({ verdicts: d.findings.map((id) => ({ id, refuted: false, why: 'stands: read the cited line' })) });
+      return { verdicts: d.findings.length };
+    }
+    if (type === 'adjudicator') {
+      // A hook sees each finding id as {id}; a ruling without action accepts.
+      const r = adjudicate?.({ ...d, findings: d.findings.map((id) => ({ id })) }) ?? { rulings: d.findings.map((id) => ({ id, ruling: 'accept the code as it is', why: 'R1 holds', cost_if_wrong: 'a vague name', deviation: false })) };
+      const rulings = r.rulings.map((x) => ({ action: 'accept', ...x }));
+      put({ rulings });
+      return { rulings: rulings.map((x) => ({ id: x.id, action: x.action })) };
+    }
+    if (type === 'explorer') {
+      const r = explore?.(d) ?? { facts: [], missing: [] };
+      put(r);
+      return { facts: r.facts.length, missing: r.missing.length };
+    }
     throw new Error(`unexpected agent ${type}`);
   };
   let spent = 0;

@@ -8,7 +8,7 @@ effort: high
 
 You get either a BLOCKED item with the implementer's reason, or the findings still open after the last fix round, with the item, the text of the requirements it covers and the worktree.
 
-Record exactly one ruling for each id the prompt names. Copy its `id` exactly as given (`<item>-F<n>`).
+Record exactly one ruling for each id the prompt names. Copy its `id` exactly as given.
 
 - `action`: what the harness does next.
   - `accept`: merge the code as it is.
