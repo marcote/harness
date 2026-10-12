@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "lib/git-run.mjs sh(): the output is now raw.replace(/\\n$/, '').split('\\n').slice(-40).join('\\n').slice(-2000), where raw is stdout+stderr+error message. The old .slice(-4000) is gone. Callers are unchanged.",
+  "files": [
+    "lib/git-run.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "id": "concern-8dfe609e"
+}

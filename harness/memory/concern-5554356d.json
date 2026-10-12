@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W2"
+  ],
+  "origin": {
+    "by": "W2 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W2"
+  },
+  "kind": "concern",
+  "text": "The W2 changes are in the worktree but NOT committed. Every git command was refused (`git add`, `git commit`, and `git -C`), because it needs approval I cannot get. Commit with message `W2: record derives parked entries from defer rulings`.",
+  "files": [
+    "test/record-parked.test.mjs",
+    "lib/cmd/record.mjs",
+    "schemas/ledger-record.schema.json",
+    "workflows/run.mjs"
+  ],
+  "id": "concern-5554356d"
+}

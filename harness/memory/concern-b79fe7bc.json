@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger record-outcome-transcription-202610120355/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "record-outcome-transcription-202610120355",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "Edits are made but not verified and not committed. Every shell call that touches the worktree (node --test on the worktree test file, git -C diff, npm --prefix test) returns 'This command requires approval', and the shell cwd resets to /Users/marcote/Code/proto, so cd-based commands cannot reach the worktree. Only plain npm test ran, and it ran the primary repo, not the worktree, so its 95-pass result says nothing about W1.",
+  "files": [
+    "lib/git-run.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "id": "concern-b79fe7bc"
+}
