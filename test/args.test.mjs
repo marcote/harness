@@ -104,3 +104,9 @@ test('harness args spec-check prints each requirement source text, previous verd
   assert.ok(Array.isArray(a.uncited));
   assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
 });
+
+test('args-check --hashes and retro --tokens refuse a pair without =, with an empty key or a non-number', () => {
+  const f = fixture();
+  for (const h of ['a', '=ab', 'a=xyz', 'a=']) assert.equal(f.cli('args-check', 's', 'lite', '--hashes', h).code, 2, h);
+  for (const t of ['a', '=1', 'a=x', 'a=', 'a=Infinity']) assert.equal(f.cli('retro', 'r1', '--tokens', t).code, 2, t);
+});
