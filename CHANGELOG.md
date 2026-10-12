@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.2.1 (2026-10-12)
+
+Built by the first live run of harness on itself (spec `record-outcome-transcription`: 4 items, one parallel wave, fix
+rounds, a stop and a resume).
+
+### Added
+
+- Every harness command a runner types carries `--fp`, a fingerprint of its arguments that `bin/harness.mjs` recomputes
+  before it runs anything. A mismatch exits 2 with code `TRANSCRIPTION` and the run retries with a new runner, 3 in
+  total; output with no `fp` means the command ran unchecked, and the run stops.
+- `record` builds the parked memory entry from a `defer` ruling itself, so the workflow no longer copies it into the
+  outcome. A `defer` ruling that matches no finding exits 2 before anything is written.
+- Stop class `permission`: a denied command stops the run with the command and directory to allow, instead of
+  `broken_plan`, and the resume recommends allowing it rather than changing the plan.
+
+### Changed
+
+- A command's output in a check result is its last 40 lines, capped at 2000 characters (was the last 4000
+  characters), so the failing tail stays readable.
+
+### Fixed
+
+- The test-to-source ratio check no longer cuts tests the plan asked for: the test floor is now
+  `tests.lines_per_planned_test` (default 15) per test the plan names for the item, when that beats `tests.test_floor`.
+- An unknown command sent with a matching `--fp` echoes the fp, so the run reports the real error.
+- The fidelity judge sees the question with each answer it checks, so a short approval like "de acuerdo" is not refuted.
+- Onboard allows edits to `harness/glossary.json`, which `/harness:spec` writes.
+
 ## 0.2.0 (2026-10-11)
 
 ### Changed
