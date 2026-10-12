@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-aa411b0b",
+  "kind": "debt",
+  "text": "an error without a ref (a workflow bug) is recorded as ERROR:workflow, its message lost. Upgrade: a CLI command that logs it.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "workflows/run.mjs:254",
+    "W9 at a9fd2c82484f3de9f4edfac332dc6d8042d06d86"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W9"
+  },
+  "add_when": "a CLI command that logs it."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W8"
+  ],
+  "origin": {
+    "by": "W8 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W8"
+  },
+  "kind": "minor",
+  "text": "test/summary.test.mjs:13 Only S8 is tested. The status, error, trunk, rulings, signals and not-run lines have no test. The trunk line also reads the constitution, and nothing covers that path.",
+  "files": [
+    "test/summary.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-85e88546"
+}

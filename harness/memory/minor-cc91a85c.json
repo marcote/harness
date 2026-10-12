@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger no-free-text-in-runner-202610121752/W8"
+  ],
+  "origin": {
+    "by": "W8 review",
+    "run": "no-free-text-in-runner-202610121752",
+    "item": "W8"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/summary.mjs:9 The jsonl reader silently drops lines that fail to parse, in a try/catch with an empty catch. A corrupt ledger line would vanish from the summary without a trace.",
+  "files": [
+    "lib/cmd/summary.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-cc91a85c"
+}
