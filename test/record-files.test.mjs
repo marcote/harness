@@ -136,3 +136,33 @@ test('record with --outcome and a JSON object exits 2 and writes no ledger recor
   assert.equal(code, 2);
   assert.equal(existsSync(join(dir, '.harness/runs/r1/ledger.jsonl')), false);
 });
+
+test('S1: a reviewer file without issues exits 2 with file review-0.json and writes nothing', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record s1 '));
+  const { issues, ...noIssues } = review([]);
+  put(dir, { 'review-0.json': noIssues });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json');
+  assert.equal(code, 2);
+  assert.equal(out.file, 'review-0.json');
+  assert.equal(out.code, 'USAGE');
+  assert.match(out.error_id, /^E-[0-9a-f]{8}$/);
+  const errs = readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.match(errs.find((e) => e.id === out.error_id).error, /review-0\.json is invalid: .*issues/);
+  assert.equal(existsSync(join(dir, '.harness/runs/r1/ledger.jsonl')), false);
+  assert.equal(existsSync(join(dir, 'harness/memory')), false);
+});
+
+test('S2: a ruling for no finding id blames rulings.json and a repeated id blames the later file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record s2 '));
+  put(dir, {
+    'review-0.json': review([important]),
+    'ponytail-0.json': review([{ ...minor, id: 'W1-r0-1' }]),
+    'rulings.json': { rulings: [{ id: 'W1-r0-9', ruling: 'later', why: 'w', cost_if_wrong: 'c', deviation: false, action: 'defer' }] },
+  });
+  const a = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json', '--rulings', 'rulings.json');
+  assert.equal(a.code, 2);
+  assert.equal(a.out.file, 'rulings.json');
+  const b = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json,ponytail-0.json');
+  assert.equal(b.code, 2);
+  assert.equal(b.out.file, 'ponytail-0.json');
+});
