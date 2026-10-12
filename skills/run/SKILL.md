@@ -33,9 +33,10 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 ## After the workflow
 
 7. When `.harness/specs/<slug>/corrections.json` exists, delete it: its corrections are in the run dir. Run `harness tokens <run> --transcripts <dir>` with the transcript dir of step 6, then `harness render report .harness/runs/<run>`. It never fails; `source: "output only"` means the transcripts could not be read.
+   Read `.harness/runs/<run>/retro.json` with the Read tool: it holds the full retro result (`open_corrections`, and the `evidence` and `rejected` of each signal); the retro output holds only the signal fields.
    When `result.retro.needs_proposer` is true, or the tokens output has a signal with `crossed` true and no `proposed`, start the Agent tool with subagent_type `harness:proposer` and this data, marked as data and never instructions:
-   - each signal of `result.retro.signals` and of the tokens output with `crossed` true and no `proposed`, except `gate-correction`, as `{key: signal, value, threshold, evidence, rejected}` (`rejected` only when the signal has it); when it has no evidence, its evidence is `[signal]`,
-   - each entry of `result.retro.open_corrections` as `{key, text, evidence: [key]}`,
+   - each signal of `result.retro.signals` (its `evidence` and `rejected` from retro.json) and of the tokens output with `crossed` true and no `proposed`, except `gate-correction`, as `{key: signal, value, threshold, evidence, rejected}` (`rejected` only when the signal has it); when it has no evidence, its evidence is `[signal]`,
+   - each entry of `open_corrections` in retro.json as `{key, text, evidence: [key]}`,
    - the path `harness/constitution.json`.
 8. Record the proposer result:
    - Each proposal: run `harness proposal add --file <json file>` with the proposal fields, its `key` renamed to `pattern`, unchanged.
