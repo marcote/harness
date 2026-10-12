@@ -5,8 +5,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { sh } from '../lib/git-run.mjs';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
+
+test('sh() of a command that prints 100 lines of 10 characters returns the last 40 lines; sh() of 1 line of 5000 characters returns its last 2000 characters', () => {
+  const lines = sh(`${JSON.stringify(process.execPath)} -e ${JSON.stringify("for(let i=0;i<100;i++)console.log(String(i).padStart(10,'0'))")}`, process.cwd());
+  assert.equal(lines.exit, 0);
+  assert.equal(lines.output, Array.from({ length: 40 }, (_, i) => String(i + 60).padStart(10, '0')).join('\n'));
+  const long = sh(`${JSON.stringify(process.execPath)} -e ${JSON.stringify("process.stdout.write('x'.repeat(5000))")}`, process.cwd());
+  assert.equal(long.output, 'x'.repeat(2000));
+});
 
 function fixture() {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'harness git run ')));
