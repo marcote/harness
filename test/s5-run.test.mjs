@@ -193,7 +193,7 @@ test('a finish conflict with a moved trunk goes to the fixer, whose sync merge i
   assert.equal(result.status, 'done');
   const finishes = log.filter((l) => l.cmd === 'harness finish r1');
   assert.deepEqual(finishes.map((l) => l.exit), [1, 0]);
-  assert.deepEqual(finishes[0].out.finding.files, ['W1.mjs']);
+  assert.deepEqual(finishes[0].out.finding, { id: 'final-finish', severity: 'Important' });
   assert.ok(log.some((l) => l.cmd === 'harness check r1 --final --base main' && l.exit === 0));
   assert.equal(readFileSync(join(fx.dir, 'trunk.txt'), 'utf8'), 'moved\n');
 });
