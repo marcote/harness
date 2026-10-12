@@ -38,7 +38,7 @@ const realCli = (cwd, ...a) => {
   const r = spawnSync(process.execPath, [real, ...a], { encoding: 'utf8', cwd });
   return { status: r.status, json: JSON.parse(r.stdout) };
 };
-const fpOf = async (...a) => { const { canon, fnv } = await import(lib); return fnv(canon(a)); };
+const fpOf = async (...a) => { const { canon, fnv } = await import(lib); return fnv(canon(a.length === 1 && typeof a[0] === 'object' ? a[0] : a)); };
 
 test('the real CLI refuses harness record r1 W5 whose --fp was computed for an outcome with one more field: code TRANSCRIPTION, exit 2, no ledger and no memory entry', async () => {
   const cwd = project();
@@ -66,5 +66,21 @@ test('the real CLI answers an unknown command sent with a matching --fp with its
   const fp = await fpOf('nope', 'x');
   const r = realCli(project(), 'nope', 'x', '--fp', fp);
   assert.equal(r.status, 2);
-  assert.deepEqual(r.json, { error: 'unknown command: nope', fp });
+  const { ofp, ...body } = r.json;
+  assert.deepEqual(body, { error: 'unknown command: nope', fp });
+  assert.equal(ofp, await fpOf(body));
+});
+
+// The return path: the runner copies stdout back, so the CLI signs it (ofp) and prints it copy-safe, like the arguments.
+test('with --fp the real CLI prints copy-safe ASCII signed with ofp, the fingerprint of the rest of the output', async () => {
+  const cwd = project();
+  const odd = JSON.stringify({ level: 'lite', status: 'DONE', concerns: ["it's é — → 😀 `$HOME`!"] });
+  const fp = await fpOf('record', 'r1', 'W5', '--outcome', odd);
+  const r = spawnSync(process.execPath, [real, 'record', 'r1', 'W5', '--outcome', odd, '--fp', fp], { encoding: 'utf8', cwd });
+  assert.equal(r.status, 0, r.stdout);
+  assert.match(r.stdout, /^[ -&(-_a-~]*\n$/);
+  assert.doesNotMatch(r.stdout, /[`$!]/);
+  const { ofp, ...body } = JSON.parse(r.stdout);
+  assert.equal(body.fp, fp);
+  assert.equal(ofp, await fpOf(body));
 });

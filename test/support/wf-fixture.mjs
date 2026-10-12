@@ -51,7 +51,8 @@ export function writeItem(d) {
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
 // runner(sent, attempt) may return the command the stub types instead of sent; attempt counts the runners given the same sent.
 // The log holds cmd (typed, without its trailing --fp) and sent (from the prompt).
-export function agents(dir, { implement, review, final, adjudicate, explore, runner } = {}) {
+// reply(stdout, sent) may return the stdout the runner reports instead of the one the CLI printed.
+export function agents(dir, { implement, review, final, adjudicate, explore, runner, reply } = {}) {
   const log = [], calls = [], attempts = {};
   const agent = async (prompt, o) => {
     const type = o.agentType.replace('harness:', '');
@@ -68,7 +69,7 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       try { r = { exit: 0, stdout: (await pexec('bash', ['-c', `harness() { "$NODE" "$BIN" "$@"; }\n${typed}`], { cwd: dir, env, maxBuffer: 1 << 26 })).stdout }; }
       catch (e) { if (typeof e.code !== 'number') throw e; r = { exit: e.code, stdout: e.stdout }; }
       log.push({ cmd, sent, exit: r.exit, out: JSON.parse(r.stdout) });
-      return r;
+      return { ...r, stdout: reply?.(r.stdout, sent) ?? r.stdout };
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);
     calls.push({ type, label: o.label, model: o.model, effort: o.effort, d, prompt });

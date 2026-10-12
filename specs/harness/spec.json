@@ -901,7 +901,7 @@
     {
       "id": "R31",
       "area": "run",
-      "text": "harness CLI does each file, git and command operation. A runner agent only executes it, and types only printable ASCII without ' ` $ !: a JSON argument writes any other character as \\uXXXX, and any other argument outside that alphabet stops the run before a runner gets it.",
+      "text": "harness CLI does each file, git and command operation. A runner agent only executes it, and types only printable ASCII without ' ` $ !: a JSON argument writes any other character as \\uXXXX, and any other argument outside that alphabet stops the run before a runner gets it. The CLI prints the output a runner copies back in the same alphabet, signed with ofp; a copy that does not match stops the run, since the command already ran.",
       "source": {
         "fact": "F2"
       },

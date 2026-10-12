@@ -79,3 +79,11 @@ test('harness() is the only place that starts a runner', () => {
   assert.equal(src.match(/harness:runner/g).length, 1);
   assert.doesNotMatch(src, /opts\(\s*['"`]runner/);
 });
+
+// A command already ran when its output comes back, so a changed copy stops the run instead of running it again.
+test('a runner that changes the stdout it reports stops the run, and the command ran once', async () => {
+  const { log, result } = await run({ reply: (out, sent) => (sent.startsWith('harness merge r1 W2 ') ? out.replace('"ledger":"r1-W2-', '"ledger":"r1-W3-') : undefined) });
+  assert.equal(result.status, 'failed');
+  assert.match(result.summary, /`merge` output changed in the runner's copy/);
+  assert.equal(log.filter((l) => l.cmd.startsWith('harness merge r1 W2 ')).length, 1);
+});
