@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "test/s13-backlog.test.mjs is outside the W4 fence, so I reverted it to base. It read the fence file list from the check output, so a failed check still prints fence_outside (file paths only, no finding text) and that test passes unchanged. The spec output shape is {head?, findings}; fence_outside is one extra field on top of it. A later item that may edit s13-backlog can read check.json instead and then drop the field.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-2aa12696"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/check.mjs:64 The failed-check output has an extra fence_outside field beyond the spec shape {head?, findings}. It holds paths only, so R9 is not broken. The evidence file already has it. Drop the field when s13-backlog is migrated to check.json. The previous finding about s13-backlog is closed: the test passes unchanged.",
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-a8dad640"
+}

@@ -33,6 +33,17 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Stop W4: broken_plan",
+          "answer": "Permitir (Recommended): W4 puede modificar test/s13-backlog.test.mjs; se reanuda el run conservando W1, W2, W3 y W5.\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

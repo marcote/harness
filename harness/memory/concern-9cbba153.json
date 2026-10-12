@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "The fix-round findings ask to remove fence_outside from the failed-check output at lib/cmd/check.mjs:64. Doing so fails test/s13-backlog.test.mjs:108, which asserts out.json.fence_outside equals ['stray.txt'] on a failed check. That file is outside the W4 fence. Earlier rounds already flipped between the two options: ef49545 dropped the field and 2f3eaa7 put it back. One more flip would repeat a change that has already failed. Fix: add test/s13-backlog.test.mjs to W4 files.modify so line 108 can read .harness/runs/r1/W1.check.json (which always holds fence_outside) and the field can come out of the output. Alternative: accept fence_outside (paths only, no finding text, so R9 holds) as part of the produced interface.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "concern-9cbba153"
+}

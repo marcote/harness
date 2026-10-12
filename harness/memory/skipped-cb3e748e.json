@@ -1,0 +1,24 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "skipped",
+  "text": "Removing fence_outside from the failed check output in lib/cmd/check.mjs:64",
+  "add_when": "test/s13-backlog.test.mjs is added to the W4 fence so its line 108 can read W1.check.json instead of the CLI output",
+  "files": [
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs"
+  ],
+  "id": "skipped-cb3e748e"
+}

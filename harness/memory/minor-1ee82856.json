@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/check.mjs:65 The failed-check output keeps fence_outside, which the spec output shape {head?, findings} does not list. The evidence that was removed from the output (checks, lines, debt and so on) is not written to check.json either, because writeJson stores only findings. The concern says it stays there. Drop fence_outside when s13-backlog moves to check.json.",
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-1ee82856"
+}

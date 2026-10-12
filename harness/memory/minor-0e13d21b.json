@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger wire-agent-files-202610122104/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "wire-agent-files-202610122104",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "test/s10-merge-fail.test.mjs:50 The check !JSON.stringify(w2.out).includes('exited 1') is the only proof that the output holds none of the check output. It does not assert that the 'bad' é text is absent. Asserting the absence of 'it\\'s' or 'é' in the output would be stronger.",
+  "files": [
+    "test/s10-merge-fail.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-0e13d21b"
+}
