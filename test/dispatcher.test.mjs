@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -25,4 +26,37 @@ test('a command that throws with exit 2 makes the CLI exit 2; one without exit m
   const b = cli('plain');
   assert.equal(b.status, 1);
   assert.deepEqual(b.json, { error: 'boom' });
+});
+
+// The real CLI in a throwaway project root.
+const real = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
+const lib = new URL('../lib/cmd/args-check.mjs', import.meta.url);
+const outcome = JSON.stringify({ level: 'lite', status: 'DONE', concerns: ['c'] });
+const bigger = JSON.stringify({ level: 'lite', status: 'DONE', concerns: ['c'], skipped: [] });
+const project = () => mkdtempSync(join(tmpdir(), 'fp-'));
+const realCli = (cwd, ...a) => {
+  const r = spawnSync(process.execPath, [real, ...a], { encoding: 'utf8', cwd });
+  return { status: r.status, json: JSON.parse(r.stdout) };
+};
+const fpOf = async (...a) => { const { canon, fnv } = await import(lib); return fnv(canon(a)); };
+
+test('the real CLI refuses harness record r1 W5 whose --fp was computed for an outcome with one more field: code TRANSCRIPTION, exit 2, no ledger and no memory entry', async () => {
+  const cwd = project();
+  const fp = await fpOf('record', 'r1', 'W5', '--outcome', bigger);
+  const r = realCli(cwd, 'record', 'r1', 'W5', '--outcome', outcome, '--fp', fp);
+  assert.equal(r.status, 2);
+  assert.equal(r.json.code, 'TRANSCRIPTION');
+  assert.equal(existsSync(join(cwd, '.harness/runs/r1/ledger.jsonl')), false);
+  assert.equal(existsSync(join(cwd, 'harness/memory')), false);
+});
+
+test('the real CLI runs harness record r1 W5 with a matching --fp: exit 0, its ledger and memory result, and fp equal to the sent value', async () => {
+  const cwd = project();
+  const fp = await fpOf('record', 'r1', 'W5', '--outcome', outcome);
+  const r = realCli(cwd, 'record', 'r1', 'W5', '--outcome', outcome, '--fp', fp);
+  assert.equal(r.status, 0);
+  assert.equal(r.json.fp, fp);
+  assert.match(r.json.ledger, /^r1-W5-/);
+  assert.equal(r.json.memory.length, 1);
+  assert.equal(existsSync(join(cwd, '.harness/runs/r1/ledger.jsonl')), true);
 });
