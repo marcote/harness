@@ -42,7 +42,7 @@ test('an irreversible stop ends the run, runs retro and resumes at W3', async ()
   const resolution = { id: 'R9.Q1', text: 'Drop users.email: it is a copy of auth.email.' };
   prior.find((r) => r.item === 'W3').resolution = resolution;
   const again = await runWorkflow(WF, args(fx, { done: recs.filter((r) => r.commit).map((r) => r.item), prior }), second.stub);
-  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(again.result.status, 'done');
   assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.stop, stop);
   assert.deepEqual(second.calls.find((c) => c.label === 'implement:W3').d.previous_attempt.resolution, resolution);
   assert.equal(second.calls.find((c) => c.label === 'implement:W3').d.from_items.length, 2);
@@ -79,7 +79,7 @@ test('a resumed run starts from the ledger: rulings reach the report and depende
   });
   const second = agents(dir);
   const again = await runWorkflow(WF, args(fx, { done, prior }), second.stub);
-  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(again.result.status, 'done');
   const w1 = second.calls.find((c) => c.label === 'implement:W2').d.from_items.find((x) => x.id === 'W1');
   assert.deepEqual(w1.concerns, ['W1 concern']);
   assert.equal(w1.rulings[0].why, 'session 1 ruling');
@@ -94,7 +94,7 @@ test('a failed retro still renders the report', async () => {
   writeFileSync(join(fx.dir, '.harness/runs/r1/corrections.json'), '{"not": "an array"}');
   const l = agents(fx.dir);
   const { result } = await runWorkflow(WF, args(fx), l.stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   assert.ok(result.retro.error, JSON.stringify(result.retro));
   assert.equal(l.log.at(-1).cmd, 'harness render report .harness/runs/r1');
   assert.ok(existsSync(join(fx.dir, '.harness/runs/r1/report.html')));
@@ -114,7 +114,7 @@ test('an item whose merge failed on a run error resumes from its branch: begin k
   const second = agents(dir, { implement: (d) => (d.fix_round ? undefined : { status: 'DONE', concerns: [], skipped: [] }) });
   const prior = [recs.at(-1)].map(({ item, concerns, rulings, stop, findings }) => ({ item, concerns, rulings, stop, findings }));
   const again = await runWorkflow(WF, args(fx, { prior }), second.stub);
-  assert.equal(again.result.status, 'done', again.result.summary);
+  assert.equal(again.result.status, 'done');
   assert.equal(second.calls.find((c) => c.label === 'implement:W2').d.kept, 1);
   assert.equal(git(dir, 'show', 'main:W2.mjs').includes('export const W2 = 1;'), true);
 });

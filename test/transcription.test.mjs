@@ -21,7 +21,7 @@ test('S6: a runner that drops a field is retried with a new runner', async () =>
   });
   const merges = log.filter((l) => l.cmd.startsWith('harness merge r1 W2 --outcome '));
   assert.deepEqual(merges.map((l) => [l.exit, l.out.code]), [[2, 'TRANSCRIPTION'], [0, undefined]]);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   assert.ok(log.every((l) => /^harness .* --fp [0-9a-f]+$/.test(l.sent)));
 });
 
@@ -65,7 +65,7 @@ test('a 2 KB finding with quotes, backticks, newlines and non-ASCII merges intac
     runner: (sent) => decode(sent.replace(/\('\\''([^']*)'\\''\)/g, `'"'"'$1'"'"'`)),
     file: (c) => escape(c),
   });
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   assert.ok(what.length > 2000);
   assert.equal(ledger(dir).find((r) => r.item === 'W2' && r.commit).findings[0].text, `W2.mjs:2 ${what}`);
   assert.ok(log.some((l) => l.cmd.startsWith('harness merge r1 W2 --outcome ')));

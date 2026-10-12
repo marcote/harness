@@ -32,7 +32,7 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   mkdirSync(run, { recursive: true });
   writeFileSync(join(run, 'corrections.json'), JSON.stringify(['plan gate: split W1']));
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   // The workflow itself renders report.html; rulings and deviations reach it without any caller step (C6: rulings from the ledger).
   const own = readFileSync(join(run, 'report.html'), 'utf8');
   assert.ok(own.split('<h2>Deviations</h2>')[1].includes('keep the name W1'));
@@ -111,7 +111,7 @@ test('each implementer concern gets a reviewer verdict and only unresolved conce
     },
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   // The reviewer context carries every implementer concern.
   assert.deepEqual(calls.find((c) => c.label === 'review:W1').d.concerns, concerns);
   // A finding verdict joins the findings and starts a fix round.
@@ -139,7 +139,7 @@ test('agents see the text of covered requirements, and a test ratio above the fl
   const goal = 'W1 exports a constant.', decisions = [{ id: 'D1', text: 'Exports are constants.' }];
   approve(fx, 'harness/specs/s/spec.json', { goal: { text: goal }, decisions, requirements });
   const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions }), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   // D10: the spec goal and decisions reach implementers and reviewers.
   for (const label of ['implement:W1', 'review:W1', 'implement:W1:fix1', 'final:review']) assert.deepEqual([calls.find((c) => c.label === label).d.goal, calls.find((c) => c.label === label).d.decisions], [goal, decisions], label);
   const seen = (label) => calls.find((c) => c.label === label).d.requirements;
@@ -190,7 +190,7 @@ test('a finish conflict with a moved trunk goes to the fixer, whose sync merge i
     },
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   const finishes = log.filter((l) => l.cmd === 'harness finish r1');
   assert.deepEqual(finishes.map((l) => l.exit), [1, 0]);
   assert.deepEqual(finishes[0].out.finding.files, ['W1.mjs']);
@@ -229,7 +229,7 @@ test('Minor findings and notes of an earlier round reach the record and the fina
       { severity: 'Minor', file: 'W1.mjs', line: 1, principle: 'P2', what: 'round 1 wording' }], cannot_verify: ['round 1 perf'] } : {}),
   });
   const { result } = await runWorkflow(WF, args(fx, { principles }), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   const last = ledger(fx.dir).filter((r) => r.item === 'W1').at(-1);
   assert.ok(last.findings.some((f) => f.severity === 'Minor' && /round 1 wording/.test(f.text)));
   assert.ok(last.concerns.includes('cannot verify: round 1 perf'));
@@ -295,7 +295,7 @@ test('after NEEDS_CONTEXT, the explorer reaches the fix rounds, its gaps become 
     review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   assert.equal(calls.find((c) => c.label === 'implement:W1:fix1').d.explorer.facts[0].claim, 'The loader is in .gitignore.');
   assert.deepEqual(ledger(fx.dir).find((r) => r.status === 'NEEDS_CONTEXT').concerns, ['explorer could not find: the config schema']);
   assert.ok(memory(fx.dir).some((e) => e.kind === 'skipped' && e.text === 'first skipped'));
@@ -315,7 +315,7 @@ test('a fix-round review gets the previous open findings and reviews only what c
   let n = 0;
   const { calls, stub } = agents(fx.dir, { review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'bad name' }] } : {}) });
   const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
   const [first, second] = calls.filter((c) => c.label === 'review:W1');
   assert.equal(first.d.previous, undefined);
   assert.deepEqual(second.d.previous, ['W1.mjs:1 bad name']);
