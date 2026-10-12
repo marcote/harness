@@ -166,3 +166,18 @@ test('S2: a ruling for no finding id blames rulings.json and a repeated id blame
   assert.equal(b.code, 2);
   assert.equal(b.out.file, 'ponytail-0.json');
 });
+
+test('S7: memory minors leaves out entries the final triaged and final-origin entries', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record s7 '));
+  mkdirSync(join(dir, 'harness/memory'), { recursive: true });
+  for (const [id, item] of [['minor-m1', 'W1'], ['minor-m2', 'W1'], ['minor-m3', 'final']]) {
+    writeFileSync(join(dir, `harness/memory/${id}.json`), JSON.stringify({ id, kind: 'minor', status: 'open', text: id, files: ['a.mjs'], add_when: 'w', origin: { by: 'x', run: 'r1', item }, evidence: ['e'] }));
+  }
+  const bad = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m9');
+  assert.equal(bad.code, 2);
+  assert.equal(existsSync(join(dir, '.harness/runs/r1/ledger.jsonl')), false);
+  const r = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m2');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.deepEqual(ledger(dir)[0].backlog, ['minor-m2']);
+  assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out, { ids: ['minor-m1'] });
+});

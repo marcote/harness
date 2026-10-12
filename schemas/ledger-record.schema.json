@@ -95,6 +95,13 @@
         }
       }
     },
+    "backlog": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "concerns": {
       "type": "array",
       "items": {
