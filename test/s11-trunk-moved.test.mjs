@@ -77,8 +77,10 @@ test('a conflict with a moved trunk leaves both as they were, and the same merge
 
   const first = cli('finish', 'r1');
   assert.equal(first.code, 1, JSON.stringify(first.out));
-  assert.deepEqual(first.out.finding.files, ['w1.txt']);
-  assert.match(first.out.finding.text, /git merge main/);
+  assert.deepEqual(first.out.finding, { id: 'final-finish', severity: 'Important' });
+  const kept = JSON.parse(readFileSync(join(dir, '.harness/runs/r1/final/finish.json'), 'utf8')).findings[0];
+  assert.deepEqual(kept.files, ['w1.txt']);
+  assert.match(kept.text, /git merge main/);
   assert.equal(first.out.trunk, 'main');
   assert.equal(g(dir, 'rev-parse', 'main'), moved);
   assert.equal(g(dir, 'rev-parse', 'harness/s'), specHead);

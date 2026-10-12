@@ -105,7 +105,7 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   // R33: a file outside the fence is a finding, exit 1.
   const out = run('check', 'r1', 'W1', '--base', base);
   assert.equal(out.status, 1, JSON.stringify(out.json));
-  assert.deepEqual(out.json.fence_outside, ['stray.txt']);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, '.harness/runs/r1/W1/check.json'), 'utf8')).findings.find((f) => f.files)?.files, ['stray.txt']);
 
   g(wt, 'rm', '-q', 'stray.txt');
   g(wt, 'commit', '-qm', 'drop stray');

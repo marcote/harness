@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 
-test('a failed merge check reverts and returns an integration finding', () => {
+test('a merge whose check prints it\'s "bad" é exits 1, keeps the text in merge.json and prints only the id', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s10 '));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
   const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
@@ -20,7 +20,7 @@ test('a failed merge check reverts and returns an integration finding', () => {
   // W2's test passes in its own worktree and fails once W1's file is on the spec branch.
   writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [
     { id: 'W1', checks: [{ kind: 'command', run: 'test -f w1.txt' }] },
-    { id: 'W2', checks: [{ kind: 'command', run: 'test ! -f w1.txt' }] },
+    { id: 'W2', checks: [{ kind: 'command', run: 'echo "it\'s \\"bad\\" é"; test ! -f w1.txt' }] },
   ] }));
   g(dir, 'add', '-A');
   g(dir, 'commit', '-qm', 'init');
@@ -43,9 +43,12 @@ test('a failed merge check reverts and returns an integration finding', () => {
   // then 0: the spec branch head is the W1 merge commit.
   assert.equal(g(dir, 'rev-parse', 'harness/s'), w1Merge);
   // then 1: W2 has 1 integration finding for its fix loop; its branch stays for the fix.
-  assert.equal(w2.out.finding.severity, 'Important');
-  assert.match(w2.out.finding.text, /^integration: check `test ! -f w1.txt` exited 1/);
-  assert.deepEqual(w2.out.finding.files, ['w2.txt']);
+  assert.deepEqual(w2.out.finding, { id: 'W2-merge', severity: 'Important' });
+  const kept = JSON.parse(readFileSync(join(dir, '.harness/runs/r1/W2/merge.json'), 'utf8')).findings[0];
+  assert.match(kept.text, /^integration: check `echo .*; test ! -f w1.txt` exited 1/);
+  assert.ok(kept.text.includes('it\'s "bad" é'));
+  assert.ok(!JSON.stringify(w2.out).includes('exited 1'));  // the command stays in checks[].run; its output does not
+  assert.deepEqual(kept.files, ['w2.txt']);
   // R63: the merged item's branch is deleted.
   assert.equal(g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/'), 'harness-wt/s-W2');
 });
