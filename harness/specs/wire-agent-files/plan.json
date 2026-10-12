@@ -1,0 +1,957 @@
+{
+  "spec": {
+    "id": "wire-agent-files",
+    "sha256": "65158dfdf6ec626e12199ba7c7a5830adfa0ecdc76370371b9cc06f3aae55f5a"
+  },
+  "base": "710e89583c70db393fc9763f860bd2275940a858",
+  "level": "full",
+  "constitution_version": 2,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness() turns each object argument into a .harness/tmp/<hash>.json file that the runner writes from File/Content lines and passes as @<path>.",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        77,
+        112
+      ],
+      "blob": "7c5f50d322c518176fa87330f092f807f5365fcb"
+    },
+    {
+      "id": "F2",
+      "claim": "The workflow records and merges with --outcome objects and builds findings, refutations, rulings and outcomes itself (record, toFindings, refute, adjudicate, outcomeOf, settle).",
+      "file": "workflows/run.mjs",
+      "lines": [
+        114,
+        316
+      ],
+      "blob": "7c5f50d322c518176fa87330f092f807f5365fcb"
+    },
+    {
+      "id": "F3",
+      "claim": "The final phase passes deferred Minor findings as text with M<n> ids, records --fixed by text, and records a failed final step with a free-text finding.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        351,
+        392
+      ],
+      "blob": "7c5f50d322c518176fa87330f092f807f5365fcb"
+    },
+    {
+      "id": "F4",
+      "claim": "The workflow calls retro with --tokens only, and builds and returns its own summary.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        433,
+        454
+      ],
+      "blob": "7c5f50d322c518176fa87330f092f807f5365fcb"
+    },
+    {
+      "id": "F5",
+      "claim": "record and merge take --level, --status, --impl, --explore, --round, --rulings, --error and --fixed, and still take --outcome.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        1,
+        2
+      ],
+      "blob": "646b6316a63184377bdb52d5bd613edfe13c0be0"
+    },
+    {
+      "id": "F6",
+      "claim": "record maps file name prefixes to roles and schemas: impl, explore, review, ponytail, refute, rulings, check.json and merge.json; finish.json has no role.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        36,
+        37
+      ],
+      "blob": "646b6316a63184377bdb52d5bd613edfe13c0be0"
+    },
+    {
+      "id": "F7",
+      "claim": "retro takes --status done|failed|stop and --error <ref> and keeps them in retro.json.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        19,
+        38
+      ],
+      "blob": "6b264deb181906a93978f8e3871cb0838e187278"
+    },
+    {
+      "id": "F8",
+      "claim": "harness summary takes status and error from retro.json and else derives the status from delivered.json and stop records.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        16,
+        23
+      ],
+      "blob": "351bcb788f1b0d16af5a856f45bf31171a6b35a4"
+    },
+    {
+      "id": "F9",
+      "claim": "Run skill step 10 prints result.summary verbatim.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        47,
+        47
+      ],
+      "blob": "a85d8b650ddc657f2c3b14d185c8045699b2a2e3"
+    },
+    {
+      "id": "F10",
+      "claim": "The runner agent has Bash and Write, and writes the File/Content files of its prompt before the command.",
+      "file": "agents/runner.md",
+      "lines": [
+        4,
+        10
+      ],
+      "blob": "b41e34916a61065f503516cc4e80bec2cc601645"
+    },
+    {
+      "id": "F11",
+      "claim": "bin/harness.mjs resolves each @.harness/tmp/<hash>.json argument by reading the file and checking its hash before dispatch.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        25,
+        37
+      ],
+      "blob": "2f87482df0ddb3d3cb78933f5a6c6bc640a53633"
+    },
+    {
+      "id": "F12",
+      "claim": "The reviewer prompt writes its file at the prompt field `out` and numbers findings with the prompt field `prefix`; implementer, refuter, adjudicator and explorer also write at `out`.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        73,
+        73
+      ],
+      "blob": "81d64c20789f78671002f87117b2c1d87de9310d"
+    },
+    {
+      "id": "F13",
+      "claim": "A failed check writes check.json and still prints its findings with their text.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        61,
+        63
+      ],
+      "blob": "a4b650440035b4acb7fa01b55d3db5742903cbc9"
+    },
+    {
+      "id": "F14",
+      "claim": "failed() prints a finding with severity, text and files, which merge and finish use.",
+      "file": "lib/git-run.mjs",
+      "symbol": "failed",
+      "lines": [
+        32,
+        35
+      ],
+      "blob": "5b036067f2faaf4de7ddf2fa218fcd2720c49fba"
+    },
+    {
+      "id": "F15",
+      "claim": "begin keeps an item's commits when its last record has no commit and a finding whose text starts with `run error: `.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        76,
+        76
+      ],
+      "blob": "519e25cbf6155c2749927e0f8b8267ed93a6e393"
+    },
+    {
+      "id": "F16",
+      "claim": "harness args run builds prior from each item's last ledger record and done from the items with a commit record.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        19,
+        42
+      ],
+      "blob": "09de99369bcc32307c027faf38b99a65a0519a13"
+    },
+    {
+      "id": "F17",
+      "claim": "The workflow test stub agents() runs the real CLI for runners and returns hook results for other agents.",
+      "file": "test/support/wf-fixture.mjs",
+      "symbol": "agents",
+      "lines": [
+        56,
+        96
+      ],
+      "blob": "df9d4500a6fbdd9a3f626803ee82ee4992161403"
+    },
+    {
+      "id": "F18",
+      "claim": "With record flags, merge with open findings exits 1 with {merged: false, open, ledger} and records the round; a failed merge check joins the round as <item>-merge, or with --rulings records the item unmerged.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        12,
+        93
+      ],
+      "blob": "ff98ca9054e6f50110704c3bc321b3dff2f7fa80"
+    },
+    {
+      "id": "F19",
+      "claim": "all(root) returns every memory entry, each with kind, status and origin.",
+      "file": "lib/memory.mjs",
+      "symbol": "all",
+      "lines": [
+        48,
+        53
+      ],
+      "blob": "20ac859532cadf54f7ef9d144653e606180b1db2"
+    },
+    {
+      "id": "F20",
+      "claim": "record --fixed closes the open minor entries whose origin.run is the run and whose id is named, and prints them as closed.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        239,
+        240
+      ],
+      "blob": "646b6316a63184377bdb52d5bd613edfe13c0be0"
+    },
+    {
+      "id": "F21",
+      "claim": "A thrown error of a run command prints only {code, command, error_id} and appends the message under that id to .harness/runs/<run>/errors.jsonl.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        50,
+        67
+      ],
+      "blob": "2f87482df0ddb3d3cb78933f5a6c6bc640a53633"
+    },
+    {
+      "id": "F22",
+      "claim": "A failed finish writes final/finish.json with the finding id final-finish through failedTo.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        14,
+        15
+      ],
+      "blob": "f70fce5676a8f8f6fbee74f309962ac9f6230974"
+    },
+    {
+      "id": "F23",
+      "claim": "harness memory has the subcommands match, show and counts.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        4,
+        13
+      ],
+      "blob": "1d6cd41aacc45a2f8cc2795f3db42bc90fed7791"
+    },
+    {
+      "id": "F24",
+      "claim": "runWorkflow runs the workflow script with stub globals args, agent, phase and budget, as the Workflow runtime does.",
+      "file": "test/support/wf-stub.mjs",
+      "symbol": "runWorkflow",
+      "lines": [
+        8,
+        25
+      ],
+      "blob": "96cd6a12ff0ca97627c4879f32df68ac05ca55e4"
+    },
+    {
+      "id": "F25",
+      "claim": "adjudicator.md tells the agent to copy each id exactly as given and shows the old `<item>-F<n>` form.",
+      "file": "agents/adjudicator.md",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "769825cd696a39ac4c3776c0fc928829cf222b23"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "harness record reads finish.json in a --round as a findings file with schemas/findings-file.schema.json, like check.json and merge.json, so its findings join the round (R4). New subcommand `harness memory minors <run>` prints {ids} with the id of each open minor memory entry whose origin.run is that run, so the final reviewer can triage them by memory id (R3). --fixed with those ids closes them (F20).",
+      "covers": [
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "lib/cmd/memory.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              35,
+              70
+            ]
+          },
+          {
+            "path": "lib/cmd/memory.mjs"
+          },
+          {
+            "path": "lib/memory.mjs",
+            "lines": [
+              48,
+              53
+            ]
+          },
+          {
+            "path": "lib/cmd/finish.mjs",
+            "lines": [
+              11,
+              16
+            ]
+          },
+          {
+            "path": "schemas/findings-file.schema.json"
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6",
+          "F19",
+          "F20",
+          "F22",
+          "F23"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness record <run> final --round finish.json: final/finish.json read with schemas/findings-file.schema.json",
+          "harness memory minors <run> -> {ids: [memory entry id]}: open minor entries with origin.run <run>"
+        ],
+        "consumes": [
+          "schemas/findings-file.schema.json",
+          "lib/memory.mjs all()"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/record-files.test.mjs",
+          "name": "record final with --round finish.json and --fixed <minor id> records final-finish and closes the minor entry",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W2",
+      "deliverable": "harness() throws an error whose message is a ref: the error_id the CLI printed, else a fixed code `<KIND>:<command>` such as TRANSCRIPTION:merge (R11). Any other error the workflow raises or catches, such as a throwing agent, cites a fixed code `<KIND>:<item>` (R11). The run-error record of an item is `harness record <run> <item> --level <level> --status BLOCKED --error <ref>` (R11). failFinal records final the same way, with `--round check.json` for a red final check and `--round finish.json` for a finish that failed after the fix wave (R11). No runner command holds an error message (R11). The workflow calls `harness retro <run> --tokens ... --status <status>`, plus `--error <ref>` when the run failed on an error (R5). The workflow no longer builds a summary and returns {status, stop?, phases, retro} (R6). Run skill step 10 runs `harness summary <run>` and prints its summary verbatim, and step 6 names the new result (R6). Tests that read error text from result.summary read the ref from the ledger, retro.json or harness summary instead.",
+      "covers": [
+        "R5",
+        "R6",
+        "R11"
+      ],
+      "scenarios": [
+        "S5",
+        "S9"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "skills/run/SKILL.md",
+          "test/s5-run.test.mjs",
+          "test/s6-breaker.test.mjs",
+          "test/s7-stop.test.mjs",
+          "test/transcription.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              66,
+              112
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              317,
+              454
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              101,
+              112
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              19,
+              38
+            ]
+          },
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              72,
+              77
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              28,
+              47
+            ]
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/summary.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F3",
+          "F4",
+          "F5",
+          "F7",
+          "F8",
+          "F9",
+          "F15",
+          "F16",
+          "F21",
+          "F22",
+          "F24"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "workflow error ref: CLI error_id E-<hex> or <KIND>:<command or item>, inside [A-Za-z0-9_.,=:/-]",
+          "workflow result {status, stop?, phases, retro}, without summary"
+        ],
+        "consumes": [
+          "harness record <run> <item> --level --status --error <ref> (lib/cmd/record.mjs)",
+          "harness retro <run> --tokens --status --error (lib/cmd/retro.mjs)",
+          "harness summary <run> (lib/cmd/summary.mjs)",
+          "harness record <run> final --round finish.json (W1)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/run-error.test.mjs",
+          "name": "an implementer that commits then throws, then a begin that fails on a dirty root, are recorded by id and the commit survives",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S9",
+          "path": "test/summary.test.mjs",
+          "name": "harness summary after a run that failed at begin reads failed: begin ERROR: <error> on line 1",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/run-error.test.mjs test/summary.test.mjs test/s5-run.test.mjs test/s6-breaker.test.mjs test/s7-stop.test.mjs test/transcription.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W3",
+      "deliverable": "Each agent prompt gets `out`, the absolute path <root>/.harness/runs/<run>/<item>/<name> of the 1 file it writes, and each reviewer prompt also gets `prefix` (R1). Names: impl-<n>.json per implementer call, explore.json, review-<round>.json and ponytail-<round>.json with prefixes <item>-r<round>- and <item>-p<round>-, refute-<round>-<k>.json and rulings.json, under final/ for the final phase (R1). Agent results hold only ids, severities, statuses and counts: implementer {status, stop?: class}, reviewer {findings: [{id, severity}]} plus {minor: [{id, to}]} at final review, refuter {verdicts: count}, adjudicator {rulings: [{id, action}]}, explorer {facts: count, missing: count} (R1). Prompts name finding ids and the files or ledger record ids that hold the text, never the text (R1). Every record and merge call uses --level, --status, --impl, --explore, --round (1 per round, the current round last), --rulings and --fixed, never --outcome (R2). The NEEDS_CONTEXT record names impl-0.json only; --explore explore.json goes to the item's last record or merge (R2). A failed check makes check.json the round; else the round holds the review, ponytail and refute files (R2). Merge decides: on exit 1, its open ids and the round files go to the fix implementer and as `previous` to the next reviewer (R2). A blocked implementer (<item>-blocked) or the breaker (open ids) goes to the adjudicator, then to merge or record with --rulings rulings.json; a stop ruling stops the run (R2). The final reviewer gets the ids of `harness memory minors <run>` as memory files; its findings go through refuters and `harness record <run> final --round ...` (R3). The fix wave gets the open ids, the file names and the minor ids sent to fix; once its checks pass, `harness record <run> final --fixed <ids>` closes those entries (R3). A failed finish sends final-finish and finish.json to the fix wave (R1). harness() refuses any argument outside [A-Za-z0-9_.,=:/-] before a runner types it (R1). A resumed item keeps previous_attempt with the finding texts of its prior record, and from_items keep the prior concerns and rulings of items done before the resume, so a 0.2.3 ledger resumes (R12). from_items name the ledger record id of each dependency done in this session (R1). The wf-fixture agents() stub writes each hook result at `out` with ids from `prefix`, as agents/*.md say, and returns the id-only result (R13). agents/adjudicator.md drops the `<item>-F<n>` example, since the adjudicator copies each id as given (R2). Change only the test assertions the new contract breaks (R13).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R12",
+        "R13"
+      ],
+      "scenarios": [
+        "S1",
+        "S6",
+        "S7"
+      ],
+      "depends_on": [
+        "W1",
+        "W2"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs",
+          "agents/adjudicator.md",
+          "test/s5-run.test.mjs",
+          "test/s6-breaker.test.mjs",
+          "test/s9-parallel.test.mjs",
+          "test/s14-level.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              35,
+              177
+            ]
+          },
+          {
+            "path": "lib/cmd/merge.mjs",
+            "lines": [
+              12,
+              93
+            ]
+          },
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "agents/refuter.md"
+          },
+          {
+            "path": "agents/adjudicator.md"
+          },
+          {
+            "path": "agents/explorer.md"
+          },
+          {
+            "path": "schemas/agents/reviewer.schema.json"
+          },
+          {
+            "path": "schemas/agents/refuter.schema.json"
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              19,
+              42
+            ]
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F5",
+          "F6",
+          "F12",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F20",
+          "F22",
+          "F24",
+          "F25"
+        ],
+        "from_items": [
+          "W1",
+          "W2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agent prompt fields out (absolute file path) and prefix (reviewers); agent files follow schemas/agents/<role>.schema.json",
+          "workflow agent results: ids, severities, statuses and counts only",
+          "test/support/wf-fixture.mjs agents(): hooks return the agent file content; the stub writes it at out with prefix ids"
+        ],
+        "consumes": [
+          "harness memory minors <run> (W1)",
+          "harness record <run> final --round finish.json (W1)",
+          "workflow error ref and result without summary (W2)",
+          "harness record and merge file flags (lib/cmd/record.mjs, lib/cmd/merge.mjs)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/transcription.test.mjs",
+          "name": "a 2 KB hostile round 0 issue reaches the ledger and no runner prompt or output, and every runner argument stays in the alphabet",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/s7-stop.test.mjs",
+          "name": "a 0.2.3 ledger resumes: W2 gets previous_attempt with the old finding texts and merges with a commit record",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/agent-files.test.mjs",
+          "name": "W1 with a round 0 review issue and a clean round 1 merges with the text in its ledger record and file flags on every record and merge",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agent-files.test.mjs test/transcription.test.mjs test/s7-stop.test.mjs test/s5-run.test.mjs test/s6-breaker.test.mjs test/s9-parallel.test.mjs test/s14-level.test.mjs"
+        }
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse"
+    },
+    {
+      "id": "W4",
+      "deliverable": "A failed harness check prints head when known and findings as [{id, severity}], with no finding text and no command output (R9). failedTo in lib/git-run.mjs writes the full finding to its findings file and prints only {id, severity} as the finding, so merge and finish outputs carry no finding text (R9). merge takes the finding it records in the ledger from the merge.json it wrote (R9). Tests that read finding text from these outputs read check.json, merge.json or finish.json instead.",
+      "covers": [
+        "R9"
+      ],
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "depends_on": [
+        "W3"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/check.mjs",
+          "lib/git-run.mjs",
+          "lib/cmd/merge.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              39,
+              110
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              31,
+              42
+            ]
+          },
+          {
+            "path": "lib/cmd/merge.mjs",
+            "lines": [
+              12,
+              93
+            ]
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs"
+          },
+          {
+            "path": "test/findings-file.test.mjs"
+          }
+        ],
+        "facts": [
+          "F13",
+          "F14",
+          "F18",
+          "F22"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness check failure output {head?, findings: [{id, severity}]}; the text stays in <item>/check.json (schemas/findings-file.schema.json)",
+          "harness merge and finish failure output finding {id, severity}; the text stays in merge.json or finish.json (schemas/findings-file.schema.json)"
+        ],
+        "consumes": [
+          "schemas/findings-file.schema.json"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/s10-merge-fail.test.mjs",
+          "name": "a merge with file flags whose check prints it's \"bad\" é exits 1, keeps the text in merge.json and prints only the id",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/findings-file.test.mjs",
+          "name": "a check command that prints 3 KB and fails exits 1 and prints head, ids and severities only",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s10-merge-fail.test.mjs test/findings-file.test.mjs test/s11-trunk-moved.test.mjs test/s5-run.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W5",
+      "deliverable": "bin/harness.mjs no longer resolves @.harness/tmp/<hash>.json arguments, so such an argument reaches the command as typed (R7). harness() in workflows/run.mjs no longer writes object arguments to files and its runner prompt holds only the command line (R7). agents/runner.md drops Write from its tools and the File/Content paragraph (R8). The wf-fixture runner stub drops its File/Content handling and the file hook.",
+      "covers": [
+        "R7",
+        "R8"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [
+        "W3"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "bin/harness.mjs",
+          "workflows/run.mjs",
+          "agents/runner.md",
+          "test/support/wf-fixture.mjs",
+          "test/transcription.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              66,
+              112
+            ]
+          },
+          {
+            "path": "agents/runner.md"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              56,
+              79
+            ]
+          },
+          {
+            "path": "test/dispatcher.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F10",
+          "F11",
+          "F17",
+          "F23"
+        ],
+        "from_items": [
+          "W3"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness CLI without @file arguments; runner prompt: 1 command line, no files"
+        ],
+        "consumes": [
+          "test/support/wf-fixture.mjs agents() (W3)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/dispatcher.test.mjs",
+          "name": "harness memory show @.harness/tmp/<hash>.json exits 2 with invalid memory id, with and without a matching --fp",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/dispatcher.test.mjs test/transcription.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse"
+    },
+    {
+      "id": "W6",
+      "deliverable": "harness record and harness merge no longer take --outcome: it is bad usage, exits 2 and writes nothing (R10). The KEYS list, the --outcome branch of prepare and the --outcome usage text and header lines go. Tests that call record or merge with --outcome use the file flags instead, or drop a case record-files.test.mjs already covers.",
+      "covers": [
+        "R10"
+      ],
+      "scenarios": [
+        "S10"
+      ],
+      "depends_on": [
+        "W4",
+        "W5"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "lib/cmd/merge.mjs",
+          "test/dispatcher.test.mjs",
+          "test/record-parked.test.mjs",
+          "test/s13-backlog.test.mjs",
+          "test/git-run.test.mjs",
+          "test/s11-trunk-moved.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              150,
+              180
+            ]
+          },
+          {
+            "path": "lib/cmd/merge.mjs",
+            "lines": [
+              1,
+              21
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          }
+        ],
+        "facts": [
+          "F5",
+          "F18"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness record and merge: file flags only; --outcome exits 2"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S10",
+          "path": "test/record-files.test.mjs",
+          "name": "record with --outcome and a JSON object exits 2 and writes no ledger record",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/dispatcher.test.mjs test/record-parked.test.mjs test/s13-backlog.test.mjs test/git-run.test.mjs test/s11-trunk-moved.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "conflict",
+      "requirement": "R13",
+      "text": "The trunk at base is not usable for a real run (spec goal). W1 and W2 change only the CLI and the error path and leave it as at base. W3 wires every agent at once, so from W3 on each item leaves the trunk usable. A smaller W3 would leave a half-wired workflow, which the first attempt (W9, 4 fix rounds) showed."
+    },
+    {
+      "kind": "conflict",
+      "requirement": "R1",
+      "text": "R1 says the workflow passes `out` and `prefix` to each agent. The plan passes `out` to each agent and `prefix` only to reviewers, since only the reviewer numbers findings with it (F12)."
+    },
+    {
+      "kind": "gap",
+      "text": "The spec does not say how the workflow learns the memory ids of the open minor entries of the run, also on resume. W1 adds `harness memory minors <run>`, which prints only ids."
+    },
+    {
+      "kind": "gap",
+      "text": "R11 names error ids and agent files. A red final check or a finish that failed after the fix wave cites the CLI findings file check.json or finish.json, whose findings carry ids. An error with no CLI error_id cites a fixed code <KIND>:<command or item>, as D6 says."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-12T21:03:24Z",
+    "sha256": "2ae6ab831dbb2848ce461164f5690c755825b7b93762d5bb23c0a8739bfe676c",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

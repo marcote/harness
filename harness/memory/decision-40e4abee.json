@@ -1,0 +1,44 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "wire-agent-files",
+    "ref": "D10"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/record.mjs",
+    "lib/cmd/memory.mjs",
+    "test/record-files.test.mjs",
+    "workflows/run.mjs",
+    "skills/run/SKILL.md",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/transcription.test.mjs",
+    "test/run-error.test.mjs",
+    "test/summary.test.mjs",
+    "test/support/wf-fixture.mjs",
+    "agents/adjudicator.md",
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs",
+    "test/agent-files.test.mjs",
+    "lib/cmd/check.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/findings-file.test.mjs",
+    "bin/harness.mjs",
+    "agents/runner.md",
+    "test/dispatcher.test.mjs",
+    "test/record-parked.test.mjs",
+    "test/s13-backlog.test.mjs",
+    "test/git-run.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "wire-agent-files"
+  },
+  "id": "decision-40e4abee"
+}
