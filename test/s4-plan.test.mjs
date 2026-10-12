@@ -160,3 +160,40 @@ test('P14: a cited requirement is covered by its item; flags cite a spec require
   const html = readFileSync(join(f.dir, 'plan.html'), 'utf8');
   assert.match(html, /Flags[\s\S]*conflict[\s\S]*R1[\s\S]*Plan keeps --columns order/);
 });
+
+const ids = (n) => Array.from({ length: n }, (_, k) => `R${k + 1}`);
+const sentences = (n) => Array.from({ length: n }, (_, k) => `Step ${k + 1} runs.`).join(' ');
+const sized = (id, covers, deps, files, n) => ({
+  deliverable: sentences(n), covers: ids(covers), depends_on: ids(deps),
+  files: { create: Array.from({ length: files }, (_, k) => `lib/${id}-${k}.mjs`), modify: [] },
+});
+
+test('S1: harness lint plan fails the item that breaches 4 plan.slice limits and spares W4', () => {
+  const f = fixture();
+  f.mutate((p) => {
+    Object.assign(p.items[1], { id: 'W9', ...sized('W9', 11, 5, 9, 26) });
+    Object.assign(p.items[2], { id: 'W4', ...sized('W4', 5, 2, 6, 36), depends_on: ['W1', 'W9'] });
+  });
+  const hits = f.hit('P15');
+  assert.equal(f.lint().code, 1);
+  assert.deepEqual(hits.map((x) => [x.pointer, x.message]), [['/items/1', 'W9 breaches 4 plan.slice limits: covers 11 over 6, depends_on 5 over 3, files 9 over 8, sentences 26 over 20']]);
+});
+
+test('S2: an item with 2 breaches gets no P15 failure', () => {
+  const f = fixture();
+  f.mutate((p) => { Object.assign(p.items[1], sized('W2', 22, 5, 6, 1)); });
+  assert.deepEqual(f.hit('P15'), []);
+});
+
+test('S3: constitution plan.slice breach 2 makes the 2-breach item fail; a partial slice keeps baseline limits', () => {
+  const f = fixture();
+  f.mutate((p) => { Object.assign(p.items[1], sized('W2', 22, 5, 6, 1)); });
+  writeFileSync(join(f.root, 'harness/constitution.json'), JSON.stringify({ plan: { slice: { breach: 2 } } }));
+  assert.equal(f.lint().code, 1);
+  assert.deepEqual(f.hit('P15').map((x) => x.message), ['W2 breaches 2 plan.slice limits: covers 22 over 6, depends_on 5 over 3']);
+  // Each measure exactly at its limit, and covers 2 alone: other limits stay at baseline.
+  f.mutate((p) => { Object.assign(p.items[1], sized('W2', 6, 3, 8, 20)); });
+  assert.deepEqual(f.hit('P15'), []);
+  writeFileSync(join(f.root, 'harness/constitution.json'), JSON.stringify({ plan: { slice: { covers: 2, breach: 1 } } }));
+  assert.deepEqual(f.hit('P15').map((x) => x.message), ['W2 breaches 1 plan.slice limits: covers 6 over 2']);
+});

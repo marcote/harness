@@ -117,6 +117,25 @@
       },
       "additionalProperties": false
     },
+    "plan": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "slice": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "covers": { "type": "integer" },
+            "depends_on": { "type": "integer" },
+            "files": { "type": "integer" },
+            "sentences": { "type": "integer" },
+            "breach": { "type": "integer" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "merge": {
       "type": "object",
       "required": [],
