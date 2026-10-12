@@ -28,7 +28,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 ## Workflow
 
 5. Run `harness workflow run`, then `harness args run <slug> <run> <level>` (add each `--resolution <item>=<id>` from step 4). Start the Workflow tool with `scriptPath` = the `path` the first prints and args = the JSON the second prints, verbatim. The workflow first runs `harness args-check`, which rebuilds the args from the approved files and fails the run on any difference.
-6. The Workflow launch result prints `Transcript dir: <dir>`; keep that path. The workflow returns `{status, stop?, summary, phases, retro}`. It renders the report itself.
+6. The Workflow launch result prints `Transcript dir: <dir>`; keep that path. The workflow returns `{status, stop?, phases, retro}`. It renders the report itself.
 
 ## After the workflow
 
@@ -44,4 +44,4 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    - Each open correction needs a proposal or a verdict. For one left out, start the proposer again with that correction only.
    Tell the user how many proposals are pending; gate 1 and gate 2 show them.
 9. The run leaves state under `harness/` on the trunk: lessons, memory entries and proposals. When `git status --porcelain -- harness` shows changes, commit only `harness/` with message `harness: run <run> state`.
-10. Your final message is `result.summary` verbatim and nothing else.
+10. Run `harness summary <run>`. Your final message is its `summary` verbatim and nothing else.
