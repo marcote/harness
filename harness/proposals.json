@@ -124,5 +124,19 @@
     "id": "finding-P7.1",
     "status": "pending",
     "at": "2026-10-12T22:11:48.505Z"
+  },
+  {
+    "target": "harness",
+    "change": "Extend the pending proposal fidelity-plan-slice-guard.1 to the spec-writing step. Before the fidelity gate, each requirement R1..Rn must pass a self-check against the single source passage it cites (answer id or quote). The check lists every concrete token in the requirement: field names (file, backlog), exit codes, counts like 'once', command names, origin values (final), and 'same ... again' behaviours. It verifies each token occurs in that passage. A token that is absent is moved into its own requirement with its own citation, or dropped. A requirement must also cite the answer that holds its detail. R1, R2, R7 and R9 of agent-file-retry were refuted on the first pass because each combined several details under one source (R1.Q1, R2.Q1 or one quote). The check should run in the same step that writes the requirements, so the gate only sees requirements already checked.",
+    "evidence": [
+      "R1",
+      "R2",
+      "R7",
+      "R9"
+    ],
+    "expected_effect": "Requirements stop going to the fidelity gate with details their cited source does not state (field names, retry count, exit code, origin filter). The refute-and-rewrite round stops recurring for specs like agent-file-retry. This is the second spec after plan-slice-guard to show the pattern.",
+    "id": "fidelity-agent-file-retry.1",
+    "status": "pending",
+    "at": "2026-10-12T23:55:49.048Z"
   }
 ]

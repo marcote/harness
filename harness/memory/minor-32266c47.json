@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/memory.mjs:18 The ledger-reading one-liner (existsSync, split, filter, JSON.parse) duplicates lib/render.mjs:123. A shared readJsonl helper in io.mjs would remove the duplication. This is a small duplicate, not a verbatim logic block.",
+  "files": [
+    "lib/cmd/memory.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-32266c47"
+}

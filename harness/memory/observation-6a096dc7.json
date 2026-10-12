@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W4"
+  },
+  "kind": "observation",
+  "text": "The file is not in item.files.modify, but the S7 test must live there per item.tests. The plan's fence omits it.",
+  "files": [
+    "test/record-files.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/record-files.test.mjs.",
+  "id": "observation-6a096dc7"
+}

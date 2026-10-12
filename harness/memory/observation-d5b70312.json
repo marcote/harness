@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W3"
+  },
+  "kind": "observation",
+  "text": "Changed but not in item.files.modify. The item's own test entry names it, so this is expected.",
+  "files": [
+    "test/agents.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/agents.test.mjs.",
+  "id": "observation-d5b70312"
+}

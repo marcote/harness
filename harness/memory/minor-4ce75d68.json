@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W1"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:116 The duplicate-id loop builds a fake ['', {role:'', data:null, added}] tuple and branches on `name ? findingsOf(v) : added`. The unused fields make it harder to read. Two plain loops would do: one over read, then one over added.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-4ce75d68"
+}

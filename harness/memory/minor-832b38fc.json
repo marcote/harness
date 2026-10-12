@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "test/record-files.test.mjs:170 S7 asserts that the ids are [M1] and that the ledger lists backlog [M2]. Its entries use ids like minor-m1 and its bad-id case uses minor-m9. It checks exit 2 for an unknown id but not for a minor of another run or a non-open minor, which are the other cases R13 covers. This is broader coverage only.",
+  "files": [
+    "test/record-files.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-832b38fc"
+}

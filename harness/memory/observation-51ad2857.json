@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W2"
+  },
+  "kind": "observation",
+  "text": "Not listed in item.files.create or modify. The item's own tests entry names it, so this is expected.",
+  "files": [
+    "test/validate.test.mjs"
+  ],
+  "add_when": "A spec or item changes test/validate.test.mjs.",
+  "id": "observation-51ad2857"
+}

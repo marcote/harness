@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "agents/reviewer.md:79 Sentence says 'After writing your output file' and 'after writing it' in one line, in all 5 docs. Drop one and loosen the test regex in test/agents.test.mjs line 35.",
+  "files": [
+    "agents/reviewer.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-beeecca4"
+}
