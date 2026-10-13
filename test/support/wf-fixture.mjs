@@ -86,7 +86,10 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       return { status: r.status, ...(r.stop && { stop: r.stop.class }) };
     }
     if (type === 'reviewer') {
-      const { minor = [], ...c } = { ...CLEAN, ...(o.label === 'final:review' ? (typeof final === 'function' ? final(d) : final) : review?.(d)) };
+      const h = o.label === 'final:review' ? (typeof final === 'function' ? final(d) : final) : review?.(d);
+      // A hook returning {raw} gets raw written as the file as is, e.g. one without issues.
+      if (h?.raw) { put(h.raw); return { findings: [] }; }
+      const { minor = [], ...c } = { ...CLEAN, ...h };
       let k = 0;
       const id = () => `${d.prefix}${++k}`;
       const issues = c.issues.map((i) => ({ id: id(), ...i }));
