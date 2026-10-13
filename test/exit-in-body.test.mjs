@@ -27,33 +27,24 @@ test('S1: record of a review-0.json without issues with a matching --fp exits 0 
   const r = cli(cwd, ...rec, ...sign(rec));
   assert.equal(r.status, 0);
   const { ofp, ...body } = r.json;
-  assert.equal(body.exit, 2);
-  assert.equal(body.code, 'USAGE');
-  assert.equal(body.file, 'review-0.json');
+  assert.deepEqual([body.exit, body.code, body.file, body.fp], [2, 'USAGE', 'review-0.json', fnv(canon(rec))]);
   assert.match(body.error_id, /^E-/);
-  assert.equal(body.fp, fnv(canon(rec)));
   assert.equal(ofp, fnv(canon(body)));
   const m = cli(cwd, 'memory', 'counts', ...sign(['memory', 'counts']));
-  assert.equal(m.status, 0);
-  assert.equal(m.json.exit, 0);
+  assert.deepEqual([m.status, m.json.exit], [0, 0]);
 });
 
 test('S2: a record whose --fp was computed for other arguments and harness nope with a matching --fp both exit 0, with exit 2 and code TRANSCRIPTION, and exit 2 and error unknown command: nope', () => {
   const cwd = project();
   const a = cli(cwd, ...rec, ...sign([...rec, '--fixed', 'x']));
-  assert.equal(a.status, 0);
-  assert.equal(a.json.exit, 2);
-  assert.equal(a.json.code, 'TRANSCRIPTION');
   const b = cli(cwd, 'nope', ...sign(['nope']));
-  assert.equal(b.status, 0);
-  assert.equal(b.json.exit, 2);
-  assert.equal(b.json.error, 'unknown command: nope');
+  assert.deepEqual([a.status, a.json.exit, a.json.code], [0, 2, 'TRANSCRIPTION']);
+  assert.deepEqual([b.status, b.json.exit, b.json.error], [0, 2, 'unknown command: nope']);
 });
 
 test('S3: the same record without --fp exits 2 and prints no exit field', () => {
   const r = cli(project(), ...rec);
-  assert.equal(r.status, 2);
-  assert.equal('exit' in r.json, false);
+  assert.deepEqual([r.status, 'exit' in r.json], [2, false]);
 });
 
 test('S5: a merge output for W1 re-signed without exit fails W1 with a BLOCKED record citing NOEXIT:merge and the run fails', async () => {
