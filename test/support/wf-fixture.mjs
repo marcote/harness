@@ -68,7 +68,9 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       let r;
       try { r = { exit: 0, stdout: (await pexec('bash', ['-c', `harness() { "$NODE" "$BIN" "$@"; }\n${typed}`], { cwd: dir, env, maxBuffer: 1 << 26 })).stdout }; }
       catch (e) { if (typeof e.code !== 'number') throw e; r = { exit: e.code, stdout: e.stdout }; }
-      log.push({ cmd, sent, exit: r.exit, out: JSON.parse(r.stdout), prompt, stdout: r.stdout });
+      // The log entry exit is the body exit when the body has one, else the process exit; out is the body without it.
+      const { exit = r.exit, ...out } = JSON.parse(r.stdout);
+      log.push({ cmd, sent, exit, out, prompt, stdout: r.stdout });
       return { ...r, stdout: reply?.(r.stdout, sent) ?? r.stdout };
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);
