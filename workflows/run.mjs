@@ -87,13 +87,15 @@ async function harness(...a) {
       continue;
     }
     if (out?.fp === undefined) throw fail(`NOFP:${a[0]}`);
+    // R6: a signed body carries the exit code of the command; without it the run stops.
+    if (!Number.isInteger(out.exit)) throw fail(`NOEXIT:${a[0]}`);
     break;
   }
   const ref = out.error_id ?? `${out.code ?? 'ERROR'}:${a[0]}`;
-  if (r.exit !== 0 && !(r.exit === 1 && CHECKS.has(a[0]))) throw Object.assign(fail(ref), out.file && { file: out.file });
+  if (out.exit !== 0 && !(out.exit === 1 && CHECKS.has(a[0]))) throw Object.assign(fail(ref), out.file && { file: out.file });
   // A check command also exits 1 on a thrown error (dirty worktree, lock timeout, no git.json): no findings, finding or open ids means an error.
-  if (r.exit === 1 && !(out.findings || out.finding || out.open)) throw fail(ref);
-  return { exit: r.exit, out };
+  if (out.exit === 1 && !(out.findings || out.finding || out.open)) throw fail(ref);
+  return { exit: out.exit, out };
 }
 
 // R1: the absolute path of an agent file. begin empties the item dir, so no file of an earlier attempt joins an outcome.

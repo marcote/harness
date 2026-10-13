@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dispatcher: harness <cmd> ...args -> lib/cmd/<cmd>.mjs run(args, {root}).
-// A command signals a failed check with process.exitCode = 1. A thrown error prints {error, code?, data?} and exits e.exit, default 1 (P3).
+// A command signals a failed check with process.exitCode = 1. A thrown error prints {error, code?, data?} and exits e.exit, default 1.
+// P3 with amendment A1: with --fp the process exits 0 and that exit code goes into the signed JSON body as field exit.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -19,24 +20,29 @@ if (at >= 0) {
   const { canon, fnv, json } = await import('../lib/cmd/args-check.mjs');
   sign = (o) => json({ ...o, ofp: fnv(canon(o)) });
   if (fp !== fnv(canon([cmd, ...args]))) {
-    out({ error: 'the command arguments differ from the fingerprint sent with --fp', code: 'TRANSCRIPTION' });
-    process.exit(2);
+    out({ error: 'the command arguments differ from the fingerprint sent with --fp', code: 'TRANSCRIPTION', exit: 2 });
+    process.exit(0);
   }
 }
-const withFp = (o) => (fp === undefined ? o : { ...o, fp });
+// Prints o with exit: in the body (and fp) with --fp, else as the process exit code.
+const finish = (o, exit) => {
+  out(fp === undefined ? o : { ...o, fp, exit });
+  process.exitCode = fp === undefined ? exit : 0;
+};
 
 // Command name is a trust boundary: only plain names, no path segments.
 const file = cmd && /^[a-z][a-z0-9-]*$/.test(cmd) && fileURLToPath(new URL(`../lib/cmd/${cmd}.mjs`, import.meta.url));
 if (!file || !existsSync(file)) {
-  out(withFp({ error: cmd ? `unknown command: ${cmd}` : 'usage: harness <cmd> ...args' }));
-  process.exit(2);
+  finish({ error: cmd ? `unknown command: ${cmd}` : 'usage: harness <cmd> ...args' }, 2);
+  process.exit();
 }
 
 const RUN_COMMANDS = ['begin', 'check', 'record', 'merge', 'finish', 'audit', 'retro', 'abandon', 'tokens', 'summary', 'args', 'args-check'];
 
 try {
   const { run } = await import(file);
-  out(withFp(await run(args, { root: process.cwd() })));
+  const result = await run(args, { root: process.cwd() });
+  finish(result, process.exitCode ?? 0);
 } catch (e) {
   const code = e.code ?? (e.exit === 2 ? 'USAGE' : 'ERROR');
   // R11: an error of a command that names a run goes to the run dir; the runner sees only its code and id.
@@ -46,9 +52,8 @@ try {
     const id = `E-${randomBytes(4).toString('hex')}`;
     appendJsonl(join(process.cwd(), '.harness', 'runs', run, 'errors.jsonl'),
       { id, at: new Date().toISOString(), command: cmd, code, error: e.message, ...(e.data !== undefined && { data: e.data }) });
-    out(withFp({ code, command: cmd, error_id: id, ...(e.file && { file: e.file }) }));
+    finish({ code, command: cmd, error_id: id, ...(e.file && { file: e.file }) }, e.exit ?? 1);
   } else {
-    out(withFp({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) }));
+    finish({ error: e.message, ...(e.code !== undefined && { code: e.code }), ...(e.data !== undefined && { data: e.data }) }, e.exit ?? 1);
   }
-  process.exitCode = e.exit ?? 1;
 }

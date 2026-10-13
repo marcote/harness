@@ -49,7 +49,8 @@ test('the real CLI refuses harness record r1 W5 whose --fp was computed for one 
   const cwd = project();
   const fp = await fpOf(...rec, '--fixed', 'x');
   const r = realCli(cwd, ...rec, '--fp', fp);
-  assert.equal(r.status, 2);
+  assert.equal(r.status, 0);
+  assert.equal(r.json.exit, 2);
   assert.equal(r.json.code, 'TRANSCRIPTION');
   assert.equal(existsSync(join(cwd, '.harness/runs/r1/ledger.jsonl')), false);
   assert.equal(existsSync(join(cwd, 'harness/memory')), false);
@@ -60,6 +61,7 @@ test('the real CLI runs harness record r1 W5 with a matching --fp: exit 0, its l
   const fp = await fpOf(...rec);
   const r = realCli(cwd, ...rec, '--fp', fp);
   assert.equal(r.status, 0);
+  assert.equal(r.json.exit, 0);
   assert.equal(r.json.fp, fp);
   assert.match(r.json.ledger, /^r1-W5-/);
   assert.equal(r.json.memory.length, 1);
@@ -70,9 +72,9 @@ test('the real CLI runs harness record r1 W5 with a matching --fp: exit 0, its l
 test('the real CLI answers an unknown command sent with a matching --fp with its error and the fp', async () => {
   const fp = await fpOf('nope', 'x');
   const r = realCli(project(), 'nope', 'x', '--fp', fp);
-  assert.equal(r.status, 2);
+  assert.equal(r.status, 0);
   const { ofp, ...body } = r.json;
-  assert.deepEqual(body, { error: 'unknown command: nope', fp });
+  assert.deepEqual(body, { error: 'unknown command: nope', fp, exit: 2 });
   assert.equal(ofp, await fpOf(body));
 });
 
@@ -83,11 +85,12 @@ test('with --fp the real CLI prints copy-safe ASCII signed with ofp, the fingerp
   const odd = [...rec, '--error', "it's é — → 😀 `$HOME`!"];
   const fp = await fpOf(...odd);
   const r = spawnSync(process.execPath, [real, ...odd, '--fp', fp], { encoding: 'utf8', cwd });
-  assert.equal(r.status, 2, r.stdout);
+  assert.equal(r.status, 0, r.stdout);
   assert.match(r.stdout, /^[ -&(-_a-~]*\n$/);
   assert.doesNotMatch(r.stdout, /[`$!]/);
   const { ofp, ...body } = JSON.parse(r.stdout);
   assert.equal(body.fp, fp);
+  assert.equal(body.exit, 2);
   assert.equal(ofp, await fpOf(body));
 });
 
@@ -101,6 +104,7 @@ test('harness memory show @.harness/tmp/<hash>.json exits 2 with invalid memory 
   assert.equal(plain.status, 2);
   assert.equal(plain.json.error, `invalid memory id: ${arg}`);
   const signed = realCli(cwd, 'memory', 'show', arg, '--fp', await fpOf('memory', 'show', arg));
-  assert.equal(signed.status, 2);
+  assert.equal(signed.status, 0);
+  assert.equal(signed.json.exit, 2);
   assert.equal(signed.json.error, `invalid memory id: ${arg}`);
 });
