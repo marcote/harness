@@ -340,7 +340,9 @@ async function finalPhase() {
   const files = ['review-0.json'];
   files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));
   // R109: the final reviewer's own Minor findings go to the backlog; cannot_verify and outside_fence notes reach memory too.
-  const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','))).out;
+  // R8: the minor ids sent to backlog reach the ledger, so a resumed final phase does not triage them again.
+  const backlog = r.minor.filter((m) => m.to === 'backlog' && ids.includes(m.id)).map((m) => m.id);
+  const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','), ...(backlog.length ? ['--backlog', backlog.join(',')] : []))).out;
   const fixed = r.minor.filter((m) => m.to === 'fix' && ids.includes(m.id)).map((m) => m.id);
   if (rec.open.length || fixed.length) {
     const input = { findings: rec.open, files: files.map((f) => fileOf('final', f)), ledger: rec.ledger, ledger_file, minor: minor.filter((m) => fixed.includes(m.id)) };
