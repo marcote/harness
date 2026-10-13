@@ -15,7 +15,8 @@
   ],
   "evidence": [
     "smoke-harness-3 run csv-stats-min-202610122301 W1 NOJSON:merge, errors.jsonl E-509f9b24",
-    "agent-file-retry-202610122340-W5-4cff27d2"
+    "agent-file-retry-202610122340-W5-4cff27d2",
+    "agent-file-retry-202610122340-W6-985ebec0: merge exit 2 with file review-0.json (E-8dd30ff9), runner stdout '', so the W5 retry never fired"
   ],
   "add_when": "Right after agent-file-retry reaches main: W5 of that run edits harness() too.",
   "id": "later-3f1b99b0"

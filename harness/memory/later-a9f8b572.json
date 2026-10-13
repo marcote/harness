@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "later",
+  "origin": {
+    "by": "user decision",
+    "spec": "agent-file-retry"
+  },
+  "text": "test/s5-run.test.mjs lines 365 and 378 run git commit --allow-empty -m 'final: fix' in join(fx.dir, '.harness/wt/spec-s'). When that dir is not a repo of its own, git walks up and commits into the enclosing repo, so each npm test run leaves empty 'final: fix' commits on the branch under test (4 on main, 15 more on the agent-file-retry W6 branch). Wanted: the stub commits only inside the fixture repo (create the spec worktree in the fixture, or pass GIT_CEILING_DIRECTORIES / check the dir exists), plus a test that HEAD of the outer repo does not move during npm test.",
+  "files": [
+    "test/s5-run.test.mjs"
+  ],
+  "evidence": [
+    "git log --grep='final: fix' on main and harness/agent-file-retry"
+  ],
+  "add_when": "Next proto spec; it is test-only and small.",
+  "id": "later-a9f8b572"
+}

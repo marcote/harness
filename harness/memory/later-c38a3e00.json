@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "kind": "later",
+  "origin": {
+    "by": "user decision",
+    "spec": "agent-file-retry"
+  },
+  "text": "A reviewer agent has two output channels: the file at prompt field out and the StructuredOutput the workflow asks for with a schema. With no findings, the sonnet reviewer of W6 answered StructuredOutput {findings: []} and never called Write, twice in a row, so merge exited 2 on a missing review-0.json. Wanted: one channel. Either the structured output schema requires the written path (and the workflow checks the file exists before merge), or the workflow drops the schema and reads only the file.",
+  "files": [
+    "workflows/run.mjs",
+    "agents/reviewer.md"
+  ],
+  "evidence": [
+    "agent-file-retry-202610122340-W6-1b4830a6",
+    "agent-file-retry-202610122340-W6-985ebec0"
+  ],
+  "add_when": "With or right after later-3f1b99b0: the W5 retry only covers this case once the runner keeps the merge output.",
+  "id": "later-c38a3e00"
+}
