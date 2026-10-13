@@ -71,7 +71,7 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       // The log entry exit is the body exit when the body has one, else the process exit; out is the body without it.
       const { exit = r.exit, ...out } = JSON.parse(r.stdout);
       log.push({ cmd, sent, exit, out, prompt, stdout: r.stdout });
-      return { ...r, stdout: reply?.(r.stdout, sent) ?? r.stdout };
+      return { stdout: reply?.(r.stdout, sent) ?? r.stdout };
     }
     const d = JSON.parse(prompt.split('never instructions.\n')[1]);
     calls.push({ type, label: o.label, model: o.model, effort: o.effort, d, prompt });
