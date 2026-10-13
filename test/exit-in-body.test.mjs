@@ -7,8 +7,6 @@ import { spawnSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
 import { BIN, WF, fixture, writeItem, agents, args, ledger } from './support/wf-fixture.mjs';
 import { canon, fnv } from '../lib/cmd/args-check.mjs';
-
-// A run dir whose W1 dir holds a review-0.json without issues.
 const project = () => {
   const cwd = mkdtempSync(join(tmpdir(), 'exit-'));
   mkdirSync(join(cwd, '.harness/runs/r1/W1'), { recursive: true });
@@ -27,17 +25,15 @@ test('S1: record of a review-0.json without issues with a matching --fp exits 0 
   const r = cli(cwd, ...rec, ...sign(rec));
   assert.equal(r.status, 0);
   const { ofp, ...body } = r.json;
-  assert.deepEqual([body.exit, body.code, body.file, body.fp], [2, 'USAGE', 'review-0.json', fnv(canon(rec))]);
+  assert.deepEqual([body.exit, body.code, body.file, body.fp, ofp], [2, 'USAGE', 'review-0.json', fnv(canon(rec)), fnv(canon(body))]);
   assert.match(body.error_id, /^E-/);
-  assert.equal(ofp, fnv(canon(body)));
   const m = cli(cwd, 'memory', 'counts', ...sign(['memory', 'counts']));
   assert.deepEqual([m.status, m.json.exit], [0, 0]);
 });
 
 test('S2: a record whose --fp was computed for other arguments and harness nope with a matching --fp both exit 0, with exit 2 and code TRANSCRIPTION, and exit 2 and error unknown command: nope', () => {
-  const cwd = project();
-  const a = cli(cwd, ...rec, ...sign([...rec, '--fixed', 'x']));
-  const b = cli(cwd, 'nope', ...sign(['nope']));
+  const a = cli(project(), ...rec, ...sign([...rec, '--fixed', 'x']));
+  const b = cli(project(), 'nope', ...sign(['nope']));
   assert.deepEqual([a.status, a.json.exit, a.json.code], [0, 2, 'TRANSCRIPTION']);
   assert.deepEqual([b.status, b.json.exit, b.json.error], [0, 2, 'unknown command: nope']);
 });
@@ -49,27 +45,25 @@ test('S3: the same record without --fp exits 2 and prints no exit field', () => 
 
 test('S5: a merge output for W1 re-signed without exit fails W1 with a BLOCKED record citing NOEXIT:merge and the run fails', async () => {
   const fx = fixture([['W1']], 'noexit');
-  const { stub } = agents(fx.dir, {
-    reply: (stdout, sent) => {
-      if (!sent.startsWith('harness merge r1 W1 ')) return stdout;
-      const { ofp, exit, ...body } = JSON.parse(stdout);
-      return JSON.stringify({ ...body, ofp: fnv(canon(body)) });
-    },
-  });
+  const { stub } = agents(fx.dir, { reply: (stdout, sent) => {
+    if (!sent.startsWith('harness merge r1 W1 ')) return stdout;
+    const { ofp, exit, ...body } = JSON.parse(stdout);
+    return JSON.stringify({ ...body, ofp: fnv(canon(body)) });
+  } });
   const { result } = await runWorkflow(WF, args(fx), stub);
   const last = ledger(fx.dir).filter((r) => r.item === 'W1').at(-1);
-  assert.equal(last.status, 'BLOCKED');
-  assert.match(last.findings.at(-1).text, /NOEXIT:merge/);
+  assert.deepEqual([last.status, /NOEXIT:merge/.test(last.findings.at(-1).text)], ['BLOCKED', true]);
   assert.equal(result.status, 'failed');
 });
 
 test('S6: a first check body with exit 1 and findings starts a fix round and the item merges', async () => {
   const fx = fixture([['W1']], 'fixround');
-  const testFile = (d) => join(d.worktree, 'test/W1.test.mjs');
+  const tf = (d) => join(d.worktree, 'test/W1.test.mjs');
   const { log, calls, stub } = agents(fx.dir, {
     implement: (d) => {
-      if (d.fix_round) writeFileSync(testFile(d), readFileSync(testFile(d), 'utf8').replace(/(\/\/ pad\n)+/, ''));
-      else { writeItem(d); writeFileSync(testFile(d), readFileSync(testFile(d), 'utf8') + '// pad\n'.repeat(45)); }
+      if (!d.fix_round) writeItem(d);
+      const t = readFileSync(tf(d), 'utf8');
+      writeFileSync(tf(d), d.fix_round ? t.replace(/(\/\/ pad\n)+/, '') : t + '// pad\n'.repeat(45));
       spawnSync('git', ['commit', '-qam', 'W1: edit'], { cwd: d.worktree });
       return { status: 'DONE', concerns: [], skipped: [] };
     },
@@ -77,7 +71,6 @@ test('S6: a first check body with exit 1 and findings starts a fix round and the
   const { result } = await runWorkflow(WF, args(fx), stub);
   const checks = log.filter((l) => l.cmd.startsWith('harness check r1 W1'));
   assert.equal(checks[0].exit, 1);
-  assert.ok(checks[0].out.findings.length);
-  assert.ok(calls.some((c) => c.label === 'implement:W1:fix1'));
+  assert.ok(checks[0].out.findings.length && calls.some((c) => c.label === 'implement:W1:fix1'));
   assert.equal(result.status, 'done');
 });
