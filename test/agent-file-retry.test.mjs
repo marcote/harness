@@ -16,7 +16,7 @@ test('S3: a reviewer whose first file has no issues is asked again once and W1 m
   assert.deepEqual(reviews.map((c) => c.d.retry), [undefined, { file: 'review-0.json', error_id: refused.error_id }]);
   assert.deepEqual(log.filter((l) => l.cmd.startsWith('harness merge r1 W1')).map((l) => l.exit), [2, 0]);
   assert.equal(result.status, 'done');
-  assert.deepEqual(calls.filter((c) => c.label.endsWith(':W1') && c.label !== 'review:W1').map((c) => c.label), ['implement:W1']);
+  assert.deepEqual(calls.filter((c) => c.label.includes('W1') && c.label !== 'review:W1').map((c) => c.label), ['implement:W1']);
 });
 
 test('S4: an implementer file refused twice fails W1 with a BLOCKED record', async () => {

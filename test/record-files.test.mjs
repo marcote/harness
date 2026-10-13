@@ -175,6 +175,7 @@ test('S7: memory minors leaves out entries the final triaged and final-origin en
   }
   const bad = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m9');
   assert.equal(bad.code, 2);
+  assert.equal(cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m2').code, 2);
   assert.equal(existsSync(join(dir, '.harness/runs/r1/ledger.jsonl')), false);
   const r = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m2');
   assert.equal(r.code, 0, JSON.stringify(r.out));
