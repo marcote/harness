@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { runWorkflow } from './support/wf-stub.mjs';
+import { WF, git, fixture as baseFixture, agents, args, ledger, memory } from './support/wf-fixture.mjs';
+
+test('S8: a resumed final phase does not triage the backlog or final-origin minors again', async () => {
+  const fx = baseFixture([['W1']], 'final-backlog');
+  const { dir } = fx;
+  const minor = (what) => ({ severity: 'Minor', file: 'W1.mjs', line: 1, what });
+  let trunk = false;
+  const first = agents(dir, {
+    // Trunk moves once the item is done, so finish conflicts and the fixer leaves it, which fails the final.
+    implement: (d) => {
+      if (d.item.id === 'final' || trunk) return;
+      trunk = true;
+      writeFileSync(join(dir, 'W1.mjs'), 'export const W1 = 2;\n');
+      git(dir, 'add', 'W1.mjs');
+      git(dir, 'commit', '-qm', 'trunk moved');
+    },
+    review: () => ({ issues: [minor('W1 wording')] }),
+    final: (d) => ({ issues: [minor('final wording')], minor: d.minor.map(({ id }) => ({ id, to: 'backlog' })) }),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'failed');
+  const m1 = memory(dir).find((e) => e.kind === 'minor' && e.origin.item === 'W1').id;
+  // then 0: the first final record passed --backlog with M1.
+  assert.deepEqual(first.log.find((l) => l.cmd.startsWith('harness record r1 final') && l.cmd.includes('--round')).cmd.match(/--backlog (\S+)/)[1], m1);
+  assert.deepEqual(ledger(dir).find((r) => r.item === 'final' && r.backlog).backlog, [m1]);
+
+  // then 1: the second final reviewer prompt lists neither M1 nor the final-origin minor entry.
+  const second = agents(dir);
+  await runWorkflow(WF, args(fx, { done: ['W1'] }), second.stub);
+  assert.deepEqual(second.calls.find((c) => c.label === 'final:review').d.minor, []);
+});
