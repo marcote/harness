@@ -1,0 +1,381 @@
+{
+  "id": "runner-exit-in-body",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 2,
+  "goal": {
+    "text": "With --fp a failing CLI command reaches the workflow with its full signed output, its exit code inside the JSON body.",
+    "source": {
+      "quote": "Wanted: with --fp the CLI always exits 0 as a process and puts the real exit in the signed JSON body, so the runner never sees an 'Exit code' line and ofp catches a bad copy"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A runner never sees an 'Exit code' line, and a bad copy of the output is caught by ofp.",
+      "source": {
+        "quote": "so the runner never sees an 'Exit code' line and ofp catches a bad copy"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The workflow takes the exit code from the signed output, not from the runner.",
+      "source": {
+        "quote": "harness() in workflows/run.mjs reads out.exit instead of the runner's exit"
+      }
+    },
+    {
+      "id": "O3",
+      "text": "Users and skills that call harness without --fp see the CLI as it is today.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "With --fp the dispatcher signs every output with ofp, the fingerprint of the rest of the output.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        9,
+        25
+      ],
+      "blob": "1d95f2ad71294928235b89e0c4c131f11abcb504"
+    },
+    {
+      "id": "F2",
+      "claim": "The dispatcher ends a TRANSCRIPTION refusal and an unknown command with process.exit(2), and a thrown error with process.exitCode = e.exit or 1, also when --fp is given.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        21,
+        53
+      ],
+      "blob": "1d95f2ad71294928235b89e0c4c131f11abcb504"
+    },
+    {
+      "id": "F3",
+      "claim": "harness() in the workflow parses the runner stdout (NOJSON on failure), checks ofp and fp, then decides from r.exit, the exit the runner reported: exit 1 is a failed check only for check, merge, audit and finish; any other non-zero exit throws.",
+      "file": "workflows/run.mjs",
+      "symbol": "harness",
+      "lines": [
+        70,
+        97
+      ],
+      "blob": "76e5bff53a90f14c00305b249e8064cfd81c607a"
+    },
+    {
+      "id": "F4",
+      "claim": "The runner returns {exit, stdout}: the workflow schema RUNNER, schemas/agents/runner.schema.json and agents/runner.md all name exit as the exit code.",
+      "file": "agents/runner.md",
+      "lines": [
+        12,
+        12
+      ],
+      "blob": "b9a46ebc8c856a86d95d0de2d8cb2be1e74ed3bc"
+    },
+    {
+      "id": "F5",
+      "claim": "The workflow test stub runs the real CLI for each runner and reports the process exit code as exit.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        68,
+        72
+      ],
+      "blob": "f0b8aaafdf0c9a344118783f01f5eadab19a2721"
+    },
+    {
+      "id": "F6",
+      "claim": "Only workflows/run.mjs sends --fp; workflows/spec-check.mjs and the skills run harness without it.",
+      "file": "workflows/spec-check.mjs",
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F7",
+      "claim": "cli() asks the agent of a refused file again only when the thrown error carries file, which harness() takes from the parsed output; a runner stdout of '' throws NOJSON before that.",
+      "file": "workflows/run.mjs",
+      "symbol": "cli",
+      "lines": [
+        113,
+        121
+      ],
+      "blob": "76e5bff53a90f14c00305b249e8064cfd81c607a"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "With --fp the CLI process always exits 0 and the exit code goes into the signed JSON body as field exit.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "later-c38a3e00 (a reviewer that answers through structured output without writing its file) is the next spec, not this one.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "The runner returns only stdout; exit leaves the runner schema and agents/runner.md.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "With process exit code 0 the runner copies stdout in full. When it still returns '', harness() stops with NOJSON as today and starts no new runner, because the command already ran.",
+      "risk": "A run still stops on a lost output, now with exit code 0.",
+      "signal": "Any NOJSON:<cmd> ref in a run."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness CLI called with --fp (bin/harness.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "run workflow harness() (workflows/run.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "runner agent contract (agents/runner.md, schemas/agents/runner.schema.json)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "With --fp the CLI process exits 0 on every path: a pass, a failed check, a thrown error, a TRANSCRIPTION refusal and an unknown command.",
+      "source": {
+        "quote": "with --fp the CLI always exits 0 as a process"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "amendment": "A1"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "With --fp the signed JSON body carries field exit, the process exit code the same call makes without --fp, and ofp covers it.",
+      "source": {
+        "quote": "puts the real exit in the signed JSON body"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "With --fp the body carries exit also when it is 0.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "Without --fp the process exit codes stay 0, 1 and 2 as today, and the output has no exit field.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "priority": "must",
+      "serves": [
+        "O3"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "workflow",
+      "text": "harness() in workflows/run.mjs reads out.exit instead of the runner's exit, and returns it as exit to its callers.",
+      "source": {
+        "quote": "harness() in workflows/run.mjs reads out.exit instead of the runner's exit"
+      },
+      "scenarios": [
+        "S4",
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "workflow",
+      "text": "harness() refuses a signed output without an integer exit with the ref NOEXIT:<cmd>, and the run stops as it does on NOJSON.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "runner",
+      "text": "The runner returns only stdout: exit leaves the RUNNER schema in workflows/run.mjs, schemas/agents/runner.schema.json and agents/runner.md.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "principle": "P3",
+      "change": "With --fp the process exits 0 and the exit code 0, 1 or 2 goes into the signed JSON body as field exit. Without --fp P3 holds as written.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A refused record with --fp exits 0 with exit 2 in the body",
+      "surface": "U1",
+      "given": [
+        "a run dir whose W1 dir holds review-0.json without issues"
+      ],
+      "when": "harness record runs for W1 with --round review-0.json and a matching --fp, then a valid harness memory counts runs with a matching --fp",
+      "then": [
+        "the record process exits 0 and its body holds exit 2, code USAGE, file review-0.json, error_id and fp",
+        "ofp equals the fingerprint of the body without ofp",
+        "the memory counts process exits 0 and its body holds exit 0"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "A TRANSCRIPTION refusal and an unknown command with --fp exit 0",
+      "surface": "U1",
+      "given": [
+        "a project dir"
+      ],
+      "when": "harness record runs with an --fp computed for other arguments, then harness nope runs with a matching --fp",
+      "then": [
+        "both processes exit 0",
+        "the first body holds exit 2 and code TRANSCRIPTION, the second exit 2 and error unknown command: nope"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Without --fp nothing changes",
+      "surface": "U1",
+      "given": [
+        "the same run dir as S1"
+      ],
+      "when": "harness record runs for W1 with --round review-0.json and no --fp",
+      "then": [
+        "the process exits 2",
+        "the output has no exit field"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "A refused review file reaches the retry",
+      "surface": "U2",
+      "given": [
+        "a reviewer whose first file for W1 is missing and whose second file is valid",
+        "runners that return only stdout"
+      ],
+      "when": "the run workflow runs W1",
+      "then": [
+        "the first merge body holds exit 2 and file review-0.json",
+        "the workflow asks the reviewer again with retry and W1 merges",
+        "no runner result holds exit"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "A signed output without exit stops the run",
+      "surface": "U2",
+      "given": [
+        "a runner that returns a merge output for W1 whose fp and ofp match but that has no exit field"
+      ],
+      "when": "the run workflow runs W1",
+      "then": [
+        "W1 fails with a BLOCKED record citing NOEXIT:merge",
+        "the run ends with status failed"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "A failed check still starts a fix round",
+      "surface": "U2",
+      "given": [
+        "an item whose first check body holds exit 1 with findings"
+      ],
+      "when": "the run workflow runs the item",
+      "then": [
+        "the workflow starts a fix round, as it does today on a check that exits 1"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A reviewer that answers through structured output without writing its file (later-c38a3e00): the next spec.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "A new runner after NOJSON: the command already ran, so a second runner would run it twice.",
+      "source": {
+        "assumption": "A1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-13T01:13:51Z",
+    "sha256": "f21c334b682edcdb7e6e884c9a3af2d6ec48a801842e49f3217a7c0ffc61159c",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Runners lose or mangle the CLI output when a command exits non-zero: the Bash tool shows 'Exit code N' before stdout, and the haiku runner returned stdout '' (smoke csv-stats-min-202610122301, merge exit 2, recorded NOJSON:merge instead of error E-509f9b24) or kept the 'Exit code 1' line in stdout (agent-file-retry-202610122340 W5 check, run failed).",
+      "label": "noise"
+    }
+  ]
+}

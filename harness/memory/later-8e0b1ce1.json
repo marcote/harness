@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "kind": "later",
+  "origin": {
+    "by": "user decision",
+    "spec": "runner-exit-in-body"
+  },
+  "text": "harness approve spec replaces a principle rule with the amendment change (lib/cmd/approve.mjs line 61). Spec runner-exit-in-body wrote A1 as a delta ('Without --fp P3 holds as written'), so P3 lost its 0/1/2 rule until gate 2 restored it by hand. Wanted: gate 1 (render spec) shows each amended principle as old rule and new rule, and spec lint warns when an amendment change refers to the rule it replaces ('as written', 'holds').",
+  "files": [
+    "lib/cmd/approve.mjs",
+    "lib/render.mjs",
+    "lib/lint-spec.mjs"
+  ],
+  "evidence": [
+    "harness/specs/runner-exit-in-body plan flag on R4",
+    ".harness/specs/runner-exit-in-body/corrections.json"
+  ],
+  "add_when": "Next spec that amends a principle, or the next harness review.",
+  "id": "later-8e0b1ce1"
+}

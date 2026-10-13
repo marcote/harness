@@ -96,8 +96,9 @@
     ],
     "expected_effect": "Token use per phase stops growing by 100% or more over the recent mean without being noticed. Phase prompts stop accumulating unrelated context from earlier phases.",
     "id": "tokens-growth.1",
-    "status": "pending",
-    "at": "2026-10-12T18:30:27.771Z"
+    "status": "rejected",
+    "at": "2026-10-13T01:13:56.928Z",
+    "reason": "Gate 1 of runner-exit-in-body (R2.Q1, \"apruebo\"): the user accepted the recommendation to reject. The tokens-growth signal stays far below its threshold (-77 and -94 against 50), so there is no evidence the cap is needed."
   },
   {
     "target": "harness",
@@ -109,8 +110,9 @@
     ],
     "expected_effect": "Requirements no longer carry details absent from the source (P15 failure wording, retro-patterns.json path, ledger counting rule). The fidelity gate stops refuting them on the first pass and the rewrite round is no longer needed.",
     "id": "fidelity-plan-slice-guard.1",
-    "status": "pending",
-    "at": "2026-10-12T20:34:17.782Z"
+    "status": "rejected",
+    "at": "2026-10-13T01:13:56.982Z",
+    "reason": "Gate 1 of runner-exit-in-body (R2.Q1, \"apruebo\"): the user accepted the recommendation to reject. fidelity-agent-file-retry.1, accepted at the same gate, extends this proposal and covers it."
   },
   {
     "target": "project",
@@ -122,8 +124,8 @@
     ],
     "expected_effect": "Reviewers stop finding silent error swallowing as repeat P7 findings. Examples are the empty catch in lib/cmd/summary.mjs that hides corrupt ledger lines, and the empty catch in workflows/run.mjs failFinal that hides a failed record. The implementer must justify each such corner or surface the failure. I could only read the ledger text for W8 and W3 in part, and I did not see the W3 finding's cause. The W3 finding was an out-of-fence agents/implementer.md issue, so this change may not cover it.",
     "id": "finding-P7.1",
-    "status": "pending",
-    "at": "2026-10-12T22:11:48.505Z"
+    "status": "accepted",
+    "at": "2026-10-13T01:13:57.092Z"
   },
   {
     "target": "harness",
@@ -136,7 +138,7 @@
     ],
     "expected_effect": "Requirements stop going to the fidelity gate with details their cited source does not state (field names, retry count, exit code, origin filter). The refute-and-rewrite round stops recurring for specs like agent-file-retry. This is the second spec after plan-slice-guard to show the pattern.",
     "id": "fidelity-agent-file-retry.1",
-    "status": "pending",
-    "at": "2026-10-12T23:55:49.048Z"
+    "status": "accepted",
+    "at": "2026-10-13T01:13:57.037Z"
   }
 ]

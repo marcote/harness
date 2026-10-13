@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "source": "hand-written bootstrap (R33.Q1); /harness:onboard replaces it",
   "commands": {
     "test": "npm test",
@@ -21,7 +21,7 @@
     },
     {
       "id": "P3",
-      "rule": "Each CLI command prints 1 JSON object on stdout. Exit 0 pass, 1 failed check, 2 bad usage.",
+      "rule": "Each CLI command prints 1 JSON object on stdout. Exit 0 pass, 1 failed check, 2 bad usage. With --fp the process exits 0 and that exit code goes into the signed JSON body as field exit.",
       "enforced_by": "review",
       "check": "reviewer"
     },
@@ -45,7 +45,7 @@
     },
     {
       "id": "P7",
-      "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade.",
+      "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade. A catch that swallows an error (empty or silent) is a deliberate corner: it carries a ponytail: comment naming what is lost, or it rethrows or records the failure.",
       "enforced_by": "review",
       "check": "reviewer"
     },
@@ -75,6 +75,11 @@
       "amendment": "W18 adds P8: each format that crosses an item boundary has a JSON Schema",
       "spec": "harness",
       "at": "2026-10-10T00:00:00Z"
+    },
+    {
+      "amendment": "A1",
+      "spec": "runner-exit-in-body",
+      "at": "2026-10-13T01:13:51Z"
     }
   ]
 }

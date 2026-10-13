@@ -1,0 +1,369 @@
+{
+  "spec": {
+    "id": "runner-exit-in-body",
+    "sha256": "f21c334b682edcdb7e6e884c9a3af2d6ec48a801842e49f3217a7c0ffc61159c"
+  },
+  "base": "6c0956b30e1e5c331af77ceff74ee51233249812",
+  "level": "full",
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "With --fp the dispatcher signs every output with ofp, the fingerprint of the rest of the output.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        9,
+        25
+      ],
+      "blob": "1d95f2ad71294928235b89e0c4c131f11abcb504"
+    },
+    {
+      "id": "F2",
+      "claim": "The dispatcher ends a TRANSCRIPTION refusal and an unknown command with process.exit(2), and a thrown error with process.exitCode = e.exit or 1, also when --fp is given.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        21,
+        53
+      ],
+      "blob": "1d95f2ad71294928235b89e0c4c131f11abcb504"
+    },
+    {
+      "id": "F3",
+      "claim": "harness() in the workflow parses the runner stdout (NOJSON on failure), checks ofp and fp, then decides from r.exit, the exit the runner reported: exit 1 is a failed check only for check, merge, audit and finish; any other non-zero exit throws.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        70,
+        97
+      ],
+      "blob": "76e5bff53a90f14c00305b249e8064cfd81c607a"
+    },
+    {
+      "id": "F4",
+      "claim": "The runner returns {exit, stdout}: the workflow schema RUNNER, schemas/agents/runner.schema.json and agents/runner.md all name exit as the exit code.",
+      "file": "agents/runner.md",
+      "lines": [
+        12,
+        12
+      ],
+      "blob": "b9a46ebc8c856a86d95d0de2d8cb2be1e74ed3bc"
+    },
+    {
+      "id": "F5",
+      "claim": "The workflow test stub runs the real CLI for each runner, reports the process exit code as exit, and logs that process exit as log entry exit.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        68,
+        72
+      ],
+      "blob": "f0b8aaafdf0c9a344118783f01f5eadab19a2721"
+    },
+    {
+      "id": "F6",
+      "claim": "Only workflows/run.mjs sends --fp; workflows/spec-check.mjs and the skills run harness without it. spec-check.mjs starts no runner, and harness() is the only place that starts one.",
+      "file": "workflows/spec-check.mjs",
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F7",
+      "claim": "cli() asks the agent of a refused file again only when the thrown error carries file, which harness() takes from the parsed output; a runner stdout of '' throws NOJSON before that.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        113,
+        121
+      ],
+      "blob": "76e5bff53a90f14c00305b249e8064cfd81c607a"
+    },
+    {
+      "id": "F8",
+      "claim": "Commands signal a failed check only through process.exitCode = 1 (failed() in lib/git-run.mjs, check.mjs, merge.mjs, lint.mjs) and none calls process.exit, so after run() returns the dispatcher can read the exit code from process.exitCode. No command returns a top-level exit field.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        31,
+        35
+      ],
+      "blob": "87036dec3f894cf2faa07e07b4c6e1fdfe959d88"
+    },
+    {
+      "id": "F9",
+      "claim": "The callers of harness() and cli() branch on the returned exit: the item check (c.exit), the item merge (m.exit), the final check and finish (f.exit).",
+      "file": "workflows/run.mjs",
+      "lines": [
+        178,
+        362
+      ],
+      "blob": "76e5bff53a90f14c00305b249e8064cfd81c607a"
+    },
+    {
+      "id": "F10",
+      "claim": "schedule() turns a thrown ref of an item into a BLOCKED record with --error <ref> and the run fails.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        276,
+        299
+      ],
+      "blob": "76e5bff53a90f14c00305b249e8064cfd81c607a"
+    },
+    {
+      "id": "F11",
+      "claim": "test/dispatcher.test.mjs asserts process status 2 for the --fp cases (TRANSCRIPTION refusal, unknown command, odd --error text, memory show) and a body {error, fp} for the unknown command.",
+      "file": "test/dispatcher.test.mjs",
+      "lines": [
+        48,
+        107
+      ],
+      "blob": "fb3778b4d9d0e216a8a21aa6c2043f2c997434c3"
+    },
+    {
+      "id": "F12",
+      "claim": "Workflow tests read the fixture log entry exit (agent-file-retry, agent-files, transcription, s5-run, s9-parallel), each meaning the exit code of the command.",
+      "file": "test/agent-file-retry.test.mjs",
+      "lines": [
+        6,
+        17
+      ],
+      "blob": "6a55e5c036f602e583ab83f6d05d077119433db4"
+    },
+    {
+      "id": "F13",
+      "claim": "record and merge refuse a named agent file that cannot be read or fails its schema with a usage error that carries the file name.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        54,
+        66
+      ],
+      "blob": "6a7b730bb02f511b7e16894affc1ace7dc207982"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "bin/harness.mjs: with --fp every path prints its body with field exit and the process exits 0 (R1, R2, R3). A returned result carries exit = process.exitCode or 0, and a thrown error carries e.exit or 1 (R2). A TRANSCRIPTION refusal and an unknown command carry exit 2 instead of calling process.exit(2) (R1, R2). exit joins the body before signing, so ofp covers it (R2). Without --fp the output has no exit field and the process exit codes stay 0, 1 and 2 (R4). In harness() of workflows/run.mjs, a body without an integer exit throws NOEXIT:<cmd> after the ofp and fp checks (R6). Every decision that read r.exit reads out.exit, and harness() returns {exit: out.exit, out} to the callers in F9 (R5). The runner still returns exit in this item and harness() ignores it; W2 removes it. The fixture log entry exit is the body exit when the body has one, else the process exit (F12). test/dispatcher.test.mjs expects status 0 and body exit 2 for its --fp cases (R1, R2). The bin/harness.mjs header comment names P3 with amendment A1.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/exit-in-body.test.mjs"
+        ],
+        "modify": [
+          "bin/harness.mjs",
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs",
+          "test/dispatcher.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/dispatcher.test.mjs"
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          },
+          {
+            "path": "test/transcription.test.mjs"
+          },
+          {
+            "path": "test/agent-file-retry.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12",
+          "F13"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness <cmd> ... --fp <fp> output {..., exit, fp?, ofp}, process exit 0"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/exit-in-body.test.mjs",
+          "name": "S1: record of a review-0.json without issues with a matching --fp exits 0 with exit 2, code USAGE, file, error_id and fp signed by ofp; memory counts with --fp exits 0 with exit 0",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/exit-in-body.test.mjs",
+          "name": "S2: a record whose --fp was computed for other arguments and harness nope with a matching --fp both exit 0, with exit 2 and code TRANSCRIPTION, and exit 2 and error unknown command: nope",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/exit-in-body.test.mjs",
+          "name": "S3: the same record without --fp exits 2 and prints no exit field",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/exit-in-body.test.mjs",
+          "name": "S5: a merge output for W1 re-signed without exit fails W1 with a BLOCKED record citing NOEXIT:merge and the run fails",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/exit-in-body.test.mjs",
+          "name": "S6: a first check body with exit 1 and findings starts a fix round and the item merges",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/exit-in-body.test.mjs test/dispatcher.test.mjs test/transcription.test.mjs test/agent-file-retry.test.mjs test/s5-run.test.mjs test/s9-parallel.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "The runner returns only stdout (R7). exit leaves the RUNNER schema in workflows/run.mjs and schemas/agents/runner.schema.json, which requires stdout only and keeps additionalProperties false (R7). agents/runner.md names only stdout, verbatim, in its description and its return line (R7). test/support/wf-fixture.mjs: the runner stub returns {stdout} only and keeps the process exit in its log alone. harness() already reads exit only from the body (W1), so no workflow decision changes.",
+      "covers": [
+        "R7"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "schemas/agents/runner.schema.json",
+          "agents/runner.md",
+          "test/support/wf-fixture.mjs",
+          "test/exit-in-body.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "agents/runner.md"
+          },
+          {
+            "path": "schemas/agents/runner.schema.json"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/agent-file-retry.test.mjs"
+          },
+          {
+            "path": "lib/validate.mjs"
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F13"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/agents/runner.schema.json {stdout}"
+        ],
+        "consumes": [
+          "harness <cmd> ... --fp <fp> output {..., exit, fp?, ofp}, process exit 0"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/exit-in-body.test.mjs",
+          "name": "S4: a reviewer whose first W1 file is missing gets retry after a merge body with exit 2 and file review-0.json, W1 merges, and every runner result validates against runner.schema.json with no exit",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/exit-in-body.test.mjs test/transcription.test.mjs test/agent-file-retry.test.mjs test/s5-run.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "text": "harness/constitution.json P3 now holds only the A1 text, so 'Without --fp P3 holds as written' points at a rule (exit 0, 1 failed check, 2 bad usage) the constitution no longer states. The plan keeps that behavior without --fp per R4 and leaves the P3 wording to gate 2.",
+      "requirement": "R4"
+    }
+  ],
+  "approved": {
+    "at": "2026-10-13T01:45:12Z",
+    "sha256": "93a5ef1d5d12e8fb1f7c29f351f642d988f691507f997bc9495165409ba7d3f3",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

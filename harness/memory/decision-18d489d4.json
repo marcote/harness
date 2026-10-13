@@ -1,0 +1,23 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "runner-exit-in-body",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [
+    "test/exit-in-body.test.mjs",
+    "bin/harness.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/dispatcher.test.mjs",
+    "schemas/agents/runner.schema.json",
+    "agents/runner.md"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "runner-exit-in-body"
+  },
+  "id": "decision-18d489d4"
+}

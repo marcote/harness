@@ -1,0 +1,38 @@
+{
+  "dictation": "Runners lose or mangle the CLI output when a command exits non-zero: the Bash tool shows 'Exit code N' before stdout, and the haiku runner returned stdout '' (smoke csv-stats-min-202610122301, merge exit 2, recorded NOJSON:merge instead of error E-509f9b24) or kept the 'Exit code 1' line in stdout (agent-file-retry-202610122340 W5 check, run failed). Wanted: with --fp the CLI always exits 0 as a process and puts the real exit in the signed JSON body, so the runner never sees an 'Exit code' line and ofp catches a bad copy; harness() in workflows/run.mjs reads out.exit instead of the runner's exit.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Scope: does later-c38a3e00 (the reviewer answers through StructuredOutput without writing its file) join this spec, or the next one? Recommended: the next one. With this fix a missing review-0.json makes merge exit 2 with file, and the agent-file retry asks the reviewer again with retry, so the W6 case is covered at the cost of one retry. later-c38a3e00 removes that retry but is its own design (one output channel); this spec stays one buildable change.\nQ2 - P3 and --fp: with --fp the process always exits 0 and the real exit code goes into the signed JSON body as field exit. Without --fp (users, skills) nothing changes: 0/1/2 stay the process exit code. This breaks P3 as written, so the spec carries a P3 amendment limited to --fp. Glossary: \"exit\" is the body field; \"process exit code\" is the process's. Recommended: yes, a P3 amendment for --fp only.\nQ3 - exit always present: with --fp, does the body always carry exit, also when it is 0? Then harness() refuses an output without exit (NOEXIT:<cmd>) instead of assuming success. Recommended: always; ofp signs it, so a copy that drops or changes it is caught.\nQ4 - Runner contract: the runner result field exit would always be 0. Drop it from the runner schema and agents/runner.md (the runner returns only stdout), or keep it and have harness() ignore it? Recommended: drop it; one field fewer for haiku to get wrong, and the doc stops saying \"exit is the exit code\" when it is not.\nAssumption stated: with process exit code 0 the runner copies stdout in full; if it still returns '', harness() stops with NOJSON as today (no new runner, the command already ran). Signal that proves it wrong: any NOJSON in a run.",
+          "answer": "de acuerdo con todas las recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo con la correccion",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}
