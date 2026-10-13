@@ -28,3 +28,11 @@ test('S6: planner.md names plan.slice and says to split a breaching item and to 
   assert.match(skill, /P15 failure[^\n]*split \(recommended\) or keep/);
   assert.match(skill, /"rule": "P15"[^\n]*the answer id that harness intent append printed[^\n]*lint-ignore\.json/);
 });
+
+test('S6: each agent doc names harness validate on its output file and the retry', () => {
+  for (const role of ['reviewer', 'refuter', 'adjudicator', 'explorer', 'implementer']) {
+    const text = readFileSync(join(AGENTS, `${role}.md`), 'utf8');
+    assert.match(text, /After writing your output file, run `harness validate <out>`/, role);
+    assert.match(text, /errors\.jsonl[^\n]*`error_id`[^\n]*rewrite only your output file/, role);
+  }
+});
