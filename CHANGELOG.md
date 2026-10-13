@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0 (2026-10-13)
+
+Runners copy no free text and no exit code anymore. Built with harness itself over 5 specs: no-free-text-in-runner,
+plan-slice-guard, wire-agent-files, agent-file-retry and runner-exit-in-body. 153 tests.
+
+### Changed
+
+- Agents write their own outputs (reviews, rulings, findings) to files in the run dir, and the CLI reads them by name;
+  a runner command carries only file names and ids, never free text.
+- With `--fp` the CLI process always exits 0 and puts the real exit code in the signed JSON body as field `exit`, so
+  `ofp` covers it. The runner returns only `stdout`; the workflow reads `exit` from the body, and a body without it
+  stops the item with `NOEXIT:<cmd>`. Without `--fp` the exit codes stay 0, 1 and 2 (P3 amended).
+- Plan lint P15 fails an item over 3 of 4 slice limits (covers, depends_on, files, sentences; set in constitution
+  `plan.slice`); `plan lint-ignore` and a broken-plan retro signal go with it.
+
+### Fixed
+
+- A refused agent file (missing or failing its schema) asks that agent again once with `retry` instead of failing the
+  item. It works only now that a non-zero exit reaches the workflow intact.
+
+### Known
+
+- `npm test` adds empty `final: fix` commits to the outer repo (`harness/memory/later-a9f8b572.json`).
+- A reviewer with 0 findings may answer through structured output and skip its file, which costs one retry
+  (`harness/memory/later-c38a3e00.json`).
+
 ## 0.2.3 (2026-10-12)
 
 The resume of run trainer-report failed again on W6: the runners decoded the `\u0027` and `\u0060` escapes that 0.2.2
