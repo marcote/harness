@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-file-retry-202610122340/W5"
+  ],
+  "origin": {
+    "by": "W5 review",
+    "run": "agent-file-retry-202610122340",
+    "item": "W5"
+  },
+  "kind": "minor",
+  "text": "workflows/run.mjs:193 In assess(), refute() runs on the first reviewer result before merge sees the refused review file. The retried reviewer rewrites the file only after the refuters have judged findings whose text sat in the malformed file. When the rewritten file holds different Important ids, the refute files cite ids the review no longer has, and the repeated merge refuses them (D6). The item then fails even though the reviewer was fixed. This edge does not occur in S3, which has no Important findings. Possible fix: validate the review files before refute runs, or rerun refute after a reviewer retry.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-c9dd84b3"
+}
