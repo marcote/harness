@@ -51,7 +51,6 @@ export function writeItem(d) {
 // Agents are the external system: the runner really runs the harness CLI, the implementer really commits.
 // runner(sent, attempt) may return the command the stub types instead of sent; attempt counts the runners given the same sent.
 // The log holds cmd (typed, without its trailing --fp) and sent (from the prompt).
-// A hook sees d.retry when the workflow asks its agent again for a refused file.
 // reply(stdout, sent) may return the stdout the runner reports instead of the one the CLI printed.
 export function agents(dir, { implement, review, final, adjudicate, explore, runner, reply } = {}) {
   const log = [], calls = [], attempts = {};
