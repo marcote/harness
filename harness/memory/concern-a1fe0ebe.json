@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger runner-exit-in-body-202610130145/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "runner-exit-in-body-202610130145",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "wf-fixture log entries: exit is the body exit (else process exit) and out is the body without the exit field, because test/run-error.test.mjs (not in this item's files) asserts the exact keys of a logged begin error body.",
+  "files": [
+    "test/exit-in-body.test.mjs",
+    "bin/harness.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/dispatcher.test.mjs"
+  ],
+  "id": "concern-a1fe0ebe"
+}

@@ -140,5 +140,41 @@
     "id": "fidelity-agent-file-retry.1",
     "status": "accepted",
     "at": "2026-10-13T01:13:57.037Z"
+  },
+  {
+    "target": "project",
+    "change": "set principles.P7.enforced_by = \"review\" ; set principles.P7.rule = \"ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade. A catch that swallows an error (empty or silent) is a deliberate corner: it carries a ponytail: comment naming what is lost, or it rethrows or records the failure. Reviewer checks every catch block in the diff, including in tests and agent-file code, before approving.\"",
+    "evidence": [
+      "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+      "no-free-text-in-runner-202610121752-W9-070ac21c",
+      "wire-agent-files-202610122104-W3-6dda373e",
+      "agent-file-retry-202610122340-W1-41ed94ae"
+    ],
+    "expected_effect": "Silent catches without a ponytail: comment stop reaching review findings, because the reviewer is told to check every catch block in the diff.",
+    "id": "finding-P7.2",
+    "status": "pending",
+    "at": "2026-10-13T02:09:26.898Z"
+  },
+  {
+    "target": "harness",
+    "change": "Cap per-item context: give each worker only the spec items and files it touches, not the whole phase. Warn at the gate when an item's estimated tokens exceed the mean of the last runs by 100 percent, and ask for a split into smaller buildable slices.",
+    "evidence": [
+      "phase items"
+    ],
+    "expected_effect": "Token use per run stops doubling against the recent mean, because oversized items are split before they run.",
+    "id": "tokens-growth.2",
+    "status": "pending",
+    "at": "2026-10-13T02:09:26.952Z"
+  },
+  {
+    "target": "project",
+    "change": "set principles.P3.rule = \"Each CLI command prints 1 JSON object on stdout. Exit 0 pass, 1 failed check, 2 bad usage. With --fp the process exits 0 and that exit code goes into the signed JSON body as field exit.\"",
+    "evidence": [
+      "gate-runner-exit-in-body-202610130145-1"
+    ],
+    "expected_effect": "P3 is again the full rule, not the delta text from amendment A1, so the reviewer judges against the whole rule.",
+    "id": "gate-runner-exit-in-body-202610130145-1.1",
+    "status": "pending",
+    "at": "2026-10-13T02:09:27.010Z"
   }
 ]
