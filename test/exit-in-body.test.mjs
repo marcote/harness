@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
 import { BIN, WF, fixture, writeItem, agents, args, ledger } from './support/wf-fixture.mjs';
 import { canon, fnv } from '../lib/cmd/args-check.mjs';
+import { validate } from '../lib/validate.mjs';
 const project = () => {
   const cwd = mkdtempSync(join(tmpdir(), 'exit-'));
   mkdirSync(join(cwd, '.harness/runs/r1/W1'), { recursive: true });
@@ -73,4 +74,19 @@ test('S6: a first check body with exit 1 and findings starts a fix round and the
   assert.equal(checks[0].exit, 1);
   assert.ok(checks[0].out.findings.length && calls.some((c) => c.label === 'implement:W1:fix1'));
   assert.equal(result.status, 'done');
+});
+
+test('S4: a reviewer whose first W1 file is missing gets retry after a merge body with exit 2 and file review-0.json, W1 merges, and every runner result validates against runner.schema.json with no exit', async () => {
+  const fx = fixture([['W1']], 'retry-body');
+  const { log, calls, stub } = agents(fx.dir, { review: (d) => (d.retry ? {} : { raw: {} }) });
+  const results = [];
+  const wrapped = { ...stub, agent: async (p, o) => { const r = await stub.agent(p, o); if (o.agentType === 'harness:runner') results.push(r); return r; } };
+  const { result } = await runWorkflow(WF, args(fx), wrapped);
+  const merges = log.filter((l) => l.cmd.startsWith('harness merge r1 W1'));
+  assert.deepEqual([merges[0].exit, merges[0].out.file, JSON.parse(merges[0].stdout).exit], [2, 'review-0.json', 2]);
+  assert.deepEqual(calls.filter((c) => c.label === 'review:W1').map((c) => c.d.retry?.file), [undefined, 'review-0.json']);
+  assert.equal(result.status, 'done');
+  const schema = JSON.parse(readFileSync(new URL('../schemas/agents/runner.schema.json', import.meta.url), 'utf8'));
+  assert.ok(results.length > 0);
+  for (const r of results) assert.deepEqual([validate(schema, r), 'exit' in r], [[], false]);
 });

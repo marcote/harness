@@ -17,7 +17,7 @@ const S = { type: 'string', minLength: 1 };
 const N = { type: 'integer', minimum: 0 };
 const arr = (items) => ({ type: 'array', items });
 const obj = (properties, required = Object.keys(properties)) => ({ type: 'object', required, properties, additionalProperties: false });
-const RUNNER = obj({ exit: { type: 'integer' }, stdout: { type: 'string' } });
+const RUNNER = obj({ stdout: { type: 'string' } });
 const IMPL = obj({ status: { enum: ['DONE', 'DONE_WITH_CONCERNS', 'NEEDS_CONTEXT', 'BLOCKED'] }, stop: { enum: ['irreversible', 'security', 'outside_worktree', 'broken_plan', 'permission'] } }, ['status']);
 const FINDINGS = arr(obj({ id: S, severity: { enum: ['Critical', 'Important', 'Minor'] } }));
 const REVIEW = obj({ findings: FINDINGS });
