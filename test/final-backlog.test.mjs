@@ -34,6 +34,23 @@ test('S8: a resumed final phase does not triage the backlog or final-origin mino
   assert.deepEqual(second.calls.find((c) => c.label === 'final:review').d.minor, []);
 });
 
+test('resume: a final-origin minor left open by a failed final wave goes to the resumed final fix wave without triage and is closed', async () => {
+  const fx = baseFixture([['W1']], 'final-resume');
+  const first = agents(fx.dir, {
+    implement: (d) => (d.item.id === 'final' ? { status: 'BLOCKED', concerns: [], skipped: [] } : undefined),
+    final: () => ({ issues: [{ severity: 'Minor', file: 'W1.mjs', line: 1, what: 'final wording' }], minor: [] }),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'failed');
+  const entry = memory(fx.dir).find((e) => e.kind === 'minor' && e.origin.item === 'final');
+  assert.equal(entry.status, 'open');
+
+  const second = agents(fx.dir);
+  assert.equal((await runWorkflow(WF, args(fx, { done: ['W1'] }), second.stub)).result.status, 'done');
+  assert.deepEqual(second.calls.find((c) => c.label === 'final:review').d.minor, []);
+  assert.ok(second.calls.find((c) => c.label === 'final:fix').d.minor.some((m) => m.id === entry.id));
+  assert.equal(memory(fx.dir).find((e) => e.id === entry.id).status, 'done');
+});
+
 test('S1: a final review Minor is fixed in a minor-tier final fix wave and its minor entry is closed', async () => {
   const fx = baseFixture([['W1']], 'final-minor-fix');
   const a = agents(fx.dir, { final: () => ({ issues: [{ severity: 'Minor', file: 'W1.mjs', line: 1, what: 'final wording' }], minor: [] }) });

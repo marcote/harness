@@ -230,5 +230,5 @@ test('S7: memory minors leaves out entries the final triaged and final-origin en
   const r = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m2');
   assert.equal(r.code, 0, JSON.stringify(r.out));
   assert.deepEqual(ledger(dir)[0].backlog, ['minor-m2']);
-  assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out, { ids: ['minor-m1'] });
+  assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out, { ids: ['minor-m1'], final: ['minor-m3'] });
 });
