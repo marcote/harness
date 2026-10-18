@@ -146,6 +146,10 @@ const deps = (item) => [...new Set([...(item.depends_on ?? []), ...(item.context
 const fromItem = (id) => (ledgerOf[id] ? { id, ledger: ledgerOf[id], ledger_file } : { id, ...priorOf[id] });
 // R162: each agent sees the text of the requirements its item covers, not only their ids.
 const requirementsOf = (item) => requirements.filter((r) => item.covers?.includes(r.id)).map(({ id, text }) => ({ id, text }));
+// R3, R5: the spec entries the item context lists; no list means the whole list, an empty list none.
+const listed = (all, ids) => (ids ? all.filter((x) => ids.includes(x.id)) : all);
+const decisionsOf = (item) => listed(decisions, item.context?.decisions);
+const outcomesOf = (item) => listed(outcomes, item.context?.outcomes);
 const scenariosOf = (item) => {
   const ids = new Set([...(item.scenarios ?? []), ...item.tests.map((t) => t.scenario)]);
   return scenarios.filter((s) => ids.has(s.id));
@@ -154,7 +158,7 @@ const scenariosOf = (item) => {
 function implement(item, wt, out, extra = {}, model) {
   const o = opts('implementer', `implement:${item.id}${extra.fix_round ? `:fix${extra.fix_round}` : ''}`, IMPL, item);
   return askFile(`Implement work item ${item.id} in worktree ${wt.worktree}. Commit with message "${item.id}: <summary>".`, {
-    item, worktree: wt.worktree, base: wt.base, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
+    item, worktree: wt.worktree, base: wt.base, goal, decisions: decisionsOf(item), requirements: requirementsOf(item), outcomes: outcomesOf(item), scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
     facts: (plan.facts ?? []).filter((f) => item.context?.facts?.includes(f.id)),
     from_items: deps(item).map(fromItem),
     out,
@@ -186,7 +190,7 @@ async function assess(item, wt, round, impls, previous) {
   if (c.exit) return ['check.json'];
   const since = previous && wt.reviewed;
   wt.reviewed = c.out.head;
-  const ctx = { item, goal, decisions, requirements: requirementsOf(item), outcomes, scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, worktree: wt.worktree, base: wt.base, head: c.out.head, impl: impls.map((n) => fileOf(item.id, n)), ...(since && { previous, since }) };
+  const ctx = { item, goal, decisions: decisionsOf(item), requirements: requirementsOf(item), outcomes: outcomesOf(item), scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, commands, worktree: wt.worktree, base: wt.base, head: c.out.head, impl: impls.map((n) => fileOf(item.id, n)), ...(since && { previous, since }) };
   const ask = since
     ? `Re-review work item ${item.id} after a fix round in ${wt.worktree}: check each previous finding against git diff ${wt.base}..${c.out.head}, and look for new issues only in git diff ${since}..${c.out.head}.`
     : `Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}.`;

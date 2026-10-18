@@ -48,6 +48,14 @@ function fixture() {
   return { root, dir, cli, lint, hit, mutate, plan, write };
 }
 
+test('S7: a plan whose item context holds decisions ["D1"] and outcomes ["O1"] passes harness lint plan', () => {
+  const f = fixture();
+  f.mutate((p) => { Object.assign(p.items[0].context, { decisions: ['D1'], outcomes: ['O1'] }); });
+  const r = f.lint();
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.equal(r.out.ok, true);
+});
+
 test('an approved spec yields a plan that passes lint and shows waves', () => {
   const f = fixture();
 
