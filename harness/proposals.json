@@ -613,5 +613,23 @@
     "status": "rejected",
     "at": "2026-10-18T17:59:46.686Z",
     "reason": "R1.Q1 (Q4): not a failure; record reads verdicts by the current finding ids and ignores verdicts for gone ids, and a new Important id without a verdict stays open under the doubt rule. Nothing throws; the residue is only a missed refutation on the conservative side."
+  },
+  {
+    "target": "project",
+    "change": "set principles.P7.enforced_by = \"verify\" ; set principles.P7.check = \"test/no-empty-catch.test.mjs\"",
+    "evidence": [
+      "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+      "no-free-text-in-runner-202610121752-W9-070ac21c",
+      "wire-agent-files-202610122104-W3-6dda373e",
+      "agent-file-retry-202610122340-W1-41ed94ae",
+      "item-token-cap-202610181512-final-8c5a27dc",
+      "proposal-cleanup-202610181604-W3-bf5aa7cd",
+      "proposal-cleanup-2-202610181711-final-7b2d4a4f",
+      "fence-stop-amend-202610181859-final-38fbbd54"
+    ],
+    "expected_effect": "Truly empty catch blocks, the recurring P7 finding, stop reaching review. The new test is deliberately narrow. It scans lib/, bin/ and test/ and fails only on a catch whose body is empty, meaning no statement and no comment containing 'ponytail:'. It does not try to judge the other catches, so it avoids the false positives that got the broad catch test rejected: about 30 of 49 unannotated catches are legitimate, and none of them are empty. It also adds no per-run reviewer tokens, unlike the required catch list. The reviewer keeps checking silent but non-empty catches under the P7 rule text.",
+    "id": "finding-P7.6",
+    "status": "pending",
+    "at": "2026-10-18T19:13:40.727Z"
   }
 ]

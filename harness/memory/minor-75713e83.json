@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-stop-amend-202610181859/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "fence-stop-amend-202610181859",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/fence.mjs:33 The 'was started with another plan' message is a verbatim copy of the one in lib/cmd/begin.mjs:34; a shared helper in git-run.mjs would keep the two in step. Also, if approve throws after line 37 wrote approved:null, plan.json stays amended and unapproved, and a rerun of harness fence then hits this same error rather than finishing the approval.",
+  "files": [
+    "lib/cmd/fence.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-75713e83"
+}

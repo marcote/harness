@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-stop-amend-202610181859/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "fence-stop-amend-202610181859",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/fence.mjs:5 readJson and writeJson are imported from ../io.mjs but never used in fence.mjs; drop them from the import.",
+  "files": [
+    "lib/cmd/fence.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-05b6a0d5"
+}
