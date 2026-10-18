@@ -629,7 +629,7 @@
     ],
     "expected_effect": "Truly empty catch blocks, the recurring P7 finding, stop reaching review. The new test is deliberately narrow. It scans lib/, bin/ and test/ and fails only on a catch whose body is empty, meaning no statement and no comment containing 'ponytail:'. It does not try to judge the other catches, so it avoids the false positives that got the broad catch test rejected: about 30 of 49 unannotated catches are legitimate, and none of them are empty. It also adds no per-run reviewer tokens, unlike the required catch list. The reviewer keeps checking silent but non-empty catches under the P7 rule text.",
     "id": "finding-P7.6",
-    "status": "pending",
-    "at": "2026-10-18T19:13:40.727Z"
+    "status": "accepted",
+    "at": "2026-10-18T19:31:51.456Z"
   }
 ]
