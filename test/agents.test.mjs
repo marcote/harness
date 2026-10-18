@@ -82,3 +82,11 @@ test('S7: the run skill says the retro output holds only the crossed, not-propos
   const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
   for (const s of ['the retro output holds only the crossed, not-proposed signals', 'the full signal list']) assert.ok(skill.includes(s), s);
 });
+
+test('S1: run SKILL.md step 4 offers allow only for class permission or irreversible and the fence amendment, naming the files, for a broken_plan stop with files', () => {
+  const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
+  assert.match(skill, /Class `permission` or `irreversible`: allow it/);
+  assert.match(skill, /Class `security`, `outside_worktree`, or `broken_plan` without files: change the plan or cancel, with no allow/);
+  assert.match(skill, /Class `broken_plan` with files[^\n]*name those files and ask fence amendment or abandon/);
+  assert.match(skill, /harness fence <run> <item> --add <files> --by <returned id>/);
+});
