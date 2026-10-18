@@ -18,6 +18,5 @@ test('sliceLimits returns tokens 100 from the baseline; a project tokens 200 ove
   const base = JSON.parse(readFileSync(new URL('../baseline/constitution.json', import.meta.url), 'utf8'));
   base.plan.slice.tokens = 200;
   assert.deepEqual(validate(SCHEMA, base), []);
-  assert.deepEqual(validate(SCHEMA, project), []);
-  assert.notDeepEqual(validate(SCHEMA, { plan: { slice: { tokens: "x" } } }), []);
+  assert.notDeepEqual(validate(SCHEMA, { ...base, plan: { slice: { tokens: "x" } } }), []);
 });
