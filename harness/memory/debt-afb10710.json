@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-afb10710",
+  "kind": "debt",
+  "text": "no git.json or plan means no by_item; any read error drops it, nothing else changes.",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/tokens.mjs:54",
+    "W2 at 388ced871ffae1a32419371c7d603201fad16bf7"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "item-token-cap-202610181512",
+    "item": "W2"
+  },
+  "add_when": "no git.json or plan means no by_item; any read error drops it, nothing else changes."
+}

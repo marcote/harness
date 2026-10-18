@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger item-token-cap-202610181512/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "item-token-cap-202610181512",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/tokens.mjs:79 The ponytail comment on the swallowed plan read names what is lost (by_item) but no upgrade path. Also, a plan.json without an items array makes plan undefined, so plan.map on line 80 throws and the outer catch overwrites tokens.json with the output-only fallback, dropping total, by_role and by_phase (open minor-d6144f71). Read `.items ?? []` and add the upgrade to the comment.",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-249b4ba0"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger item-token-cap-202610181512/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "item-token-cap-202610181512",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "The exactly-2x-mean boundary uses strict greater-than, so it is not flagged; no dedicated test was added for it.",
+  "files": [
+    "test/tokens-estimate.test.mjs",
+    "lib/cmd/tokens.mjs",
+    "bin/harness.mjs"
+  ],
+  "id": "concern-5e8de679"
+}

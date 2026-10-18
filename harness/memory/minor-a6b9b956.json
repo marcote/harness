@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger item-token-cap-202610181512/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "item-token-cap-202610181512",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/tokens.mjs:61 The item measure sum `Object.values(measures(i)).reduce((a, b) => a + b, 0)` is written twice (estimate on line 61 and run on line 81). A one-line helper next to measures in lib/lint-plan.mjs would keep the sum in one place.",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-a6b9b956"
+}

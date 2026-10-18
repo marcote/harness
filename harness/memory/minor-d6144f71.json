@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger item-token-cap-202610181512/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "item-token-cap-202610181512",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/tokens.mjs:56 If plan.json exists but has no items array, plan becomes undefined and plan.map throws on the next line. The outer catch then replaces tokens.json with the output-only fallback and drops total, by_role and by_phase. Use `?? []` on the items read.",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-d6144f71"
+}
