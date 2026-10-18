@@ -17,14 +17,16 @@ const S = { type: 'string', minLength: 1 };
 const N = { type: 'integer', minimum: 0 };
 const arr = (items) => ({ type: 'array', items });
 const obj = (properties, required = Object.keys(properties)) => ({ type: 'object', required, properties, additionalProperties: false });
+// R1: every file-writing agent names the path it wrote in out; askFile compares it with the prompt's out.
+const withOut = (properties, required = Object.keys(properties)) => obj({ ...properties, out: S }, [...required, 'out']);
 const RUNNER = obj({ stdout: { type: 'string' } });
-const IMPL = obj({ status: { enum: ['DONE', 'DONE_WITH_CONCERNS', 'NEEDS_CONTEXT', 'BLOCKED'] }, stop: { enum: ['irreversible', 'security', 'outside_worktree', 'broken_plan', 'permission'] } }, ['status']);
+const IMPL = withOut({ status: { enum: ['DONE', 'DONE_WITH_CONCERNS', 'NEEDS_CONTEXT', 'BLOCKED'] }, stop: { enum: ['irreversible', 'security', 'outside_worktree', 'broken_plan', 'permission'] } }, ['status']);
 const FINDINGS = arr(obj({ id: S, severity: { enum: ['Critical', 'Important', 'Minor'] } }));
-const REVIEW = obj({ findings: FINDINGS });
-const FINAL = obj({ findings: FINDINGS, minor: arr(obj({ id: S, to: { enum: ['fix', 'backlog'] } })) });
-const VERDICTS = obj({ verdicts: N });
-const RULINGS = obj({ rulings: { ...arr(obj({ id: S, action: { enum: ['accept', 'defer', 'stop'] } })), minItems: 1 } });
-const EXPLORE = obj({ facts: N, missing: N });
+const REVIEW = withOut({ findings: FINDINGS });
+const FINAL = withOut({ findings: FINDINGS, minor: arr(obj({ id: S, to: { enum: ['fix', 'backlog'] } })) });
+const VERDICTS = withOut({ verdicts: N });
+const RULINGS = withOut({ rulings: { ...arr(obj({ id: S, action: { enum: ['accept', 'defer', 'stop'] } })), minItems: 1 } });
+const EXPLORE = withOut({ facts: N, missing: N });
 
 // R11: an error carries a ref, never text: the error_id the CLI printed, else a fixed code <KIND>:<command or item>.
 const fail = (ref) => Object.assign(new Error(ref), { ref });
@@ -106,9 +108,11 @@ const ledger_file = `${root}/.harness/runs/${run}/ledger.jsonl`;
 // R11: each agent that writes a file at payload.out is asked through askFile, which keeps how to ask it again:
 // the same prompt plus retry {file, error_id}. The agent rewrites only that file (D4).
 const again = {};
-function askFile(text, payload, o) {
+async function askFile(text, payload, o) {
   again[payload.out] = (retry) => agent(`${text} ${data({ ...payload, retry })}`, o);
-  return agent(`${text} ${data(payload)}`, o);
+  const r = await agent(`${text} ${data(payload)}`, o);
+  // R2: an agent that names no file or another one is asked again, before any runner or CLI call; the second result stands.
+  return r?.out === payload.out ? r : again[payload.out]({ file: payload.out.split('/').pop(), error_id: 'NOOUT' });
 }
 // R2, R3: a record or merge that refuses an agent file asks that agent again once, then runs the same command again;
 // a second refusal throws, so the item or the final fails with a BLOCKED record citing its ref.
