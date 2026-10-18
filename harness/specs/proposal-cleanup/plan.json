@@ -1,0 +1,1106 @@
+{
+  "spec": {
+    "id": "proposal-cleanup",
+    "sha256": "8b6e11e296d04acb000ef26f6d53764b8422a8b0e3190a29784da088ae5fd272"
+  },
+  "base": "dbf5128d23a6f5cdfe7190446041de16da32cd15",
+  "level": "full",
+  "constitution_version": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run-id guard accepts /^[\\w.-]+$/, so a run id of '.' or '..' passes and errors.jsonl is joined outside .harness/runs/<run>.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        50,
+        58
+      ],
+      "blob": "4372c7eebb870d9631ac7d38900106d83f7a8d3a"
+    },
+    {
+      "id": "F2",
+      "claim": "The header comment says a thrown error prints {error, code?, data?}, but run commands print {code, command, error_id}.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        3,
+        3
+      ],
+      "blob": "4372c7eebb870d9631ac7d38900106d83f7a8d3a"
+    },
+    {
+      "id": "F3",
+      "claim": "A failed merge writes merge.json and a later successful merge leaves it; only begin clears the item dir.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        40,
+        50
+      ],
+      "blob": "6d3fc81a4c4de2b8c2be06e4bf70a221af41421a"
+    },
+    {
+      "id": "F4",
+      "claim": "A failed finish writes final/finish.json and a later successful finish leaves it.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        11,
+        59
+      ],
+      "blob": "f70fce5676a8f8f6fbee74f309962ac9f6230974"
+    },
+    {
+      "id": "F5",
+      "claim": "isOpen is exported but used only inside record.mjs.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        33,
+        33
+      ],
+      "blob": "6a7b730bb02f511b7e16894affc1ace7dc207982"
+    },
+    {
+      "id": "F6",
+      "claim": "current is rebuilt from toFindings, fromConcerns and findingsOf, and the refuter loop sets refuted and refutation on every Important finding of it, including the check, merge and finish findings no refuter judged.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        72,
+        88
+      ],
+      "blob": "6a7b730bb02f511b7e16894affc1ace7dc207982"
+    },
+    {
+      "id": "F7",
+      "claim": "summary parses jsonl lines with an empty catch, so an unreadable line disappears without a trace.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        8,
+        8
+      ],
+      "blob": "351bcb788f1b0d16af5a856f45bf31171a6b35a4"
+    },
+    {
+      "id": "F8",
+      "claim": "The summary trunk line (which reads the constitution), rulings line, signals line and report line have no test; test/summary.test.mjs covers the stop, skipped, merged, not run and failed lines.",
+      "file": "test/summary.test.mjs",
+      "blob": "78aea15ff23d39798044015a89670ff480059eab"
+    },
+    {
+      "id": "F9",
+      "claim": "retro --tokens splits each pair on '=' and keeps only the first two parts, so a=1=2 is accepted, and a blank value passes Number() as 0.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        34,
+        42
+      ],
+      "blob": "6b264deb181906a93978f8e3871cb0838e187278"
+    },
+    {
+      "id": "F10",
+      "claim": "args-check --hashes splits each pair the same way, so k=ab=zz is accepted.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        55,
+        59
+      ],
+      "blob": "696385fa3427b1bda91e793f95b7a281021467a1"
+    },
+    {
+      "id": "F11",
+      "claim": "test/errors.test.mjs covers the begin run position and the plain error text of a non-run command, but not the `args run <x> <run>` run position.",
+      "file": "test/errors.test.mjs",
+      "blob": "dea01db4b7f5258ef6e9bbaa6e7654e939292f11"
+    },
+    {
+      "id": "F12",
+      "claim": "The read of the last errors.jsonl entry is copied in test/git-run.test.mjs (lastError), test/s11-trunk-moved.test.mjs, test/s12-retro.test.mjs and test/s13-backlog.test.mjs."
+    },
+    {
+      "id": "F13",
+      "claim": "15 catches are empty (`catch {}`): lib/git-run.mjs:125 and 130, lib/cmd/merge.mjs:43, lib/cmd/finish.mjs:32, lib/cmd/summary.mjs:8, lib/cmd/begin.mjs:32, lib/cmd/record.mjs:110 (2), 136, 165, 188 and 212, lib/cmd/args-check.mjs:59, workflows/run.mjs:294 and 322, test/s5-run.test.mjs:200."
+    },
+    {
+      "id": "F14",
+      "claim": "merge skips the full verify when the last measured verify seconds exceed merge.verify_max_seconds (default 60, R48, R159); a skipped verify takes no new measure; harness/constitution.json has no merge key; run item-token-cap-202610181512 measured 67.2 s at W2, so W3, W1, W4 and W5 skipped verify.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        60,
+        72
+      ],
+      "blob": "6d3fc81a4c4de2b8c2be06e4bf70a221af41421a"
+    },
+    {
+      "id": "F15",
+      "claim": "The constitution schema already allows merge.verify_max_seconds.",
+      "file": "schemas/constitution.schema.json",
+      "lines": [
+        140,
+        148
+      ],
+      "blob": "12d1a1f514be7edb7560431a2536ea2f093e13e7"
+    },
+    {
+      "id": "F16",
+      "claim": "NAME is /^[A-Za-z0-9_-]+$/ and every run command checks its run id with it, so no run dir name holds a dot.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        11,
+        14
+      ],
+      "blob": "87036dec3f894cf2faa07e07b4c6e1fdfe959d88"
+    },
+    {
+      "id": "F17",
+      "claim": "begin throws usage() (exit 2) when the run id fails NAME; the dispatcher then logs that error under the run id whenever its own guard passes.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        10,
+        16
+      ],
+      "blob": "519e25cbf6155c2749927e0f8b8267ed93a6e393"
+    },
+    {
+      "id": "F18",
+      "claim": "The dispatcher test copies only bin/harness.mjs beside throwaway lib/cmd/usage.mjs and plain.mjs, which are no run commands, so bin/harness.mjs cannot import lib/git-run.mjs statically.",
+      "file": "test/dispatcher.test.mjs",
+      "lines": [
+        9,
+        29
+      ],
+      "blob": "8dffe1a6e3762c8066a10d52564e269c62668659"
+    },
+    {
+      "id": "F19",
+      "claim": "After a failed merge the workflow adds merge.json to the last round, and the next harness merge names it in --round; merge calls prepare(), which reads every named file, before it merges.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        252,
+        262
+      ],
+      "blob": "02467c6c3ff37b891d5e1e77a9c64853de0787b1"
+    },
+    {
+      "id": "F20",
+      "claim": "After a passing finish the workflow returns its output and records nothing that names finish.json; only a failed finish passes finish.json to failFinal and the fix wave.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        369,
+        377
+      ],
+      "blob": "02467c6c3ff37b891d5e1e77a9c64853de0787b1"
+    },
+    {
+      "id": "F21",
+      "claim": "The s11 test 'a conflict with a moved trunk ...' runs a finish that fails and writes final/finish.json, then a finish that passes.",
+      "file": "test/s11-trunk-moved.test.mjs",
+      "lines": [
+        69,
+        100
+      ],
+      "blob": "5200e365faa194f575ce6c63bb71bbef66a9d95b"
+    },
+    {
+      "id": "F22",
+      "claim": "Record rule 12 refuses a finding id that repeats across the named files, so a finding id belongs to one file and one role.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        115,
+        122
+      ],
+      "blob": "6a7b730bb02f511b7e16894affc1ace7dc207982"
+    },
+    {
+      "id": "F23",
+      "claim": "record-files.test.mjs writes agent files under .harness/runs/r1/W1 with put() and review() and runs harness record through the CLI; check.json follows schemas/findings-file.schema.json.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        1,
+        20
+      ],
+      "blob": "bd29875c349e5a40f1151709d08e6dcfab947120"
+    },
+    {
+      "id": "F24",
+      "claim": "The summary prints the trunk line only when delivered.json of the git.json slug names this run, with the trunk of constitution(root); the rulings line counts deviations, the signals line reads retro.json and the report line checks report.html.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        11,
+        43
+      ],
+      "blob": "351bcb788f1b0d16af5a856f45bf31171a6b35a4"
+    },
+    {
+      "id": "F25",
+      "claim": "test/args.test.mjs has fixture() with cli(), and its test 'args-check --hashes and retro --tokens refuse a pair without =, ...' already refuses a pair without '=', an empty key and a non-number.",
+      "file": "test/args.test.mjs",
+      "lines": [
+        105,
+        111
+      ],
+      "blob": "2534a4e4dba41c473921c2839f25c32752194139"
+    },
+    {
+      "id": "F26",
+      "claim": "An s12 test runs retro with --tokens '' and expects exit 2 from corrections.json, so an empty --tokens must still parse to an empty map.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        240,
+        248
+      ],
+      "blob": "83b4fbdcd9bb5248735ec9b779f047c8b5c98399"
+    },
+    {
+      "id": "F27",
+      "claim": "test/validate.test.mjs validates harness/constitution.json against schemas/constitution.schema.json.",
+      "file": "test/validate.test.mjs",
+      "lines": [
+        49,
+        59
+      ],
+      "blob": "a347a4ba5a448d61e201a564ca3f63ed4eacb15b"
+    },
+    {
+      "id": "F28",
+      "claim": "harness args run <slug> <run> without a level reads harness/constitution.json, so it throws a non-usage error in a dir without one.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        68,
+        84
+      ],
+      "blob": "09de99369bcc32307c027faf38b99a65a0519a13"
+    },
+    {
+      "id": "F29",
+      "claim": "test/git-run.test.mjs defines lastError(dir, run), which returns the error text of the last errors.jsonl entry, and calls it 5 times.",
+      "file": "test/git-run.test.mjs",
+      "lines": [
+        20,
+        20
+      ],
+      "blob": "48a0ac60b19ca5dbd05821e4b9bf2ff78f556960"
+    },
+    {
+      "id": "F30",
+      "claim": "node --test runs every .mjs file under test/, so a helper in test/support/ runs as a test file without tests, as wf-fixture.mjs does today."
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In bin/harness.mjs the run-id guard of the error log uses NAME from lib/git-run.mjs, through a dynamic import when the command names a run (F16, F18). So a run id of '.' or '..' prints the plain {error} output, and the CLI writes no errors.jsonl outside .harness/runs/<run> (R1). begin with run id '..' still exits 2 with its usage error (F17, R1). The header comment says a run command prints {code, command, error_id} on a thrown error (R9). It says other commands print {error, code?, data?} (R9). test/errors.test.mjs adds a test for each of S1, S7 and S11. The S7 test runs `harness args run x r1` in a dir with .harness/runs/r1 and no constitution, and reads the error from .harness/runs/r1/errors.jsonl (F28, R6).",
+      "covers": [
+        "R1",
+        "R6",
+        "R9"
+      ],
+      "scenarios": [
+        "S1",
+        "S7",
+        "S11"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "bin/harness.mjs",
+          "test/errors.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "test/errors.test.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              8,
+              24
+            ]
+          },
+          {
+            "path": "test/dispatcher.test.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              68,
+              84
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F11",
+          "F16",
+          "F17",
+          "F18",
+          "F28"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/errors.test.mjs",
+          "name": "S1: harness begin .. W1 --from harness/s exits 2 with a usage error and writes no errors.jsonl outside .harness/runs/<run>",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/errors.test.mjs",
+          "name": "S7: a failing harness args run x r1 appends its error to .harness/runs/r1/errors.jsonl",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S11",
+          "path": "test/errors.test.mjs",
+          "name": "S11: the header comment of bin/harness.mjs says run commands print {code, command, error_id} on a thrown error",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/errors.test.mjs test/dispatcher.test.mjs test/exit-in-body.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "A merge that passes removes .harness/runs/<run>/<item>/merge.json if a failed attempt left one (R2). It may remove it any time after the merge succeeds, since prepare() read the named round files before the merge (F19). A finish that passes removes .harness/runs/<run>/final/finish.json if a failed attempt left one (R2). Nothing reads finish.json after a passing finish (F20). The empty catch around `git merge --abort` in merge.mjs and finish.mjs gets a ponytail: comment naming the lost abort error (R12, D1). The reset --hard after it restores the head either way. test/s10-merge-fail.test.mjs adds the S2 test. Its W1 check needs a file: the first merge fails, and the merge after a commit of that file passes. The s11 conflict test asserts that final/finish.json is gone after the second finish passes (F21).",
+      "covers": [
+        "R2",
+        "R12"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "stdlib",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "lib/cmd/finish.mjs",
+          "test/s10-merge-fail.test.mjs",
+          "test/s11-trunk-moved.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/finish.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              30,
+              42
+            ]
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs"
+          },
+          {
+            "path": "test/s11-trunk-moved.test.mjs",
+            "lines": [
+              1,
+              100
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              250,
+              262
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              366,
+              377
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F13",
+          "F19",
+          "F20",
+          "F21"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/s10-merge-fail.test.mjs",
+          "name": "S2: a merge that fails writes merge.json, and the merge that passes after the fix leaves no merge.json in the item dir",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "reason": "regression",
+          "path": "test/s11-trunk-moved.test.mjs",
+          "name": "a conflict with a moved trunk leaves both as they were, and the same merge by the fixer lets finish pass"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s10-merge-fail.test.mjs test/s11-trunk-moved.test.mjs test/git-run.test.mjs test/record-files.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In lib/cmd/record.mjs fromFiles builds current as cur.flatMap(findingsOf), not by role (R8). The refuter loop sets refuted and refutation only on the Important findings of review and ponytail files of the last round (R7). Findings of check, merge and finish files carry neither field (R7). A finding id names one file, so the loop may skip them by id (F22). isOpen stays a module-local const and is no longer exported (F5, R4). The empty catches of record.mjs at lines 110 (2), 136, 165, 188 and 212 get a ponytail: comment naming what is lost (R12, D1). test/record-files.test.mjs adds the S3 test, with a review file, a check.json and 1 refuter, and the S10 test, which imports the module.",
+      "covers": [
+        "R4",
+        "R7",
+        "R8",
+        "R12"
+      ],
+      "scenarios": [
+        "S3",
+        "S10"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              1,
+              115
+            ]
+          },
+          {
+            "path": "schemas/findings-file.schema.json"
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6",
+          "F13",
+          "F22",
+          "F23"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/record-files.test.mjs",
+          "name": "S3: with an Important review finding, an Important check finding and 1 refuter that refutes the review finding, only the review finding gets refuted and a refutation",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S10",
+          "path": "test/record-files.test.mjs",
+          "name": "S10: lib/cmd/record.mjs exports no isOpen",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/record-parked.test.mjs test/findings-file.test.mjs test/final-backlog.test.mjs test/s10-merge-fail.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "In lib/cmd/summary.mjs lines() counts the lines of a jsonl file that JSON.parse refuses, in place of its empty catch (F7, R12). For each file with 1 or more such lines, the summary adds the line 'N unreadable lines in <file name>', e.g. '1 unreadable lines in ledger.jsonl', after the report line (R11). test/summary.test.mjs adds the S4 test. It adds the S5 test over a finished run with git.json, delivered.json, a constitution, 1 ruling, retro.json signals and report.html (F24, R5). S5 asserts the trunk, rulings, signals and report lines (R5).",
+      "covers": [
+        "R5",
+        "R11",
+        "R12"
+      ],
+      "scenarios": [
+        "S4",
+        "S5"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "stdlib",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/summary.mjs",
+          "test/summary.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "test/summary.test.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              44,
+              44
+            ]
+          }
+        ],
+        "facts": [
+          "F7",
+          "F8",
+          "F13",
+          "F24"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/summary.test.mjs",
+          "name": "S4: a ledger.jsonl with 1 line that is not JSON gives the summary line '1 unreadable lines in ledger.jsonl'",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/summary.test.mjs",
+          "name": "S5: a finished run with 1 ruling, retro signals and report.html prints the trunk, rulings, signals and report lines",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/summary.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "deliverable": "lib/cmd/args-check.mjs exports pairs(text, ok, fail), the one strict key=value parser that retro --tokens and args-check --hashes share (R10). It splits text on ',' and drops empty pairs, so retro --tokens '' still parses to {} (F26). It throws fail() on a pair with more than one '=', an empty key, a blank value or a value ok() refuses (R10). retro passes a finite-number check and its usage error, so it exits 2 (F9, R10). args-check passes its hex check and its usage error, and keeps exit 2 for an empty map (F10). Its empty catch at line 59 goes away (R12). test/args.test.mjs adds the S6 test; the test of F25 stays green.",
+      "covers": [
+        "R10",
+        "R12"
+      ],
+      "scenarios": [
+        "S6"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F9",
+        "F10"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/args-check.mjs",
+          "lib/cmd/retro.mjs",
+          "test/args.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              52,
+              66
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              15,
+              45
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              105,
+              111
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              240,
+              248
+            ]
+          }
+        ],
+        "facts": [
+          "F9",
+          "F10",
+          "F13",
+          "F25",
+          "F26"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "lib/cmd/args-check.mjs: pairs(text, ok, fail) returns {key: value} from 'k=v,...'; it throws fail() on a pair with more than one '=', an empty key, a blank value or a value ok(v) refuses"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/args.test.mjs",
+          "name": "S6: harness retro r1 --tokens a=1=2, harness retro r1 --tokens 'a= ' and harness args-check r1 s lite --hashes k=ab=zz each exit 2",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs test/s12-retro.test.mjs test/dispatcher.test.mjs test/transcription.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "deliverable": "harness/constitution.json gets a top-level merge object with verify_max_seconds 90 (R13, D2); the schema already allows it (F15). test/validate.test.mjs adds the S8 test. It reads harness/constitution.json, asserts merge.verify_max_seconds is 90, and validates the file against schemas/constitution.schema.json (F27).",
+      "covers": [
+        "R13"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [],
+        "modify": [
+          "harness/constitution.json",
+          "test/validate.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "harness/constitution.json"
+          },
+          {
+            "path": "schemas/constitution.schema.json",
+            "lines": [
+              140,
+              150
+            ]
+          },
+          {
+            "path": "test/validate.test.mjs",
+            "lines": [
+              1,
+              12
+            ]
+          },
+          {
+            "path": "test/validate.test.mjs",
+            "lines": [
+              49,
+              59
+            ]
+          }
+        ],
+        "facts": [
+          "F14",
+          "F15",
+          "F27"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/validate.test.mjs",
+          "name": "S8: harness/constitution.json sets merge.verify_max_seconds to 90 and passes its schema",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/validate.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W7",
+      "deliverable": "test/support/last-error.mjs exports lastError(dir, run): the parsed last entry of <dir>/.harness/runs/<run>/errors.jsonl (R3). test/git-run.test.mjs drops its own lastError and imports the shared one, reading .error where it used the old return (F29, R3). test/s11-trunk-moved.test.mjs, test/s12-retro.test.mjs and test/s13-backlog.test.mjs replace their inline reads of the last errors.jsonl entry with it (F12, R3). test/last-error.test.mjs holds the S9 test. It reads the 4 test files as text to assert each imports the helper.",
+      "covers": [
+        "R3"
+      ],
+      "scenarios": [
+        "S9"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/support/last-error.mjs",
+          "test/last-error.test.mjs"
+        ],
+        "modify": [
+          "test/git-run.test.mjs",
+          "test/s11-trunk-moved.test.mjs",
+          "test/s12-retro.test.mjs",
+          "test/s13-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "test/git-run.test.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "test/s11-trunk-moved.test.mjs",
+            "lines": [
+              1,
+              12
+            ]
+          },
+          {
+            "path": "test/s11-trunk-moved.test.mjs",
+            "lines": [
+              102,
+              112
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              15
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              240,
+              248
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              1,
+              15
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              128,
+              145
+            ]
+          }
+        ],
+        "facts": [
+          "F12",
+          "F29",
+          "F30"
+        ],
+        "from_items": [
+          "W2"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "test/support/last-error.mjs: lastError(dir, run) returns the parsed last entry of <dir>/.harness/runs/<run>/errors.jsonl"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S9",
+          "path": "test/last-error.test.mjs",
+          "name": "S9: lastError over an errors.jsonl with 2 entries returns the second, and the git-run, s11, s12 and s13 tests import it",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/last-error.test.mjs test/git-run.test.mjs test/s11-trunk-moved.test.mjs test/s12-retro.test.mjs test/s13-backlog.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W8",
+      "deliverable": "Each remaining empty catch of F13 gets a ponytail: comment naming what is lost, or rethrows or records the failure (R12, D1). They are lib/git-run.mjs lines 125 and 130 (the lock pid read and the stale-lock rename race) and lib/cmd/begin.mjs line 32 (a run without git.json). They also include workflows/run.mjs lines 294 and 322 (a failed BLOCKED record) and test/s5-run.test.mjs line 200 (the expected merge conflict). The catches of merge, finish, summary, record and args-check belong to W2, W4, W3 and W5. No behavior changes; the existing tests stay green.",
+      "covers": [
+        "R12"
+      ],
+      "scenarios": [],
+      "depends_on": [],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/git-run.mjs",
+          "lib/cmd/begin.mjs",
+          "workflows/run.mjs",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              110,
+              137
+            ]
+          },
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              28,
+              34
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              286,
+              296
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              318,
+              324
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              190,
+              204
+            ]
+          }
+        ],
+        "facts": [
+          "F13"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/git-run.test.mjs test/s5-run.test.mjs test/s9-parallel.test.mjs test/errors.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "harness begin . W1 --from harness/s",
+      "expect": "exit 2 with the plain {error} output; no errors.jsonl appears under .harness/ outside a run dir",
+      "test_in": "W1"
+    },
+    {
+      "input": "a last round with a review file, a check.json with an Important finding and 1 refuter with no verdict for the check finding",
+      "expect": "the check finding has no refuted and no refutation field and stays open",
+      "test_in": "W3"
+    },
+    {
+      "input": "harness retro r1 --tokens ''",
+      "expect": "--tokens parses to an empty map and retro goes on to its corrections check, as the s12 test expects",
+      "test_in": "W5"
+    },
+    {
+      "input": "a merge with record flags whose round names merge.json from a failed attempt",
+      "expect": "the merge records the round findings and then removes merge.json",
+      "test_in": "W2"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "conflict",
+      "requirement": "R10",
+      "text": "R10 says the shared parser exits 2 on a non-numeric value, but args-check --hashes values are hex fingerprints such as 'ab' (F10). W5 gives the parser a value check per caller: retro refuses a non-finite number, args-check keeps its hex check. Both refuse more than one '=', an empty key and a blank value."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R11",
+      "text": "The spec does not say where the unreadable-lines line goes or whether 0 prints. W4 prints it after the report line, only for a file with 1 or more unreadable lines."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R8",
+      "text": "cur.flatMap(findingsOf) orders the current findings file by file. Before, all reviewer issues came first, then the concerns, then the check findings. The ledger order changes only for a round with 2 or more review files that hold concerns."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R12",
+      "text": "R12 has no scenario (D1, lint-ignore L3), so the empty-catch fixes have no acceptance test. W2, W3, W4, W5 and W8 each fix the catches in the files they touch, and reviewers check them under P7."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T16:04:09Z",
+    "sha256": "530b079e454716e52bc5a322cdcc59edd86ff8362762c560f9c3705bc381f77f",
+    "by": [
+      "R7.Q1"
+    ]
+  }
+}

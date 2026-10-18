@@ -66,6 +66,17 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Gate 2",
+          "answer": "R10: Keep plan + approve (Recommended)\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

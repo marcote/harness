@@ -6,7 +6,32 @@
     "ref": "D2"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "bin/harness.mjs",
+    "test/errors.test.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/cmd/finish.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/s11-trunk-moved.test.mjs",
+    "lib/cmd/record.mjs",
+    "test/record-files.test.mjs",
+    "lib/cmd/summary.mjs",
+    "test/summary.test.mjs",
+    "lib/cmd/args-check.mjs",
+    "lib/cmd/retro.mjs",
+    "test/args.test.mjs",
+    "harness/constitution.json",
+    "test/validate.test.mjs",
+    "test/support/last-error.mjs",
+    "test/last-error.test.mjs",
+    "test/git-run.test.mjs",
+    "test/s12-retro.test.mjs",
+    "test/s13-backlog.test.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/begin.mjs",
+    "workflows/run.mjs",
+    "test/s5-run.test.mjs"
+  ],
   "origin": {
     "by": "R6.Q1",
     "spec": "proposal-cleanup"
