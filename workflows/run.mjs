@@ -325,7 +325,9 @@ let finalImpls = 0;
 // R3: the fix wave gets finding ids and the files, ledger record and memory files that hold their text.
 async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
   const name = `impl-${finalImpls++}.json`;
-  const res = await askFile(`Final fix wave on branch ${spec}: work in the worktree that has ${spec} checked out (git worktree list). Fix each finding the ids and files below name, and each minor entry its memory file holds, then commit with message "final: <summary>".`, { item: FINAL_ITEM, ...input, out: fileOf('final', name), fix_round: 1, ...(previousOf.final && { previous_attempt: previousOf.final }), goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands },
+  // Copy of specWorktree in lib/git-run.mjs: the workflow imports nothing.
+  const worktree = `${root}/.harness/wt/spec-${plan.spec.id}`;
+  const res = await askFile(`Final fix wave on branch ${spec}: work in the worktree ${worktree}. Fix each finding the ids and files below name, and each minor entry its memory file holds, then commit with message "final: <summary>".`, { item: FINAL_ITEM, ...input, worktree, out: fileOf('final', name), fix_round: 1, ...(previousOf.final && { previous_attempt: previousOf.final }), goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands },
     // T9: the final-fix row of levels.json picks the model; tier minor when the wave fixes only minor entries.
     opts('final-fix', 'final:fix', IMPL, { tier }, 'implementer'));
   await finalCli('record', run, 'final', '--level', level, '--status', res.status, '--impl', name);

@@ -11,7 +11,10 @@ export const BIN = fileURLToPath(new URL('../../bin/harness.mjs', import.meta.ur
 export const WF = fileURLToPath(new URL('../../workflows/run.mjs', import.meta.url));
 export const LEVELS = JSON.parse(readFileSync(new URL('../../baseline/levels.json', import.meta.url)));
 const pexec = promisify(execFile);
-export const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+export const git = (cwd, ...a) => {
+  if (!cwd) throw new Error(`git ${a.join(' ')}: cwd is missing`);
+  return execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+};
 export const CLEAN = { concern_verdicts: [], spec: { missing: [], extra: [], misunderstood: [] }, issues: [], cannot_verify: [], outside_fence: [] };
 
 // Temp git repo with a constitution and an approved plan; each item creates <id>.mjs and test/<id>.test.mjs.
