@@ -85,12 +85,14 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
         r = { status: 'DONE', concerns: [], skipped: [] };
       }
       put(r);
-      return { status: r.status, ...(r.stop && { stop: r.stop.class }) };
+      return { status: r.status, out: d.out, ...(r.stop && { stop: r.stop.class }) };
     }
     if (type === 'reviewer') {
       const h = o.label === 'final:review' ? (typeof final === 'function' ? final(d) : final) : review?.(d);
       // A hook returning {raw} gets raw written as the file as is, e.g. one without issues.
-      if (h?.raw) { put(h.raw); return { findings: [] }; }
+      if (h?.raw) { put(h.raw); return { findings: [], out: d.out }; }
+      // A hook returning {skip} writes no file and names no out.
+      if (h?.skip) return { findings: [] };
       const { minor = [], ...c } = { ...CLEAN, ...h };
       let k = 0;
       const id = () => `${d.prefix}${++k}`;
@@ -99,23 +101,23 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       const concern_verdicts = c.concern_verdicts.map((v) => ({ id: id(), ...v }));
       put({ ...c, issues, spec, concern_verdicts });
       const findings = [...issues, ...Object.values(spec).flat().map((s) => ({ ...s, severity: 'Important' })), ...concern_verdicts.filter((v) => v.verdict === 'finding').map((v) => ({ ...v, severity: 'Important' }))];
-      return { findings: findings.map((f) => ({ id: f.id, severity: f.severity })), ...(o.label === 'final:review' && { minor }) };
+      return { out: d.out, findings: findings.map((f) => ({ id: f.id, severity: f.severity })), ...(o.label === 'final:review' && { minor }) };
     }
     if (type === 'refuter') {
       put({ verdicts: d.findings.map((id) => ({ id, refuted: false, why: 'stands: read the cited line' })) });
-      return { verdicts: d.findings.length };
+      return { out: d.out, verdicts: d.findings.length };
     }
     if (type === 'adjudicator') {
       // A hook sees each finding id as {id}; a ruling without action accepts.
       const r = adjudicate?.({ ...d, findings: d.findings.map((id) => ({ id })) }) ?? { rulings: d.findings.map((id) => ({ id, ruling: 'accept the code as it is', why: 'R1 holds', cost_if_wrong: 'a vague name', deviation: false })) };
       const rulings = r.rulings.map((x) => ({ action: 'accept', ...x }));
       put({ rulings });
-      return { rulings: rulings.map((x) => ({ id: x.id, action: x.action })) };
+      return { out: d.out, rulings: rulings.map((x) => ({ id: x.id, action: x.action })) };
     }
     if (type === 'explorer') {
       const r = explore?.(d) ?? { facts: [], missing: [] };
       put(r);
-      return { facts: r.facts.length, missing: r.missing.length };
+      return { out: d.out, facts: r.facts.length, missing: r.missing.length };
     }
     throw new Error(`unexpected agent ${type}`);
   };
