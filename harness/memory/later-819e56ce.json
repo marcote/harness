@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "text": "The plan has no complexity guard, so an item too large to build in one slice passes gate 2 and then breaks the run. Item W9 of no-free-text-in-runner covered 11 of 16 requirements and 3 scenarios, depended on 5 items, modified 8 files and had a deliverable of about 25 separate instructions. lint P7 only warned (\"modifies 8 files, over 5\"). W9 then ran 4 fix rounds and stopped as broken_plan because its fixes needed files outside its fence. A second gap showed when W1-W8 were kept: each passed its own tests, but together they left the trunk unusable for a real run (W5 agent prompts asked for `out` and `prefix` that only W9's workflow passes, and the run skill printed a summary the workflow could not yet feed), because the plan put the wiring of earlier items into one late item. Wanted: lint fails (not warns) on an item that is not a buildable slice (too many requirements, files, dependencies or deliverable instructions), and the planner splits such an item into slices that each build, test and merge on their own and each leave the trunk releasable.",
   "files": [

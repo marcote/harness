@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.2 (2026-10-18)
+
+Clears the last 5 proposals and the retro output defect. Built with harness itself (spec proposal-cleanup-3: 4 items,
+4 proposals accepted, 1 rejected). 193 tests.
+
+### Fixed
+
+- `harness retro` prints only the crossed, not-yet-proposed signals (with `needs_proposer` and `report`); the full
+  signal list stays in `retro.json`. The runner no longer copies about 50 signals, which failed the output fingerprint
+  (`OFP:retro`) once. The run skill says so.
+
+### Changed
+
+- The implementer greps its own diff for `catch` before it writes its output file and gives each hit a rethrow, a
+  record of the failure or a `ponytail:` comment naming what is lost.
+- `lib/io.mjs` exports `readJsonl(path)`; every strict jsonl read in `lib/` uses it, and the `lines()` helpers of
+  `tokens` and `retro` are gone. summary, merge and record keep their tolerant parsing.
+- `harness record` checks repeated finding ids with two plain loops; the `--backlog` test covers a minor of another
+  run and a non-open minor.
+
 ## 0.4.1 (2026-10-18)
 
 Clears the proposal backlog. Built with harness itself (specs proposal-cleanup: 8 items, proposal-cleanup-2: 4 items),
