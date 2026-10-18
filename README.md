@@ -167,7 +167,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.4.3. Validated by 20 live runs and 4 review rounds, with 201 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.4.4. Validated by 21 live runs and 4 review rounds, with 203 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Known limits:
 

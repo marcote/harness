@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.4 (2026-10-18)
+
+The backlog counts only minors that are still open. Built with harness itself (spec close-final-minors: 2 items,
+1 gate correction). 203 tests.
+
+### Fixed
+
+- A Minor finding of the final review no longer stays an open minor entry after the final fix wave fixes it. Such
+  minors were counted by the backlog signals and led the retro to propose fixing code that was already fixed.
+
+### Changed
+
+- The final reviewer's own Minor findings always go to the final fix wave (tier minor when nothing else needs
+  fixing), and their entries close once the wave passes its checks.
+- `harness memory minors <run>` adds `final`: the run's open final-origin minor entries. A resumed run sends them to
+  the final fix wave without triage, so a failed final wave does not leave them open.
+
 ## 0.4.3 (2026-10-18)
 
 A fence stop no longer costs the merged items of a run. Built with harness itself (specs fence-stop-amend: 3 items,
