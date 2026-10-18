@@ -1,0 +1,38 @@
+{
+  "dictation": "A Minor finding of the final review becomes an open minor memory entry, and when the final fix wave fixes it the entry stays open. harness record closes with --fixed only the open minors the final reviewer triaged to fix, not the minors filed from the final review's own findings. In run item-token-cap-202610181512 the final review findings final-r0-1 and final-r0-2 became minor-249b4ba0 and minor-a6b9b956, commit bf73e30 fixed both, and both stayed open until they crossed the backlog threshold 5 runs later and the retro proposed fixing code that was already fixed. Wanted: a minor entry filed from a final review finding is closed when the final fix wave fixes that finding, so the backlog counts only minors that are still open.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - What happens to the final review's own Minor findings**: Today R109 sends them to the backlog as open minor entries, but when the final fix wave runs anyway it gets the whole review file and fixes them too (item-token-cap: final-r0-1 and final-r0-2 fixed by bf73e30, entries left open). Options: (A) fix them when the wave runs anyway: when the final fix wave runs (open findings or triaged-to-fix minors), it also gets the final review's Minor entries and closes them after it passes; when it does not run, they stay in the backlog as today; (B) always fix them: a final review Minor finding starts the final fix wave (tier minor) even when nothing else needs fixing, and its entry is closed after the wave passes; the backlog gets only item-review minors the final reviewer kept; (C) never touch them: keep R109 and tell the final fix wave not to fix the review's own Minor findings, so their entries stay open on purpose.\n\nRecommended: A: it matches what the wave already does and adds no cost.\n",
+          "answer": "Q1: Siempre arreglarlos\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q2 - How the harness knows the final fix wave fixed each Minor**: Options: (A) the wave passed its checks: as today for triaged-to-fix minors, every Minor entry the wave got is closed once the wave passes; no schema change; (B) the fixer lists the ids it fixed: the fixer schema gets a list of fixed ids and only those close.\n\nRecommended: A: same rule as the triaged minors, no new field.\n\n**Q3 - Fold part 1 of later-c336ef6f into this spec**: later-c336ef6f says that on a resume that reaches the final phase again, harness memory minors returns the Minor findings the earlier session's final review created, so the final reviewer triages them again. It touches the same code. Options: (A) fold it in: harness memory minors leaves out the run's final-origin minor entries, so a resume does not triage them twice and the wave still fixes them; part 2 (agent retry) stays apart; (B) keep it apart: this spec only closes fixed Minors, and c336ef6f stays open.\n\nRecommended: A: same code path, and with Q1 the final-origin minors no longer need triage.\n",
+          "answer": "Q2: La ola pasó sus checks (Recomendado)\nQ3: Sumarlo (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Aprobar (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}

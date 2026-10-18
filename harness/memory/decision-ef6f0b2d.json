@@ -1,0 +1,15 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "close-final-minors",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "close-final-minors"
+  },
+  "id": "decision-ef6f0b2d"
+}

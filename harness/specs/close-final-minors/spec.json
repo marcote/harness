@@ -1,0 +1,182 @@
+{
+  "id": "close-final-minors",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "A minor entry filed from a final review finding is closed when the final fix wave fixes that finding, so the backlog counts only minors that are still open.",
+    "source": {
+      "quote": "a minor entry filed from a final review finding is closed when the final fix wave fixes that finding, so the backlog counts only minors that are still open"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The backlog counts only minors that are still open.",
+      "source": {
+        "quote": "so the backlog counts only minors that are still open"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The final phase triages the run's open minor entries; R109 sends the final reviewer's own Minor findings to the backlog; the final fix wave runs only when the record has open findings or triaged-to-fix minors, gets the review files, and afterwards harness record --fixed closes only the triaged-to-fix minor ids.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        347,
+        370
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    },
+    {
+      "id": "F2",
+      "claim": "harness record files each non-refuted Minor finding as an open minor entry, isOpen leaves Minor findings out of the record's open list, and --fixed closes the named open minor entries of the run.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        191,
+        243
+      ],
+      "blob": "023d9aeb0625fd364be77d30c21a50cc1bfe02d1"
+    },
+    {
+      "id": "F3",
+      "claim": "harness memory minors <run> already leaves out minor entries whose origin item is final and those a final ledger record sent to backlog, so a resumed final phase does not triage them again (part 1 of later-c336ef6f).",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        14,
+        20
+      ],
+      "blob": "782e2c9aca7d63ce852aedc64398c22ab2d57369"
+    },
+    {
+      "id": "F4",
+      "claim": "In run item-token-cap-202610181512 the final review findings final-r0-1 and final-r0-2 became minor-249b4ba0 and minor-a6b9b956; the final fix wave commit bf73e30 fixed this code, and both entries stayed open until they were closed by hand in f9dd561.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        78,
+        83
+      ],
+      "blob": "0c7802cc91210e7f75ede5c46e2e37c47c8d9221"
+    },
+    {
+      "id": "F5",
+      "claim": "test/final-backlog.test.mjs S8 runs a final review that returns a Minor finding and checks that a resumed final phase does not triage the backlog or final-origin minors again.",
+      "file": "test/final-backlog.test.mjs",
+      "lines": [
+        8,
+        37
+      ],
+      "blob": "0b46f39413492dcf184f6c9e9b277de43588d67b"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The final reviewer's own Minor findings are always fixed in the final fix wave, not sent to the backlog: R109 no longer applies to them.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "later-c336ef6f is narrowed by hand to its part 2 (agent retry) at the next release, since F3 shows part 1 is already delivered.",
+      "risk": "The later keeps counting a part that is done.",
+      "signal": "A backlog or retro signal cites later-c336ef6f for the final-origin minor triage."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run workflow final phase (workflows/run.mjs)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "run",
+      "text": "Q1 of R1.Q1: a Minor finding of the final review starts the final fix wave, with tier minor when nothing else needs fixing, and the wave gets its minor entry.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "run",
+      "text": "Q2 of R2.Q1: once the final fix wave passes its checks, every minor entry it got is closed, the final review's own entries as well as the triaged-to-fix ones.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A final review Minor is fixed and closed",
+      "surface": "U1",
+      "given": [
+        "a run whose items merged and whose final review returns only a Minor finding, with no open minor entries to triage"
+      ],
+      "when": "the final phase runs and the final fix wave passes its checks",
+      "then": [
+        "the final fix wave runs with tier minor and gets that Minor finding's minor entry",
+        "that minor entry has status done after the wave"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Part 2 of later-c336ef6f: re-asking an agent once when record or merge exits 2 on its file.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "text": "A fixer field that lists the minor ids it fixed.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T21:18:38Z",
+    "sha256": "77bacc485a893a76eea76752fa0b9974ab786e424f466f10e64b38544039a877",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "A Minor finding of the final review becomes an open minor memory entry, and when the final fix wave fixes it the entry stays open.",
+      "label": "lost_intent",
+      "ref": "R2"
+    },
+    {
+      "from": "dictation",
+      "sentence": "harness record closes with --fixed only the open minors the final reviewer triaged to fix, not the minors filed from the final review's own findings.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "In run item-token-cap-202610181512 the final review findings final-r0-1 and final-r0-2 became minor-249b4ba0 and minor-a6b9b956, commit bf73e30 fixed both, and both stayed open until they crossed the backlog threshold 5 runs later and the retro proposed fixing code that was already fixed.",
+      "label": "noise"
+    }
+  ]
+}
