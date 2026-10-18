@@ -1,0 +1,350 @@
+{
+  "spec": {
+    "id": "close-final-minors",
+    "sha256": "77bacc485a893a76eea76752fa0b9974ab786e424f466f10e64b38544039a877"
+  },
+  "base": "115daa6335e1a6a6cef8158438d13a2082522d81",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The final phase triages the run's open minor entries; R109 sends the final reviewer's own Minor findings to the backlog; the final fix wave runs only when the record has open findings or triaged-to-fix minors, gets the review files, and afterwards harness record --fixed closes only the triaged-to-fix minor ids.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        347,
+        370
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    },
+    {
+      "id": "F2",
+      "claim": "harness record files each non-refuted Minor finding as an open minor entry, isOpen leaves Minor findings out of the record's open list, and --fixed closes the named open minor entries of the run.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        191,
+        243
+      ],
+      "blob": "023d9aeb0625fd364be77d30c21a50cc1bfe02d1"
+    },
+    {
+      "id": "F3",
+      "claim": "harness memory minors <run> already leaves out minor entries whose origin item is final and those a final ledger record sent to backlog, so a resumed final phase does not triage them again (part 1 of later-c336ef6f).",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        14,
+        20
+      ],
+      "blob": "782e2c9aca7d63ce852aedc64398c22ab2d57369"
+    },
+    {
+      "id": "F4",
+      "claim": "In run item-token-cap-202610181512 the final review findings final-r0-1 and final-r0-2 became minor-249b4ba0 and minor-a6b9b956; the final fix wave commit bf73e30 fixed this code, and both entries stayed open until they were closed by hand in f9dd561.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        78,
+        83
+      ],
+      "blob": "0c7802cc91210e7f75ede5c46e2e37c47c8d9221"
+    },
+    {
+      "id": "F5",
+      "claim": "test/final-backlog.test.mjs S8 runs a final review that returns a Minor finding and checks that a resumed final phase does not triage the backlog or final-origin minors again.",
+      "file": "test/final-backlog.test.mjs",
+      "lines": [
+        8,
+        37
+      ],
+      "blob": "0b46f39413492dcf184f6c9e9b277de43588d67b"
+    },
+    {
+      "id": "F6",
+      "claim": "record names each memory entry <kind>-<8 hex> and its output field memory lists the ids of every entry that record filed (minor, concern, observation and the rest), so the minor entries a final review record filed are the ids of rec.memory that start with 'minor-'.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        216,
+        244
+      ],
+      "blob": "023d9aeb0625fd364be77d30c21a50cc1bfe02d1"
+    },
+    {
+      "id": "F7",
+      "claim": "The final-fix row of levels.json picks sonnet for tier minor and opus by default at level full, so the final:fix call model shows the wave tier.",
+      "file": "baseline/levels.json",
+      "lines": [
+        47,
+        51
+      ],
+      "blob": "9c71a8d0fef029d25ab6c2b41bafbd4e1d41262b"
+    },
+    {
+      "id": "F8",
+      "claim": "The workflow test stub of agents(): the final reviewer hook returns issues and minor triage; the default implementer commits an empty fix commit in a fix round; calls keeps each agent call with label, model and input d; memory(dir) reads every memory entry.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        59,
+        138
+      ],
+      "blob": "8740bf9e27de098fbfb61492c21f6cc63dc760f4"
+    },
+    {
+      "id": "F9",
+      "claim": "test/s5-run.test.mjs checks the final fix wave model by tier (T9) and that a triaged-to-fix deferred Minor is closed while a backlog one stays open; both keep passing when final-origin minors also go to the wave.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        363,
+        386
+      ],
+      "blob": "7a579488378112fd2e0b7e56a5d7a9994c28e523"
+    },
+    {
+      "id": "F10",
+      "claim": "harness memory minors <run> outputs only {ids}; its consumers are finalPhase of workflows/run.mjs (destructures ids) and test/record-files.test.mjs, whose S7 test deepEquals the whole output {ids: ['minor-m1']} with an open final-origin entry minor-m3 of r1 present, and whose --fixed test reads only .ids.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        14,
+        20
+      ],
+      "blob": "782e2c9aca7d63ce852aedc64398c22ab2d57369"
+    },
+    {
+      "id": "F11",
+      "claim": "test/record-files.test.mjs S7 seeds minor-m3 as an open minor entry of r1 with origin item final and asserts memory minors r1 outputs exactly { ids: ['minor-m1'] }.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        218,
+        234
+      ],
+      "blob": "4434f1f7f9d7cd81fff7cbea2c19bc47c47676dc"
+    },
+    {
+      "id": "F12",
+      "claim": "fixWave throws fail('FIXWAVE:final') when the final implementer returns BLOCKED, before any record --fixed, and the run then ends with status failed; a resumed run with every item done runs finalPhase again.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        331,
+        404
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In finalPhase of workflows/run.mjs, own holds the rec.memory ids that start with 'minor-': the minor entries the final review record filed (F6, D1). The fix wave condition becomes rec.open.length || fixed.length || own.length, so a final review Minor alone starts the wave (R1). The wave tier stays rec.open.length ? 'any' : 'minor', so it is minor when nothing else needs fixing (R1, F2). The wave input minor adds {id, file: <root>/harness/memory/<id>.json} for each own id to the triaged-to-fix entries (R1). After fixWave returns true, one harness record final --fixed call names fixed and own together, so record closes every minor entry the wave got (R2). finalPhase holds the only record --fixed call (F1), and record closes any named open minor of the run (F2), so lib/cmd/record.mjs stays as it is. The two workflow comments on the final reviewer's own Minor findings now send them to the final fix wave, not the backlog (D1). harness memory minors stays as it is (F3). test/final-backlog.test.mjs adds the S1 test with one item W1 whose review is clean and the default implementer. Its final review hook returns only a Minor issue and an empty minor triage. The test asserts the run status is done and the final:fix call has model sonnet, the minor tier at level full (F7, S1). It asserts the final:fix d.minor ids equal the id of the minor entry with origin item final (S1). It asserts that entry has status done in memory after the run (S1). The existing S8 test keeps passing unchanged (F5).",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "test/final-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              313,
+              376
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              170,
+              245
+            ]
+          },
+          {
+            "path": "lib/cmd/memory.mjs",
+            "lines": [
+              14,
+              20
+            ]
+          },
+          {
+            "path": "test/final-backlog.test.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              59,
+              138
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              363,
+              386
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/final-backlog.test.mjs",
+          "name": "S1: a final review Minor is fixed in a minor-tier final fix wave and its minor entry is closed",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "harness memory minors <run> adds the field final: the open minor entries of the run with origin item final (F10, gate correction R4.Q1). The field ids stays as it is, so the final reviewer still does not triage them (F3). The S7 test of test/record-files.test.mjs, the one consumer that compares the whole output, expects { ids: ['minor-m1'], final: ['minor-m3'] } (F11). In finalPhase of workflows/run.mjs the final fix wave also gets each final id with its memory file, with no triage (R1). These ids start the wave like the own entries of W1, and the tier stays minor when rec.open is empty (R1). After fixWave returns true, the record --fixed call of W1 also names the final ids, so record closes them (R2). A failed final wave leaves them open, since fixWave throws or returns false before that call (F12). test/final-backlog.test.mjs adds a resume test with one item W1. In the first session the final review returns only a Minor issue and the final implementer returns BLOCKED (F12). The test asserts the run status is failed and the final-origin minor entry is still open. The second session resumes with done ['W1'] and the default agents. The test asserts the final:review d.minor is empty (F3) and the final:fix d.minor ids include that entry id (R1). It asserts the run status is done and the entry has status done in memory (R2). S8 and S1 keep passing (F5).",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/memory.mjs",
+          "workflows/run.mjs",
+          "test/record-files.test.mjs",
+          "test/final-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/memory.mjs",
+            "lines": [
+              14,
+              20
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              313,
+              404
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              154,
+              234
+            ]
+          },
+          {
+            "path": "test/final-backlog.test.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              59,
+              138
+            ]
+          }
+        ],
+        "facts": [
+          "F2",
+          "F3",
+          "F5",
+          "F6",
+          "F8",
+          "F10",
+          "F11",
+          "F12"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "path": "test/final-backlog.test.mjs",
+          "name": "resume: a final-origin minor left open by a failed final wave goes to the resumed final fix wave without triage and is closed",
+          "reason": "non_trivial_logic"
+        },
+        {
+          "path": "test/record-files.test.mjs",
+          "name": "S7: memory minors leaves out entries the final triaged and final-origin entries, and --backlog refuses a minor of another run or a non-open minor",
+          "reason": "non_trivial_logic"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "text": "The spec does not say what happens to final-origin minor entries a failed final fix wave leaves open. Per gate correction R4.Q1, W2 sends the run's open final-origin entries to the resumed final fix wave without triage and closes them once it passes its checks.",
+      "requirement": "R2"
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T21:28:24Z",
+    "sha256": "bcf5701a10f0ec9eb9b0d9a10833b6f4ed4f78e379c1018137d67c26472bf29a",
+    "by": [
+      "R5.Q1",
+      "R4.Q1"
+    ]
+  }
+}

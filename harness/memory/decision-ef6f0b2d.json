@@ -6,7 +6,12 @@
     "ref": "D1"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "workflows/run.mjs",
+    "test/final-backlog.test.mjs",
+    "lib/cmd/memory.mjs",
+    "test/record-files.test.mjs"
+  ],
   "origin": {
     "by": "R3.Q1",
     "spec": "close-final-minors"
