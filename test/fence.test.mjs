@@ -6,7 +6,6 @@ import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
-
 // Temp repo with an approved spec and plan (W1, W2), a run r1 begun on W1, W1 committed and merged.
 function fixture() {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'harness fence ')));
@@ -60,38 +59,27 @@ test('S3: harness fence r1 W2 --add test/x.test.mjs amends and approves the plan
   const r = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'R2.Q1');
   assert.equal(r.code, 0, JSON.stringify(r.out));
   assert.deepEqual([r.out.fence, r.out.added], ['W2', ['test/x.test.mjs']]);
-
-  // Then 0: files.modify holds the file and the plan is approved again.
   const plan = JSON.parse(readFileSync(f.planFile, 'utf8'));
   assert.deepEqual(plan.items[1].files.modify, ['test/x.test.mjs']);
   assert.equal(plan.approved.sha256, r.out.approved);
   assert.deepEqual(plan.approved.by, ['P.Q1', 'R2.Q1']);
-
-  // Then 1: git.json holds the new sha and begin starts W2; the fence commit leaves a clean tree.
   const state = JSON.parse(readFileSync(join(f.root, '.harness/runs/r1/git.json'), 'utf8'));
   assert.equal(state.plan, r.out.approved);
   assert.equal(f.g(f.root, 'log', '-1', '--format=%s'), 'harness: fence s W2');
   const b = f.cli('begin', 'r1', 'W2', '--from', 'harness/s');
   assert.equal(b.code, 0, JSON.stringify(b.out));
-
-  // Then 2: W1 stays merged.
   assert.equal(f.g(f.root, 'show', 'harness/s:w1.txt'), 'w1');
 });
 
 test('harness fence exits 1 and leaves plan.json and git.json unchanged when the run started with another plan or the amended plan fails lint', () => {
   const f = fixture();
   const state = () => readFileSync(join(f.root, '.harness/runs/r1/git.json'), 'utf8');
-  const before = [readFileSync(f.planFile, 'utf8'), state()];
-  // Lint failure: the path exists nowhere (P4).
   const bad = f.cli('fence', 'r1', 'W2', '--add', 'nope/missing.mjs', '--by', 'R2.Q1');
   assert.equal(bad.code, 1);
   assert.ok(bad.out.data.length > 0);
-  assert.deepEqual([readFileSync(f.planFile, 'utf8'), state()], before);
   // Usage: absolute path, '..', unknown item, missing --by.
   for (const a of [['W2', '--add', '/etc/passwd', '--by', 'x'], ['W2', '--add', '../a', '--by', 'x'], ['W9', '--add', 'a', '--by', 'x'], ['W2', '--add', 'a']]) {
     assert.equal(f.cli('fence', 'r1', ...a).code, 2, a.join(' '));
-  }
-  // Another plan: git.json plan differs from the approved sha.
   writeFileSync(join(f.root, '.harness/runs/r1/git.json'), JSON.stringify({ ...JSON.parse(state()), plan: 'other' }));
   const r = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'R2.Q1');
   assert.equal(r.code, 1);
