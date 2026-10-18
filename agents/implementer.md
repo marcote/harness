@@ -55,7 +55,7 @@ Self-review your diff: everything requested is there, nothing extra, names say w
 - `status`: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT` or `BLOCKED`.
 - `concerns`: decisions later items must know, and doubts about correctness.
 - `skipped`: each thing you left out, with `add_when`.
-- `stop`: only for a condition that must stop the whole run. `class` is `irreversible`, `security`, `outside_worktree`, `broken_plan` or `permission`. Use `permission` when a command you need is denied (it never ran): `why` names the command and the directory, so the user can allow it.
+- `stop`: only for a condition that must stop the whole run. `class` is `irreversible`, `security`, `outside_worktree`, `broken_plan` or `permission`. Use `permission` when a command you need is denied (it never ran): `why` names the command and the directory, so the user can allow it. For a `broken_plan` stop caused by a file outside the item fence, list those paths in `files`.
 
 The harness reads your tests and commits from git. Do not report them.
 

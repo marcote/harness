@@ -75,6 +75,25 @@ test('S3: with an Important review finding, an Important check finding and 1 ref
   assert.deepEqual(out.open, ['W1-check']);
 });
 
+test('S2: a BLOCKED implementer stop with files keeps files [\'test/x.test.mjs\'] in the ledger stop', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record stop files '));
+  put(dir, { 'impl-0-1.json': { status: 'BLOCKED', concerns: [], skipped: [], stop: { class: 'broken_plan', why: 'fence', files: ['test/x.test.mjs'] } } });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'BLOCKED', '--impl', 'impl-0-1.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.deepEqual(ledger(dir)[0].stop.files, ['test/x.test.mjs']);
+});
+
+test('an adjudicator stop ruling with files puts those files in the ledger stop', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record ruling files '));
+  put(dir, {
+    'review-0.json': review([important]),
+    'rulings-0.json': { rulings: [{ id: 'W1-r0-1', ruling: 'amend the fence', why: 'w', cost_if_wrong: 'c', deviation: false, action: 'stop', files: ['test/x.test.mjs'] }] },
+  });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json', '--rulings', 'rulings-0.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.deepEqual(ledger(dir)[0].stop, { class: 'broken_plan', why: 'W1-r0-1: amend the fence', files: ['test/x.test.mjs'] });
+});
+
 test('S10: lib/cmd/record.mjs exports no isOpen', async () => {
   const m = await import('../lib/cmd/record.mjs');
   assert.equal('isOpen' in m, false);
