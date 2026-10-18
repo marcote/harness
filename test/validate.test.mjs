@@ -58,6 +58,13 @@ test("the repo's own spec, intent, plan and constitution validate against their 
   }
 });
 
+test("S8: harness/constitution.json sets merge.verify_max_seconds to 90 and passes its schema", () => {
+  const url = (p) => new URL(`../${p}`, import.meta.url);
+  const constitution = readJson(url('harness/constitution.json'));
+  assert.equal(constitution.merge.verify_max_seconds, 90);
+  assert.deepEqual(validate(readJson(url('schemas/constitution.schema.json')), constitution), []);
+});
+
 test('a local $ref resolves against the root $defs, reports nested pointers, and an unknown one throws', () => {
   const schema = { $defs: { src: { type: 'object', properties: { quote: { type: 'string', minLength: 1 } }, additionalProperties: false } },
     type: 'object', properties: { a: { $ref: '#/$defs/src' }, list: { type: 'array', items: { $ref: '#/$defs/src' } } } };

@@ -69,6 +69,9 @@
     "max_test_ratio": 1,
     "test_floor": 40
   },
+  "merge": {
+    "verify_max_seconds": 90
+  },
   "level": "full",
   "changelog": [
     {
