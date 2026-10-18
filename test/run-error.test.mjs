@@ -8,7 +8,7 @@ test('an implementer that commits then throws, then a begin that fails on a dirt
   const fx = fixture([['W1']], 'run-error'), { dir } = fx, prior = () => ledger(dir).slice(-1);
   await runWorkflow(WF, args(fx), agents(dir, { implement: (d) => { writeItem(d); throw new Error('crash'); } }).stub);
   assert.equal(ledger(dir).at(-1).findings.at(-1).text, 'run error: AGENT:W1');
-  const odd = `${dir}/it's "é".txt`;; writeFileSync(odd, 'x\n');
+  const odd = `${dir}/it's "é".txt`; writeFileSync(odd, 'x\n');
   const second = agents(dir);
   await runWorkflow(WF, args(fx, { prior: prior() }), second.stub);
   const begin = second.log.find((l) => l.cmd.startsWith('harness begin')).out, id = begin.error_id;
@@ -19,4 +19,8 @@ test('an implementer that commits then throws, then a begin that fails on a dirt
   rmSync(odd);
   const { result } = await runWorkflow(WF, args(fx, { prior: prior() }), agents(dir, { implement: (d) => (d.fix_round ? undefined : { status: 'DONE', concerns: [], skipped: [] }) }).stub);
   assert.deepEqual([result.status, git(dir, 'show', 'main:W1.mjs').includes('W1')], ['done', true]);
+});
+
+test('S7: test/run-error.test.mjs holds no empty statement', () => {
+  assert.doesNotMatch(readFileSync(new URL(import.meta.url), 'utf8'), /;{2}/);
 });
