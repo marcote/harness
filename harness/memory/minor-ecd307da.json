@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "manual final review of harness/no-free-text-in-runner W1-W8, merge af83741"
   ],
