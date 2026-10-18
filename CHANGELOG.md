@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.3 (2026-10-18)
+
+A fence stop no longer costs the merged items of a run. Built with harness itself (specs fence-stop-amend: 3 items,
+fence-followups: 2 items). The second run hit a fence stop and resumed through the new `harness fence`. 201 tests.
+
+### Added
+
+- `harness fence <run> <item> --add <file>... --by <round id>` adds files to an item's `files.modify`, lints and
+  approves the plan again and moves the run's plan sha, so a stopped run resumes with its merged items and the amended
+  item reruns with its previous attempt. Any failure after it writes `plan.json` restores `plan.json`, `git.json` and
+  the index.
+- An implementer or adjudicator stop has an optional `files` list, and `harness record` keeps it in the ledger stop.
+- Principle P9: `test/no-empty-catch.test.mjs` fails on an empty catch in `lib/`, `bin/`, `test/` or `workflows/` with
+  no `ponytail:` comment inside it or on the line above.
+
+### Changed
+
+- The run skill offers `allow` only for stop classes `permission` and `irreversible`. A `broken_plan` stop with files
+  offers the fence amendment or abandon; other classes offer change the plan or cancel.
+- Constitution version 7: P7 stays a reviewer check; P9 is the verify check for empty catches.
+- `harness begin` and `harness fence` share one "was started with another plan" error from `lib/git-run.mjs`.
+
 ## 0.4.2 (2026-10-18)
 
 Clears the last 5 proposals and the retro output defect. Built with harness itself (spec proposal-cleanup-3: 4 items,
