@@ -36,3 +36,16 @@ test('S6: each agent doc names harness validate on its output file and the retry
     assert.match(text, /errors\.jsonl[^\n]*`error_id`[^\n]*rewrite only your output file/, role);
   }
 });
+
+test('S5: each agent doc names out in its structured result, and no reviewer, refuter, adjudicator or explorer description says Read-only', () => {
+  for (const role of ['reviewer', 'refuter', 'adjudicator', 'explorer', 'implementer']) {
+    const text = readFileSync(join(AGENTS, `${role}.md`), 'utf8');
+    assert.match(text, /Your structured result holds only [^\n]*and out, the path of the file you wrote, equal to the prompt field `out`/, role);
+    assert.match(text, /`NOOUT`[^\n]*write it at `out`/, role);
+    if (role !== 'implementer') {
+      const desc = text.match(/^description: (.*)$/m)[1];
+      assert.doesNotMatch(desc, /Read-only/, role);
+      assert.match(desc, /Writes only its output file/, role);
+    }
+  }
+});

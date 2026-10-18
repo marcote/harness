@@ -50,7 +50,7 @@ Never cut corners on input validation at trust boundaries, error handling that p
 
 ## Finish
 
-Self-review your diff: everything requested is there, nothing extra, names say what things do. Commit in the worktree with the message format your prompt gives. Then write exactly 1 output file with the Write tool at the path of the prompt field `out`, outside your worktree, with no shell in between and no other file there. It is JSON that follows `${CLAUDE_PLUGIN_ROOT}/schemas/agents/implementer.schema.json`. Your structured result holds only the status and counts, never text. Read details of earlier rounds and of `from_items` from the files and ledger record id the prompt names. The file fields:
+Self-review your diff: everything requested is there, nothing extra, names say what things do. Commit in the worktree with the message format your prompt gives. Then write exactly 1 output file with the Write tool at the path of the prompt field `out`, outside your worktree, with no shell in between and no other file there. It is JSON that follows `${CLAUDE_PLUGIN_ROOT}/schemas/agents/implementer.schema.json`. Your structured result holds only the status and counts and out, the path of the file you wrote, equal to the prompt field `out`, never text. Read details of earlier rounds and of `from_items` from the files and ledger record id the prompt names. The file fields:
 
 - `status`: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT` or `BLOCKED`.
 - `concerns`: decisions later items must know, and doubts about correctness.
@@ -61,4 +61,4 @@ The harness reads your tests and commits from git. Do not report them.
 
 After writing your output file, run `harness validate <out>` on it (`<out>` is the prompt field `out`). Fix the file until it passes.
 
-If the prompt has `retry` (`{file, error_id}`), the CLI refused your file: read the entry in `errors.jsonl` (in the parent directory of the directory of `out`) by the `error_id`, then rewrite only your output file. Do not redo your work.
+If the prompt has `retry` (`{file, error_id}`), the CLI refused your file: read the entry in `errors.jsonl` (in the parent directory of the directory of `out`) by the `error_id`, then rewrite only your output file. Do not redo your work. If `error_id` is `NOOUT`, the result had no `out` or another path, so the file was not written: write it at `out`.
