@@ -143,7 +143,10 @@
         "create": [
           "test/no-empty-catch.test.mjs"
         ],
-        "modify": []
+        "modify": [
+          "lib/cmd/onboard.mjs",
+          "lib/cmd/tokens.mjs"
+        ]
       },
       "context": {
         "read": [
@@ -342,10 +345,11 @@
     }
   ],
   "approved": {
-    "at": "2026-10-18T20:42:53Z",
-    "sha256": "b4b0bab7eefb85092be284d7784f987cefd4808094a4382787c2a63092a87f2e",
+    "at": "2026-10-18T20:52:46Z",
+    "sha256": "2f2691ee397a73ad6c1ea9ce0649b5a4b431bb067d34a9b9d58cf7dd880db676",
     "by": [
-      "R4.Q1"
+      "R4.Q1",
+      "R5.Q1"
     ]
   }
 }

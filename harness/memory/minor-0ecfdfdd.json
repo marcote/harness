@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "fence-followups-202610182044",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "lib/git-run.mjs:47 Unrelated whitespace edit: `constitution =(root)` lost the space before the parenthesis. Restore it.",
+  "files": [
+    "lib/git-run.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-0ecfdfdd"
+}

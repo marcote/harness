@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "The new check found 2 empty catches outside the F6 list, each with a comment inside the block but no ponytail: marker: lib/cmd/onboard.mjs:28 and lib/cmd/tokens.mjs:80. I added the ponytail: marker inside those blocks, so 2 files outside item.files.modify changed. Without this the repo tree would not pass S1.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "id": "concern-3761303b"
+}

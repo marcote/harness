@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "fact",
+  "text": "Constitution P9 says an empty catch in lib/, bin/, test/ or workflows/ carries a ponytail: comment inside the block or on the line above it; it is enforced by verify with check test/no-empty-catch.test.mjs, so a plain comment does not satisfy it",
+  "files": [
+    "harness/constitution.json"
+  ],
+  "lines": [
+    59,
+    63
+  ],
+  "blob": "541b36d45c2b3e63015c12adaa278474472e1d8a",
+  "id": "fact-2e5dd9bd"
+}
