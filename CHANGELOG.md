@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.1 (2026-10-18)
+
+Fixes the two known issues of 0.3.0. Built with harness itself (spec agent-output-and-test-commits: 3 items). 159 tests.
+
+### Fixed
+
+- Every file-writing agent returns `out`, the path it wrote, in its structured result. A result without `out`, or
+  with another path, asks the same agent again once with `retry {error_id: 'NOOUT'}` before any runner or CLI call,
+  so a reviewer that skips its file no longer costs a CLI refusal. The agent docs say so, and the reviewer, refuter,
+  adjudicator and explorer descriptions say they write only their output file instead of Read-only.
+- `npm test` no longer commits into the repo that runs it: the final fix wave gets `worktree`, the spec worktree path,
+  instead of finding it with `git worktree list`, and the test fixture `git()` throws on a missing cwd.
+
 ## 0.3.0 (2026-10-13)
 
 Runners copy no free text and no exit code anymore. Built with harness itself over 5 specs: no-free-text-in-runner,

@@ -252,8 +252,9 @@
     ],
     "expected_effect": "The agent descriptions stop contradicting their Write tool.",
     "id": "backlog-open-minor-873cd14e.1",
-    "status": "pending",
-    "at": "2026-10-18T14:28:49.596Z"
+    "status": "rejected",
+    "at": "2026-10-18T14:30:39.077Z",
+    "reason": "Already fixed by W2 of run agent-output-and-test-commits-202610181408: the four descriptions no longer say Read-only."
   },
   {
     "target": "harness",
