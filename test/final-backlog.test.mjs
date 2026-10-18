@@ -33,3 +33,16 @@ test('S8: a resumed final phase does not triage the backlog or final-origin mino
   await runWorkflow(WF, args(fx, { done: ['W1'] }), second.stub);
   assert.deepEqual(second.calls.find((c) => c.label === 'final:review').d.minor, []);
 });
+
+test('S1: a final review Minor is fixed in a minor-tier final fix wave and its minor entry is closed', async () => {
+  const fx = baseFixture([['W1']], 'final-minor-fix');
+  const a = agents(fx.dir, { final: () => ({ issues: [{ severity: 'Minor', file: 'W1.mjs', line: 1, what: 'final wording' }], minor: [] }) });
+  assert.equal((await runWorkflow(WF, args(fx), a.stub)).result.status, 'done');
+  const call = a.calls.find((c) => c.label === 'final:fix');
+  // then 0: the wave runs with tier minor (sonnet at level full) and gets the final-origin minor entry.
+  assert.equal(call.model, 'sonnet');
+  const entry = memory(fx.dir).find((e) => e.kind === 'minor' && e.origin.item === 'final');
+  assert.deepEqual(call.d.minor.map((m) => m.id), [entry.id]);
+  // then 1: that entry is done.
+  assert.equal(entry.status, 'done');
+});
