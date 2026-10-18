@@ -1,0 +1,527 @@
+{
+  "id": "item-token-cap",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 5,
+  "goal": {
+    "text": "Each per-item agent gets only the decisions and outcomes its item names, and gate 2 warns about an item whose estimated tokens exceed the mean of the last runs by 100 percent and asks to split it.",
+    "source": {
+      "answer": "R1.Q1"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Token use per run stops doubling against the recent mean, because oversized items are split before they run.",
+      "source": {
+        "quote": "Token use per run stops doubling against the recent mean, because oversized items are split before they run."
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Implementer and reviewer prompts carry only the decisions and outcomes their item names.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "usage() sums tokens by role and by workflow phase only; tokens.json has no tokens per item.",
+      "file": "lib/cmd/tokens.mjs",
+      "symbol": "usage",
+      "lines": [
+        20,
+        39
+      ],
+      "blob": "a8b62f882247bb4d17481a46426c6752e9a9a514"
+    },
+    {
+      "id": "F2",
+      "claim": "tokens-per-item is the run total divided by the number of items in the ledger, and tokens-growth compares it with the mean tokens-per-item of the last 5 earlier runs in harness/lessons.jsonl.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        46,
+        76
+      ],
+      "blob": "a8b62f882247bb4d17481a46426c6752e9a9a514"
+    },
+    {
+      "id": "F3",
+      "claim": "implement() sends the item's requirements, scenarios and facts only, but the whole decisions, outcomes, principles, out_of_scope, review_focus and commands; every fix round goes through implement() too.",
+      "file": "workflows/run.mjs",
+      "symbol": "implement",
+      "lines": [
+        154,
+        169
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F4",
+      "claim": "assess() builds one ctx with the whole decisions, outcomes, out_of_scope and review_focus for the reviewer and the ponytail reviewer; the refuter, adjudicator and explorer payloads carry no decisions or outcomes.",
+      "file": "workflows/run.mjs",
+      "symbol": "assess",
+      "lines": [
+        189,
+        224
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F5",
+      "claim": "measures(item) returns the 4 P15 slice measures covers, depends_on, files and sentences.",
+      "file": "lib/lint-plan.mjs",
+      "symbol": "measures",
+      "lines": [
+        24,
+        25
+      ],
+      "blob": "fce192135a38d786b5369b5c850ed6e8e5284871"
+    },
+    {
+      "id": "F6",
+      "claim": "A plan item context holds read, facts and from_items, with additionalProperties false; files reach an agent only as paths in context.read and files, never as content in the prompt.",
+      "file": "schemas/plan.schema.json",
+      "lines": [
+        159,
+        200
+      ],
+      "blob": "55f982d59459d4c84f7c7d375e35441aeeda63e9"
+    },
+    {
+      "id": "F7",
+      "claim": "The P15 limits live in plan.slice of baseline/constitution.json, and a project constitution overrides them per key.",
+      "file": "baseline/constitution.json",
+      "lines": [
+        79,
+        85
+      ],
+      "blob": "12261fc5ec27fb49db9dbd76a856d149690586e4"
+    },
+    {
+      "id": "F8",
+      "claim": "Each Workflow agent transcript meta names its label in description, with the item id for per-item agents (implement:W3, review:W5, record <run> W6), and its workflowPhase."
+    },
+    {
+      "id": "F9",
+      "claim": "Backtest over 33 items of 8 runs (2026-10-18): the P15 measure sum of an item correlates with its total tokens at r = 0.74. Twice the mean measure sum flags no-free-text-in-runner W9 (9.9M tokens) and W4 (3.1M) and wire-agent-files W3 (7.6M), and misses wire-agent-files W2 (3.3M)."
+    },
+    {
+      "id": "F10",
+      "claim": "In 5-10 KB implementer and reviewer prompts of the last 8 runs, the spec-wide lists (principles, decisions, outcomes, out_of_scope, review_focus, goal, commands) take about 3-4.5 KB; decisions take 0.4-1.3 KB, outcomes 0.2-0.4 KB, out_of_scope 0.1-0.5 KB."
+    },
+    {
+      "id": "F11",
+      "claim": "Gate 2 of the plan skill renders the plan and lists flags, pending proposals and backlog counts; a P15 failure is asked as split (recommended) or keep.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        26,
+        34
+      ],
+      "blob": "80f52df08ef947f17485dd2bd8ce647c98119778"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "A plan item names the decisions and outcomes it needs, and the workflow sends each per-item agent only those, with principles, goal and commands whole.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "Every per-item agent keeps the whole out-of-scope list: it is the reviewer's scope-creep check and costs about 100 tokens.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "An item's estimated tokens are its P15 measure sum times the tokens per measure unit over the items of the last runs; harness tokens measures tokens per item to feed it.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The warning is a harness tokens estimate action run at gate 2, not a lint rule, so lint plan does not depend on the local run history.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "The 100 percent threshold is plan.slice.tokens in the constitution, overridable per project like the P15 limits.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The last runs are the last 5 runs with a tokens-per-item lesson, as tokens-growth counts them; the ratio uses those of them whose tokens.json has tokens per item.",
+      "risk": "Until a run records tokens per item, gate 2 has no estimate.",
+      "signal": "Gate 2 reports no estimate after a run that recorded tokens per item."
+    },
+    {
+      "id": "A2",
+      "text": "Each harness tokens call measures the transcripts of one workflow session, so the tokens per item of a resumed run cover its last session only.",
+      "risk": "A resumed run undercounts its items and lowers the ratio.",
+      "signal": "The ratio drops after a resumed run while the tokens-growth signal of that run rises."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run workflow implement() and assess() (workflows/run.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "harness tokens <run> --transcripts <dir> (lib/cmd/tokens.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "harness tokens estimate <spec dir>",
+      "new": true
+    },
+    {
+      "id": "U4",
+      "name": "plan skill gate 2 and planner agent doc (skills/plan/SKILL.md, agents/planner.md)"
+    },
+    {
+      "id": "U5",
+      "name": "plan schema and harness lint plan (schemas/plan.schema.json)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "plan",
+      "text": "A plan item context has a decisions list and an outcomes list, each of them optional: the ids of the spec decisions and outcomes the item needs.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "agents",
+      "text": "The planner fills context.decisions and context.outcomes for each item.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "workflow",
+      "text": "Each per-item agent prompt carries only the decisions and outcomes the item context names.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "workflow",
+      "text": "Per-item agent prompts keep the whole principles, goal and commands.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "workflow",
+      "text": "Every per-item agent keeps the whole out-of-scope list.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "workflow",
+      "text": "An item context without decisions or outcomes gets the whole list, so plans approved before this change run as today; an empty list gets none.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "tokens",
+      "text": "harness tokens records in tokens.json the tokens of each item, summed over the agents whose label names that item, with the item's P15 measure sum from the run's plan.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "tokens",
+      "text": "harness tokens estimate <spec dir> prints each plan item's estimated tokens: its P15 measure sum times the tokens per measure unit over the items of the last runs.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4",
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "tokens",
+      "text": "harness tokens estimate flags each item whose estimated tokens exceed the mean of the last runs by 100 percent.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4",
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "constitution",
+      "text": "plan.slice.tokens is 100 in baseline/constitution.json, and a project constitution overrides it.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "plan",
+      "text": "The plan skill runs harness tokens estimate at gate 2 and asks, for each flagged item, split (recommended) or keep.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "plan",
+      "text": "The gate warns about each flagged item and asks for a split into smaller buildable slices.",
+      "source": {
+        "quote": "Warn at the gate when an item's estimated tokens exceed the mean of the last runs by 100 percent, and ask for a split into smaller buildable slices."
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Per-item prompts carry only the item's decisions and outcomes",
+      "surface": "U1",
+      "given": [
+        "a spec with decisions D1, D2, D3, outcomes O1, O2 and 2 out-of-scope entries",
+        "a plan item W1 whose context names decisions [D2] and outcomes [O1]",
+        "a reviewer stub that finds 1 Important finding in round 0"
+      ],
+      "when": "the run workflow runs W1 with the ponytail reviewer on",
+      "then": [
+        "the implementer payload of round 0 and of fix round 1 holds decisions [D2] and outcomes [O1]",
+        "the reviewer and ponytail reviewer payloads hold decisions [D2] and outcomes [O1]",
+        "each of these payloads holds both out-of-scope entries, the goal, the commands and the same principles as before"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "A missing list means whole, an empty list means none",
+      "surface": "U1",
+      "given": [
+        "a spec with decisions D1, D2 and outcomes O1",
+        "item W1 with no decisions or outcomes in its context, item W2 with decisions [] and outcomes []"
+      ],
+      "when": "the run workflow runs W1 and W2",
+      "then": [
+        "the W1 implementer payload holds decisions D1, D2 and outcome O1",
+        "the W2 implementer payload holds no decision and no outcome"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "harness tokens records tokens per item",
+      "surface": "U2",
+      "given": [
+        "a transcript dir with agents labelled implement:W1, review:W1, record <run> W1, implement:W2 and final:review, each with known usage",
+        "the run's plan, where W1 has measure sum 7 and W2 has measure sum 4"
+      ],
+      "when": "harness tokens <run> --transcripts <dir> runs",
+      "then": [
+        "tokens.json holds for W1 the sum of its 3 agents with measure sum 7, and for W2 its 1 agent with measure sum 4",
+        "tokens.json holds no item entry for the final agent",
+        "total, by_role and by_phase are the same as before"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "harness tokens estimate flags an oversized item",
+      "surface": "U3",
+      "given": [
+        "2 earlier runs whose tokens.json hold tokens per item, 1000 tokens per measure unit over all their items, and a tokens-per-item mean of 10000 in the lessons",
+        "a plan with W1 of measure sum 8 and W2 of measure sum 25",
+        "plan.slice.tokens 100"
+      ],
+      "when": "harness tokens estimate <spec dir> runs",
+      "then": [
+        "it prints W1 with estimate 8000 and W2 with estimate 25000, the mean 10000 and the threshold 100",
+        "only W2 is flagged",
+        "it exits 0"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "No estimate without tokens per item",
+      "surface": "U3",
+      "given": [
+        "no earlier run whose tokens.json holds tokens per item"
+      ],
+      "when": "harness tokens estimate <spec dir> runs",
+      "then": [
+        "it prints no estimate and flags no item",
+        "it exits 0"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "The project constitution overrides plan.slice.tokens",
+      "surface": "U3",
+      "given": [
+        "the history and plan of S4",
+        "a project constitution with plan.slice.tokens 200"
+      ],
+      "when": "harness tokens estimate <spec dir> runs",
+      "then": [
+        "W2 (25000, 150 percent over the mean) is not flagged",
+        "the printed threshold is 200"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "The plan schema takes the context lists",
+      "surface": "U5",
+      "given": [
+        "a plan whose item context holds decisions [\"D1\"] and outcomes [\"O1\"]"
+      ],
+      "when": "harness lint plan runs on it",
+      "then": [
+        "the plan passes schema validation"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Gate 2 and the planner doc name the new steps",
+      "surface": "U4",
+      "given": [
+        "skills/plan/SKILL.md and agents/planner.md"
+      ],
+      "when": "the agent docs test reads them",
+      "then": [
+        "gate 2 runs harness tokens estimate and asks split or keep for each flagged item",
+        "the planner doc says to fill context.decisions and context.outcomes"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Shrinking the 25-63 KB Workflow args the run skill passes (later-ec38c793 part 1); it stays open for a later spec.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Limiting which files a per-item agent reads: files never enter the prompt, and context.read already names the item's files.",
+      "source": {
+        "fact": "F6"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T14:58:00Z",
+    "sha256": "c09282f0b994b77790bd67b0799986ee1f39d5dbb64fabe833b66ccbf2c58ed0",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Cap per-item context: give each worker only the spec items and files it touches, not the whole phase.",
+      "label": "noise"
+    }
+  ]
+}

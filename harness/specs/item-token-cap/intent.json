@@ -1,0 +1,38 @@
+{
+  "dictation": "Cap per-item context: give each worker only the spec items and files it touches, not the whole phase. Warn at the gate when an item's estimated tokens exceed the mean of the last runs by 100 percent, and ask for a split into smaller buildable slices. Expected effect: Token use per run stops doubling against the recent mean, because oversized items are split before they run.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - Context cap**: Which spec-wide lists does each per-item agent (implementer, reviewer, ponytail reviewer, refuter, explorer, every fix round) stop getting whole? Requirements, scenarios and facts are already filtered to the item (R162); files are read by path from context.read, never put in the prompt. Spec-wide lists are about 3-4.5 KB of a 5-10 KB prompt. Options: (A) the planner names per item the decisions, outcomes and out-of-scope entries it needs (new plan item context fields), the workflow sends only those; principles, goal and commands stay whole. (B) Same, decisions only. (C) Keep the prompts as they are and do only the gate warning.\n\nRecommended: A. It is what the dictation asks (\"only the spec items it touches\"), all per-item agents share that payload, and principles stay whole because they bind every item.\n\n**Q2 - Workflow args**: The run skill passes 25-63 KB of Workflow args (the whole plan) that the session model types on each start and resume (later-ec38c793 part 1). In scope? Options: (A) out of scope: it is session tokens, not the per-item agent tokens that tokens-growth measures; later-ec38c793 stays open for it. (B) In scope: shrink the args to ids and let the CLI write a context file per item.\n\nRecommended: A. It does not move the measured signal, and touching args-check is a separate risk.\n\n**Q3 - Estimator**: How is an item's estimated tokens computed before it runs? Backtest over 33 items of 8 runs: the P15 measure sum (covers + depends_on + files + sentences) correlates with an item's total tokens at r = 0.74 (item JSON length 0.73). Options: (A) harness tokens also records tokens per item (from the W<n> in each agent label) in tokens.json; estimate = item measure sum x (tokens per measure unit over the items of the last 5 runs). Backtest: flags no-free-text W9 (9.9M) and W4 (3.1M) and wire-agent-files W3 (7.6M); misses wire-agent-files W2 (3.3M, a fence problem). (B) Same, with item JSON length as the size. (C) Linear fit with an intercept (a + b x size). (D) No token measurement: warn when an item's measure sum exceeds twice the mean measure sum of the last runs' items.\n\nRecommended: A. Measurement first, reuses the P15 measures, and the warning speaks in tokens against the same last-5-runs mean that tokens-growth uses.\n\n**Q4 - Where the warning lives**: Options: (A) a new action harness tokens estimate <spec dir> prints each item's estimate, the mean and the items over 100 percent; the plan skill runs it at gate 2 and asks split (recommended) or keep per flagged item, and a keep is recorded in intent.json. (B) A lint plan rule (P16) that fails like P15, with lint-ignore on keep: the same plan then passes or fails depending on the local run history. (C) The planner runs the estimate and splits on its own, without asking.\n\nRecommended: A. The dictation asks to warn and ask at the gate; lint stays deterministic.\n",
+          "answer": "Q1: Decisions+outcomes+OOS (Recommended)\nQ2: out of scope, but noted for later spec/improvement\nQ3: Measure sum x ratio (Recommended)\nQ4: tokens estimate at gate 2 (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q5 - Out of scope for reviewers**: The out-of-scope list is the reviewer's check against scope creep, and it is small (0.1-0.5 KB, about 100 tokens). If it is filtered per item, an item that builds something out of scope it does not reference is no longer caught at review. Options: (A) every per-item agent keeps the whole out-of-scope list; only decisions and outcomes are filtered (narrows R1.Q1). (B) Reviewers and refuters keep the whole list; implementers and explorers get only their item's entries. (C) Filtered for all agents, as R1.Q1 chose.\n\nRecommended: A. The saving is about 100 tokens per prompt and the risk is a missed scope-creep finding.\n\n**Q6 - Where the 100 percent lives**: Options: (A) a key in plan.slice of baseline/constitution.json (100), overridable in the project constitution like the P15 limits, so a retro proposal can tune it. (B) A constant in the code.\n\nRecommended: A. It follows the P15 pattern and the existing retro proposal \"Tighten the plan.slice limits in the constitution\".\n\n**Q7 - Plans without the new context fields**: Plans approved before this change have no per-item decisions or outcomes lists. Options: (A) a missing field means the whole list (old plans and resumes behave as today); an empty array means none. (B) A missing field means none.\n\nRecommended: A. A resume of an older plan never loses context.\n",
+          "answer": "Q5: Keep whole for all (Recommended)\nQ6: plan.slice in constitution (Recommended)\nQ7: Missing = whole list (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Approve (Recommended)\nProposals: Keep pending (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}

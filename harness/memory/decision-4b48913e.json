@@ -1,0 +1,15 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "item-token-cap",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "item-token-cap"
+  },
+  "id": "decision-4b48913e"
+}
