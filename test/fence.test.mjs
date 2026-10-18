@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync as put, readFileSync as get, realpathSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, chmodSync, writeFileSync as put, readFileSync as get, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync as exec, spawnSync } from 'node:child_process';
+import { lastError } from './support/last-error.mjs';
 function fixture() {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'harness fence ')));
   const g = (cwd, ...a) => exec('git', a, { cwd, encoding: 'utf8' }).trim();
@@ -47,4 +48,23 @@ test('harness fence exits 1 and leaves plan.json and git.json unchanged when the
   put(f.stateFile, JSON.stringify({ ...JSON.parse(before[1]), plan: 'other' }));
   const r = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'R2.Q1');
   assert.deepEqual([r.code, /harness abandon r1/.test(r.out.error), get(f.planFile, 'utf8')], [1, true, before[0]]);
+});
+test('S2: harness fence r1 W2 exits non-zero and leaves plan.json, git.json and the index as they were when the git commit fails', () => {
+  const f = fixture();
+  const before = [f.planFile, f.stateFile].map((p) => get(p, 'utf8'));
+  const hook = join(f.root, '.git/hooks/pre-commit');
+  put(hook, '#!/bin/sh\nexit 1\n');
+  chmodSync(hook, 0o755);
+  const r = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'R2.Q1');
+  assert.notEqual(r.code, 0);
+  assert.deepEqual([get(f.planFile, 'utf8'), get(f.stateFile, 'utf8'), f.g(f.root, 'status', '--porcelain', '--', 'harness/specs/s/plan.json')], [...before, '']);
+});
+test('S3: harness begin r1 W1 and harness fence r1 W1 fail with the same \'was started with another plan\' error text', () => {
+  const f = fixture();
+  put(f.stateFile, JSON.stringify({ ...JSON.parse(get(f.stateFile, 'utf8')), plan: 'other' }));
+  f.cli('begin', 'r1', 'W1', '--from', 'harness/s');
+  const fence = f.cli('fence', 'r1', 'W1', '--add', 'test/x.test.mjs', '--by', 'R2.Q1');
+  const begin = lastError(f.root, 'r1');
+  assert.match(begin.error, /was started with another plan/);
+  assert.equal(fence.out.error, begin.error);
 });
