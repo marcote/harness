@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-a6b9b956.1",
+  "dictation": "Bundle this minor into the same backlog-cleanup item as minor-249b4ba0. Add a one-line helper next to `measures` in lib/lint-plan.mjs that returns the sum of an item's measures. Call it from the estimate (line 61) and the run (line 81) in lib/cmd/tokens.mjs, replacing the duplicated `Object.values(measures(i)).reduce(...)` expression. Expected effect: The item measure sum lives in one place, and the minor leaves the backlog.",
+  "evidence": [
+    "minor-a6b9b956"
+  ]
+}

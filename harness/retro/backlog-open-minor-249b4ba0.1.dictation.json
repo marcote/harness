@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-249b4ba0.1",
+  "dictation": "Make the retro or planner carry minors that sit in the backlog at the threshold into the next spec as a small cleanup item. Offer this at gate 1 and let the user decline it. For this minor the item is in lib/cmd/tokens.mjs. Read `plan.items ?? []` so a plan.json with no items array does not throw. This stops the outer catch from overwriting tokens.json with the output-only fallback and dropping total, by_role and by_phase. The item also adds the upgrade path to the ponytail comment at line 79. Expected effect: The minor is fixed under tests instead of staying open. Tokens.json no longer loses its totals when the plan has no items array.",
+  "evidence": [
+    "minor-249b4ba0"
+  ]
+}

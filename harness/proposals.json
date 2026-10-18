@@ -640,8 +640,9 @@
     ],
     "expected_effect": "A 9-sentence item no longer reaches the run as a single wave item. It is split at planning time, so the plan is no longer flagged broken.",
     "id": "broken-plan.1",
-    "status": "pending",
-    "at": "2026-10-18T20:50:38.169Z"
+    "status": "rejected",
+    "at": "2026-10-18T21:06:12.666Z",
+    "reason": "The stop in fence-followups W1 was a short fence (2 empty catches in files outside the W1 fence), not item size; the item had 1 cover, 0 depends_on and 1 file. harness fence resolved it and the run resumed without losing W2. Splitting long deliverables would not have prevented it.\n"
   },
   {
     "target": "harness",
@@ -651,8 +652,8 @@
     ],
     "expected_effect": "The minor is fixed under tests instead of staying open. Tokens.json no longer loses its totals when the plan has no items array.",
     "id": "backlog-open-minor-249b4ba0.1",
-    "status": "pending",
-    "at": "2026-10-18T20:50:38.225Z"
+    "status": "accepted",
+    "at": "2026-10-18T21:06:12.720Z"
   },
   {
     "target": "harness",
@@ -662,7 +663,7 @@
     ],
     "expected_effect": "The item measure sum lives in one place, and the minor leaves the backlog.",
     "id": "backlog-open-minor-a6b9b956.1",
-    "status": "pending",
-    "at": "2026-10-18T20:50:38.280Z"
+    "status": "accepted",
+    "at": "2026-10-18T21:06:12.774Z"
   }
 ]
