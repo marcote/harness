@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-dca7c655",
+  "kind": "debt",
+  "text": "no git state, the record loses its spec pointer (R151) */ }",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/record.mjs:163",
+    "W3 at 107c3032d4a411f93e08a59221567a06b57b795b"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W3"
+  },
+  "add_when": "no git state, the record loses its spec pointer (R151) */ }"
+}

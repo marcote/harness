@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-e638b83f",
+  "kind": "debt",
+  "text": "if the BLOCKED record itself fails, the item has no failed record in the ledger; the run error still rethrows through crash with its ref. Ceiling: the missing record; upgrade to surfacing both errors.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "workflows/run.mjs:294",
+    "W8 at 0ef902c452608daba7a249f68cd7c5c6a6a06130"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W8"
+  },
+  "add_when": "."
+}

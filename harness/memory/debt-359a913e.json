@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-359a913e",
+  "kind": "debt",
+  "text": "no state file means a fresh run, so there is no plan to compare; a state file that fails to load also skips the plan check and a changed plan goes unnoticed. Ceiling: an unreadable state file; upgrade to throwing unless the error is ENOENT.",
+  "files": [
+    "lib/cmd/begin.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/begin.mjs:32",
+    "W8 at 0ef902c452608daba7a249f68cd7c5c6a6a06130"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W8"
+  },
+  "add_when": "."
+}

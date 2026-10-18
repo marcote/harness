@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-b0475ce4",
+  "kind": "debt",
+  "text": "a bad line or a missing errors.jsonl loses the error detail, the finding keeps the ref; upgrade: record the read failure.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/record.mjs:107",
+    "W3 at 107c3032d4a411f93e08a59221567a06b57b795b"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W3"
+  },
+  "add_when": "record the read failure."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-c1c85cb0",
+  "kind": "debt",
+  "text": "a lost rename race (ENOENT, another waiter took the lock) is swallowed; nothing is lost, the loop retries the create. Ceiling: the error text is dropped; upgrade to logging it if the race needs debugging.",
+  "files": [
+    "lib/git-run.mjs"
+  ],
+  "evidence": [
+    "lib/git-run.mjs:131",
+    "W8 at 0ef902c452608daba7a249f68cd7c5c6a6a06130"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W8"
+  },
+  "add_when": "."
+}

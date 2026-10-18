@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-af722149",
+  "kind": "debt",
+  "text": "the merge conflict on W1.mjs is expected by this fixture; a failed merge is resolved by the checkout --ours below, so nothing is lost. Ceiling: any other merge failure is hidden here; upgrade to asserting the conflict files.",
+  "files": [
+    "test/s5-run.test.mjs"
+  ],
+  "evidence": [
+    "test/s5-run.test.mjs:200",
+    "W8 at 0ef902c452608daba7a249f68cd7c5c6a6a06130"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W8"
+  },
+  "add_when": "."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-b8f773e8",
+  "kind": "debt",
+  "text": "a failed merge --abort loses its error; the reset --hard below restores the head either way.",
+  "files": [
+    "lib/cmd/merge.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/merge.mjs:43",
+    "W2 at 9ba44afd3e9a763f6cb99d4da28a8d3d995cc37d"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W2"
+  },
+  "add_when": "a failed merge --abort loses its error; the reset --hard below restores the head either way."
+}

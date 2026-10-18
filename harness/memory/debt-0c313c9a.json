@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-0c313c9a",
+  "kind": "debt",
+  "text": "bad line skipped, its error is lost */ } }).find((x) => x?.id === ref); } catch { /* ponytail: no errors.jsonl, the run error text lacks its detail */ }",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/record.mjs:108",
+    "W3 at 107c3032d4a411f93e08a59221567a06b57b795b"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W3"
+  },
+  "add_when": "bad line skipped, its error is lost */ } }).find((x) => x?.id === ref); } catch { /* ponytail: no errors.jsonl, the run error text lacks its detail */ }"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-426c360f",
+  "kind": "debt",
+  "text": "no merge-base, facts lose rev and fall back to the root blob; upgrade: record the failure */ }",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/record.mjs:134",
+    "W3 at 107c3032d4a411f93e08a59221567a06b57b795b"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W3"
+  },
+  "add_when": "record the failure */ }"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger proposal-cleanup-202610181604/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/summary.mjs:9 Module-level mutable `unreadable` array that lines() fills and run() resets is hidden shared state; returning the count with the rows or passing a collector would avoid the reset line. Works today, so polish only.",
+  "files": [
+    "lib/cmd/summary.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-6dbe5e2c"
+}

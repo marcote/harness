@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger proposal-cleanup-202610181604/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:108 Several new ponytail: comments name what is lost but give no upgrade path (lines 108, 163, 186, 210); line 108 also has a redundant duplicate comment above the inline ones.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-32cb9e1c"
+}

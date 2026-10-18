@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger proposal-cleanup-202610181604/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "proposal-cleanup-202610181604",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/finish.mjs:62 R2 has two halves; S2 only tests the merge.json half (test/s10-merge-fail.test.mjs:56). No test shows that a passing finish removes a finish.json a failed attempt left. The code is one rmSync(out, {force: true}) and looks right, so the gap is coverage only.",
+  "files": [
+    "lib/cmd/finish.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-4c010e4a"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-ac5d97b1",
+  "kind": "debt",
+  "text": "a lock that vanished or cannot be read leaves pid 0, so the waiter keeps polling and the error names pid unknown. Ceiling: no stale-lock cleanup for that lock; upgrade to a readable lock record.",
+  "files": [
+    "lib/git-run.mjs"
+  ],
+  "evidence": [
+    "lib/git-run.mjs:125",
+    "W8 at 0ef902c452608daba7a249f68cd7c5c6a6a06130"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W8"
+  },
+  "add_when": "."
+}

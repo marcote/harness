@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-23ff208c",
+  "kind": "debt",
+  "text": "if the final BLOCKED record fails, the final has no failed record; the thrown fail(ref) still carries the ref. Ceiling: the missing record; upgrade to surfacing both errors.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "workflows/run.mjs:323",
+    "W8 at 0ef902c452608daba7a249f68cd7c5c6a6a06130"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-202610181604",
+    "item": "W8"
+  },
+  "add_when": "."
+}

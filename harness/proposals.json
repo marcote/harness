@@ -392,5 +392,159 @@
     "status": "rejected",
     "at": "2026-10-18T15:44:22.768Z",
     "reason": "R5.Q1 (Q17): misread; the fidelity signal counts first-pass refutations that were rewritten and passed before approval, and lint rule P2 already fails a plan whose must requirement has no covering item."
+  },
+  {
+    "target": "harness",
+    "change": "Do not add a mechanical catch test (rejected before). Change the reviewer agent prompt and its result schema so the reviewer must list every catch block in the diff, tests and agent-file code included. Each entry gets a verdict: rethrows, records, ponytail comment present, or legitimate-silent. A catch that swallows an error and has neither a ponytail comment nor a record becomes a finding tagged P7. The list is a required field, so a review that skips it is rejected.",
+    "evidence": [
+      "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+      "no-free-text-in-runner-202610121752-W9-070ac21c",
+      "wire-agent-files-202610122104-W3-6dda373e",
+      "agent-file-retry-202610122340-W1-41ed94ae",
+      "item-token-cap-202610181512-final-8c5a27dc",
+      "proposal-cleanup-202610181604-W3-bf5aa7cd"
+    ],
+    "expected_effect": "P7 stays a reviewer check, and the reviewer can no longer skip a catch block unnoticed. Swallowing catches get found in review, not in the final review.",
+    "id": "finding-P7.4",
+    "status": "pending",
+    "at": "2026-10-18T16:20:05.980Z"
+  },
+  {
+    "target": "harness",
+    "change": "Keep merge.verify_max_seconds = 90, which is already set, and keep skipping verify by design. Make the merge command write skip_reason into the merge record: 'by-design' or 'time-limit'. Make the retro count verify-skipped-merges only for 'time-limit' skips or skips with no reason.",
+    "evidence": [
+      "merge-proposal-cleanup-202610181604-W1",
+      "merge-proposal-cleanup-202610181604-W5",
+      "merge-proposal-cleanup-202610181604-W2",
+      "merge-proposal-cleanup-202610181604-W3",
+      "merge-proposal-cleanup-202610181604-W6",
+      "merge-proposal-cleanup-202610181604-W7",
+      "merge-proposal-cleanup-202610181604-W8"
+    ],
+    "expected_effect": "Skips that are by design stop firing the signal. A skip caused by the time limit stands out, and the finish run still runs the full verify.",
+    "id": "verify-skipped-merges.2",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.034Z"
+  },
+  {
+    "target": "harness",
+    "change": "Add a test-hygiene item to the next cleanup spec. In test/s10-merge-fail.test.mjs:50, also assert that the 'bad' text containing 'é' is absent from the merge output.",
+    "evidence": [
+      "minor-0e13d21b"
+    ],
+    "expected_effect": "The test proves that no check output reaches the merge output. The minor leaves the backlog.",
+    "id": "backlog-open-minor-0e13d21b.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.088Z"
+  },
+  {
+    "target": "harness",
+    "change": "Fold into one item with minor-1ee82856 and minor-a8dad640, which describe the same defect. Drop fence_outside from the failure output of lib/cmd/check.mjs. Change test s13 to read check.json.",
+    "evidence": [
+      "minor-1e1fc1e3"
+    ],
+    "expected_effect": "The check output matches the {head?, findings} contract. Three duplicate minors close together.",
+    "id": "backlog-open-minor-1e1fc1e3.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.142Z"
+  },
+  {
+    "target": "harness",
+    "change": "Same item as minor-1e1fc1e3. Drop fence_outside from lib/cmd/check.mjs. Also make check.json store the evidence that was removed from the output (checks, lines, debt), not only findings, so the concern's claim that the evidence stays there is true.",
+    "evidence": [
+      "minor-1ee82856"
+    ],
+    "expected_effect": "The removed evidence is kept in check.json. The output stops carrying a field outside the spec shape.",
+    "id": "backlog-open-minor-1ee82856.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.196Z"
+  },
+  {
+    "target": "harness",
+    "change": "Fold into one item with minor-5d8d35de, which is the same finding. Update agents/implementer.md:11 so it matches the prompt that workflows/run.mjs sends. `explorer` is the path of explore.json. A fix round sets `findings` to finding ids, with the text in `files` and `ledger`. The item's fence must include agents/implementer.md.",
+    "evidence": [
+      "minor-31e01691"
+    ],
+    "expected_effect": "A real fix round no longer gets an implementer prompt that contradicts its input. Two duplicate minors close together.",
+    "id": "backlog-open-minor-31e01691.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.251Z"
+  },
+  {
+    "target": "harness",
+    "change": "Same item as minor-31e01691: fix agents/implementer.md:11 to describe the explorer path and the finding ids. Add a small test that fails when the field names in the md differ from those in the run.mjs prompt.",
+    "evidence": [
+      "minor-5d8d35de"
+    ],
+    "expected_effect": "The md and the workflow stop drifting apart. The minor leaves the backlog.",
+    "id": "backlog-open-minor-5d8d35de.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.304Z"
+  },
+  {
+    "target": "harness",
+    "change": "In test/s10-merge-fail.test.mjs:11, rename the test title so it no longer says 'with file flags'. The test runs a plain 'harness merge'.",
+    "evidence": [
+      "minor-6b380f18"
+    ],
+    "expected_effect": "The test title says what the test covers. The minor leaves the backlog.",
+    "id": "backlog-open-minor-6b380f18.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.358Z"
+  },
+  {
+    "target": "harness",
+    "change": "In test/s5-run.test.mjs, replace the assertion messages that reference result.summary, which is now undefined, with messages that name what the assertion checks.",
+    "evidence": [
+      "minor-73b11937"
+    ],
+    "expected_effect": "A failing assertion prints a useful message instead of 'undefined'.",
+    "id": "backlog-open-minor-73b11937.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.411Z"
+  },
+  {
+    "target": "harness",
+    "change": "In test/summary.test.mjs:40, build ledger.jsonl, errors.jsonl and retro.json with the retro command's own output. Assert that the status and error written by retro are the ones summary reads.",
+    "evidence": [
+      "minor-8954b1dc"
+    ],
+    "expected_effect": "The test proves the chain from retro to summary. It no longer passes on hand-built fixtures.",
+    "id": "backlog-open-minor-8954b1dc.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.465Z"
+  },
+  {
+    "target": "harness",
+    "change": "Delete the stray second semicolon after the odd-file declaration in test/run-error.test.mjs:13. Do this together with the other test-hygiene minors in the same item.",
+    "evidence": [
+      "minor-a52298a7"
+    ],
+    "expected_effect": "The minor leaves the backlog.",
+    "id": "backlog-open-minor-a52298a7.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.519Z"
+  },
+  {
+    "target": "harness",
+    "change": "Same item as minor-1e1fc1e3 and minor-1ee82856. Drop fence_outside from the failure output of lib/cmd/check.mjs when s13-backlog moves to check.json. The evidence file already has the field.",
+    "evidence": [
+      "minor-a8dad640"
+    ],
+    "expected_effect": "The check output matches the spec shape. The three duplicate minors close together.",
+    "id": "backlog-open-minor-a8dad640.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.574Z"
+  },
+  {
+    "target": "harness",
+    "change": "In workflows/run.mjs:149, change the final-phase refuter prompt. Tell it to read the agent files by their absolute paths in `files`. Tell it to use `git show <branch>:<path>` only for the source files the findings cite.",
+    "evidence": [
+      "minor-baeffa82"
+    ],
+    "expected_effect": "The refuter stops trying to run git show on untracked files under .harness/runs. The minor leaves the backlog.",
+    "id": "backlog-open-minor-baeffa82.1",
+    "status": "pending",
+    "at": "2026-10-18T16:20:06.633Z"
   }
 ]
