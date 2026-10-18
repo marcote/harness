@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "Needed: either add lib/cmd/onboard.mjs and lib/cmd/tokens.mjs to W1 files.modify (give each a ponytail: comment inside the block or on the line above), or a ruling that the check may accept them another way.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "id": "concern-00fa2942"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "The title of the S1 test quotes the fixture text, so the check reported the test file itself. I added a ponytail: comment on the line above the test call.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "id": "concern-37dcc567"
+}

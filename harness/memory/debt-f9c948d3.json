@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-f9c948d3",
+  "kind": "debt",
+  "text": "the title quotes the fixture text, not a real catch block.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "evidence": [
+    "test/no-empty-catch.test.mjs:30",
+    "W1 at 23cb1c49e310b250b12dc2bab75fa2a9887c6c55"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "add_when": "the title quotes the fixture text, not a real catch block."
+}

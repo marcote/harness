@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "With the fence kept, the S1 test fails on the repo tree: lib/cmd/onboard.mjs:28 (inline /* not a repo or detached */ comment, no ponytail:) and lib/cmd/tokens.mjs:80 (ponytail: comment sits 2 lines above the catch, not on the line above). F6 lists 8 empty catches and omits these 2, so the plan is incomplete.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "id": "concern-c7867669"
+}

@@ -631,5 +631,38 @@
     "id": "finding-P7.6",
     "status": "accepted",
     "at": "2026-10-18T19:31:51.456Z"
+  },
+  {
+    "target": "harness",
+    "change": "Make the planner prompt and lint-plan stricter about item size. The planner must split any item whose description runs past about 6 sentences into buildable slices, each with its own covers entry. Before gate 2, lint-plan should reject an item with more than 6 sentences and tell the planner to split it. The rule applies even when the item has 1 cover, 0 depends_on and 1 file, because sentence count is the measure that failed here.",
+    "evidence": [
+      "fence-followups-202610182044 W1: covers 1, depends_on 0, files 1, sentences 9"
+    ],
+    "expected_effect": "A 9-sentence item no longer reaches the run as a single wave item. It is split at planning time, so the plan is no longer flagged broken.",
+    "id": "broken-plan.1",
+    "status": "pending",
+    "at": "2026-10-18T20:50:38.169Z"
+  },
+  {
+    "target": "harness",
+    "change": "Make the retro or planner carry minors that sit in the backlog at the threshold into the next spec as a small cleanup item. Offer this at gate 1 and let the user decline it. For this minor the item is in lib/cmd/tokens.mjs. Read `plan.items ?? []` so a plan.json with no items array does not throw. This stops the outer catch from overwriting tokens.json with the output-only fallback and dropping total, by_role and by_phase. The item also adds the upgrade path to the ponytail comment at line 79.",
+    "evidence": [
+      "minor-249b4ba0"
+    ],
+    "expected_effect": "The minor is fixed under tests instead of staying open. Tokens.json no longer loses its totals when the plan has no items array.",
+    "id": "backlog-open-minor-249b4ba0.1",
+    "status": "pending",
+    "at": "2026-10-18T20:50:38.225Z"
+  },
+  {
+    "target": "harness",
+    "change": "Bundle this minor into the same backlog-cleanup item as minor-249b4ba0. Add a one-line helper next to `measures` in lib/lint-plan.mjs that returns the sum of an item's measures. Call it from the estimate (line 61) and the run (line 81) in lib/cmd/tokens.mjs, replacing the duplicated `Object.values(measures(i)).reduce(...)` expression.",
+    "evidence": [
+      "minor-a6b9b956"
+    ],
+    "expected_effect": "The item measure sum lives in one place, and the minor leaves the backlog.",
+    "id": "backlog-open-minor-a6b9b956.1",
+    "status": "pending",
+    "at": "2026-10-18T20:50:38.280Z"
   }
 ]

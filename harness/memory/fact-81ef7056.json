@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "fact",
+  "text": "lib/cmd/tokens.mjs has an inner empty catch with only a plain comment; the ponytail: comment is 2 lines above, on the outer try at line 78, not on the line directly above the catch line",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "lines": [
+    76,
+    80
+  ],
+  "blob": "f1f2d244e116560a52f90eaca74a459da5915b87",
+  "id": "fact-81ef7056"
+}

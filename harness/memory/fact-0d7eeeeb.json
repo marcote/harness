@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "fact",
+  "text": "lib/cmd/onboard.mjs has an empty catch holding only a plain comment (not a ponytail: comment), on the same line as try; the line above it has no ponytail: comment",
+  "files": [
+    "lib/cmd/onboard.mjs"
+  ],
+  "lines": [
+    27,
+    29
+  ],
+  "blob": "27308d7da5175e9d5288bacebd45cd2c90c6d643",
+  "id": "fact-0d7eeeeb"
+}

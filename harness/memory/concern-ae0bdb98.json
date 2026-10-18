@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "Reverted the out-of-fence edits to lib/cmd/onboard.mjs and lib/cmd/tokens.mjs (finding W1-check-1); only test/no-empty-catch.test.mjs differs from base now.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "id": "concern-ae0bdb98"
+}

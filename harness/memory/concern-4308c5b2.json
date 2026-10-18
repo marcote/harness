@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "explorer could not find: Whether the 2 uncommented catches in lib/cmd/onboard.mjs:28 and lib/cmd/tokens.mjs:80 may be fixed by adding a ponytail: comment (a decision for the planner; W1 allows no other file changes). The repo does not say. I did not find a rule that lets a plain comment pass.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "id": "concern-4308c5b2"
+}
