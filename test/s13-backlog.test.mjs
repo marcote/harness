@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, chmod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { lastError } from './support/last-error.mjs';
 
 const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
 const cli = (cwd, ...args) => {
@@ -131,7 +132,7 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   // R37: audit fails while the evidence commit is unmerged and the ledger has no record.
   const bad = run('audit', 'r1');
   assert.equal(bad.status, 1, JSON.stringify(bad.json));
-  const { data } = JSON.parse(readFileSync(join(root, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').at(-1));
+  const { data } = lastError(root, 'r1');
   assert.ok(data.problems.some((p) => /not reachable/.test(p)));
   assert.ok(data.problems.some((p) => /no ledger record/.test(p)));
 
@@ -140,7 +141,7 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   const again = run('merge', 'r1', 'W1');
   assert.equal(again.status, 1);
   assert.equal(again.json.finding, undefined);
-  assert.match(JSON.parse(readFileSync(join(root, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').at(-1)).error, /no branch harness-wt\/s-W1: run harness begin r1 W1 first/);
+  assert.match(lastError(root, 'r1').error, /no branch harness-wt\/s-W1: run harness begin r1 W1 first/);
   assert.equal(run('record', 'r1', 'W1', '--level', 'full', '--status', 'DONE').status, 0);
   const good = run('audit', 'r1');
   assert.equal(good.status, 0, JSON.stringify(good.json));
