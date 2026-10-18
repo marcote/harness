@@ -197,6 +197,7 @@ test('a finish conflict with a moved trunk goes to the fixer, whose sync merge i
       }
       // When: the fixer runs the merge the finding names and keeps the run's W1.mjs.
       const wt = join(fx.dir, '.harness/wt/spec-s');
+      // ponytail: the merge conflict on W1.mjs is expected by this fixture; a failed merge is resolved by the checkout --ours below, so nothing is lost. Ceiling: any other merge failure is hidden here; upgrade to asserting the conflict files.
       try { git(wt, 'merge', 'main'); } catch {}
       git(wt, 'checkout', '--ours', 'W1.mjs');
       git(wt, 'commit', '-qam', 'final: sync main');
