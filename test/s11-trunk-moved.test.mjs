@@ -94,6 +94,7 @@ test('a conflict with a moved trunk leaves both as they were, and the same merge
   // Then: finish passes, and the W1 commit the audit evidence names is still on trunk.
   const second = cli('finish', 'r1');
   assert.equal(second.code, 0, JSON.stringify(second.out));
+  assert.equal(existsSync(join(dir, '.harness/runs/r1/final/finish.json')), false);
   g(dir, 'merge-base', '--is-ancestor', w1, 'main');
   g(dir, 'merge-base', '--is-ancestor', moved, 'main');
   assert.equal(readFileSync(join(dir, 'w1.txt'), 'utf8'), 'W1');
