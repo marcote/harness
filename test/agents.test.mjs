@@ -72,3 +72,13 @@ test('S8: the refute prompt says to read the files list by absolute path and to 
   assert.ok(RUN.includes('Use \\`git show ${ctx.branch}:<path>\\` only for the source files the findings cite'));
   assert.ok(!RUN.includes('Read each file from the branch'));
 });
+
+test('S1: implementer.md tells the implementer to grep its own diff for catch and give each hit a rethrow, a record or a ponytail: comment', () => {
+  const doc = readFileSync(join(AGENTS, 'implementer.md'), 'utf8');
+  for (const s of ['grep your own diff for catch', 'rethrow', 'record', '`ponytail:`']) assert.ok(doc.includes(s), s);
+});
+
+test('S7: the run skill says the retro output holds only the crossed, not-proposed signals and retro.json the full signal list', () => {
+  const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
+  for (const s of ['the retro output holds only the crossed, not-proposed signals', 'the full signal list']) assert.ok(skill.includes(s), s);
+});

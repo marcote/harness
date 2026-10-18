@@ -82,7 +82,8 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.equal(cli('proposal', 'reject', 'finding-P3.2').code, 2); // no reason
   writeFileSync(join(dir, '.harness/reason.txt'), '- review is $(fine)');
   assert.equal(cli('proposal', 'reject', 'finding-P3.2', '--reason-file', '.harness/reason.txt').out.reason, '- review is $(fine)');
-  const again = cli('retro', 'r1', '--tokens', '').out.signals.find((s) => s.signal === 'finding-P3');
+  cli('retro', 'r1', '--tokens', '');
+  const again = full(dir, 'r1').signals.find((s) => s.signal === 'finding-P3');
   assert.deepEqual([again.threshold, again.crossed], [6, false]);
 
   // R87: merge-fail and lite-failures are computed over the ledgers.
@@ -122,13 +123,13 @@ test('the retro counts findings and NEEDS_CONTEXT from every round, and marks a 
     ...(item === 'W1' ? [{ status: 'NEEDS_CONTEXT', findings: [] }] : []), { status: 'DONE', findings: [finding] }, { status: 'DONE', findings: [], commit: 'c' },
   ].map((x, k) => ({ id: `r1-${item}-${k}`, at: `2026-01-0${i + 1}T00:0${k}:00Z`, run: 'r1', item, level: 'full', ...x })));
   put('.harness/runs/r1/ledger.jsonl', recs.map((x) => JSON.stringify(x)).join('\n') + '\n');
-  const sig = (out, name) => out.signals.find((s) => s.signal === name);
-  let out = cli('retro', 'r1', '--tokens', '').out;
-  assert.deepEqual([sig(out, 'finding-P3').value, sig(out, 'finding-P3').crossed, sig(out, 'finding-P3').proposed], [3, true, undefined]);
-  assert.equal(sig(out, 'needs-context').value, 33);
+  const sig = (name) => full(dir, 'r1').signals.find((s) => s.signal === name);
+  cli('retro', 'r1', '--tokens', '');
+  assert.deepEqual([sig('finding-P3').value, sig('finding-P3').crossed, sig('finding-P3').proposed], [3, true, undefined]);
+  assert.equal(sig('needs-context').value, 33);
   assert.equal(cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'c', evidence: ['r1-W1-2'], expected_effect: 'e' })).code, 0);
-  out = cli('retro', 'r1', '--tokens', '').out;
-  assert.equal(sig(out, 'finding-P3').proposed, true);
+  cli('retro', 'r1', '--tokens', '');
+  assert.equal(sig('finding-P3').proposed, true);
 });
 
 test('a correction of an earlier run stays open, and a crossed signal carries the reasons of its rejected proposals (D7, D15)', () => {
@@ -305,4 +306,20 @@ test('S5: a run whose W2 last ledger record stops with class broken_plan gives s
   const s = full(dir, 'a1').signals.find((x) => x.signal === 'broken-plan');
   assert.deepEqual([s.value, s.crossed], [1, true]);
   assert.deepEqual(s.evidence, ['a1 W2: covers 4, depends_on 2, files 5, sentences 7']);
+});
+
+test('S6: retro prints only the crossed, not-proposed signals and retro.json holds every signal', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  const finding = { severity: 'Important', text: 'P3 output not one object', principle: 'P3' };
+  put('.harness/runs/r1/ledger.jsonl', ['W1', 'W2', 'W3'].map((item, i) => JSON.stringify({ id: `r1-${item}-x`, at: `2026-01-0${i + 1}T00:00:00Z`, run: 'r1', item, level: 'full', status: 'DONE', findings: [finding] })).join('\n') + '\n');
+  put('.harness/runs/r1/corrections.json', ['Gate 1: scope']);
+  assert.equal(cli('proposal', 'add', JSON.stringify({ pattern: 'finding-P3', target: 'project', change: 'c', evidence: ['r1-W1-x', 'r1-W2-x', 'r1-W3-x'], expected_effect: 'e' })).code, 0);
+  const out = cli('retro', 'r1', '--tokens', '').out;
+  assert.deepEqual(out.signals, [{ signal: 'gate-correction', value: 1, threshold: 0, crossed: true }]);
+  const all = full(dir, 'r1').signals;
+  const get = (n) => all.find((s) => s.signal === n);
+  assert.deepEqual([get('finding-P3').proposed, get('gate-correction').crossed, get('needs-context').crossed], [true, true, false]);
 });
