@@ -6,7 +6,18 @@
     "ref": "D1"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "test/merge-verify.test.mjs",
+    "lib/cmd/merge.mjs",
+    "test/s9-parallel.test.mjs",
+    "lib/cmd/check.mjs",
+    "test/s13-backlog.test.mjs",
+    "workflows/run.mjs",
+    "test/agents.test.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/summary.test.mjs",
+    "test/run-error.test.mjs"
+  ],
   "origin": {
     "by": "R3.Q1",
     "spec": "proposal-cleanup-2"

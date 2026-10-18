@@ -1,0 +1,546 @@
+{
+  "spec": {
+    "id": "proposal-cleanup-2",
+    "sha256": "aef20e09ffce07b7d187d422e66121b664063cd382d9774c3b39c978d3414a56"
+  },
+  "base": "2ee34916803f700460abc8787a608d03bbcad9f6",
+  "level": "full",
+  "constitution_version": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "merge takes its last measure from the last 'verify-seconds' signal of any lessons line and skips the full verify when it exceeds merge.verify_max_seconds; a skipped verify takes no new measure.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        60,
+        79
+      ],
+      "blob": "9a208a7f8c920362409a5614a89f87c38a4e9363"
+    },
+    {
+      "id": "F2",
+      "claim": "retro writes a 'verify-seconds' signal whose value is the percent growth of this run's verify seconds, not seconds, under the same signal name merge reads.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        118,
+        124
+      ],
+      "blob": "7f7c4dfeadb050024a6602ed31c4e42d820b857f"
+    },
+    {
+      "id": "F3",
+      "claim": "In run proposal-cleanup-202610181604 the first merge (W4) measured 83.4 s against the default maximum 60, so the 7 later merges skipped verify; the 58 and 72 retro values were percents."
+    },
+    {
+      "id": "F4",
+      "claim": "check's failure output carries fence_outside, while <item>.check.json already holds fence_outside, checks, lines and debt.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        60,
+        98
+      ],
+      "blob": "0ec437bb332fdc6fa12ee8b62de6fef3e2fcd019"
+    },
+    {
+      "id": "F5",
+      "claim": "test/s13-backlog.test.mjs reads fence_outside from the check output at lines 107 and 114.",
+      "file": "test/s13-backlog.test.mjs",
+      "lines": [
+        107,
+        114
+      ],
+      "blob": "a3e2fc4705257b675649fac85828ab0047574a0e"
+    },
+    {
+      "id": "F6",
+      "claim": "agents/implementer.md:11 names fix_round, findings, files, ledger and explorer, which match the fields implement() sends today; no test keeps them in step.",
+      "file": "agents/implementer.md",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "6816efe29cfec55012718fae9d369fbb1829c02b"
+    },
+    {
+      "id": "F7",
+      "claim": "The refuter prompt tells it to read each file from the branch with git show, but files holds absolute paths under .harness/runs, which are untracked.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        176,
+        182
+      ],
+      "blob": "54ff9d8987210927cb3321fdca14d1c738ab7339"
+    },
+    {
+      "id": "F8",
+      "claim": "The s10 merge-fail test asserts only that 'exited 1' is absent from the merge output, not the 'bad' text with 'é'.",
+      "file": "test/s10-merge-fail.test.mjs",
+      "lines": [
+        11,
+        50
+      ],
+      "blob": "3e9151152cd45fe701925ef592eb58146b7c576c"
+    },
+    {
+      "id": "F9",
+      "claim": "test/summary.test.mjs writes ledger.jsonl, errors.jsonl and retro.json by hand and never runs harness retro.",
+      "file": "test/summary.test.mjs",
+      "lines": [
+        40,
+        45
+      ],
+      "blob": "b8d72a0b63e70785392f7579628bd37a89fb3191"
+    },
+    {
+      "id": "F10",
+      "claim": "test/run-error.test.mjs:11 ends a declaration with ';;'.",
+      "file": "test/run-error.test.mjs",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "5da0d4d783fe04ca4ec2c079451500545f930a0c"
+    },
+    {
+      "id": "F11",
+      "claim": "The only reader of fence_outside in the check stdout is test/s13-backlog.test.mjs (F5); ruledOutside in lib/cmd/check.mjs and lib/cmd/audit.mjs read it from <item>.check.json, and workflows/run.mjs never reads it.",
+      "file": "lib/cmd/audit.mjs",
+      "lines": [
+        30,
+        46
+      ],
+      "blob": "d14e99ff7d6e0f16f8a674177b6c04724b40a1b2"
+    },
+    {
+      "id": "F12",
+      "claim": "The test 'a last verify time over merge.verify_max_seconds is skipped and recorded with both times' seeds a verify-seconds lesson of run 'old' and expects the first merge of r1 to skip verify, which R2 removes.",
+      "file": "test/s9-parallel.test.mjs",
+      "lines": [
+        53,
+        62
+      ],
+      "blob": "5e1b7823d7fc054de42b8ea91696a8dd86f14947"
+    },
+    {
+      "id": "F13",
+      "claim": "Merge lessons have run `merge-<run>-<item>` and ITEM_ID allows no '-', while a run id may hold '-' (NAME).",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        67,
+        67
+      ],
+      "blob": "9a208a7f8c920362409a5614a89f87c38a4e9363"
+    },
+    {
+      "id": "F14",
+      "claim": "In a temp dir holding only .harness/runs/r1/ledger.jsonl and errors.jsonl, `harness retro r1 --tokens '' --status failed --error E-0a1b2c3d` exits 0 and writes retro.json, and `harness summary r1` then prints line 0 'run r1 (full): failed: begin ERROR: untracked file'."
+    },
+    {
+      "id": "F15",
+      "claim": "The implementer prompt sends explorer in implement() (line 166), and fix rounds send fix_round with previous = {findings, files, ledger, ledger_file} (lines 262 and 268).",
+      "file": "workflows/run.mjs",
+      "lines": [
+        158,
+        268
+      ],
+      "blob": "54ff9d8987210927cb3321fdca14d1c738ab7339"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "lib/cmd/merge.mjs takes the last verify measure only from verify-seconds signals of this run's merge lessons (R1, R2, D1). A merge lesson of this run has a run that starts with `merge-${runId}-` and whose rest holds no '-' (F13). So retro's verify-seconds percents (run <run>) never count as a measure (F2, R1). The first merge of each run finds no measure, runs the full verify and appends a new verify-seconds lesson (R2). A later merge of that run skips verify when that measure exceeds merge.verify_max_seconds (R2). The skip keeps today's {skipped, measured, max} output and verify-skipped lesson (F1). The ponytail comment above the verify names the new ceiling: merge re-measures a verify that turns slow or fast only at the next run. Its upgrade stays: run verify every nth merge. test/s9-parallel.test.mjs drops the test of F12, whose first-merge skip R2 removes. test/merge-verify.test.mjs adds the S1 and S2 tests, which call `harness merge` as test/s10-merge-fail.test.mjs does: begin each item from harness/s, commit, merge. The tests share 1 fixture function so the file stays near 40 lines. The S1 test uses verify 'true' and maximum 90, merges W1 and appends a lesson {run: 'r1', signals: [verify-seconds 95]}. It asserts the W2 merge output verify has seconds and no skipped (S1). The S2 test seeds a verify-seconds 120 lesson of run merge-r0-W1. It uses verify 'sleep 0.3' with maximum 0.2, a scaled stand-in for 90 (see flags). It asserts the W1 merge output verify has seconds and lessons.jsonl gains a verify-seconds line of run merge-r1-W1. It then asserts the W2 merge output verify is {skipped: true, measured: <that measure>, max: 0.2} (S2).",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line",
+      "files": {
+        "create": [
+          "test/merge-verify.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "test/s9-parallel.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs",
+            "lines": [
+              55,
+              87
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              104,
+              124
+            ]
+          },
+          {
+            "path": "test/s9-parallel.test.mjs",
+            "lines": [
+              48,
+              62
+            ]
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs",
+            "lines": [
+              11,
+              54
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F12",
+          "F13"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/merge-verify.test.mjs",
+          "name": "S1: after a W1 merge measure and a retro verify-seconds 95 lesson, the W2 merge runs the full verify",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/merge-verify.test.mjs",
+          "name": "S2: with an earlier run measure over the maximum, the first merge of r1 runs verify and records a measure, and the second merge skips",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/merge-verify.test.mjs test/s9-parallel.test.mjs test/s10-merge-fail.test.mjs test/s12-retro.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "fail() in lib/cmd/check.mjs returns {head?, findings} and no fence_outside (R3). <item>.check.json keeps fence_outside, written before fail runs (F4). The only stdout reader is test/s13-backlog.test.mjs, so no other consumer changes (F11). In test/s13-backlog.test.mjs the failing check at line 107 asserts the output has no fence_outside key. It reads fence_outside ['stray.txt'] from .harness/runs/r1/W1.check.json (F5, R3, S3). The passing check at line 114 reads [] from the same file (R3).",
+      "covers": [
+        "R3"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/check.mjs",
+          "test/s13-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              56,
+              111
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              53,
+              115
+            ]
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F11"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/s13-backlog.test.mjs",
+          "name": "check reports fence, red at base, line counts and comment debt; audit fails until evidence and ledger agree",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s13-backlog.test.mjs test/s5-run.test.mjs test/s6-breaker.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In workflows/run.mjs refute() the prompt always says: 'Read the files list directly by its absolute paths.' (F7, R8). With ctx.branch it adds: 'Use `git show <branch>:<path>` only for the source files the findings cite.' It keeps the note that the project root has another branch checked out. This replaces 'Read each file from the branch' (R8). test/agents.test.mjs adds the S8 test, which reads workflows/run.mjs and asserts both sentences (S8). It adds the S4 drift test over the names fix_round, findings, files, ledger and explorer (R4). The test asserts each name appears as `name` in agents/implementer.md (F6). It also asserts workflows/run.mjs sends each name (F15, R4). The test reads explorer in implement(), fix_round in the implementNext call, and findings, files and ledger as keys of `previous = {...}`. Renaming any of them on either side fails the test (R4).",
+      "covers": [
+        "R4",
+        "R8"
+      ],
+      "scenarios": [
+        "S4",
+        "S8"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line",
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              158,
+              184
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              252,
+              272
+            ]
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              9,
+              11
+            ]
+          },
+          {
+            "path": "agents/refuter.md"
+          },
+          {
+            "path": "test/agents.test.mjs"
+          }
+        ],
+        "facts": [
+          "F6",
+          "F7",
+          "F15"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/agents.test.mjs",
+          "name": "S4: implementer.md and the workflows/run.mjs implementer prompt both name fix_round, findings, files, ledger and explorer",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S8",
+          "path": "test/agents.test.mjs",
+          "name": "S8: the refute prompt says to read the files list by absolute path and to use git show only for cited source files",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "The first test of test/s10-merge-fail.test.mjs also asserts the W2 merge stdout holds neither 'bad' nor 'é' (F8, R5, S5). Its 'exited 1' assertion stays. In test/summary.test.mjs the failed-at-begin test writes ledger.jsonl (with an at field) and errors.jsonl by hand. It then runs `harness retro r1 --tokens '' --status failed --error E-0a1b2c3d` instead of writing retro.json (F9, F14, R6). It asserts retro exits 0 and summary line 0 is 'run r1 (full): failed: begin ERROR: untracked file' (R6, S6). test/run-error.test.mjs line 11 ends with 1 ';' (F10, R7). The file adds the S7 test, which reads its own source and asserts it does not match /;{2}/ (S7).",
+      "covers": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "scenarios": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "depends_on": [],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "test/s10-merge-fail.test.mjs",
+          "test/summary.test.mjs",
+          "test/run-error.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "test/s10-merge-fail.test.mjs",
+            "lines": [
+              11,
+              54
+            ]
+          },
+          {
+            "path": "test/summary.test.mjs",
+            "lines": [
+              40,
+              45
+            ]
+          },
+          {
+            "path": "test/run-error.test.mjs"
+          },
+          {
+            "path": "lib/cmd/summary.mjs",
+            "lines": [
+              18,
+              52
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              33,
+              56
+            ]
+          }
+        ],
+        "facts": [
+          "F8",
+          "F9",
+          "F10",
+          "F14"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s10-merge-fail.test.mjs",
+          "name": "a merge whose check prints it's \"bad\" é exits 1, keeps the text in merge.json and prints only the id",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/summary.test.mjs",
+          "name": "harness summary after a run that failed at begin reads failed: begin ERROR: <error> on line 1",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/run-error.test.mjs",
+          "name": "S7: test/run-error.test.mjs holds no empty statement",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s10-merge-fail.test.mjs test/summary.test.mjs test/run-error.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "A run of 90 seconds cannot run in a test, so the S2 test scales the maximum to 0.2 s with verify 'sleep 0.3'. The behavior is the same: the first merge measures, and the second skips when that measure exceeds the maximum."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "R2 does not say what a resumed session of the same run id does. W1 keys the measure by run id, so a resumed session keeps the measure of its first session and does not re-measure."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R8",
+      "text": "R8 names the refuter prompt; only the final review passes a branch. W3 says 'read the files list by absolute path' in every refute prompt. The git show sentence appears only when a branch is set; item refuters read cited source files in their worktree."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T17:11:22Z",
+    "sha256": "efbdc8c3c2a91c466bc597cf480e523b799cde5f68108099e104539e7361f265",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}

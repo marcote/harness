@@ -33,6 +33,17 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "Gate 2: Approve (Recommended)\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
