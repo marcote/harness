@@ -1,0 +1,234 @@
+{
+  "id": "fence-followups",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Close the fence-stop-amend follow-ups before release 0.4.3.",
+    "source": {
+      "quote": "Close the fence-stop-amend follow-ups before release 0.4.3"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An empty catch without a ponytail: comment fails npm test, and harness fence never leaves a run it cannot resume.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "lib/cmd/fence.mjs imports readJson and writeJson from ../io.mjs and never uses them (minor-05b6a0d5: drop them from the import), and its 'was started with another plan' message is a verbatim copy of the one in lib/cmd/begin.mjs:34 (minor-75713e83: a shared helper in lib/git-run.mjs would keep the two in step).",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        5,
+        33
+      ],
+      "blob": "82d2c68cf15dc91778fd7500cc94aefd37e16ce9"
+    },
+    {
+      "id": "F2",
+      "claim": "harness fence writes plan.json with approved null, then runs approve, saveState and the git commit with no rollback, so a throw there leaves plan.json amended and unapproved.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        37,
+        48
+      ],
+      "blob": "82d2c68cf15dc91778fd7500cc94aefd37e16ce9"
+    },
+    {
+      "id": "F3",
+      "claim": "begin throws 'run <run> was started with another plan: run harness abandon <run>, then start a new run' when git.json plan differs from the approved plan.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        29,
+        34
+      ],
+      "blob": "e1925fa05d1e6c4175d88257e59e7e187045ba87"
+    },
+    {
+      "id": "F4",
+      "claim": "The run workflow passes reviewers only the principles with enforced_by review.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        142,
+        143
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    },
+    {
+      "id": "F5",
+      "claim": "The reviewer judges only principles with enforced_by review; the harness checks the others.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        71,
+        71
+      ],
+      "blob": "51782f5a3d8b2f12047f10c22a467bb9ec0c972d"
+    },
+    {
+      "id": "F6",
+      "claim": "The empty catches of lib/git-run.mjs carry their ponytail: comment on the line above the catch; the same holds for the 8 empty catches in lib/, test/ and workflows/.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        125,
+        132
+      ],
+      "blob": "4dbaf71b877c8524814b6dec97880eb97b4ecedf"
+    },
+    {
+      "id": "F7",
+      "claim": "Constitution version 7 has P7 enforced_by review with check reviewer, and P9 enforced_by verify with check test/no-empty-catch.test.mjs.",
+      "file": "harness/constitution.json",
+      "lines": [
+        47,
+        64
+      ],
+      "blob": "541b36d45c2b3e63015c12adaa278474472e1d8a"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "P7 goes back to enforced_by review with check reviewer, and a new principle P9 with enforced_by verify and check test/no-empty-catch.test.mjs covers only the empty catch; constitution version 7 is edited by hand before the plan.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "minor-05b6a0d5, minor-75713e83 and later-6362ac0a are closed by hand at release 0.4.3, once this spec is delivered.",
+      "risk": "A fixed entry stays open and reaches a later backlog signal.",
+      "signal": "A backlog signal cites minor-05b6a0d5 or minor-75713e83 after release 0.4.3."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "test/no-empty-catch.test.mjs (the P9 check, run by npm test)"
+    },
+    {
+      "id": "U2",
+      "name": "harness fence"
+    },
+    {
+      "id": "U3",
+      "name": "harness begin"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "test",
+      "text": "Q3 and Q4 of R2.Q1: test/no-empty-catch.test.mjs scans the .mjs files of lib/, bin/, test/ and workflows/, and fails on an empty catch block with no ponytail: comment inside the block or on the line above it.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "Q2 of R1.Q1: when approve, saveState or the commit throws after harness fence wrote plan.json, harness fence writes back the original plan.json and git.json.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "lib/cmd/fence.mjs drops the unused readJson and writeJson imports, and takes its 'was started with another plan' message from one helper in lib/git-run.mjs that lib/cmd/begin.mjs also uses.",
+      "source": {
+        "fact": "F1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "An empty catch needs a ponytail: comment",
+      "surface": "U1",
+      "given": [
+        "the repo tree, where each empty catch has a ponytail: comment on the line above",
+        "a source text with 'try { f(); } catch {}' and no ponytail: comment"
+      ],
+      "when": "the empty-catch check runs on each",
+      "then": [
+        "the repo tree passes",
+        "the source text is reported with its line"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "harness fence rolls back when the commit fails",
+      "surface": "U2",
+      "given": [
+        "a run with W2 stopped and a project root whose git commit fails"
+      ],
+      "when": "harness fence <run> W2 --add test/x.test.mjs --by <round id> runs",
+      "then": [
+        "it exits non-zero",
+        "plan.json and git.json hold their original content"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "begin and fence refuse a changed plan with the same message",
+      "surface": "U3",
+      "given": [
+        "a run whose git.json plan differs from the approved plan.json"
+      ],
+      "when": "harness begin <run> W1 and harness fence <run> W1 --add test/x.test.mjs --by <round id> run",
+      "then": [
+        "both fail with the same 'was started with another plan' error text"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Moving the ponytail: comments of the existing empty catches into their blocks.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "text": "A mechanical check of silent non-empty catches; the reviewer keeps them under P7.",
+      "source": {
+        "decision": "D1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T20:38:44Z",
+    "sha256": "7e0f1772a055a13412956995918a1edc0e1ed7c78633ed0c7a809d775322008b",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "coverage": []
+}

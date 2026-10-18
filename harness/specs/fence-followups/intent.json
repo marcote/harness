@@ -1,0 +1,38 @@
+{
+  "dictation": "Close the fence-stop-amend follow-ups before release 0.4.3",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - What happens to P7**: Accepting finding-P7.6 set P7 to enforced_by verify, and workflows/run.mjs:143 passes the reviewer only principles with enforced_by review (agents/reviewer.md:71), so the reviewer no longer judges the ponytail ladder or silent non-empty catches. Options: (A) split: P7 goes back to enforced_by review, check reviewer; a new principle P9 with enforced_by verify and check test/no-empty-catch.test.mjs covers only the empty catch; constitution version 7, edited by hand before the plan; (B) keep P7 verify only, and the reviewer loses the ladder and silent non-empty catches; (C) revert the acceptance: P7 back to review, no test, and the spec keeps only the 2 fence.mjs minors.\n\nRecommended: A: the test catches the empty catch and the reviewer keeps the rest of P7.\n\n**Q2 - What the harness fence rollback covers**: Today a failure after harness fence wrote plan.json with approved null leaves plan.json amended and unapproved. Options: (A) any failure: when approve, saveState or the commit throws, harness fence writes back the original plan.json and git.json; (B) approve only, as the minor says; a saveState or commit failure stays as today.\n\nRecommended: A: one try around the tail, and the run can always resume.\n",
+          "answer": "Q1: Separar en P9 (Recomendado)\nQ2: Cualquier falla (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q3 - What test/no-empty-catch.test.mjs scans**: There are 8 empty catches: 5 in lib/, 1 in test/, 2 in workflows/run.mjs, none in bin/. Options: (A) lib/, bin/, test/ and workflows/: all .mjs code of the repo; (B) lib/, bin/ and test/, as the proposal said; workflows/ is left to the reviewer.\n\nRecommended: A: workflows/run.mjs is runtime code and already has 2 empty catches.\n\n**Q4 - Where the ponytail: comment of an empty catch counts**: Each of the 8 empty catches has its ponytail: comment on the line above. Options: (A) inside the catch body or on the line above: the current convention, and the 8 pass with no code change; (B) inside the catch body only: stricter, and the 8 comments move into their blocks.\n\nRecommended: A: no churn, same information.\n",
+          "answer": "Q3: lib, bin, test, workflows (Recomendado)\nQ4: Adentro o línea anterior (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Aprobar (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}

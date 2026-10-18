@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "source": "hand-written bootstrap (R33.Q1); /harness:onboard replaces it",
   "commands": {
     "test": "npm test",
@@ -46,14 +46,20 @@
     {
       "id": "P7",
       "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade. A catch that swallows an error (empty or silent) is a deliberate corner: it carries a ponytail: comment naming what is lost, or it rethrows or records the failure. Reviewer checks every catch block in the diff, including in tests and agent-file code, before approving.",
-      "enforced_by": "verify",
-      "check": "test/no-empty-catch.test.mjs"
+      "enforced_by": "review",
+      "check": "reviewer"
     },
     {
       "id": "P8",
       "rule": "Each format that crosses an item boundary has a JSON Schema named in the producer interfaces.",
       "enforced_by": "lint",
       "check": "P12"
+    },
+    {
+      "id": "P9",
+      "rule": "An empty catch block in lib/, bin/, test/ or workflows/ carries a ponytail: comment inside the block or on the line above it.",
+      "enforced_by": "verify",
+      "check": "test/no-empty-catch.test.mjs"
     }
   ],
   "branching": {
