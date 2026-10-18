@@ -674,8 +674,8 @@
     ],
     "expected_effect": "The finish.json half of R2 is covered by a test, so a regression that leaves a stale finish.json after a passing finish no longer goes unnoticed. The minor stops sitting in the backlog.",
     "id": "backlog-open-minor-4c010e4a.1",
-    "status": "pending",
-    "at": "2026-10-18T21:50:24.439Z"
+    "status": "accepted",
+    "at": "2026-10-18T21:55:21.690Z"
   },
   {
     "target": "harness",
@@ -685,8 +685,8 @@
     ],
     "expected_effect": "summary no longer depends on hidden shared state that run() has to reset, so a second call in the same process can't see stale unreadable entries. The minor stops sitting in the backlog.",
     "id": "backlog-open-minor-6dbe5e2c.1",
-    "status": "pending",
-    "at": "2026-10-18T21:50:24.498Z"
+    "status": "accepted",
+    "at": "2026-10-18T21:55:21.744Z"
   },
   {
     "target": "harness",
@@ -696,7 +696,8 @@
     ],
     "expected_effect": "A failed final wave no longer leaves final-origin minors open forever. The resume re-attempts them and closes them once the wave passes.",
     "id": "gate-close-final-minors-202610182131-1.1",
-    "status": "pending",
-    "at": "2026-10-18T21:50:24.553Z"
+    "status": "rejected",
+    "at": "2026-10-18T21:55:21.636Z",
+    "reason": "Already delivered: W2 of run close-final-minors-202610182131 sends the run's open final-origin minor entries to a resumed final fix wave without triage and closes them once it passes, with a resume test in test/final-backlog.test.mjs. The gate correction was applied in that same run.\n"
   }
 ]

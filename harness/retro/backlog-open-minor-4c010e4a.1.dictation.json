@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-4c010e4a.1",
+  "dictation": "Add one test in test/s10-merge-fail.test.mjs (beside the merge.json case at line 56). Run finish once so it fails and leaves finish.json, then run it again so it passes, and assert finish.json is gone. No code change in lib/cmd/finish.mjs, since the rmSync(out, {force: true}) at line 62 is already correct. Then close minor-4c010e4a. Expected effect: The finish.json half of R2 is covered by a test, so a regression that leaves a stale finish.json after a passing finish no longer goes unnoticed. The minor stops sitting in the backlog.",
+  "evidence": [
+    "minor-4c010e4a"
+  ]
+}

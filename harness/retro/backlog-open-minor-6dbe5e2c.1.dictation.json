@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-6dbe5e2c.1",
+  "dictation": "In lib/cmd/summary.mjs, remove the module-level mutable `unreadable` array. Have lines() return the rows together with the unreadable count (or take a local collector from run()), and delete the reset line in run(). Behavior stays the same and the existing summary tests must pass. Then close minor-6dbe5e2c. Expected effect: summary no longer depends on hidden shared state that run() has to reset, so a second call in the same process can't see stale unreadable entries. The minor stops sitting in the backlog.",
+  "evidence": [
+    "minor-6dbe5e2c"
+  ]
+}
