@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -51,4 +51,34 @@ test('a merge whose check prints it\'s "bad" é exits 1, keeps the text in merge
   assert.deepEqual(kept.files, ['w2.txt']);
   // R63: the merged item's branch is deleted.
   assert.equal(g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/'), 'harness-wt/s-W2');
+});
+
+test('S2: a merge that fails writes merge.json, and the merge that passes after the fix leaves no merge.json in the item dir', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s10 '));
+  const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  g(dir, 'init', '-q', '-b', 'main');
+  g(dir, 'config', 'user.email', 't@example.com');
+  g(dir, 'config', 'user.name', 't');
+  mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
+  writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'true', verify: 'true' }, branching: { trunk: 'main' } }));
+  writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify({ items: [{ id: 'W1', checks: [{ kind: 'command', run: 'test -f fix.txt' }] }] }));
+  g(dir, 'add', '-A');
+  g(dir, 'commit', '-qm', 'init');
+
+  const begun = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+  assert.equal(begun.code, 0, JSON.stringify(begun.out));
+  writeFileSync(join(begun.out.worktree, 'a.txt'), 'a');
+  g(begun.out.worktree, 'add', '-A');
+  g(begun.out.worktree, 'commit', '-qm', 'a');
+
+  assert.equal(cli('merge', 'r1', 'W1').code, 1);
+  assert.ok(existsSync(join(dir, '.harness/runs/r1/W1/merge.json')));
+
+  writeFileSync(join(begun.out.worktree, 'fix.txt'), 'fix');
+  g(begun.out.worktree, 'add', '-A');
+  g(begun.out.worktree, 'commit', '-qm', 'fix');
+  const ok = cli('merge', 'r1', 'W1');
+  assert.equal(ok.code, 0, JSON.stringify(ok.out));
+  assert.equal(existsSync(join(dir, '.harness/runs/r1/W1/merge.json')), false);
 });
