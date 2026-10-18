@@ -1,0 +1,462 @@
+{
+  "spec": {
+    "id": "agent-output-and-test-commits",
+    "sha256": "7aeace788b6f0bcf0542292a7284cbfa6d5b46e520af2ccbf2a04ec9cb3165b5"
+  },
+  "base": "280e9a472c1ba9209c3c4da43218bf50b125bfd3",
+  "level": "full",
+  "constitution_version": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Every agent that writes a file at payload.out is asked through askFile, which keeps how to ask it again with retry {file, error_id}; the implementer, refuter, reviewer, ponytail reviewer, adjudicator, explorer, final fix and final reviewer all go through it.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        106,
+        111
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F2",
+      "claim": "The structured result schemas IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE hold only ids, severities, statuses and counts; none names the file the agent wrote. obj() sets additionalProperties false and requires every property unless a required list is given; IMPL passes ['status'].",
+      "file": "workflows/run.mjs",
+      "lines": [
+        19,
+        27
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F3",
+      "claim": "The final fix wave payload holds item, the findings input, out and fix_round but no worktree; its prompt tells the agent to find the worktree that has the spec branch checked out with git worktree list.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        322,
+        326
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F4",
+      "claim": "On a fix round the default implementer stub of the workflow test fixture runs git commit in d.worktree; for the final fix wave d.worktree is undefined, so execFileSync runs git in the process cwd, the repo that runs npm test, and leaves an empty 'final: fix' commit there.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        80,
+        86
+      ],
+      "blob": "5a38e857d4cd03fd6b3f0bbba88e47f2b369bffc"
+    },
+    {
+      "id": "F5",
+      "claim": "The fixture helper git(cwd, ...args) passes cwd to execFileSync without checking it; fixture(), writeItem(), approve(), the default implementer stub and many tests call it.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        14,
+        14
+      ],
+      "blob": "5a38e857d4cd03fd6b3f0bbba88e47f2b369bffc"
+    },
+    {
+      "id": "F6",
+      "claim": "test/s5-run.test.mjs alone leaves HEAD in place; the full suite without it still adds 2 empty 'final: fix' commits to the repo under test. Its final fix tests commit explicitly in join(fx.dir, '.harness/wt/spec-s').",
+      "file": "test/s5-run.test.mjs",
+      "blob": "c79fb3710c422994f321b5585ab70334042548d2"
+    },
+    {
+      "id": "F7",
+      "claim": "The frontmatter description of the reviewer still says Read-only although it writes its output file; the refuter, adjudicator and explorer descriptions say the same.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        3,
+        3
+      ],
+      "blob": "b4be17a9d4be858fc00a20a695eb81bb1b5de82f"
+    },
+    {
+      "id": "F8",
+      "claim": "cli() asks again through the closure askFile stored under fileOf(item, file) when record or merge refuses an agent file, then runs the same command once more (the 0.3.0 retry).",
+      "file": "workflows/run.mjs",
+      "lines": [
+        113,
+        122
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F9",
+      "claim": "The workflow script imports nothing (PF4); the spec branch is harness/${plan.spec.id} and fixWave is called from finalPhase at 3 places: the open findings or fixed minors, a red final check, and a red finish.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        7,
+        367
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F10",
+      "claim": "The spec branch always lives in the worktree <root>/.harness/wt/spec-<slug> (specWorktree).",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        99,
+        100
+      ],
+      "blob": "87036dec3f894cf2faa07e07b4c6e1fdfe959d88"
+    },
+    {
+      "id": "F11",
+      "claim": "begin takes the slug from --from harness/<slug>, so for the workflow the slug is plan.spec.id, and creates the spec worktree with specWorktree(root, slug).",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        13,
+        42
+      ],
+      "blob": "519e25cbf6155c2749927e0f8b8267ed93a6e393"
+    },
+    {
+      "id": "F12",
+      "claim": "runWorkflow returns calls, every global call of the script with its args, so a test reads the schema of each agent call from args[1].schema.",
+      "file": "test/support/wf-stub.mjs",
+      "lines": [
+        8,
+        25
+      ],
+      "blob": "96cd6a12ff0ca97627c4879f32df68ac05ca55e4"
+    },
+    {
+      "id": "F13",
+      "claim": "validate(schema, value) returns [{pointer, message}]; a missing key gives the message 'missing required property <key>'.",
+      "file": "lib/validate.mjs",
+      "lines": [
+        15,
+        47
+      ],
+      "blob": "b8f47be7690b70d5da1f10f10c1d8c09c91a341f"
+    },
+    {
+      "id": "F14",
+      "claim": "The agent-file-retry S3 test gets a CLI refusal from a reviewer hook returning {raw}: the stub writes raw as the file and returns {findings: []}; S4 retries the implementer through the CLI refusal.",
+      "file": "test/agent-file-retry.test.mjs",
+      "lines": [
+        8,
+        33
+      ],
+      "blob": "6a55e5c036f602e583ab83f6d05d077119433db4"
+    },
+    {
+      "id": "F15",
+      "claim": "Each of the 5 agent docs has a sentence on what the structured result holds and a retry paragraph: retry {file, error_id} means the CLI refused the file, read errors.jsonl by error_id and rewrite only the output file.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        77,
+        81
+      ],
+      "blob": "b4be17a9d4be858fc00a20a695eb81bb1b5de82f"
+    },
+    {
+      "id": "F16",
+      "claim": "test/agents.test.mjs reads the 5 agent docs and pins the output-file sentence, the schema path, the harness validate self-check and the retry paragraph.",
+      "file": "test/agents.test.mjs",
+      "blob": "6300679262e38c57e9a42cd37808b9b62caf5039"
+    },
+    {
+      "id": "F17",
+      "claim": "lintPlan(dir) returns {failures, warnings, ...}, each failure with its rule id; P15 reports an item over plan.slice.breach of the slice limits.",
+      "file": "lib/lint-plan.mjs",
+      "lines": [
+        169,
+        270
+      ],
+      "blob": "fce192135a38d786b5369b5c850ed6e8e5284871"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In workflows/run.mjs, IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE each require out, a non-empty string, the path the agent wrote (R1). askFile asks the same agent once more with the same prompt plus retry {file: the base name of out, error_id: 'NOOUT'} when the result's out is missing or differs from the prompt's out, before any runner or CLI call, and returns that second result as it is (R2, A1). The closure askFile stores for cli() stays as it is, so a CLI refusal still asks again. In test/support/wf-fixture.mjs every agent stub result carries out: d.out, the {raw} reviewer hook included, and a reviewer hook that returns {skip: true} writes no file and returns {findings: []} without out. Add the S1 and S2 tests to test/agent-file-retry.test.mjs; S2 reads each schema from the agent calls runWorkflow records and checks a result without out with validate() of lib/validate.mjs.",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs",
+          "test/agent-file-retry.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          },
+          {
+            "path": "test/agent-file-retry.test.mjs"
+          },
+          {
+            "path": "lib/validate.mjs"
+          },
+          {
+            "path": "baseline/levels.json"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F8",
+          "F12",
+          "F13",
+          "F14"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "workflows/run.mjs structured result schemas IMPL, REVIEW, FINAL, VERDICTS, RULINGS, EXPLORE: each requires out (string)",
+          "askFile retry payload {file, error_id: 'NOOUT'}",
+          "test/support/wf-fixture.mjs reviewer hook {skip: true}"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/agent-file-retry.test.mjs",
+          "name": "S1: a reviewer whose first result has no out and writes no file is asked again with NOOUT before any merge runner, and W1 merges with no refusal",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/agent-file-retry.test.mjs",
+          "name": "S2: IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE each reject a result without out",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In agents/implementer.md, reviewer.md, refuter.md, adjudicator.md and explorer.md, the structured result sentence adds out, the path of the file you wrote, equal to the prompt field out (R3). Each retry paragraph adds that error_id NOOUT means the result had no out or another path, so the file was not written: write it at out (A1). The frontmatter description of the reviewer, refuter, adjudicator and explorer replaces Read-only with: writes only its output file (R7). Add the S5 test to test/agents.test.mjs and keep its existing assertions passing.",
+      "covers": [
+        "R3",
+        "R7"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/implementer.md",
+          "agents/reviewer.md",
+          "agents/refuter.md",
+          "agents/adjudicator.md",
+          "agents/explorer.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "test/agents.test.mjs"
+          },
+          {
+            "path": "workflows/run.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F7",
+          "F15",
+          "F16"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "workflows/run.mjs structured result schemas IMPL, REVIEW, FINAL, VERDICTS, RULINGS, EXPLORE: each requires out (string)",
+          "askFile retry payload {file, error_id: 'NOOUT'}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/agents.test.mjs",
+          "name": "S5: each agent doc names out in its structured result, and no reviewer, refuter, adjudicator or explorer description says Read-only",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In workflows/run.mjs, the final fix wave payload carries worktree, the spec worktree path ${root}/.harness/wt/spec-${plan.spec.id}, and its prompt names that worktree instead of git worktree list (R4). Mark the path as a copy of specWorktree in lib/git-run.mjs, since the workflow imports nothing. In test/support/wf-fixture.mjs, git() throws before it runs git when cwd is missing (R5). Add to test/s5-run.test.mjs the S3 test, which runs a Minor finding to the final fix wave with the default implementer stub and compares the HEAD of the repo that holds the test file before and after (R6), and the S4 test. Add test/own-plan.test.mjs, which runs lintPlan on harness/specs/agent-output-and-test-commits and asserts no P15 failure (R8).",
+      "covers": [
+        "R4",
+        "R5",
+        "R6",
+        "R8"
+      ],
+      "scenarios": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [
+          "test/own-plan.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs"
+          },
+          {
+            "path": "lib/lint-plan.mjs"
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F9",
+          "F10",
+          "F11",
+          "F17"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "final fix wave payload {..., worktree}"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/s5-run.test.mjs",
+          "name": "S3: a final fix wave gets the spec worktree and leaves the HEAD of the repo that runs the tests in place",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/s5-run.test.mjs",
+          "name": "S4: the fixture git() helper throws on a missing cwd and runs no git command",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/own-plan.test.mjs",
+          "name": "S6: harness lint plan reports no P15 failure for the agent-output-and-test-commits plan",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R7",
+      "text": "R1.Q1 also folded in minor-beeecca4 (double 'after writing' sentence in 5 agent docs) and concern-09a2259b with skipped-0f3d035d (implementer.md on explorer facts and id-only findings), but the spec has no requirement for them. The plan leaves them in the backlog."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R4",
+      "text": "The spec does not say how the workflow learns the spec worktree path. The workflow imports nothing, and a resume with every item merged runs no begin, so W3 builds ${root}/.harness/wt/spec-${plan.spec.id} as a marked copy of specWorktree in lib/git-run.mjs."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R8",
+      "text": "The dictation asked for 2 independent items, but W1 and W3 both change workflows/run.mjs and test/support/wf-fixture.mjs, so lint P3 needs W3 to depend on W1. The S6 test runs lintPlan on this spec's committed plan, so that plan stays pinned in the suite."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T14:07:01Z",
+    "sha256": "3fa108874a2a21796b36daa8015e51201cfec6bcf2d04fac475975c53c3e7d0c",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

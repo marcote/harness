@@ -1,0 +1,27 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "agent-output-and-test-commits",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/agent-file-retry.test.mjs",
+    "agents/implementer.md",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "test/agents.test.mjs",
+    "test/own-plan.test.mjs",
+    "test/s5-run.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "agent-output-and-test-commits"
+  },
+  "id": "decision-667e274a"
+}

@@ -1,0 +1,38 @@
+{
+  "dictation": "Two defects left after 0.3.0, as two independent buildable items. This run is also the first live run of 0.3.0, so it exercises exit-in-body and the agent-file retry for real.\n\n1. later-c38a3e00: an agent that must write its output file has a second channel, the structured result the workflow asks for with a schema. With 0 findings the sonnet reviewer of agent-file-retry W6 answered the structured result {findings: []} and never called Write, twice in a row, so merge exited 2 on a missing review-0.json (evidence agent-file-retry-202610122340-W6-1b4830a6 and W6-985ebec0). Since 0.3.0 that costs one retry instead of a failed run, but the retry should not be needed. Wanted: one channel, the file. The workflow script has no file access (only runners touch disk), so it cannot check the file itself. Proposal: the structured result schema of every agent that writes a file requires field out, the path it wrote, and askFile in workflows/run.mjs asks the same agent again with retry when the result's out differs from the prompt's out, before any runner or CLI call; the CLI refusal and the 0.3.0 retry stay as the real check. It covers every role that writes a file (reviewer, refuter, adjudicator, implementer, explorer, final reviewer), not only the reviewer. Dropping the structured result entirely is out: the workflow branches on its ids, severities and counts.\n\n2. later-a9f8b572: test/s5-run.test.mjs lines 365 and 378 run git commit --allow-empty -m 'final: fix' in join(fx.dir, '.harness/wt/spec-s'). When that dir is not a repo of its own, git walks up and commits into the enclosing repo, so each npm test leaves empty 'final: fix' commits on the branch under test: they reached main twice and a run branch 15 times. Wanted: the stub commits only inside the fixture repo, and a test that the HEAD of the outer repo does not move while the suite runs.\n\nBoth are small; keep each item within the plan slice limits.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - One channel for agent files (later-c38a3e00). The workflow script has no file access, so it cannot prove the file exists by itself. Options: (a) every file-writing agent's structured result requires out (the path it wrote) and askFile asks the same agent again with retry when out is missing or differs from the prompt's out; cheap, makes the Write salient, but does not prove the file exists, the CLI refusal plus the 0.3.0 retry stay as proof. (b) True single channel: drop findings, verdicts and rulings from the structured results and take ids and severities from the signed CLI output that reads the file; proves it, but needs a CLI call between reviewer and refuter (assess() refutes before merge today, minor-c9dd84b3) and touches every branch of the workflow. (c) A runner-run check of the file after each agent: proves it, costs one haiku runner per agent call.\nRecommended: (a). It is the smallest change that removes the observed failure mode, and (b) can follow as its own spec if the retro still shows missing files.\n\nQ2 - Test commits (later-a9f8b572). Fact: the commits do not come from test/s5-run.test.mjs (that file alone leaves HEAD in place); the full suite without s5-run still adds 2. The cause is test/support/wf-fixture.mjs:83: on a fix round the default implementer stub runs git commit in d.worktree, and the final fix payload (workflows/run.mjs:324) has no worktree, so cwd is undefined and git commits into the repo that runs npm test. Options: (a) the final fix payload gets worktree (the spec worktree path, which the real implementer today must find with git worktree list) and the fixture git() helper throws on a missing cwd; (b) fix only the stub (commit in .harness/wt/spec-<slug> when d.worktree is missing) plus the git() guard.\nRecommended: (a). Real final-fix agents also stop guessing the worktree, and the guard stops any other stub from writing outside its fixture.\n\nQ3 - The outer-HEAD test from the dictation. With the git() guard, a test that runs a final fix wave through the fixture and asserts the HEAD of the repo running the tests does not move covers it. A whole-suite HEAD check would need a wrapper around node --test. Keep the single-test version?\nRecommended: yes, one test in the fixture's own suite; no suite wrapper.\n\nQ4 - Scope. Open entries on files this spec edits anyway: minor-873cd14e (agent descriptions still say Read-only), minor-beeecca4 (double 'after writing' sentence in 5 agent docs), concern-09a2259b with skipped-0f3d035d (agents/implementer.md still says explorer holds the facts and does not explain id-only findings). Fold them in, or leave them in the backlog?\nRecommended: fold in these 3, since the same agent docs change for out; leave minor-c9dd84b3 out unless Q1 is (b).\n\nQ5 - Stale backlog. later-3f1b99b0 (delivered by runner-exit-in-body) and later-0fc71396 (delivered by no-free-text-in-runner) are still open in harness/memory. Close them now, by hand, outside this spec?\nRecommended: yes, now; they are history, not work.\n",
+          "answer": "de acuerdo con todas las recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo todo como recomiendas. pero si midamos el token growth. tengamos esa estimación",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo todo como recomiendas",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

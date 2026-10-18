@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "source": "hand-written bootstrap (R33.Q1); /harness:onboard replaces it",
   "commands": {
     "test": "npm test",
@@ -45,7 +45,7 @@
     },
     {
       "id": "P7",
-      "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade. A catch that swallows an error (empty or silent) is a deliberate corner: it carries a ponytail: comment naming what is lost, or it rethrows or records the failure.",
+      "rule": "ponytail ladder applies. Each deliberate corner has a ponytail: comment with ceiling and upgrade. A catch that swallows an error (empty or silent) is a deliberate corner: it carries a ponytail: comment naming what is lost, or it rethrows or records the failure. Reviewer checks every catch block in the diff, including in tests and agent-file code, before approving.",
       "enforced_by": "review",
       "check": "reviewer"
     },

@@ -1,0 +1,7 @@
+{
+  "id": "tokens-growth.2",
+  "dictation": "Cap per-item context: give each worker only the spec items and files it touches, not the whole phase. Warn at the gate when an item's estimated tokens exceed the mean of the last runs by 100 percent, and ask for a split into smaller buildable slices. Expected effect: Token use per run stops doubling against the recent mean, because oversized items are split before they run.",
+  "evidence": [
+    "phase items"
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "id": "agent-output-and-test-commits",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 4,
+  "goal": {
+    "text": "The workflow asks a file-writing agent again when it skips its output file, before any runner or CLI call. npm test never commits into the repo that runs it.",
+    "source": {
+      "answer": "R1.Q1"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The workflow asks again a file-writing agent that names no output file, before it spends a runner and a CLI call on a missing file.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The HEAD of the repo that runs npm test does not move.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "O3",
+      "text": "A final-fix agent gets the path of the spec worktree instead of finding it with git worktree list.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "O4",
+      "text": "Each agent description says what the agent may write.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Every agent that writes a file at payload.out is asked through askFile, which keeps how to ask it again with retry {file, error_id}; the implementer, refuter, reviewer, ponytail reviewer, adjudicator, explorer, final fix and final reviewer all go through it.",
+      "file": "workflows/run.mjs",
+      "symbol": "askFile",
+      "lines": [
+        106,
+        111
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F2",
+      "claim": "The structured result schemas IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE hold only ids, severities, statuses and counts; none names the file the agent wrote.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        20,
+        27
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F3",
+      "claim": "The final fix wave payload holds item, the findings input, out and fix_round but no worktree; its prompt tells the agent to find the worktree that has the spec branch checked out with git worktree list.",
+      "file": "workflows/run.mjs",
+      "symbol": "fixWave",
+      "lines": [
+        322,
+        326
+      ],
+      "blob": "2a44f284a0d8442b0cc6bdb7dac0c37601c5224f"
+    },
+    {
+      "id": "F4",
+      "claim": "On a fix round the default implementer stub of the workflow test fixture runs git commit in d.worktree; for the final fix wave d.worktree is undefined, so execFileSync runs git in the process cwd, the repo that runs npm test, and leaves an empty 'final: fix' commit there.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        80,
+        86
+      ],
+      "blob": "5a38e857d4cd03fd6b3f0bbba88e47f2b369bffc"
+    },
+    {
+      "id": "F5",
+      "claim": "The fixture helper git(cwd, ...args) passes cwd to execFileSync without checking it.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        14,
+        14
+      ],
+      "blob": "5a38e857d4cd03fd6b3f0bbba88e47f2b369bffc"
+    },
+    {
+      "id": "F6",
+      "claim": "test/s5-run.test.mjs alone leaves HEAD in place; the full suite without it still adds 2 empty 'final: fix' commits to the repo under test.",
+      "file": "test/s5-run.test.mjs",
+      "blob": "c79fb3710c422994f321b5585ab70334042548d2"
+    },
+    {
+      "id": "F7",
+      "claim": "The frontmatter description of the reviewer still says Read-only although it writes its output file; the refuter, adjudicator and explorer descriptions say the same.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        3,
+        3
+      ],
+      "blob": "b4be17a9d4be858fc00a20a695eb81bb1b5de82f"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The structured result of every file-writing agent carries out, the path it wrote, and askFile compares it with the prompt's out. The CLI refusal and the agent-file retry of 0.3.0 stay as the proof that the file exists and is valid.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The final fix wave payload carries worktree, the spec worktree path, and the fixture git() helper refuses a missing cwd.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "One test covers the outer HEAD: it runs a final fix wave through the fixture and checks the HEAD of the repo that runs the tests. No wrapper around the whole suite.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "askFile asks again once on a missing or different out, with retry {file, error_id: 'NOOUT'}, and the agent docs say NOOUT means the file was not written; a second miss goes on to the CLI call, which refuses the file and starts the 0.3.0 retry.",
+      "risk": "An agent that fills out without calling Write still costs a runner and a CLI call.",
+      "signal": "A record or merge refusal for a missing agent file after a result whose out matched."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run workflow askFile and fixWave (workflows/run.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "workflow test fixture (test/support/wf-fixture.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "agent docs (agents/implementer.md, reviewer.md, refuter.md, adjudicator.md, explorer.md)"
+    },
+    {
+      "id": "U4",
+      "name": "harness lint plan (rule P15)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "workflow",
+      "text": "The structured result schema of every file-writing agent (IMPL, REVIEW, FINAL, VERDICTS, RULINGS, EXPLORE) requires field out, the path the agent wrote.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "workflow",
+      "text": "askFile asks the same agent again with retry when the result's out differs from the prompt's out, before any runner or CLI call.",
+      "source": {
+        "quote": "askFile in workflows/run.mjs asks the same agent again with retry when the result's out differs from the prompt's out, before any runner or CLI call"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "agents",
+      "text": "The implementer, reviewer, refuter, adjudicator and explorer docs say the structured result holds out, the path of the file the agent wrote.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "workflow",
+      "text": "The final fix wave payload carries worktree, the path of the spec worktree.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O3"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "tests",
+      "text": "The fixture git() helper throws when cwd is missing.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "tests",
+      "text": "A test runs a final fix wave through the fixture and asserts that the HEAD of the repo that runs the tests does not move.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "agents",
+      "text": "The reviewer, refuter, adjudicator and explorer descriptions no longer say Read-only: each says the agent writes only its output file.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "priority": "must",
+      "serves": [
+        "O4"
+      ]
+    },
+    {
+      "id": "R8",
+      "area": "plan",
+      "text": "Each plan item stays within the plan slice limits of the constitution.",
+      "source": {
+        "quote": "keep each item within the plan slice limits"
+      },
+      "serves": [
+        "O1",
+        "O2"
+      ],
+      "priority": "must",
+      "scenarios": [
+        "S6"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A reviewer that skips its file is asked again before merge",
+      "surface": "U1",
+      "given": [
+        "a reviewer whose first result for W1 has no out and writes no file, and whose second result has out and a valid file"
+      ],
+      "when": "the run workflow runs W1",
+      "then": [
+        "the workflow asks the reviewer again with retry before any merge runner starts",
+        "W1 merges with no merge refusal in the log"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Every file-writing agent result requires out",
+      "surface": "U1",
+      "given": [
+        "the result schemas IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE"
+      ],
+      "when": "the test checks a result without out against each of them",
+      "then": [
+        "each schema rejects it"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A final fix wave commits in the spec worktree only",
+      "surface": "U2",
+      "given": [
+        "a fixture run with a Minor finding sent to the final fix wave, and an implementer stub that commits in d.worktree"
+      ],
+      "when": "the run workflow runs to the end",
+      "then": [
+        "the final fix payload worktree is the spec worktree of the fixture",
+        "the HEAD of the repo that runs the tests is the same before and after"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The fixture git() helper refuses a missing cwd",
+      "surface": "U2",
+      "given": [
+        "the fixture git() helper"
+      ],
+      "when": "a test calls it with cwd undefined",
+      "then": [
+        "it throws and runs no git command"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Agent docs name out and drop Read-only",
+      "surface": "U3",
+      "given": [
+        "agents/implementer.md, reviewer.md, refuter.md, adjudicator.md and explorer.md"
+      ],
+      "when": "the agent docs test reads them",
+      "then": [
+        "each names out in its structured result",
+        "no description of the reviewer, refuter, adjudicator or explorer says Read-only"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "The plan stays within the slice limits",
+      "surface": "U4",
+      "given": [
+        "the plan of this spec"
+      ],
+      "when": "harness lint plan runs on it",
+      "then": [
+        "no item fails P15"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A true single channel that takes ids and severities from the signed CLI output instead of the structured result. It gets its own spec if the retro still shows missing files.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "minor-c9dd84b3, refute() running on the first reviewer result before merge sees a refused review file.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "A wrapper around the whole node --test suite that checks the outer HEAD.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-13T11:40:39Z",
+    "sha256": "7aeace788b6f0bcf0542292a7284cbfa6d5b46e520af2ccbf2a04ec9cb3165b5",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Two defects left after 0.3.0, as two independent buildable items.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "This run is also the first live run of 0.3.0, so it exercises exit-in-body and the agent-file retry for real.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "later-c38a3e00: an agent that must write its output file has a second channel, the structured result the workflow asks for with a schema.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "With 0 findings the sonnet reviewer of agent-file-retry W6 answered the structured result {findings: []} and never called Write, twice in a row, so merge exited 2 on a missing review-0.json (evidence agent-file-retry-202610122340-W6-1b4830a6 and W6-985ebec0).",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Since 0.3.0 that costs one retry instead of a failed run, but the retry should not be needed.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Wanted: one channel, the file.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "The workflow script has no file access (only runners touch disk), so it cannot check the file itself.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Proposal: the structured result schema of every agent that writes a file requires field out, the path it wrote, and askFile in workflows/run.mjs asks the same agent again with retry when the result's out differs from the prompt's out, before any runner or CLI call; the CLI refusal and the 0.3.0 retry stay as the real check.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "It covers every role that writes a file (reviewer, refuter, adjudicator, implementer, explorer, final reviewer), not only the reviewer.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Dropping the structured result entirely is out: the workflow branches on its ids, severities and counts.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "later-a9f8b572: test/s5-run.test.mjs lines 365 and 378 run git commit --allow-empty -m 'final: fix' in join(fx.dir, '.harness/wt/spec-s').",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "When that dir is not a repo of its own, git walks up and commits into the enclosing repo, so each npm test leaves empty 'final: fix' commits on the branch under test: they reached main twice and a run branch 15 times.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Wanted: the stub commits only inside the fixture repo, and a test that the HEAD of the outer repo does not move while the suite runs.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Both are small; keep each item within the plan slice limits.",
+      "label": "lost_intent",
+      "ref": "R8"
+    }
+  ]
+}

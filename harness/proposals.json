@@ -152,8 +152,8 @@
     ],
     "expected_effect": "Silent catches without a ponytail: comment stop reaching review findings, because the reviewer is told to check every catch block in the diff.",
     "id": "finding-P7.2",
-    "status": "pending",
-    "at": "2026-10-13T02:09:26.898Z"
+    "status": "accepted",
+    "at": "2026-10-13T11:40:40.009Z"
   },
   {
     "target": "harness",
@@ -163,8 +163,8 @@
     ],
     "expected_effect": "Token use per run stops doubling against the recent mean, because oversized items are split before they run.",
     "id": "tokens-growth.2",
-    "status": "pending",
-    "at": "2026-10-13T02:09:26.952Z"
+    "status": "accepted",
+    "at": "2026-10-13T11:40:40.063Z"
   },
   {
     "target": "project",
@@ -174,7 +174,8 @@
     ],
     "expected_effect": "P3 is again the full rule, not the delta text from amendment A1, so the reviewer judges against the whole rule.",
     "id": "gate-runner-exit-in-body-202610130145-1.1",
-    "status": "pending",
-    "at": "2026-10-13T02:09:27.010Z"
+    "status": "rejected",
+    "at": "2026-10-13T11:40:40.115Z",
+    "reason": "P3 already holds this exact text: the correction was applied by hand at gate 2 of runner-exit-in-body (R3.Q1)."
   }
 ]
