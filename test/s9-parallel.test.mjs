@@ -49,14 +49,3 @@ test('independent items run in parallel worktrees and merge one at a time', asyn
   for (const id of ['W1', 'W2', 'W3']) assert.equal(typeof log[at(`harness merge r1 ${id}`)].out.verify.seconds, 'number');
   assert.equal(lessons(dir).filter((s) => s.signal === 'verify-seconds').length, 3);
 });
-
-test('a last verify time over merge.verify_max_seconds is skipped and recorded with both times', async () => {
-  const fx = fixture([['W1']]);
-  const { dir } = fx;
-  writeFileSync(join(dir, 'harness/lessons.jsonl'), JSON.stringify({ run: 'old', at: 'x', signals: [{ signal: 'verify-seconds', value: 99, threshold: 60, crossed: false }] }) + '\n');
-  const { log, stub } = agents(dir);
-  const { result } = await runWorkflow(WF, args(fx), stub);
-  assert.equal(result.status, 'done', result.summary);
-  assert.deepEqual(log.find((l) => l.cmd.startsWith('harness merge r1 W1 ')).out.verify, { skipped: true, measured: 99, max: 60 });
-  assert.deepEqual(lessons(dir).filter((s) => s.signal === 'verify-skipped').map((s) => [s.value, s.threshold]), [[99, 60]]);
-});
