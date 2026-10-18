@@ -665,5 +665,38 @@
     "id": "backlog-open-minor-a6b9b956.1",
     "status": "accepted",
     "at": "2026-10-18T21:06:12.774Z"
+  },
+  {
+    "target": "harness",
+    "change": "Add one test in test/s10-merge-fail.test.mjs (beside the merge.json case at line 56). Run finish once so it fails and leaves finish.json, then run it again so it passes, and assert finish.json is gone. No code change in lib/cmd/finish.mjs, since the rmSync(out, {force: true}) at line 62 is already correct. Then close minor-4c010e4a.",
+    "evidence": [
+      "minor-4c010e4a"
+    ],
+    "expected_effect": "The finish.json half of R2 is covered by a test, so a regression that leaves a stale finish.json after a passing finish no longer goes unnoticed. The minor stops sitting in the backlog.",
+    "id": "backlog-open-minor-4c010e4a.1",
+    "status": "pending",
+    "at": "2026-10-18T21:50:24.439Z"
+  },
+  {
+    "target": "harness",
+    "change": "In lib/cmd/summary.mjs, remove the module-level mutable `unreadable` array. Have lines() return the rows together with the unreadable count (or take a local collector from run()), and delete the reset line in run(). Behavior stays the same and the existing summary tests must pass. Then close minor-6dbe5e2c.",
+    "evidence": [
+      "minor-6dbe5e2c"
+    ],
+    "expected_effect": "summary no longer depends on hidden shared state that run() has to reset, so a second call in the same process can't see stale unreadable entries. The minor stops sitting in the backlog.",
+    "id": "backlog-open-minor-6dbe5e2c.1",
+    "status": "pending",
+    "at": "2026-10-18T21:50:24.498Z"
+  },
+  {
+    "target": "harness",
+    "change": "Find where a run enters the final phase and builds the final fix wave. On a resumed run, take the same path that W2 added for a first-time run: when the resumed run reaches the final phase again, add every open minor whose origin.run is this run and whose origin.item is 'final' to the final fix wave, with no triage. Close them only after the wave passes its checks. If the wave fails, leave them open so the next resume picks them up again. Add a test that builds a run whose first final wave failed with open final-origin minors, resumes it, and asserts that (a) the minors are in the new final wave and (b) they are closed after the wave passes.",
+    "evidence": [
+      "gate-close-final-minors-202610182131-1"
+    ],
+    "expected_effect": "A failed final wave no longer leaves final-origin minors open forever. The resume re-attempts them and closes them once the wave passes.",
+    "id": "gate-close-final-minors-202610182131-1.1",
+    "status": "pending",
+    "at": "2026-10-18T21:50:24.553Z"
   }
 ]

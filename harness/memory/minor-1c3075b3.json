@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger close-final-minors-202610182131/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "close-final-minors-202610182131",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:193 Every minor entry still gets add_when 'The final review triages it: fix in the final wave or keep in backlog.' Under D1 this is wrong for entries the final record files (origin.item final): the final reviewer never triages them, and they always go to the final fix wave (workflows/run.mjs:363). Give final-origin entries an add_when that matches, for example 'The final fix wave fixes it.'",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-1c3075b3"
+}
