@@ -176,7 +176,7 @@ async function refute(id, round, findings, files, n, ctx, label) {
   if (!n || !targets.length) return [];
   const names = Array.from({ length: n }, (_, k) => `refute-${round}-${k + 1}.json`);
   await Promise.all(names.map((name, k) => askFile(
-    `Try to refute each finding below by its id; the files hold their text.${ctx.branch ? ` Read each file from the branch with \`git show ${ctx.branch}:<path>\`; the project root has another branch checked out.` : ''}`,
+    `Try to refute each finding below by its id; the files hold their text. Read the files list directly by its absolute paths.${ctx.branch ? ` Use \`git show ${ctx.branch}:<path>\` only for the source files the findings cite; the project root has another branch checked out.` : ''}`,
     { ...ctx, findings: targets, files: files.map((f) => fileOf(id, f)), out: fileOf(id, name) },
     { agentType: 'harness:refuter', label: `${label}:refute${n > 1 ? k + 1 : ''}`, schema: VERDICTS },
   )));

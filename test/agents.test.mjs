@@ -56,3 +56,19 @@ test('S5: each agent doc names out in its structured result, and no reviewer, re
     }
   }
 });
+
+const RUN = readFileSync(join(AGENTS, '..', 'workflows', 'run.mjs'), 'utf8');
+
+test('S4: implementer.md and the workflows/run.mjs implementer prompt both name fix_round, findings, files, ledger and explorer', () => {
+  const doc = readFileSync(join(AGENTS, 'implementer.md'), 'utf8');
+  for (const name of ['fix_round', 'findings', 'files', 'ledger', 'explorer']) assert.ok(doc.includes(`\`${name}\``), `implementer.md names ${name}`);
+  assert.match(RUN, /\.\.\.\(wt\.explorer && \{ explorer: wt\.explorer \}\)/);
+  assert.match(RUN, /implementNext\(\{ fix_round: round \+ 1, \.\.\.previous \}/);
+  assert.match(RUN, /previous = \{ findings: open, files: [^\n]*, ledger: m\.out\.ledger, ledger_file \}/);
+});
+
+test('S8: the refute prompt says to read the files list by absolute path and to use git show only for cited source files', () => {
+  assert.ok(RUN.includes('Read the files list directly by its absolute paths.'));
+  assert.ok(RUN.includes('Use \\`git show ${ctx.branch}:<path>\\` only for the source files the findings cite'));
+  assert.ok(!RUN.includes('Read each file from the branch'));
+});
