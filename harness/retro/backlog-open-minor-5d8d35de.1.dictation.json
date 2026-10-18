@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-5d8d35de.1",
+  "dictation": "Same item as minor-31e01691: fix agents/implementer.md:11 to describe the explorer path and the finding ids. Add a small test that fails when the field names in the md differ from those in the run.mjs prompt. Expected effect: The md and the workflow stop drifting apart. The minor leaves the backlog.",
+  "evidence": [
+    "minor-5d8d35de"
+  ]
+}

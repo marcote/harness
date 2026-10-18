@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-a8dad640.1",
+  "dictation": "Same item as minor-1e1fc1e3 and minor-1ee82856. Drop fence_outside from the failure output of lib/cmd/check.mjs when s13-backlog moves to check.json. The evidence file already has the field. Expected effect: The check output matches the spec shape. The three duplicate minors close together.",
+  "evidence": [
+    "minor-a8dad640"
+  ]
+}

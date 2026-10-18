@@ -1,0 +1,411 @@
+{
+  "id": "proposal-cleanup-2",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 5,
+  "goal": {
+    "text": "lets tackle new proposals",
+    "source": {
+      "quote": "lets tackle new proposals"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Each of the 13 new proposals is decided, and the problems of the accepted ones are fixed in the code.",
+      "source": {
+        "quote": "lets tackle new proposals"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "merge takes its last measure from the last 'verify-seconds' signal of any lessons line and skips the full verify when it exceeds merge.verify_max_seconds; a skipped verify takes no new measure.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        60,
+        79
+      ],
+      "blob": "9a208a7f8c920362409a5614a89f87c38a4e9363"
+    },
+    {
+      "id": "F2",
+      "claim": "retro writes a 'verify-seconds' signal whose value is the percent growth of this run's verify seconds, not seconds, under the same signal name merge reads.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        118,
+        124
+      ],
+      "blob": "7f7c4dfeadb050024a6602ed31c4e42d820b857f"
+    },
+    {
+      "id": "F3",
+      "claim": "In run proposal-cleanup-202610181604 the first merge (W4) measured 83.4 s against the default maximum 60, so the 7 later merges skipped verify; the 58 and 72 retro values were percents."
+    },
+    {
+      "id": "F4",
+      "claim": "check's failure output carries fence_outside, while <item>.check.json already holds fence_outside, checks, lines and debt.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        60,
+        98
+      ],
+      "blob": "0ec437bb332fdc6fa12ee8b62de6fef3e2fcd019"
+    },
+    {
+      "id": "F5",
+      "claim": "test/s13-backlog.test.mjs reads fence_outside from the check output at lines 107 and 114.",
+      "file": "test/s13-backlog.test.mjs",
+      "lines": [
+        107,
+        114
+      ],
+      "blob": "a3e2fc4705257b675649fac85828ab0047574a0e"
+    },
+    {
+      "id": "F6",
+      "claim": "agents/implementer.md:11 names fix_round, findings, files, ledger and explorer, which match the fields implement() sends today; no test keeps them in step.",
+      "file": "agents/implementer.md",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "6816efe29cfec55012718fae9d369fbb1829c02b"
+    },
+    {
+      "id": "F7",
+      "claim": "The refuter prompt tells it to read each file from the branch with git show, but files holds absolute paths under .harness/runs, which are untracked.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        176,
+        182
+      ],
+      "blob": "54ff9d8987210927cb3321fdca14d1c738ab7339"
+    },
+    {
+      "id": "F8",
+      "claim": "The s10 merge-fail test asserts only that 'exited 1' is absent from the merge output, not the 'bad' text with 'é'.",
+      "file": "test/s10-merge-fail.test.mjs",
+      "lines": [
+        11,
+        50
+      ],
+      "blob": "3e9151152cd45fe701925ef592eb58146b7c576c"
+    },
+    {
+      "id": "F9",
+      "claim": "test/summary.test.mjs writes ledger.jsonl, errors.jsonl and retro.json by hand and never runs harness retro.",
+      "file": "test/summary.test.mjs",
+      "lines": [
+        40,
+        45
+      ],
+      "blob": "b8d72a0b63e70785392f7579628bd37a89fb3191"
+    },
+    {
+      "id": "F10",
+      "claim": "test/run-error.test.mjs:11 ends a declaration with ';;'.",
+      "file": "test/run-error.test.mjs",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "5da0d4d783fe04ca4ec2c079451500545f930a0c"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The merge verify stays time-limited, with merge reading only its own verify measures and re-measuring on the first merge of each run, instead of a skip reason.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The memory entries of the accepted proposals get status done by hand at the release after delivery, as for proposal-cleanup.",
+      "risk": "Entries stay open and their backlog signals cross again.",
+      "signal": "A backlog-open-minor signal for one of these ids crosses in a run after delivery."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness merge (lib/cmd/merge.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "harness check (lib/cmd/check.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "agent docs and workflow prompts (agents/implementer.md, workflows/run.mjs)"
+    },
+    {
+      "id": "U4",
+      "name": "harness summary and harness retro"
+    },
+    {
+      "id": "U5",
+      "name": "test files"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "merge",
+      "text": "merge reads its last verify measure only from verify seconds that merge itself recorded, never from retro's verify-seconds percent values.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "merge",
+      "text": "The first merge of each run runs the full verify and records a new measure, whatever the last measure was.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "check",
+      "text": "The check failure output carries no fence_outside, and test/s13-backlog.test.mjs reads fence_outside from <item>.check.json.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "tests",
+      "text": "Q4 of R1.Q1 (backlog-open-minor-5d8d35de.1, add drift test): a test fails when the field names agents/implementer.md gives for fix rounds and the explorer differ from the fields the workflows/run.mjs implementer prompt sends.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "tests",
+      "text": "The s10 merge-fail test asserts that the 'bad' text with 'é' is absent from the merge output.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "tests",
+      "text": "The summary test builds its failed-run fixture with harness retro and asserts that summary prints the status and error retro wrote.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "tests",
+      "text": "test/run-error.test.mjs drops the stray ';;'.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "workflow",
+      "text": "The refuter prompt says to read the files list directly by its absolute paths, and to use git show only for the source files the findings cite.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "merge ignores retro percents",
+      "surface": "U1",
+      "given": [
+        "a run whose first merge recorded verify seconds 50, then a retro lesson with verify-seconds 95, and merge.verify_max_seconds 90"
+      ],
+      "when": "the second merge of that run runs",
+      "then": [
+        "it runs the full verify, because its last measure is 50"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "The first merge of a run re-measures",
+      "surface": "U1",
+      "given": [
+        "an earlier run whose merge recorded verify seconds 120, and merge.verify_max_seconds 90"
+      ],
+      "when": "the first merge of a new run runs",
+      "then": [
+        "it runs the full verify and records a new verify-seconds measure",
+        "the second merge of that run skips verify when the new measure exceeds 90"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "fence_outside lives in the evidence file",
+      "surface": "U2",
+      "given": [
+        "an item whose commit touches a file outside its fence"
+      ],
+      "when": "harness check fails on it",
+      "then": [
+        "the check output has no fence_outside field",
+        "<item>.check.json holds the file in fence_outside"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "implementer.md and the implementer prompt name the same fields",
+      "surface": "U3",
+      "given": [
+        "agents/implementer.md and workflows/run.mjs"
+      ],
+      "when": "the agent docs test compares them",
+      "then": [
+        "each of fix_round, findings, files, ledger and explorer appears in both"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "No check text reaches the merge output",
+      "surface": "U5",
+      "given": [
+        "a merge whose check prints it's \"bad\" é and exits 1"
+      ],
+      "when": "the s10 test reads the merge output",
+      "then": [
+        "neither 'exited 1' nor the 'bad' text appears in it"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "summary reads what retro wrote",
+      "surface": "U4",
+      "given": [
+        "a failed run whose retro.json was written by harness retro with --status failed and an error ref"
+      ],
+      "when": "harness summary runs",
+      "then": [
+        "it prints the failed status and the error line retro recorded"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "No empty statement in the run-error test",
+      "surface": "U5",
+      "given": [
+        "test/run-error.test.mjs"
+      ],
+      "when": "the test file is read",
+      "then": [
+        "it holds no ';;'"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "The refuter prompt names how to read files",
+      "surface": "U3",
+      "given": [
+        "workflows/run.mjs"
+      ],
+      "when": "the agent docs test reads the refute prompt",
+      "then": [
+        "it says to read the files list by absolute path and to use git show only for cited source files"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "finding-P7.4: a required list of catch blocks in each review.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "verify-skipped-merges.2: a skip_reason in the merge record.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "backlog-open-minor-31e01691.1: already fixed in agents/implementer.md.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "backlog-open-minor-6b380f18.1 and backlog-open-minor-73b11937.1: already fixed.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T17:06:19Z",
+    "sha256": "aef20e09ffce07b7d187d422e66121b664063cd382d9774c3b39c978d3414a56",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

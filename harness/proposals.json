@@ -406,8 +406,9 @@
     ],
     "expected_effect": "P7 stays a reviewer check, and the reviewer can no longer skip a catch block unnoticed. Swallowing catches get found in review, not in the final review.",
     "id": "finding-P7.4",
-    "status": "pending",
-    "at": "2026-10-18T16:20:05.980Z"
+    "status": "rejected",
+    "at": "2026-10-18T17:02:20.974Z",
+    "reason": "R1.Q1 (Q1): the reviewer already checks every catch through P7 in its principles, and the newest evidence (proposal-cleanup W3) shows it catching them; a required catch list would cost about 5-10k tokens per run for no new catch."
   },
   {
     "target": "harness",
@@ -423,8 +424,9 @@
     ],
     "expected_effect": "Skips that are by design stop firing the signal. A skip caused by the time limit stands out, and the finish run still runs the full verify.",
     "id": "verify-skipped-merges.2",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.034Z"
+    "status": "rejected",
+    "at": "2026-10-18T17:02:21.038Z",
+    "reason": "R1.Q1 (Q2): every skip is last > max, so a skip_reason would always be time-limit. Spec proposal-cleanup-2 fixes the real defects instead: merge reads only merge-written verify seconds (not retro percent lines) and re-measures on the first merge of each run."
   },
   {
     "target": "harness",
@@ -434,8 +436,8 @@
     ],
     "expected_effect": "The test proves that no check output reaches the merge output. The minor leaves the backlog.",
     "id": "backlog-open-minor-0e13d21b.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.088Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.466Z"
   },
   {
     "target": "harness",
@@ -445,8 +447,8 @@
     ],
     "expected_effect": "The check output matches the {head?, findings} contract. Three duplicate minors close together.",
     "id": "backlog-open-minor-1e1fc1e3.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.142Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.250Z"
   },
   {
     "target": "harness",
@@ -456,8 +458,8 @@
     ],
     "expected_effect": "The removed evidence is kept in check.json. The output stops carrying a field outside the spec shape.",
     "id": "backlog-open-minor-1ee82856.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.196Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.306Z"
   },
   {
     "target": "harness",
@@ -467,8 +469,9 @@
     ],
     "expected_effect": "A real fix round no longer gets an implementer prompt that contradicts its input. Two duplicate minors close together.",
     "id": "backlog-open-minor-31e01691.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.251Z"
+    "status": "rejected",
+    "at": "2026-10-18T17:02:21.091Z",
+    "reason": "R1.Q1 (Q4): already fixed; agents/implementer.md:11 names the explorer path and the finding ids with files and ledger, matching workflows/run.mjs. The drift test goes in via 5d8d35de."
   },
   {
     "target": "harness",
@@ -478,8 +481,8 @@
     ],
     "expected_effect": "The md and the workflow stop drifting apart. The minor leaves the backlog.",
     "id": "backlog-open-minor-5d8d35de.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.304Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.412Z"
   },
   {
     "target": "harness",
@@ -489,8 +492,9 @@
     ],
     "expected_effect": "The test title says what the test covers. The minor leaves the backlog.",
     "id": "backlog-open-minor-6b380f18.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.358Z"
+    "status": "rejected",
+    "at": "2026-10-18T17:02:21.144Z",
+    "reason": "R2.Q1 (Q6): already fixed; the test title no longer says with file flags."
   },
   {
     "target": "harness",
@@ -500,8 +504,9 @@
     ],
     "expected_effect": "A failing assertion prints a useful message instead of 'undefined'.",
     "id": "backlog-open-minor-73b11937.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.411Z"
+    "status": "rejected",
+    "at": "2026-10-18T17:02:21.198Z",
+    "reason": "R2.Q1 (Q7): already fixed; test/s5-run.test.mjs no longer reads result.summary."
   },
   {
     "target": "harness",
@@ -511,8 +516,8 @@
     ],
     "expected_effect": "The test proves the chain from retro to summary. It no longer passes on hand-built fixtures.",
     "id": "backlog-open-minor-8954b1dc.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.465Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.520Z"
   },
   {
     "target": "harness",
@@ -522,8 +527,8 @@
     ],
     "expected_effect": "The minor leaves the backlog.",
     "id": "backlog-open-minor-a52298a7.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.519Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.573Z"
   },
   {
     "target": "harness",
@@ -533,8 +538,8 @@
     ],
     "expected_effect": "The check output matches the spec shape. The three duplicate minors close together.",
     "id": "backlog-open-minor-a8dad640.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.574Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.359Z"
   },
   {
     "target": "harness",
@@ -544,7 +549,7 @@
     ],
     "expected_effect": "The refuter stops trying to run git show on untracked files under .harness/runs. The minor leaves the backlog.",
     "id": "backlog-open-minor-baeffa82.1",
-    "status": "pending",
-    "at": "2026-10-18T16:20:06.633Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:02:21.627Z"
   }
 ]

@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-baeffa82.1",
+  "dictation": "In workflows/run.mjs:149, change the final-phase refuter prompt. Tell it to read the agent files by their absolute paths in `files`. Tell it to use `git show <branch>:<path>` only for the source files the findings cite. Expected effect: The refuter stops trying to run git show on untracked files under .harness/runs. The minor leaves the backlog.",
+  "evidence": [
+    "minor-baeffa82"
+  ]
+}

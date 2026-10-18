@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-0e13d21b.1",
+  "dictation": "Add a test-hygiene item to the next cleanup spec. In test/s10-merge-fail.test.mjs:50, also assert that the 'bad' text containing 'é' is absent from the merge output. Expected effect: The test proves that no check output reaches the merge output. The minor leaves the backlog.",
+  "evidence": [
+    "minor-0e13d21b"
+  ]
+}

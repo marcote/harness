@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-1e1fc1e3.1",
+  "dictation": "Fold into one item with minor-1ee82856 and minor-a8dad640, which describe the same defect. Drop fence_outside from the failure output of lib/cmd/check.mjs. Change test s13 to read check.json. Expected effect: The check output matches the {head?, findings} contract. Three duplicate minors close together.",
+  "evidence": [
+    "minor-1e1fc1e3"
+  ]
+}

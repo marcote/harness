@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-a52298a7.1",
+  "dictation": "Delete the stray second semicolon after the odd-file declaration in test/run-error.test.mjs:13. Do this together with the other test-hygiene minors in the same item. Expected effect: The minor leaves the backlog.",
+  "evidence": [
+    "minor-a52298a7"
+  ]
+}

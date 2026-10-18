@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-8954b1dc.1",
+  "dictation": "In test/summary.test.mjs:40, build ledger.jsonl, errors.jsonl and retro.json with the retro command's own output. Assert that the status and error written by retro are the ones summary reads. Expected effect: The test proves the chain from retro to summary. It no longer passes on hand-built fixtures.",
+  "evidence": [
+    "minor-8954b1dc"
+  ]
+}

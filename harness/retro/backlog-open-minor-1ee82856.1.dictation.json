@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-1ee82856.1",
+  "dictation": "Same item as minor-1e1fc1e3. Drop fence_outside from lib/cmd/check.mjs. Also make check.json store the evidence that was removed from the output (checks, lines, debt), not only findings, so the concern's claim that the evidence stays there is true. Expected effect: The removed evidence is kept in check.json. The output stops carrying a field outside the spec shape.",
+  "evidence": [
+    "minor-1ee82856"
+  ]
+}

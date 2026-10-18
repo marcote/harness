@@ -1,0 +1,38 @@
+{
+  "dictation": "lets tackle new proposals",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - finding-P7.4 (reviewer lists every catch block, required schema field)**: P7 (\"Reviewer checks every catch block in the diff\") already reaches the reviewer through the principles field; agents/reviewer.md does not name catches. The newest evidence (proposal-cleanup W3) was the reviewer catching ponytail comments without an upgrade path, so the check worked. A required list costs about 5-10k tokens per run. Options: (A) reject: the reviewer already checks catches and the evidence shows it working; (B) accept lighter: one line in agents/reviewer.md naming the catch check, no schema change; (C) accept as written.\n\nRecommended: A.\n\n**Q2 - verify-skipped-merges.2 (skip_reason in the merge record)**: Every skip is `last > max`, so a skip_reason would always be 'time-limit' and adds nothing. The real defects: merge.mjs takes the last 'verify-seconds' value from any lessons line, including retro's percent-growth lines (the 58 and 72 were percents), and a skipped merge never re-measures, so one slow measure (83.4 s at W4 against the default 60) skipped all 7 later merges. Options: (A) reject skip_reason; instead read only merge-written verify seconds and re-measure on the first merge of each run; (B) reject skip_reason; fix only the lesson filter; (C) accept as written; (D) reject, change nothing.\n\nRecommended: A, about 3 lines in merge.mjs plus 1 test.\n\n**Q3 - fence_outside group (backlog-open-minor-1e1fc1e3.1, -1ee82856.1, -a8dad640.1)**: One defect: lib/cmd/check.mjs:64 puts fence_outside into the failure output, and test/s13-backlog.test.mjs reads it there. The evidence 1ee82856 wants stored already lives in <item>.check.json. Options: (A) accept as one fix: drop fence_outside from the check output and point the s13 test at <item>.check.json; the extra clause of 1ee82856 is already met; (B) reject all three.\n\nRecommended: A.\n\n**Q4 - implementer.md group (backlog-open-minor-31e01691.1, -5d8d35de.1)**: Already fixed: agents/implementer.md:11 now names the explorer path and the finding ids with files and ledger, matching workflows/run.mjs. Only 5d8d35de's optional md-versus-prompt drift test remains. Options: (A) reject both as already fixed; (B) reject 31e01691 and accept the drift test.\n\nRecommended: A.\n",
+          "answer": "Q1: Reject (Recommended)\nQ2: Fix both bugs (Recommended)\nQ3: Accept as one fix (Recommended)\nQ4: Add drift test\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q5 - backlog-open-minor-0e13d21b.1 (s10 merge-fail assertion)**: Still valid: test/s10-merge-fail.test.mjs:50 asserts only that 'exited 1' is absent from the merge output, not the 'bad' text with 'é'. Options: (A) accept (1 assertion); (B) reject.\n\nRecommended: A.\n\n**Q6 - backlog-open-minor-6b380f18.1 (s10 test title 'with file flags')**: Already fixed: the title no longer says 'with file flags'. Options: (A) reject as already fixed; (B) keep pending.\n\nRecommended: A.\n\n**Q7 - backlog-open-minor-73b11937.1 (s5 assertion messages read result.summary)**: Already fixed: test/s5-run.test.mjs has no result.summary; its assertions use summaryOf(dir) and regexes. Options: (A) reject as already fixed; (B) keep pending.\n\nRecommended: A.\n\n**Q8 - backlog-open-minor-8954b1dc.1 (summary test runs on hand-built retro fixtures)**: Still valid: test/summary.test.mjs:40-45 writes ledger.jsonl, errors.jsonl and retro.json by hand and never runs harness retro, so the retro-to-summary chain is untested (summary misread git.json once before). Medium. Options: (A) accept (build the fixture with harness retro and assert summary reads its status and error); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q9 - backlog-open-minor-a52298a7.1 (stray ';;' in test/run-error.test.mjs:11)**: Still valid. Options: (A) accept (trivial); (B) reject.\n\nRecommended: A.\n\n**Q10 - backlog-open-minor-baeffa82.1 (final-phase refuter prompt)**: Still valid: workflows/run.mjs:179 tells the refuter to read each file with git show, but the files are absolute untracked paths under .harness/runs. Options: (A) accept: say the files are absolute paths to read directly, and git show is only for the source files the findings cite; (B) reject.\n\nRecommended: A.\n",
+          "answer": "Q5: Accept (Recommended)\nQ6+Q7: Reject both: fixed (Recommended)\nQ8: Accept (Recommended)\nQ9+Q10: Accept both (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Approve (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}
