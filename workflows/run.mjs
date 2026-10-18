@@ -291,6 +291,7 @@ async function schedule() {
     // The run error cites the ref the item record cites.
     const ref = e?.ref ?? `AGENT:${i.id}`;
     crash ??= Object.assign(e instanceof Error ? e : new Error(String(e)), { ref });
+    // ponytail: if the BLOCKED record itself fails, the item has no failed record in the ledger; the run error still rethrows through crash with its ref. Ceiling: the missing record; upgrade to surfacing both errors.
     try { await harness('record', run, i.id, '--level', level, '--status', 'BLOCKED', '--error', ref); } catch {}
     return 'failed';
   });
@@ -319,6 +320,7 @@ const FINAL_ITEM = {
 // D5: the final phase records its own outcomes, so the ledger and the report show a final stop or failure.
 // R11: the record cites a ref; a round file (check.json, finish.json) holds the findings the CLI wrote.
 async function failFinal(ref, round) {
+  // ponytail: if the final BLOCKED record fails, the final has no failed record; the thrown fail(ref) still carries the ref. Ceiling: the missing record; upgrade to surfacing both errors.
   try { await harness('record', run, 'final', '--level', level, '--status', 'BLOCKED', '--error', ref, ...(round ? ['--round', round] : [])); } catch {}
   throw fail(ref);
 }
