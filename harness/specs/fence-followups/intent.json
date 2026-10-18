@@ -44,6 +44,17 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Stop W1: broken_plan",
+          "answer": "Stop W1: harness fence desde main (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
