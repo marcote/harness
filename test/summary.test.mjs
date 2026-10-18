@@ -43,3 +43,26 @@ test('harness summary after a run that failed at begin reads failed: begin ERROR
   for (const [f, o] of [['ledger.jsonl', { run: 'r1', item: 'W1', level: 'full', status: 'BLOCKED' }], ['errors.jsonl', { id: 'E-0a1b2c3d', command: 'begin', code: 'ERROR', error: 'untracked file' }], ['retro.json', { status: 'failed', error: 'E-0a1b2c3d' }]]) writeFileSync(join(r, f), JSON.stringify(o) + '\n');
   assert.equal(JSON.parse(spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' }).stdout).summary.split('\n')[0], 'run r1 (full): failed: begin ERROR: untracked file');
 });
+
+test('S4: a ledger.jsonl with 1 line that is not JSON gives the summary line \'1 unreadable lines in ledger.jsonl\'', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness summary ')), r = join(dir, '.harness/runs/r1');
+  mkdirSync(r, { recursive: true });
+  writeFileSync(join(r, 'ledger.jsonl'), JSON.stringify({ run: 'r1', item: 'W1', level: 'full', status: 'DONE', commit: 'abc1234' }) + '\nnot json\n');
+  const out = JSON.parse(spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' }).stdout).summary.split('\n');
+  assert.ok(out.includes('1 unreadable lines in ledger.jsonl'), out.join('\n'));
+});
+
+test('S5: a finished run with 1 ruling, retro signals and report.html prints the trunk, rulings, signals and report lines', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness summary ')), r = join(dir, '.harness/runs/r1');
+  mkdirSync(r, { recursive: true });
+  mkdirSync(join(dir, 'harness/specs/s'), { recursive: true });
+  writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ branching: { trunk: 'main' } }));
+  writeFileSync(join(r, 'git.json'), JSON.stringify({ spec: 'harness/s', slug: 's', base: 'a'.repeat(40), plan: 'b'.repeat(64) }));
+  writeFileSync(join(dir, 'harness/specs/s/delivered.json'), JSON.stringify({ run: 'r1', head: 'cafe123' }));
+  writeFileSync(join(r, 'ledger.jsonl'), JSON.stringify({ run: 'r1', item: 'W1', level: 'full', status: 'DONE', commit: 'abc1234', rulings: [{ deviation: true }] }) + '\n');
+  writeFileSync(join(r, 'retro.json'), JSON.stringify({ status: 'done', signals: [{ signal: 'rework', value: 3, threshold: 2, crossed: true }] }));
+  writeFileSync(join(r, 'report.html'), '<html></html>');
+  const out = JSON.parse(spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' }).stdout).summary.split('\n');
+  assert.equal(out[2], 'trunk main at cafe123');
+  assert.deepEqual(out.slice(3), ['rulings: 1 (1 deviation)', 'signals: rework 3/2 crossed', 'report: .harness/runs/r1/report.html']);
+});
