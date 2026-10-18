@@ -81,7 +81,8 @@
       "depends_on": 3,
       "files": 8,
       "sentences": 20,
-      "breach": 3
+      "breach": 3,
+      "tokens": 100
     }
   },
   "level": "full",
