@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, existsSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -20,4 +20,28 @@ test('a run command error prints code, command and error_id and lands in errors.
   assert.match(line.id, /^E-[0-9a-f]{8}$/);
   assert.ok(line.error.includes('it\'s "é".txt'));
   assert.equal(typeof cli(dir, 'memory', 'show', 'bad/id').out.error, 'string');
+});
+
+test('S1: harness begin .. W1 --from harness/s exits 2 with a usage error and writes no errors.jsonl outside .harness/runs/<run>', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness dots '));
+  mkdirSync(join(dir, '.harness/runs'), { recursive: true });
+  const r = cli(dir, 'begin', '..', 'W1', '--from', 'harness/s');
+  assert.equal(r.code, 2);
+  assert.equal(typeof r.out.error, 'string');
+  assert.equal(existsSync(join(dir, '.harness/errors.jsonl')), false);
+});
+
+test('S7: a failing harness args run x r1 appends its error to .harness/runs/r1/errors.jsonl', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness argsrun '));
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  const r = cli(dir, 'args', 'run', 'x', 'r1');
+  assert.deepEqual(Object.keys(r.out).sort(), ['code', 'command', 'error_id']);
+  const line = JSON.parse(readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8'));
+  assert.deepEqual([line.id, line.command], [r.out.error_id, 'args']);
+});
+
+test('S11: the header comment of bin/harness.mjs says run commands print {code, command, error_id} on a thrown error', () => {
+  const head = readFileSync(BIN, 'utf8').split('\n').slice(0, 6).join('\n');
+  assert.ok(head.includes('{code, command, error_id}'));
+  assert.ok(!head.includes('A thrown error prints {error, code?, data?}'));
 });
