@@ -46,7 +46,8 @@ try {
 } catch (e) {
   const code = e.code ?? (e.exit === 2 ? 'USAGE' : 'ERROR');
   // R11: an error of a command that names a run goes to the run dir; the runner sees only its code and id.
-  const run = RUN_COMMANDS.includes(cmd) ? (cmd === 'args' ? args[0] === 'run' && args[2] : args[0]) : undefined;
+  // `tokens estimate` names a spec dir, not a run: its errors stay in the output.
+  const run = RUN_COMMANDS.includes(cmd) && !(cmd === 'tokens' && args[0] === 'estimate') ? (cmd === 'args' ? args[0] === 'run' && args[2] : args[0]) : undefined;
   if (run && /^[\w.-]+$/.test(run)) {
     const { appendJsonl } = await import('../lib/io.mjs');
     const id = `E-${randomBytes(4).toString('hex')}`;
