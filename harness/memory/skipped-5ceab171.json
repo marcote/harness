@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-output-and-test-commits-202610181408/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "agent-output-and-test-commits-202610181408",
+    "item": "W3"
+  },
+  "kind": "skipped",
+  "text": "comment at specWorktree in lib/git-run.mjs",
+  "add_when": "the fence of an item allows modifying lib/git-run.mjs",
+  "files": [
+    "test/own-plan.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/s5-run.test.mjs"
+  ],
+  "id": "skipped-5ceab171"
+}

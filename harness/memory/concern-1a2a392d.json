@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-output-and-test-commits-202610181408/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "agent-output-and-test-commits-202610181408",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "W3-check-1 not changed: S6 asserts a property of harness/specs/agent-output-and-test-commits/plan.json, which is committed at base, so lintPlan reports no P15 failure there and the test cannot fail at base. It guards the plan against later edits; no W3 code can make it red-before-green. Needs a ruling to waive the red-on-base check for S6.",
+  "files": [
+    "test/own-plan.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/s5-run.test.mjs"
+  ],
+  "id": "concern-1a2a392d"
+}

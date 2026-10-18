@@ -177,5 +177,148 @@
     "status": "rejected",
     "at": "2026-10-13T11:40:40.115Z",
     "reason": "P3 already holds this exact text: the correction was applied by hand at gate 2 of runner-exit-in-body (R3.Q1)."
+  },
+  {
+    "target": "harness",
+    "change": "Add tests in test/args.test.mjs that args-check --hashes and retro --tokens exit 2 for a pair without '=', an empty key, and a non-numeric token.",
+    "evidence": [
+      "minor-3493b99f"
+    ],
+    "expected_effect": "The new pair parsers in args-check.mjs and retro.mjs stop having an untested error path.",
+    "id": "backlog-open-minor-3493b99f.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.269Z"
+  },
+  {
+    "target": "harness",
+    "change": "In bin/harness.mjs:57 reject run ids made only of dots (or use /^[\\w][\\w.-]*$/) so errors.jsonl cannot be written outside .harness/runs/<run>; add one test with '.' and '..'.",
+    "evidence": [
+      "minor-3ccc212e"
+    ],
+    "expected_effect": "A run id of '.' or '..' no longer escapes the runs directory.",
+    "id": "backlog-open-minor-3ccc212e.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.323Z"
+  },
+  {
+    "target": "harness",
+    "change": "In lib/cmd/merge.mjs and finish, delete a stale merge.json/finish.json when the retry succeeds, not only in begin.",
+    "evidence": [
+      "minor-40d33558"
+    ],
+    "expected_effect": "A failed-attempt file no longer survives a later successful merge or finish for W11 to misreport.",
+    "id": "backlog-open-minor-40d33558.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.378Z"
+  },
+  {
+    "target": "harness",
+    "change": "Move the errors.jsonl read-last-line helper into one shared test helper and use it in git-run.test.mjs, s11, s12 and s13 tests.",
+    "evidence": [
+      "minor-739a61ae"
+    ],
+    "expected_effect": "The copied last-line logic in four test files stops diverging.",
+    "id": "backlog-open-minor-739a61ae.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.433Z"
+  },
+  {
+    "target": "harness",
+    "change": "Drop the unused export of isOpen in lib/cmd/record.mjs:33.",
+    "evidence": [
+      "minor-859c5c7b"
+    ],
+    "expected_effect": "No dead public export left that suggests merge.mjs should use it.",
+    "id": "backlog-open-minor-859c5c7b.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.487Z"
+  },
+  {
+    "target": "harness",
+    "change": "Extend test/summary.test.mjs to cover the status, error, trunk (including the constitution read), rulings, signals and not-run lines, not only S8.",
+    "evidence": [
+      "minor-85e88546"
+    ],
+    "expected_effect": "Regressions in most summary lines stop passing unnoticed.",
+    "id": "backlog-open-minor-85e88546.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.541Z"
+  },
+  {
+    "target": "harness",
+    "change": "Change the frontmatter description in agents/reviewer.md, refuter, adjudicator and explorer from 'Read-only.' to say they write only their output file.",
+    "evidence": [
+      "minor-873cd14e"
+    ],
+    "expected_effect": "The agent descriptions stop contradicting their Write tool.",
+    "id": "backlog-open-minor-873cd14e.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.596Z"
+  },
+  {
+    "target": "harness",
+    "change": "Add tests in test/errors.test.mjs for the `args run <x> <run>` run position, and for a non-run command that keeps its plain error text.",
+    "evidence": [
+      "minor-8dfd3156"
+    ],
+    "expected_effect": "Only the begin path of the error handling stops being the one tested.",
+    "id": "backlog-open-minor-8dfd3156.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.653Z"
+  },
+  {
+    "target": "harness",
+    "change": "In lib/cmd/record.mjs:82 apply refuted:false/'no verdict' only to review and ponytail findings; leave check.json and merge.json findings without a refutation, as R8 and workflows/run.mjs expect. Add a test.",
+    "evidence": [
+      "minor-99d01fb3"
+    ],
+    "expected_effect": "Check and merge Important findings stop getting a refutation verdict that was never produced.",
+    "id": "backlog-open-minor-99d01fb3.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.707Z"
+  },
+  {
+    "target": "harness",
+    "change": "In lib/cmd/record.mjs:75 replace the rebuilt `current` with cur.flatMap(findingsOf); accept the changed concern ordering and update any test that depends on it.",
+    "evidence": [
+      "minor-9a0db305"
+    ],
+    "expected_effect": "The duplicated findings-building logic stops existing in two places.",
+    "id": "backlog-open-minor-9a0db305.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.763Z"
+  },
+  {
+    "target": "harness",
+    "change": "Update the header comment at bin/harness.mjs:3 to say the {error, code?, data?} print applies only to commands that do not name a run.",
+    "evidence": [
+      "minor-a439daa4"
+    ],
+    "expected_effect": "The comment stops misdescribing the error output.",
+    "id": "backlog-open-minor-a439daa4.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.820Z"
+  },
+  {
+    "target": "harness",
+    "change": "Share one strict key=value parser for retro.mjs:37 and args-check.mjs:57. It rejects (exit 2) more than one '=', an empty key, and a blank or non-numeric value (check the trimmed string before Number()). Test it in test/args.test.mjs.",
+    "evidence": [
+      "minor-c3920e99"
+    ],
+    "expected_effect": "Inputs like a=1=2, k=ab=zz and a whitespace value stop being accepted silently.",
+    "id": "backlog-open-minor-c3920e99.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.877Z"
+  },
+  {
+    "target": "harness",
+    "change": "In lib/cmd/summary.mjs:9 do not swallow jsonl parse errors silently. Count the dropped lines and show 'N unreadable lines in <file>' in the summary.",
+    "evidence": [
+      "minor-cc91a85c"
+    ],
+    "expected_effect": "A corrupt ledger line stops vanishing from the summary without a trace.",
+    "id": "backlog-open-minor-cc91a85c.1",
+    "status": "pending",
+    "at": "2026-10-18T14:28:49.932Z"
   }
 ]

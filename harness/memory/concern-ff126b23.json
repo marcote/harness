@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-output-and-test-commits-202610181408/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "agent-output-and-test-commits-202610181408",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "The deliverable asks for a mark in lib/git-run.mjs, but that file is not in item.files.modify. I left it unchanged and put the copy note in workflows/run.mjs, next to the worktree constant. Add a matching comment at specWorktree if wanted.",
+  "files": [
+    "test/own-plan.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/s5-run.test.mjs"
+  ],
+  "id": "concern-ff126b23"
+}

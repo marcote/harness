@@ -1,0 +1,20 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger agent-output-and-test-commits-202610181408/W3"
+  ],
+  "origin": {
+    "by": "W3 implementer",
+    "run": "agent-output-and-test-commits-202610181408",
+    "item": "W3"
+  },
+  "kind": "concern",
+  "text": "W3-check-1 not changed: S6 lints harness/specs/agent-output-and-test-commits, which is committed data that exists and passes P15 at base ba389d4; no honest assertion about it can fail at base without testing something outside S6. The test is a regression guard, not red-before-green.",
+  "files": [
+    "test/own-plan.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/s5-run.test.mjs"
+  ],
+  "id": "concern-6ce61c44"
+}
