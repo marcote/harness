@@ -1,0 +1,867 @@
+{
+  "spec": {
+    "id": "item-token-cap",
+    "sha256": "c09282f0b994b77790bd67b0799986ee1f39d5dbb64fabe833b66ccbf2c58ed0"
+  },
+  "base": "7b9d3601b2e0e5a711b6fe0b41c3219d048f9c08",
+  "level": "full",
+  "constitution_version": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "usage() sums tokens by role and by workflow phase only; tokens.json has no tokens per item.",
+      "file": "lib/cmd/tokens.mjs",
+      "symbol": "usage",
+      "lines": [
+        20,
+        39
+      ],
+      "blob": "a8b62f882247bb4d17481a46426c6752e9a9a514"
+    },
+    {
+      "id": "F2",
+      "claim": "tokens-per-item is the run total divided by the number of items in the ledger, and tokens-growth compares it with the mean tokens-per-item of the last 5 earlier runs in harness/lessons.jsonl.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        46,
+        76
+      ],
+      "blob": "a8b62f882247bb4d17481a46426c6752e9a9a514"
+    },
+    {
+      "id": "F3",
+      "claim": "implement() sends the item's requirements, scenarios and facts only, but the whole decisions, outcomes, principles, out_of_scope, review_focus and commands; every fix round goes through implement() too.",
+      "file": "workflows/run.mjs",
+      "symbol": "implement",
+      "lines": [
+        154,
+        169
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F4",
+      "claim": "assess() builds one ctx with the whole decisions, outcomes, out_of_scope and review_focus for the reviewer and the ponytail reviewer; the refuter, adjudicator and explorer payloads carry no decisions or outcomes.",
+      "file": "workflows/run.mjs",
+      "symbol": "assess",
+      "lines": [
+        189,
+        224
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F5",
+      "claim": "measures(item) returns the 4 P15 slice measures covers, depends_on, files and sentences.",
+      "file": "lib/lint-plan.mjs",
+      "symbol": "measures",
+      "lines": [
+        24,
+        25
+      ],
+      "blob": "fce192135a38d786b5369b5c850ed6e8e5284871"
+    },
+    {
+      "id": "F6",
+      "claim": "A plan item context holds read, facts and from_items, with additionalProperties false; files reach an agent only as paths in context.read and files, never as content in the prompt.",
+      "file": "schemas/plan.schema.json",
+      "lines": [
+        159,
+        200
+      ],
+      "blob": "55f982d59459d4c84f7c7d375e35441aeeda63e9"
+    },
+    {
+      "id": "F7",
+      "claim": "The P15 limits live in plan.slice of baseline/constitution.json, and a project constitution overrides them per key.",
+      "file": "baseline/constitution.json",
+      "lines": [
+        79,
+        85
+      ],
+      "blob": "12261fc5ec27fb49db9dbd76a856d149690586e4"
+    },
+    {
+      "id": "F8",
+      "claim": "Each Workflow agent transcript meta names its label in description, with the item id for per-item agents (implement:W3, review:W5, record <run> W6), and its workflowPhase."
+    },
+    {
+      "id": "F9",
+      "claim": "Backtest over 33 items of 8 runs (2026-10-18): the P15 measure sum of an item correlates with its total tokens at r = 0.74. Twice the mean measure sum flags no-free-text-in-runner W9 (9.9M tokens) and W4 (3.1M) and wire-agent-files W3 (7.6M), and misses wire-agent-files W2 (3.3M)."
+    },
+    {
+      "id": "F10",
+      "claim": "In 5-10 KB implementer and reviewer prompts of the last 8 runs, the spec-wide lists (principles, decisions, outcomes, out_of_scope, review_focus, goal, commands) take about 3-4.5 KB; decisions take 0.4-1.3 KB, outcomes 0.2-0.4 KB, out_of_scope 0.1-0.5 KB."
+    },
+    {
+      "id": "F11",
+      "claim": "Gate 2 of the plan skill renders the plan and lists flags, pending proposals and backlog counts; a P15 failure is asked as split (recommended) or keep.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        26,
+        34
+      ],
+      "blob": "80f52df08ef947f17485dd2bd8ce647c98119778"
+    },
+    {
+      "id": "F12",
+      "claim": "bin/harness.mjs lists tokens in RUN_COMMANDS: a thrown error of a run command appends to .harness/runs/<args[0]>/errors.jsonl and prints only {code, command, error_id}, so a `tokens estimate` error would land under a run named estimate.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        40,
+        58
+      ],
+      "blob": "f03fc723d5ccaf4e6e2ea3be42d56576c90c22e5"
+    },
+    {
+      "id": "F13",
+      "claim": "plan.slice in schemas/constitution.schema.json allows only covers, depends_on, files, sentences and breach, with additionalProperties false.",
+      "file": "schemas/constitution.schema.json",
+      "lines": [
+        121,
+        138
+      ],
+      "blob": "bc5039b21acd7ec993e18bdad53b24d0e96c0a34"
+    },
+    {
+      "id": "F14",
+      "claim": "P15 merges the baseline and project plan.slice per key and compares only the keys of measures(item), so an extra tokens key in plan.slice does not change P15.",
+      "file": "lib/lint-plan.mjs",
+      "lines": [
+        168,
+        179
+      ],
+      "blob": "fce192135a38d786b5369b5c850ed6e8e5284871"
+    },
+    {
+      "id": "F15",
+      "claim": "The D10 test asserts the whole goal and decisions in the implement:W1, review:W1, implement:W1:fix1 and final:review payloads; its W1 context has no decisions list.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        130,
+        146
+      ],
+      "blob": "d50622181487bbf0f01e20d78e6f00d5f491a9f3"
+    },
+    {
+      "id": "F16",
+      "claim": "The final fix wave and the final review send the whole decisions; they run once per spec, not per item.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        326,
+        348
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F17",
+      "claim": "Per-item agent labels: implement:<item> and implement:<item>:fix<n>, review:<item>, ponytail:<item>, <item>:refute<k>, adjudicate:<item>, explore:<item>.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        154,
+        226
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F18",
+      "claim": "A runner agent label is the first 3 command words, as `begin <run> <item>` or `record <run> <item>`; final-phase runners name final or no item.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        76,
+        80
+      ],
+      "blob": "b6a2a89f0cc85f512556ae0b1832ab224ffd0646"
+    },
+    {
+      "id": "F19",
+      "claim": "The run report reads only by_role, per_item, source and reason of tokens.json.",
+      "file": "lib/render.mjs",
+      "lines": [
+        126,
+        143
+      ],
+      "blob": "edcef4553ba1362b1f5f8a98198e5848da9e0346"
+    },
+    {
+      "id": "F20",
+      "claim": "retro reads the run's plan at harness/specs/<slug>/plan.json with the slug of loadState, falls back to no items on any error, and calls measures(item).",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        128,
+        134
+      ],
+      "blob": "6b264deb181906a93978f8e3871cb0838e187278"
+    },
+    {
+      "id": "F21",
+      "claim": "loadState(root, run) reads .harness/runs/<run>/git.json, which holds the spec slug, and throws when it is missing.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        46,
+        50
+      ],
+      "blob": "87036dec3f894cf2faa07e07b4c6e1fdfe959d88"
+    },
+    {
+      "id": "F22",
+      "claim": "The workflow test stub logs each agent call with its label and payload d; args() builds the Workflow args and approve() commits the approved files that args-check compares.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        54,
+        138
+      ],
+      "blob": "8740bf9e27de098fbfb61492c21f6cc63dc760f4"
+    },
+    {
+      "id": "F23",
+      "claim": "The ponytail reviewer has a model only at level ultra.",
+      "file": "baseline/levels.json",
+      "lines": [
+        37,
+        41
+      ],
+      "blob": "9c71a8d0fef029d25ab6c2b41bafbd4e1d41262b"
+    },
+    {
+      "id": "F24",
+      "claim": "fixture() of the plan tests builds an approved spec and a 3-item plan that passes lint, with lint() and mutate() helpers.",
+      "file": "test/s4-plan.test.mjs",
+      "lines": [
+        11,
+        49
+      ],
+      "blob": "e8a19a61a24c772e3629472a970cb4a346ad2a9a"
+    },
+    {
+      "id": "F25",
+      "claim": "The S6 agent docs test matches planner.md and plan SKILL.md with regexes, among them `P15 failure[^\\n]*split \\(recommended\\) or keep`.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        20,
+        30
+      ],
+      "blob": "e2d0b504ce2fb78406850e809eceff7e43cbe567"
+    },
+    {
+      "id": "F26",
+      "claim": "The tokens test writes agent-*.meta.json and agent-*.jsonl transcripts with usage per message id and runs harness tokens through the CLI.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        151,
+        179
+      ],
+      "blob": "83b4fbdcd9bb5248735ec9b779f047c8b5c98399"
+    },
+    {
+      "id": "F27",
+      "claim": "fingerprint hashes the whole plan and expectedArgs passes plan.json whole, so new item context lists need no args-check change.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        24,
+        49
+      ],
+      "blob": "696385fa3427b1bda91e793f95b7a281021467a1"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "Add optional `decisions` and `outcomes` arrays of non-empty id strings to the item `context` of schemas/plan.schema.json (R1). In workflows/run.mjs add `decisionsOf(item)` and `outcomesOf(item)` next to `requirementsOf`. Each returns the spec entries whose id the item context lists (R3). A context without the list returns the whole list, and an empty list returns none (R5). implement() sends them in place of the whole decisions and outcomes, so each fix round gets them too (F3, R3). The assess() ctx sends them to the reviewer and the ponytail reviewer (F4, R3). implement() and assess() keep the whole goal and out_of_scope, and the principles they send today (R11, R4). Add the whole commands to the assess() ctx, since S1 asks for them in the reviewer payloads (R11). The refuter, adjudicator, explorer, final fix wave and final review keep their payloads (F4, F16). A plan approved before this change has no lists and runs as today, so the D10 test stays green (F15, R5). args-check needs no change (F27).",
+      "covers": [
+        "R1",
+        "R3",
+        "R11",
+        "R4",
+        "R5"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line",
+      "files": {
+        "create": [
+          "test/item-context.test.mjs"
+        ],
+        "modify": [
+          "schemas/plan.schema.json",
+          "workflows/run.mjs",
+          "test/s4-plan.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              1,
+              15
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              140,
+              226
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              326,
+              348
+            ]
+          },
+          {
+            "path": "schemas/plan.schema.json",
+            "lines": [
+              159,
+              203
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              120,
+              150
+            ]
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F6",
+          "F15",
+          "F16",
+          "F17",
+          "F22",
+          "F23",
+          "F24",
+          "F27"
+        ],
+        "from_items": []
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/plan.schema.json: an item context may hold decisions and outcomes, arrays of spec decision and outcome ids; the run workflow sends each per-item implementer and reviewer only those, the whole list when the key is missing, none when it is empty"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/item-context.test.mjs",
+          "name": "S1: at level ultra, W1 with context decisions [D2] and outcomes [O1] and 1 Important finding in round 0 sends decisions [D2] and outcomes [O1], both out_of_scope entries, the goal, the commands and the principles of before to implement:W1, implement:W1:fix1, review:W1 and ponytail:W1",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/item-context.test.mjs",
+          "name": "S2: W1 without context lists gets decisions D1, D2 and outcome O1; W2 with empty lists gets no decision and no outcome",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/s4-plan.test.mjs",
+          "name": "S7: a plan whose item context holds decisions [\"D1\"] and outcomes [\"O1\"] passes harness lint plan",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/item-context.test.mjs test/s4-plan.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "Give usage(dir, ids) a by_item sum: each agent adds its tokens to each id of ids that its meta description names (F8, R6). A label names an item when one of its parts, split at spaces and colons, equals the item id (F17, F18, R6). So implement:W1:fix1, review:W1, W1:refute and record <run> W1 count for W1, and W10:refute does not count for W1. A final agent names no plan item and adds to no item (R6). run() reads the run's plan as retro does: the slug from loadState, then harness/specs/<slug>/plan.json (F20, F21). tokens.json gets by_item {<id>: {tokens, measure}}, where measure is the sum of the 4 values of measures(item) (F5, R6). An item with no agent in the transcripts gets no entry (R6). A run without git.json or plan writes tokens.json without by_item and still never fails (R6). total, by_role, by_phase, per_item, the lesson and the command output stay as today (F2, R6). The report needs no change (F19).",
+      "covers": [
+        "R6"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/tokens-item.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/tokens.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/tokens.mjs"
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              50,
+              56
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              126,
+              134
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              40,
+              50
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              20,
+              26
+            ]
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              124,
+              144
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              151,
+              179
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F5",
+          "F8",
+          "F17",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "F26"
+        ],
+        "from_items": []
+      },
+      "interfaces": {
+        "produces": [
+          "tokens.json: .harness/runs/<run>/tokens.json with source transcripts may hold by_item {<item id>: {tokens, measure}}, tokens summed over the agents whose label names the item and measure the item's P15 measure sum; total, by_role, by_phase and per_item keep their shape"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/tokens-item.test.mjs",
+          "name": "S3: harness tokens r1 --transcripts tx with agents implement:W1, review:W1, record r1 W1, implement:W2 and final:review writes by_item W1 {sum of 3 agents, measure 7} and W2 {1 agent, measure 4}, no final entry, and the same total, by_role and by_phase",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/tokens-item.test.mjs test/s12-retro.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "Add `tokens: 100` to plan.slice of baseline/constitution.json, and an integer `tokens` to plan.slice of schemas/constitution.schema.json (R9, F7, F13). Export `sliceLimits(root)` from lib/lint-plan.mjs: the baseline plan.slice merged per key with the plan.slice of <root>/harness/constitution.json (R9). So a project plan.slice.tokens overrides the baseline, and the other keys keep the baseline values (R9). P15 calls sliceLimits(root) in place of its inline merge. P15 still compares only the keys of measures(item), so its results stay as today (F14). The P15 tests of test/s4-plan.test.mjs stay green.",
+      "covers": [
+        "R9"
+      ],
+      "scenarios": [],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/slice-limits.test.mjs"
+        ],
+        "modify": [
+          "lib/lint-plan.mjs",
+          "baseline/constitution.json",
+          "schemas/constitution.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              166,
+              180
+            ]
+          },
+          {
+            "path": "baseline/constitution.json",
+            "lines": [
+              70,
+              95
+            ]
+          },
+          {
+            "path": "schemas/constitution.schema.json",
+            "lines": [
+              115,
+              140
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              188,
+              199
+            ]
+          },
+          {
+            "path": "test/s2-onboard.test.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F7",
+          "F13",
+          "F14",
+          "F24"
+        ],
+        "from_items": []
+      },
+      "interfaces": {
+        "produces": [
+          "lib/lint-plan.mjs: sliceLimits(root) returns the baseline plan.slice merged per key with <root>/harness/constitution.json plan.slice; baseline/constitution.json plan.slice.tokens is 100"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/slice-limits.test.mjs",
+          "name": "sliceLimits returns tokens 100 from the baseline; with a project plan.slice {tokens: 200} it returns tokens 200 and the baseline covers, depends_on, files, sentences and breach; that project constitution passes schemas/constitution.schema.json"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/slice-limits.test.mjs test/s4-plan.test.mjs test/s2-onboard.test.mjs test/amendments.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "In lib/cmd/tokens.mjs, `harness tokens estimate <spec dir>` reads <spec dir>/plan.json; a missing dir or plan exits 2 (P3). The last runs are the last 5 earlier runs with a tokens-per-item lesson, as tokens-growth counts them (F2). mean is the mean of their tokens-per-item values. ratio is the sum of by_item tokens over the sum of by_item measures of those runs whose tokens.json has by_item (R7). Each plan item gets estimate = round(measure sum x ratio), in plan order (R7). The threshold is plan.slice.tokens of sliceLimits(root), so a project constitution overrides it (R9). It flags each item whose estimate exceeds mean x (1 + threshold / 100) (R8). It prints {threshold, mean, ratio, items: [{id, measure, estimate}], flagged: [<ids>]} and exits 0 (R7, R8). With no run that has by_item, it prints items [] and flagged [] with a reason, and exits 0 (R7). In bin/harness.mjs, `tokens estimate` names no run: its errors print in the output and write no .harness/runs/estimate/errors.jsonl (F12).",
+      "covers": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "scenarios": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "depends_on": [
+        "W2",
+        "W3"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F1",
+        "F2"
+      ],
+      "files": {
+        "create": [
+          "test/tokens-estimate.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/tokens.mjs",
+          "bin/harness.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/tokens.mjs"
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              166,
+              185
+            ]
+          },
+          {
+            "path": "bin/harness.mjs",
+            "lines": [
+              38,
+              59
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              151,
+              179
+            ]
+          }
+        ],
+        "facts": [
+          "F2",
+          "F5",
+          "F12",
+          "F26"
+        ],
+        "from_items": [
+          "W2",
+          "W3"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness tokens estimate <spec dir> prints {threshold, mean, ratio, items: [{id, measure, estimate}], flagged: [<item ids>]} and exits 0; with no earlier run whose tokens.json has by_item it prints {threshold, mean, items: [], flagged: [], reason}; a missing spec dir or plan exits 2"
+        ],
+        "consumes": [
+          "tokens.json: .harness/runs/<run>/tokens.json with source transcripts may hold by_item {<item id>: {tokens, measure}}, tokens summed over the agents whose label names the item and measure the item's P15 measure sum; total, by_role, by_phase and per_item keep their shape",
+          "lib/lint-plan.mjs: sliceLimits(root) returns the baseline plan.slice merged per key with <root>/harness/constitution.json plan.slice; baseline/constitution.json plan.slice.tokens is 100"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/tokens-estimate.test.mjs",
+          "name": "S4: 2 earlier runs at 1000 tokens per measure unit and a tokens-per-item mean of 10000; estimate prints W1 8000 and W2 25000, mean 10000, threshold 100, flags only W2 and exits 0",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/tokens-estimate.test.mjs",
+          "name": "S5: with no earlier tokens.json that has by_item, estimate prints no estimate, flags no item and exits 0",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/tokens-estimate.test.mjs",
+          "name": "S6: the S4 history with project plan.slice.tokens 200 flags no item for W2 at 25000 and prints threshold 200",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/tokens-estimate.test.mjs",
+          "name": "harness tokens estimate on a dir without plan.json exits 2 with an error in its output and writes no .harness/runs/estimate"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/tokens-estimate.test.mjs test/tokens-item.test.mjs test/s12-retro.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "deliverable": "In skills/plan/SKILL.md step 6, after `harness render plan`, run `harness tokens estimate <dir>` (R10). For each id in its flagged list, warn in chat with the item estimate, the mean and the threshold (R12). Ask for each flagged item: split into smaller buildable slices (recommended) or keep (R10, R12). A split answer is a gate correction: start the planner with it, as step 7 says. With no estimate, say so in 1 line and go on. In agents/planner.md add a rule: fill `context.decisions` and `context.outcomes` of each item with the ids of the spec decisions and outcomes the item needs (R2). Use an empty list for an item that needs none. Add the S8 test to test/agents.test.mjs and keep the S6 regexes matching (F25).",
+      "covers": [
+        "R2",
+        "R10",
+        "R12"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [
+        "W1",
+        "W4"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/plan/SKILL.md",
+          "agents/planner.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/plan/SKILL.md"
+          },
+          {
+            "path": "agents/planner.md"
+          },
+          {
+            "path": "test/agents.test.mjs"
+          }
+        ],
+        "facts": [
+          "F11",
+          "F25"
+        ],
+        "from_items": []
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "schemas/plan.schema.json: an item context may hold decisions and outcomes, arrays of spec decision and outcome ids; the run workflow sends each per-item implementer and reviewer only those, the whole list when the key is missing, none when it is empty",
+          "harness tokens estimate <spec dir> prints {threshold, mean, ratio, items: [{id, measure, estimate}], flagged: [<item ids>]} and exits 0; with no earlier run whose tokens.json has by_item it prints {threshold, mean, items: [], flagged: [], reason}; a missing spec dir or plan exits 2"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/agents.test.mjs",
+          "name": "S8: plan SKILL.md gate 2 runs harness tokens estimate and asks split or keep for each flagged item; planner.md says to fill context.decisions and context.outcomes",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "an item context with decisions [] and no outcomes key",
+      "expect": "the implementer and reviewer payloads hold no decision and the whole outcomes list",
+      "test_in": "W1"
+    },
+    {
+      "input": "transcript agents labelled W10:refute and implement:W1 with plan items W1 and W10",
+      "expect": "the W10:refute tokens count for W10 only, never for W1",
+      "test_in": "W2"
+    },
+    {
+      "input": "an item whose estimate is exactly twice the mean with plan.slice.tokens 100",
+      "expect": "the item is not in flagged, since it does not exceed the mean by more than 100 percent",
+      "test_in": "W4"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R11",
+      "text": "R11 says per-item prompts keep the whole commands, but assess() sends no commands to the reviewer today (F4). S1 asks for the commands in the reviewer and ponytail reviewer payloads, so W1 adds them there."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R6",
+      "text": "The spec does not say what an item with no agent in the transcripts records. W2 writes no by_item entry for it, so an item merged before a resume adds measure without tokens to no ratio (A2)."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R8",
+      "text": "W4 reads 'exceed the mean by 100 percent' as estimate > mean x (1 + plan.slice.tokens / 100): an estimate of exactly twice the mean is not flagged."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "This plan leaves context.decisions and context.outcomes out of its own items: the installed harness lint rejects them until W1 merges. So each agent of this run gets the whole decisions and outcomes, as today."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T15:11:32Z",
+    "sha256": "0ea190ce39e623439706f0f00bb0ff19f1d4081ee094b73440b242121dc09be7",
+    "by": [
+      "R5.Q1",
+      "R4.Q1"
+    ]
+  }
+}

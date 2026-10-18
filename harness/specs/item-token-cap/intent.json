@@ -33,6 +33,28 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "W3 size: Split W3\nPlan: SHOW PLAN PATH\nProposals: Keep pending (Recommended)\n",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 2",
+          "answer": "approve plan\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

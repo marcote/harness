@@ -6,7 +6,23 @@
     "ref": "D2"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "test/item-context.test.mjs",
+    "schemas/plan.schema.json",
+    "workflows/run.mjs",
+    "test/s4-plan.test.mjs",
+    "test/tokens-item.test.mjs",
+    "lib/cmd/tokens.mjs",
+    "test/slice-limits.test.mjs",
+    "lib/lint-plan.mjs",
+    "baseline/constitution.json",
+    "schemas/constitution.schema.json",
+    "test/tokens-estimate.test.mjs",
+    "bin/harness.mjs",
+    "skills/plan/SKILL.md",
+    "agents/planner.md",
+    "test/agents.test.mjs"
+  ],
   "origin": {
     "by": "R3.Q1",
     "spec": "item-token-cap"
