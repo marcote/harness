@@ -6,7 +6,13 @@
     "ref": "D1"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "test/no-empty-catch.test.mjs",
+    "lib/git-run.mjs",
+    "lib/cmd/begin.mjs",
+    "lib/cmd/fence.mjs",
+    "test/fence.test.mjs"
+  ],
   "origin": {
     "by": "R3.Q1",
     "spec": "fence-followups"

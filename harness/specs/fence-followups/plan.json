@@ -1,0 +1,351 @@
+{
+  "spec": {
+    "id": "fence-followups",
+    "sha256": "7e0f1772a055a13412956995918a1edc0e1ed7c78633ed0c7a809d775322008b"
+  },
+  "base": "89282a3fb9fe73070549438a59c25557a5c27d4b",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "lib/cmd/fence.mjs imports readJson and writeJson from ../io.mjs and never uses them, and its 'was started with another plan' message is a verbatim copy of the one in lib/cmd/begin.mjs:34.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        5,
+        33
+      ],
+      "blob": "82d2c68cf15dc91778fd7500cc94aefd37e16ce9"
+    },
+    {
+      "id": "F2",
+      "claim": "harness fence writes plan.json with approved null, restores it only on lint failures, then runs approve, saveState, git add and git commit with no rollback, so a throw there leaves plan.json amended and unapproved.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        37,
+        48
+      ],
+      "blob": "82d2c68cf15dc91778fd7500cc94aefd37e16ce9"
+    },
+    {
+      "id": "F3",
+      "claim": "begin throws 'run <run> was started with another plan: run harness abandon <run>, then start a new run' when git.json plan differs from the approved plan.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        29,
+        34
+      ],
+      "blob": "e1925fa05d1e6c4175d88257e59e7e187045ba87"
+    },
+    {
+      "id": "F4",
+      "claim": "The run workflow passes reviewers only the principles with enforced_by review.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        142,
+        143
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    },
+    {
+      "id": "F5",
+      "claim": "The reviewer judges only principles with enforced_by review; the harness checks the others.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        71,
+        71
+      ],
+      "blob": "51782f5a3d8b2f12047f10c22a467bb9ec0c972d"
+    },
+    {
+      "id": "F6",
+      "claim": "The empty catches of lib/git-run.mjs carry their ponytail: comment on the line above the catch; the same holds for the 8 empty catches in lib/, test/ and workflows/ (git-run.mjs 126 and 132, merge.mjs 44, finish.mjs 34, begin.mjs 33, test/s5-run.test.mjs 201, workflows/run.mjs 295 and 324).",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        125,
+        132
+      ],
+      "blob": "4dbaf71b877c8524814b6dec97880eb97b4ecedf"
+    },
+    {
+      "id": "F7",
+      "claim": "Constitution version 7 has P7 enforced_by review with check reviewer, and P9 enforced_by verify with check test/no-empty-catch.test.mjs; commands.test and commands.verify are npm test, which is node --test.",
+      "file": "harness/constitution.json",
+      "lines": [
+        47,
+        64
+      ],
+      "blob": "541b36d45c2b3e63015c12adaa278474472e1d8a"
+    },
+    {
+      "id": "F8",
+      "claim": "Constitution lint rule C1 fails a principle whose check is a path that does not exist, so P9 fails C1 until test/no-empty-catch.test.mjs exists.",
+      "file": "lib/lint-constitution.mjs",
+      "lines": [
+        22,
+        28
+      ],
+      "blob": "9eca9daba86128821466f64732ee11f1a8168299"
+    },
+    {
+      "id": "F9",
+      "claim": "begin is a run command: its thrown error goes to .harness/runs/<run>/errors.jsonl as {error, ...} and stdout holds only {code, command, error_id}; fence is not a run command and prints {error, code?, data?}.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        40,
+        61
+      ],
+      "blob": "a98d971c84be48606fcd40dc632427c72ed0d6dd"
+    },
+    {
+      "id": "F10",
+      "claim": "lastError(dir, run) returns the parsed last entry of errors.jsonl of a run.",
+      "file": "test/support/last-error.mjs",
+      "lines": [
+        1,
+        5
+      ],
+      "blob": "b773651da156e487060cf8198a570000f2dfec98"
+    },
+    {
+      "id": "F11",
+      "claim": "The fence test fixture builds a temp git repo with an approved spec and plan, a run r1 with W1 merged, and a cli helper that runs bin/harness.mjs and parses its stdout.",
+      "file": "test/fence.test.mjs",
+      "lines": [
+        7,
+        30
+      ],
+      "blob": "ebd9d2a92bed4ae26f4b20e6b522aa01d6da432f"
+    },
+    {
+      "id": "F12",
+      "claim": "saveState writes git.json with writeJson (JSON.stringify with 2 spaces and a newline) and loadState reads it; begin refuses a dirty root except the files written() lists (harness/memory, intent.json, lessons.jsonl, proposals.json).",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        26,
+        50
+      ],
+      "blob": "4dbaf71b877c8524814b6dec97880eb97b4ecedf"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "Create test/no-empty-catch.test.mjs, the P9 check that npm test runs (D1). It reads every .mjs file under lib/, bin/, test/ and workflows/, subdirectories included (R1). A catch block counts as empty when it holds only whitespace and comments, on one line or over several lines (R1). An empty catch passes when a ponytail: comment sits inside the block or on the line above the line that holds the catch (R1). The check reports every other empty catch as <file>:<line> (R1). One node:test test runs the check on the repo tree and expects no report, then runs it on a source text holding 'try { f(); } catch {}' with no ponytail: comment and expects that text reported with its line (R1). The check scans test/ too, so build that source text in a way the check does not report in the test file itself, for example by joining 2 strings. The existing empty catches already carry their comment on the line above (F6), and reviewers judge only review principles (F4, F5), so no other file changes. The new file also lets constitution lint C1 find the P9 check (F8).",
+      "covers": [
+        "R1"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "test/no-empty-catch.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              120,
+              135
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              290,
+              326
+            ]
+          },
+          {
+            "path": "lib/lint-constitution.mjs",
+            "lines": [
+              15,
+              30
+            ]
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/no-empty-catch.test.mjs",
+          "name": "S1: the repo tree has no empty catch without a ponytail: comment, and 'try { f(); } catch {}' with none is reported with its line",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/no-empty-catch.test.mjs"
+        },
+        {
+          "kind": "command",
+          "run": "node bin/harness.mjs lint constitution harness/constitution.json"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In lib/git-run.mjs, export one helper that returns the error 'run <run> was started with another plan: run harness abandon <run>, then start a new run' (R3, F3). lib/cmd/begin.mjs and lib/cmd/fence.mjs throw the error of that helper in place of their own copies of the text (R3). lib/cmd/fence.mjs drops readJson and writeJson from its ../io.mjs import (R3). In lib/cmd/fence.mjs, once plan.json is written with approved null, the lint, approve, saveState and git commit steps run inside one try block (R2). Its catch writes back the original plan.json text and saves the run state loaded at the start through saveState, then rethrows, so the exit code, message and data stay those of the failed step (R2). The lint failure path keeps exit 1 with the failures as data and now restores through the same catch (R2). A failed commit must not leave plan.json staged: commit harness/specs/<slug>/plan.json by pathspec without the git add, or unstage it in the catch, so harness begin finds a clean tree on resume (O1). The success output {fence, added, approved} stays as it is. The S2 test adds a pre-commit hook that exits 1 to the fixture root of F11, and asserts a non-zero exit, plan.json and git.json byte for byte, and an empty git status for plan.json (R2). The S3 test sets git.json plan to another sha, runs harness begin r1 W1 and harness fence r1 W1, and compares the begin error from errors.jsonl (F9, F10) with the fence error output (R3).",
+      "covers": [
+        "R2",
+        "R3"
+      ],
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/git-run.mjs",
+          "lib/cmd/begin.mjs",
+          "lib/cmd/fence.mjs",
+          "test/fence.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/fence.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              1,
+              35
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          },
+          {
+            "path": "lib/cmd/approve.mjs",
+            "lines": [
+              40,
+              57
+            ]
+          },
+          {
+            "path": "bin/harness.mjs",
+            "lines": [
+              40,
+              61
+            ]
+          },
+          {
+            "path": "test/fence.test.mjs"
+          },
+          {
+            "path": "test/support/last-error.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F9",
+          "F10",
+          "F11",
+          "F12"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "lib/git-run.mjs: exported helper that returns the 'run <run> was started with another plan' Error, used by begin and fence"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/fence.test.mjs",
+          "name": "S2: harness fence r1 W2 exits non-zero and leaves plan.json, git.json and the index as they were when the git commit fails",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/fence.test.mjs",
+          "name": "S3: harness begin r1 W1 and harness fence r1 W1 fail with the same 'was started with another plan' error text",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/fence.test.mjs test/git-run.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "R2 names plan.json and git.json only. harness fence also runs git add before the commit (F2), so a failed commit would leave the amended plan.json staged and begin would refuse the dirty tree, against O1. W2 keeps the index as it was (pathspec commit without git add, or unstage in the catch) and its S2 test asserts it."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "approve plan can set files on decision and later memory entries of the spec before it writes plan.json. R2 does not ask to roll those back and W2 leaves them; harness/memory is in the written() list, so begin still accepts the tree (F12)."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T20:42:53Z",
+    "sha256": "b4b0bab7eefb85092be284d7784f987cefd4808094a4382787c2a63092a87f2e",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}
