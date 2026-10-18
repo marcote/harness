@@ -55,6 +55,12 @@ test('S6: the S4 history with project plan.slice.tokens 200 flags no item for W2
   assert.equal(out.threshold, 200);
 });
 
+test('an estimate exactly at the mean x (1 + threshold / 100) is not flagged, and one over it is', () => {
+  // W2 at 25000 against mean 10000: threshold 150 gives exactly 25000, threshold 149 gives 24900.
+  assert.deepEqual(project({ slice: { tokens: 150 } }).cli('tokens', 'estimate', 'harness/specs/s').out.flagged, []);
+  assert.deepEqual(project({ slice: { tokens: 149 } }).cli('tokens', 'estimate', 'harness/specs/s').out.flagged, ['W2']);
+});
+
 test('harness tokens estimate on a dir without plan.json exits 2 with an error in its output and writes no .harness/runs/estimate', () => {
   const { dir, cli } = project();
   const { code, out } = cli('tokens', 'estimate', 'harness/specs/none');
