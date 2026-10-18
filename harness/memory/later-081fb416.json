@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "kind": "later",
+  "origin": {
+    "by": "user decision",
+    "spec": "proposal-cleanup-2"
+  },
+  "text": "The retro runner of run proposal-cleanup-2-202610181711 copied the long retro stdout (about 50 signals) with a change, so the output fingerprint check failed (OFP:retro) and the workflow reported the retro phase as an error, although harness retro had written retro.json and its lesson. The same class as the earlier runner copies of large outcomes. Wanted: the workflow reads the retro result from retro.json (or retro prints only a short signed summary), so no runner transcribes long output.",
+  "files": [
+    "workflows/run.mjs",
+    "lib/cmd/retro.mjs"
+  ],
+  "evidence": [
+    "run proposal-cleanup-2-202610181711 result retro.error OFP:retro"
+  ],
+  "add_when": "Before the next run whose retro has many signals, or when OFP:retro shows again.",
+  "id": "later-081fb416"
+}

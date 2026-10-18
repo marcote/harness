@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.1 (2026-10-18)
+
+Clears the proposal backlog. Built with harness itself (specs proposal-cleanup: 8 items, proposal-cleanup-2: 4 items),
+deciding 30 retro proposals (19 accepted, 11 rejected). 186 tests.
+
+### Fixed
+
+- `harness merge` reads its last verify measure only from its own measures of the current run, never from the retro's
+  verify-seconds percent values, and the first merge of each run always runs the full verify and re-measures. One slow
+  measure no longer skips verify on every later merge. The project constitution sets `merge.verify_max_seconds` to 90.
+- `harness record` sets a refutation only on review and ponytail findings; check, merge and finish findings carry none.
+- A successful merge or finish removes the merge.json or finish.json a failed attempt left.
+- A run id made only of dots no longer writes errors.jsonl outside `.harness/runs`.
+- `retro --tokens` and `args-check --hashes` share one strict key=value parser (exit 2 on `a=1=2`, an empty key or a
+  blank value).
+- `harness summary` reports unreadable jsonl lines instead of dropping them.
+- The check failure output no longer carries `fence_outside`; it stays in `<item>.check.json`.
+- The refuter prompt reads the agent files by absolute path and uses `git show` only for cited source files.
+- The 15 empty catches carry a `ponytail:` comment naming what is lost, or rethrow or record the failure.
+
+### Tests
+
+- Shared errors.jsonl helper, summary and args-run error coverage, a retro-to-summary chain test, and a drift test that
+  keeps `agents/implementer.md` in step with the implementer prompt.
+
 ## 0.4.0 (2026-10-18)
 
 Caps per-item context and warns about oversized items before they run. Built with harness itself (spec item-token-cap:
