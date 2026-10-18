@@ -40,7 +40,9 @@ test('harness summary reads the items from the plan of git.json, so final is no 
 test('harness summary after a run that failed at begin reads failed: begin ERROR: <error> on line 1', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness summary ')), r = join(dir, '.harness/runs/r1');
   mkdirSync(r, { recursive: true });
-  for (const [f, o] of [['ledger.jsonl', { run: 'r1', item: 'W1', level: 'full', status: 'BLOCKED' }], ['errors.jsonl', { id: 'E-0a1b2c3d', command: 'begin', code: 'ERROR', error: 'untracked file' }], ['retro.json', { status: 'failed', error: 'E-0a1b2c3d' }]]) writeFileSync(join(r, f), JSON.stringify(o) + '\n');
+  for (const [f, o] of [['ledger.jsonl', { run: 'r1', item: 'W1', level: 'full', status: 'BLOCKED', at: '2026-01-01T00:00:00Z' }], ['errors.jsonl', { id: 'E-0a1b2c3d', command: 'begin', code: 'ERROR', error: 'untracked file' }]]) writeFileSync(join(r, f), JSON.stringify(o) + '\n');
+  const retro = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', '', '--status', 'failed', '--error', 'E-0a1b2c3d'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(retro.status, 0, retro.stdout);
   assert.equal(JSON.parse(spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' }).stdout).summary.split('\n')[0], 'run r1 (full): failed: begin ERROR: untracked file');
 });
 

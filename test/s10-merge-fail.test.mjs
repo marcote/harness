@@ -48,6 +48,10 @@ test('a merge whose check prints it\'s "bad" é exits 1, keeps the text in merge
   assert.match(kept.text, /^integration: check `echo .*; test ! -f w1.txt` exited 1/);
   assert.ok(kept.text.includes('it\'s "bad" é'));
   assert.ok(!JSON.stringify(w2.out).includes('exited 1'));  // the command stays in checks[].run; its output does not
+  // checks[].run is the command text, which holds 'bad' and é by design; the check's output must stay out of the rest.
+  const { checks, ...printed } = w2.out;
+  assert.ok(!JSON.stringify(printed).includes('bad'));
+  assert.ok(!JSON.stringify(printed).includes('é'));
   assert.deepEqual(kept.files, ['w2.txt']);
   // R63: the merged item's branch is deleted.
   assert.equal(g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/'), 'harness-wt/s-W2');
