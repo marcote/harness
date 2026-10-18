@@ -29,6 +29,13 @@ test('S6: planner.md names plan.slice and says to split a breaching item and to 
   assert.match(skill, /"rule": "P15"[^\n]*the answer id that harness intent append printed[^\n]*lint-ignore\.json/);
 });
 
+test('S8: plan SKILL.md gate 2 runs harness tokens estimate and asks split or keep for each flagged item; planner.md says to fill context.decisions and context.outcomes', () => {
+  const skill = readFileSync(join(AGENTS, '..', 'skills', 'plan', 'SKILL.md'), 'utf8');
+  assert.match(skill, /harness tokens estimate <dir>[^\n]*each id in its `flagged` list[^\n]*split into smaller buildable slices \(recommended\) or keep/);
+  const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
+  assert.match(planner, /Fill `context\.decisions` and `context\.outcomes` of each item with the ids/);
+});
+
 test('S6: each agent doc names harness validate on its output file and the retry', () => {
   for (const role of ['reviewer', 'refuter', 'adjudicator', 'explorer', 'implementer']) {
     const text = readFileSync(join(AGENTS, `${role}.md`), 'utf8');
