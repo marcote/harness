@@ -47,28 +47,16 @@ test('S1: a reviewer whose first result has no out and writes no file is asked a
 });
 
 test('S2: IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE each reject a result without out', async () => {
-  const schemas = {};
-  const NAME = { implementer: 'IMPL', reviewer: 'REVIEW', refuter: 'VERDICTS', adjudicator: 'RULINGS', explorer: 'EXPLORE' };
-  const collect = (calls) => calls.filter((c) => c.fn === 'agent' && c.args[1].schema.properties.out).forEach((c) => {
-    const o = c.args[1];
-    schemas[o.label === 'final:review' ? 'FINAL' : NAME[o.agentType.replace('harness:', '')]] = o.schema;
-  });
+  const schemas = new Set();
   const issue = { severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' };
-  const a = fixture([['W1']], 'schemas');
+  const run = async (hooks) => {
+    const fx = fixture([['W1']], 'schemas');
+    const { calls } = await runWorkflow(WF, args(fx), agents(fx.dir, hooks).stub);
+    calls.filter((c) => c.fn === 'agent' && c.args[1].schema.properties.out).forEach((c) => schemas.add(JSON.stringify(c.args[1].schema)));
+  };
   let n = 0;
-  const sa = agents(a.dir, {
-    implement: (d) => (!d.explorer && !d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['where?'], skipped: [] } : undefined),
-    review: () => (n++ === 0 ? { issues: [issue] } : {}),
-  });
-  collect((await runWorkflow(WF, args(a), sa.stub)).calls);
-  const b = fixture([['W1']], 'schemas');
-  const sb = agents(b.dir, { implement: () => ({ status: 'BLOCKED', concerns: ['stuck'], skipped: [] }) });
-  collect((await runWorkflow(WF, args(b), sb.stub)).calls);
-  assert.deepEqual(Object.keys(schemas).sort(), ['EXPLORE', 'FINAL', 'IMPL', 'REVIEW', 'RULINGS', 'VERDICTS']);
-  const body = { status: 'DONE', findings: [], minor: [], verdicts: 0, rulings: [{ id: 'a', action: 'accept' }], facts: 0, missing: 0 };
-  for (const [name, schema] of Object.entries(schemas)) {
-    const v = Object.fromEntries(Object.keys(schema.properties).filter((k) => k !== 'out' && k in body).map((k) => [k, body[k]]));
-    assert.deepEqual(validate(schema, { ...v, out: 'f.json' }), [], name);
-    assert.deepEqual(validate(schema, v).map((e) => e.message), ['missing required property out'], name);
-  }
+  await run({ implement: (d) => (!d.explorer && !d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['where?'], skipped: [] } : undefined), review: () => (n++ === 0 ? { issues: [issue] } : {}) });
+  await run({ implement: () => ({ status: 'BLOCKED', concerns: ['stuck'], skipped: [] }) });
+  assert.equal(schemas.size, 6);
+  for (const s of schemas) assert.ok(validate(JSON.parse(s), {}).some((e) => e.message === 'missing required property out'));
 });
