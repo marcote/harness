@@ -60,6 +60,26 @@ test('a tie of 2 refuters does not refute and joins both whys', () => {
   ]);
 });
 
+test('S3: with an Important review finding, an Important check finding and 1 refuter that refutes the review finding, only the review finding gets refuted and a refutation', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record s3 '));
+  put(dir, {
+    'review-0.json': review([important]),
+    'check.json': { findings: [{ id: 'W1-check', severity: 'Important', text: 'check failed', files: [] }] },
+    'refute-0-1.json': { verdicts: [{ id: 'W1-r0-1', refuted: true, why: 'not real' }] },
+  });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json,check.json,refute-0-1.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  const [r, c] = ledger(dir)[0].findings;
+  assert.deepEqual([r.id, r.refuted, r.refutation], ['W1-r0-1', true, 'not real']);
+  assert.deepEqual([c.id, 'refuted' in c, 'refutation' in c], ['W1-check', false, false]);
+  assert.deepEqual(out.open, ['W1-check']);
+});
+
+test('S10: lib/cmd/record.mjs exports no isOpen', async () => {
+  const m = await import('../lib/cmd/record.mjs');
+  assert.equal('isOpen' in m, false);
+});
+
 const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
 const begun = (prefix) => {
   const dir = mkdtempSync(join(tmpdir(), prefix));
