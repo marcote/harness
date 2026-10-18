@@ -347,7 +347,7 @@ async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
 async function finalPhase() {
   const base = fork ?? plan.base;
   // R3: the final reviewer triages the open minor entries of the run by memory id; each memory file holds the text.
-  const { ids } = (await finalCli('memory', 'minors', run)).out;
+  const { ids, final: left } = (await finalCli('memory', 'minors', run)).out;
   const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
   const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog.`, { minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-', goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios },
     opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
@@ -359,7 +359,8 @@ async function finalPhase() {
   const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','), ...(backlog.length ? ['--backlog', backlog.join(',')] : []))).out;
   const fixed = r.minor.filter((m) => m.to === 'fix' && ids.includes(m.id)).map((m) => m.id);
   // D1: the minor entries the final review record filed (its own Minor findings) always go to the fix wave.
-  const own = rec.memory.filter((id) => id.startsWith('minor-'));
+  // R1: final-origin entries a failed earlier final wave left open join them, with no triage.
+  const own = [...left, ...rec.memory.filter((id) => id.startsWith('minor-'))];
   if (rec.open.length || fixed.length || own.length) {
     const toFix = [...fixed, ...own];
     const input = { findings: rec.open, files: files.map((f) => fileOf('final', f)), ledger: rec.ledger, ledger_file, minor: [...minor.filter((m) => fixed.includes(m.id)), ...own.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }))] };
