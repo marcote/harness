@@ -25,7 +25,7 @@ function mjsFiles(dir) {
   });
 }
 
-test('S1: the repo tree has no empty catch without a ponytail marker, and a bare empty catch is reported with its line', () => {
+test('S1: the repo tree has no empty catch without a ponytail: comment, and a bare empty catch is reported with its line', () => {
   const reports = ['lib', 'bin', 'test', 'workflows'].flatMap((d) => mjsFiles(join(root, d)))
     .flatMap((f) => emptyCatchLines(readFileSync(f, 'utf8')).map((l) => `${f.slice(root.length + 1)}:${l}`));
   assert.deepEqual(reports, []);
