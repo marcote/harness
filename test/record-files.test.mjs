@@ -187,12 +187,23 @@ test('S2: a ruling for no finding id blames rulings.json and a repeated id blame
   assert.equal(b.out.file, 'ponytail-0.json');
 });
 
-test('S7: memory minors leaves out entries the final triaged and final-origin entries', () => {
+test('S4: a review finding id repeated by an added --error finding exits 2 and names the id', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record s4 '));
+  put(dir, { 'review-0.json': review([important]) });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'review-0.json', '--error', 'W1-r0-1');
+  assert.equal(code, 2);
+  const errs = readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.match(errs.find((e) => e.id === out.error_id).error, /W1-r0-1/);
+});
+
+test('S7: memory minors leaves out entries the final triaged and final-origin entries, and --backlog refuses a minor of another run or a non-open minor', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness record s7 '));
   mkdirSync(join(dir, 'harness/memory'), { recursive: true });
-  for (const [id, item] of [['minor-m1', 'W1'], ['minor-m2', 'W1'], ['minor-m3', 'final']]) {
-    writeFileSync(join(dir, `harness/memory/${id}.json`), JSON.stringify({ id, kind: 'minor', status: 'open', text: id, files: ['a.mjs'], add_when: 'w', origin: { by: 'x', run: 'r1', item }, evidence: ['e'] }));
+  for (const [id, item, run, status] of [['minor-m1', 'W1', 'r1', 'open'], ['minor-m2', 'W1', 'r1', 'open'], ['minor-m3', 'final', 'r1', 'open'], ['minor-m4', 'W1', 'r2', 'open'], ['minor-m5', 'W1', 'r1', 'done']]) {
+    writeFileSync(join(dir, `harness/memory/${id}.json`), JSON.stringify({ id, kind: 'minor', status, text: id, files: ['a.mjs'], add_when: 'w', origin: { by: 'x', run, item }, evidence: ['e'] }));
   }
+  assert.equal(cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m4').code, 2);
+  assert.equal(cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m5').code, 2);
   const bad = cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m9');
   assert.equal(bad.code, 2);
   assert.equal(cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--backlog', 'minor-m2').code, 2);
