@@ -6,7 +6,6 @@ import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
-// Temp repo with an approved spec and plan (W1, W2), a run r1 begun on W1, W1 committed and merged.
 function fixture() {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'harness fence ')));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
@@ -74,12 +73,14 @@ test('S3: harness fence r1 W2 --add test/x.test.mjs amends and approves the plan
 test('harness fence exits 1 and leaves plan.json and git.json unchanged when the run started with another plan or the amended plan fails lint', () => {
   const f = fixture();
   const state = () => readFileSync(join(f.root, '.harness/runs/r1/git.json'), 'utf8');
+  const before = [readFileSync(f.planFile, 'utf8'), state()];
   const bad = f.cli('fence', 'r1', 'W2', '--add', 'nope/missing.mjs', '--by', 'R2.Q1');
   assert.equal(bad.code, 1);
   assert.ok(bad.out.data.length > 0);
-  // Usage: absolute path, '..', unknown item, missing --by.
+  assert.deepEqual([readFileSync(f.planFile, 'utf8'), state()], before);
   for (const a of [['W2', '--add', '/etc/passwd', '--by', 'x'], ['W2', '--add', '../a', '--by', 'x'], ['W9', '--add', 'a', '--by', 'x'], ['W2', '--add', 'a']]) {
     assert.equal(f.cli('fence', 'r1', ...a).code, 2, a.join(' '));
+  }
   writeFileSync(join(f.root, '.harness/runs/r1/git.json'), JSON.stringify({ ...JSON.parse(state()), plan: 'other' }));
   const r = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'R2.Q1');
   assert.equal(r.code, 1);
