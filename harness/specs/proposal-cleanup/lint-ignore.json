@@ -1,0 +1,3 @@
+[
+  {"rule": "L3", "pointer": "/requirements/11/scenarios", "reason": "R4.Q1: the user kept P7 a reviewer check and rejected a verify test for catch blocks, so the empty-catch fixes have no acceptance test."}
+]

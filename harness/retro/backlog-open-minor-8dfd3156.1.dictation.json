@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-8dfd3156.1",
+  "dictation": "Add tests in test/errors.test.mjs for the `args run <x> <run>` run position, and for a non-run command that keeps its plain error text. Expected effect: Only the begin path of the error handling stops being the one tested.",
+  "evidence": [
+    "minor-8dfd3156"
+  ]
+}

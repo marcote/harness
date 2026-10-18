@@ -1,0 +1,15 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "proposal-cleanup",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [],
+  "origin": {
+    "by": "R6.Q1",
+    "spec": "proposal-cleanup"
+  },
+  "id": "decision-5725eb65"
+}

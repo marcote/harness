@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-c3920e99.1",
+  "dictation": "Share one strict key=value parser for retro.mjs:37 and args-check.mjs:57. It rejects (exit 2) more than one '=', an empty key, and a blank or non-numeric value (check the trimmed string before Number()). Test it in test/args.test.mjs. Expected effect: Inputs like a=1=2, k=ab=zz and a whitespace value stop being accepted silently.",
+  "evidence": [
+    "minor-c3920e99"
+  ]
+}

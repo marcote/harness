@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-85e88546.1",
+  "dictation": "Extend test/summary.test.mjs to cover the status, error, trunk (including the constitution read), rulings, signals and not-run lines, not only S8. Expected effect: Regressions in most summary lines stop passing unnoticed.",
+  "evidence": [
+    "minor-85e88546"
+  ]
+}

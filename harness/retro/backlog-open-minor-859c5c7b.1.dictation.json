@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-859c5c7b.1",
+  "dictation": "Drop the unused export of isOpen in lib/cmd/record.mjs:33. Expected effect: No dead public export left that suggests merge.mjs should use it.",
+  "evidence": [
+    "minor-859c5c7b"
+  ]
+}

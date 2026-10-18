@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-a439daa4.1",
+  "dictation": "Update the header comment at bin/harness.mjs:3 to say the {error, code?, data?} print applies only to commands that do not name a run. Expected effect: The comment stops misdescribing the error output.",
+  "evidence": [
+    "minor-a439daa4"
+  ]
+}

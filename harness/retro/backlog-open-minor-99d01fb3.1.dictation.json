@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-99d01fb3.1",
+  "dictation": "In lib/cmd/record.mjs:82 apply refuted:false/'no verdict' only to review and ponytail findings; leave check.json and merge.json findings without a refutation, as R8 and workflows/run.mjs expect. Add a test. Expected effect: Check and merge Important findings stop getting a refutation verdict that was never produced.",
+  "evidence": [
+    "minor-99d01fb3"
+  ]
+}

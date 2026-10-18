@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-40d33558.1",
+  "dictation": "In lib/cmd/merge.mjs and finish, delete a stale merge.json/finish.json when the retry succeeds, not only in begin. Expected effect: A failed-attempt file no longer survives a later successful merge or finish for W11 to misreport.",
+  "evidence": [
+    "minor-40d33558"
+  ]
+}

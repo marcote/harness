@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-739a61ae.1",
+  "dictation": "Move the errors.jsonl read-last-line helper into one shared test helper and use it in git-run.test.mjs, s11, s12 and s13 tests. Expected effect: The copied last-line logic in four test files stops diverging.",
+  "evidence": [
+    "minor-739a61ae"
+  ]
+}

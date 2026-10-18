@@ -1,0 +1,585 @@
+{
+  "id": "proposal-cleanup",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 5,
+  "goal": {
+    "text": "cleanup of the 17 pending proposals",
+    "source": {
+      "quote": "cleanup of the 17 pending proposals"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Each of the 17 pending proposals is decided, and the problems of the accepted ones are fixed in the code.",
+      "source": {
+        "quote": "cleanup of the 17 pending proposals"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run-id guard accepts /^[\\w.-]+$/, so a run id of '.' or '..' passes and errors.jsonl is joined outside .harness/runs/<run>.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        50,
+        58
+      ],
+      "blob": "4372c7eebb870d9631ac7d38900106d83f7a8d3a"
+    },
+    {
+      "id": "F2",
+      "claim": "The header comment says a thrown error prints {error, code?, data?}, but run commands print {code, command, error_id}.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        3,
+        3
+      ],
+      "blob": "4372c7eebb870d9631ac7d38900106d83f7a8d3a"
+    },
+    {
+      "id": "F3",
+      "claim": "A failed merge writes merge.json and a later successful merge leaves it; only begin clears the item dir.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        40,
+        50
+      ],
+      "blob": "6d3fc81a4c4de2b8c2be06e4bf70a221af41421a"
+    },
+    {
+      "id": "F4",
+      "claim": "A failed finish writes final/finish.json and a later successful finish leaves it.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        11,
+        59
+      ],
+      "blob": "f70fce5676a8f8f6fbee74f309962ac9f6230974"
+    },
+    {
+      "id": "F5",
+      "claim": "isOpen is exported but used only inside record.mjs.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        33,
+        33
+      ],
+      "blob": "6a7b730bb02f511b7e16894affc1ace7dc207982"
+    },
+    {
+      "id": "F6",
+      "claim": "current is rebuilt from toFindings, fromConcerns and findingsOf, and the refuter loop sets refuted and refutation on every Important finding of it, including the check, merge and finish findings no refuter judged.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        72,
+        88
+      ],
+      "blob": "6a7b730bb02f511b7e16894affc1ace7dc207982"
+    },
+    {
+      "id": "F7",
+      "claim": "summary parses jsonl lines with an empty catch, so an unreadable line disappears without a trace.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        8,
+        8
+      ],
+      "blob": "351bcb788f1b0d16af5a856f45bf31171a6b35a4"
+    },
+    {
+      "id": "F8",
+      "claim": "The summary trunk line (which reads the constitution), rulings line, signals line and report line have no test; test/summary.test.mjs covers the stop, skipped, merged, not run and failed lines.",
+      "file": "test/summary.test.mjs",
+      "blob": "78aea15ff23d39798044015a89670ff480059eab"
+    },
+    {
+      "id": "F9",
+      "claim": "retro --tokens splits each pair on '=' and keeps only the first two parts, so a=1=2 is accepted, and a blank value passes Number() as 0.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        34,
+        42
+      ],
+      "blob": "6b264deb181906a93978f8e3871cb0838e187278"
+    },
+    {
+      "id": "F10",
+      "claim": "args-check --hashes splits each pair the same way, so k=ab=zz is accepted.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        55,
+        59
+      ],
+      "blob": "696385fa3427b1bda91e793f95b7a281021467a1"
+    },
+    {
+      "id": "F11",
+      "claim": "test/errors.test.mjs covers the begin run position and the plain error text of a non-run command, but not the `args run <x> <run>` run position.",
+      "file": "test/errors.test.mjs",
+      "blob": "dea01db4b7f5258ef6e9bbaa6e7654e939292f11"
+    },
+    {
+      "id": "F12",
+      "claim": "The read of the last errors.jsonl entry is copied in test/git-run.test.mjs (lastError), test/s11-trunk-moved.test.mjs, test/s12-retro.test.mjs and test/s13-backlog.test.mjs."
+    },
+    {
+      "id": "F13",
+      "claim": "15 catches are empty (`catch {}`): lib/git-run.mjs:125 and 130, lib/cmd/merge.mjs:43, lib/cmd/finish.mjs:32, lib/cmd/summary.mjs:8, lib/cmd/begin.mjs:32, lib/cmd/record.mjs:110 (2), 136, 165, 188 and 212, lib/cmd/args-check.mjs:59, workflows/run.mjs:294 and 322, test/s5-run.test.mjs:200."
+    },
+    {
+      "id": "F14",
+      "claim": "merge skips the full verify when the last measured verify seconds exceed merge.verify_max_seconds (default 60, R48, R159); a skipped verify takes no new measure; harness/constitution.json has no merge key; run item-token-cap-202610181512 measured 67.2 s at W2, so W3, W1, W4 and W5 skipped verify.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        60,
+        72
+      ],
+      "blob": "6d3fc81a4c4de2b8c2be06e4bf70a221af41421a"
+    },
+    {
+      "id": "F15",
+      "claim": "The constitution schema already allows merge.verify_max_seconds.",
+      "file": "schemas/constitution.schema.json",
+      "lines": [
+        140,
+        148
+      ],
+      "blob": "12d1a1f514be7edb7560431a2536ea2f093e13e7"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "P7 stays a reviewer check, and this spec removes the empty catches reviewers keep finding instead of adding a verify test.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The merge verify skip stays as designed, with merge.verify_max_seconds raised to 90 in the project constitution.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The memory entries of the accepted proposals and minor-e8aa9c3a get status done by hand at the release after delivery, as at 0.3.1.",
+      "risk": "Entries stay open and their backlog signals cross again.",
+      "signal": "A backlog-open-minor signal for one of these ids crosses in a run after delivery."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness CLI dispatcher and run-id error log (bin/harness.mjs)"
+    },
+    {
+      "id": "U2",
+      "name": "harness record (lib/cmd/record.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "harness summary (lib/cmd/summary.mjs)"
+    },
+    {
+      "id": "U4",
+      "name": "harness merge and harness finish"
+    },
+    {
+      "id": "U5",
+      "name": "harness retro --tokens and harness args-check --hashes"
+    },
+    {
+      "id": "U6",
+      "name": "project constitution (harness/constitution.json)"
+    },
+    {
+      "id": "U7",
+      "name": "test helpers (test/support/)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "Q2 of R1.Q1 (backlog-open-minor-3ccc212e.1): a run id of '.' or '..' no longer passes the bin/harness.mjs run-id check, so errors.jsonl cannot escape .harness/runs.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "merge",
+      "text": "A successful merge removes a merge.json left by a failed attempt, and a successful finish removes a finish.json left by a failed attempt.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "tests",
+      "text": "One shared helper in test/support/ reads the last errors.jsonl entry, and the git-run, s11, s12 and s13 tests use it.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "scenarios": [
+        "S9"
+      ]
+    },
+    {
+      "id": "R4",
+      "area": "record",
+      "text": "lib/cmd/record.mjs no longer exports isOpen.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "scenarios": [
+        "S10"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "tests",
+      "text": "test/summary.test.mjs covers the trunk, rulings, signals and report lines of the summary.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "tests",
+      "text": "test/errors.test.mjs covers the `args run <x> <run>` run position.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "record",
+      "text": "record sets refuted and refutation only on review and ponytail findings; check, merge and finish findings carry no refutation.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "record",
+      "text": "record builds the current findings with cur.flatMap(findingsOf) instead of rebuilding them by role.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "scenarios": [
+        "S3"
+      ]
+    },
+    {
+      "id": "R9",
+      "area": "cli",
+      "text": "The header comment of bin/harness.mjs says that run commands print {code, command, error_id} on a thrown error, not {error, code?, data?}.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "scenarios": [
+        "S11"
+      ]
+    },
+    {
+      "id": "R10",
+      "area": "cli",
+      "text": "retro --tokens and args-check --hashes share one strict key=value parser that exits 2 on a pair with more than one '=', an empty key, or a blank or non-numeric value, tested in test/args.test.mjs.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "summary",
+      "text": "summary counts the jsonl lines it cannot parse and prints 'N unreadable lines in <file>'.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "code",
+      "text": "Each of the 15 empty catches gets a ponytail: comment naming what is lost, or rethrows or records the failure.",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R13",
+      "area": "constitution",
+      "text": "harness/constitution.json sets merge.verify_max_seconds to 90.",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A dots-only run id is refused",
+      "surface": "U1",
+      "given": [
+        "a project with .harness/runs"
+      ],
+      "when": "harness begin runs with run id '..' and item W1",
+      "then": [
+        "it exits non-zero with a usage error",
+        "no errors.jsonl exists outside .harness/runs/<run>"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "A successful retry removes the failed-attempt file",
+      "surface": "U4",
+      "given": [
+        "an item dir with a merge.json from a failed merge attempt"
+      ],
+      "when": "harness merge of that item succeeds",
+      "then": [
+        "the item dir holds no merge.json"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Refutation applies only to reviewer findings",
+      "surface": "U2",
+      "given": [
+        "a last round with an Important review finding, an Important check finding and 1 refuter whose verdict refutes the review finding"
+      ],
+      "when": "harness record runs",
+      "then": [
+        "the review finding has refuted true and a refutation",
+        "the check finding has no refuted field and no refutation"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The summary reports unreadable lines",
+      "surface": "U3",
+      "given": [
+        "a run whose ledger.jsonl has 1 line that is not JSON"
+      ],
+      "when": "harness summary runs",
+      "then": [
+        "the summary has the line '1 unreadable lines in ledger.jsonl'"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "The summary trunk, rulings, signals and report lines",
+      "surface": "U3",
+      "given": [
+        "a finished run with 1 ruling, retro signals and a rendered report"
+      ],
+      "when": "harness summary runs",
+      "then": [
+        "it prints the trunk line with the constitution trunk and the finish head",
+        "it prints the rulings, signals and report lines"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "The strict key=value parser",
+      "surface": "U5",
+      "given": [
+        "a run dir"
+      ],
+      "when": "harness retro <run> --tokens a=1=2, harness retro <run> --tokens 'a= ' and harness args-check <run> --hashes k=ab=zz run",
+      "then": [
+        "each exits 2"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "args run names the run of its error log",
+      "surface": "U1",
+      "given": [
+        "a run dir r1"
+      ],
+      "when": "harness args run x r1 fails",
+      "then": [
+        "its error is appended to .harness/runs/r1/errors.jsonl"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "The verify maximum is 90",
+      "surface": "U6",
+      "given": [
+        "harness/constitution.json"
+      ],
+      "when": "the constitution test reads it",
+      "then": [
+        "merge.verify_max_seconds is 90",
+        "the constitution passes its schema"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "One helper reads the last error",
+      "surface": "U7",
+      "given": [
+        "an errors.jsonl with 2 entries"
+      ],
+      "when": "the shared test helper reads it",
+      "then": [
+        "it returns the second entry",
+        "test/git-run.test.mjs, test/s11-trunk-moved.test.mjs, test/s12-retro.test.mjs and test/s13-backlog.test.mjs import the helper"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "record exports no isOpen",
+      "surface": "U2",
+      "given": [
+        "lib/cmd/record.mjs"
+      ],
+      "when": "a test imports the module",
+      "then": [
+        "isOpen is not among its exports"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "The CLI header comment matches the error output",
+      "surface": "U1",
+      "given": [
+        "bin/harness.mjs"
+      ],
+      "when": "the docs test reads its header comment",
+      "then": [
+        "it says run commands print {code, command, error_id} on a thrown error"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "backlog-open-minor-3493b99f.1: already fixed by test/args.test.mjs:108-111.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "finding-P7.3: a verify test that scans catch blocks.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "text": "verify-skipped-merges.1: running the full verify on every merge.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "text": "verify-seconds.1: a test concurrency setting in commands.verify and a verify budget note.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "text": "backlog-open-minor-e8aa9c3a.1: a planner rule for crossed minors; minor-e8aa9c3a is closed as wontfix and its test is not split.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "text": "fidelity-item-token-cap.1: a gate 2 fidelity step and a final-review list of requirements without test evidence.",
+      "source": {
+        "answer": "R5.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T15:52:33Z",
+    "sha256": "8b6e11e296d04acb000ef26f6d53764b8422a8b0e3190a29784da088ae5fd272",
+    "by": [
+      "R6.Q1"
+    ]
+  }
+}

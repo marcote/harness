@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-cc91a85c.1",
+  "dictation": "In lib/cmd/summary.mjs:9 do not swallow jsonl parse errors silently. Count the dropped lines and show 'N unreadable lines in <file>' in the summary. Expected effect: A corrupt ledger line stops vanishing from the summary without a trace.",
+  "evidence": [
+    "minor-cc91a85c"
+  ]
+}

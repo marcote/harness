@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-9a0db305.1",
+  "dictation": "In lib/cmd/record.mjs:75 replace the rebuilt `current` with cur.flatMap(findingsOf); accept the changed concern ordering and update any test that depends on it. Expected effect: The duplicated findings-building logic stops existing in two places.",
+  "evidence": [
+    "minor-9a0db305"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "dictation": "cleanup of the 17 pending proposals",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - backlog-open-minor-3493b99f.1 (args-check/retro pair parser error tests)**: Already fixed: test/args.test.mjs:108-111 asserts exit 2 for a pair without '=', an empty key and a non-number. Options: (A) reject as already fixed; (B) keep pending.\n\nRecommended: A.\n\n**Q2 - backlog-open-minor-3ccc212e.1 (run id '.' or '..' escapes .harness/runs)**: Still valid: bin/harness.mjs:53 accepts /^[\\w.-]+$/, so '.' and '..' pass. Options: (A) accept into this spec (1 line + 1 test); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q3 - backlog-open-minor-40d33558.1 (stale merge.json/finish.json after a successful retry)**: Still valid: merge.mjs:47 and finish.mjs:14-15 never remove a failed-attempt file on success; only begin clears it. Options: (A) accept (remove the file on success + test); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q4 - backlog-open-minor-739a61ae.1 (shared errors.jsonl last-line test helper)**: Still valid: the same read is copied in test/git-run, s11, s12 and s13 tests. Medium: 4 test files plus 1 helper in test/support/. Options: (A) accept; (B) reject (test-only duplication, low value); (C) keep pending.\n\nRecommended: A, it stops 4 copies from diverging and is test-only risk.\n",
+          "answer": "Q1: Reject: already fixed (Recommended)\nQ2: Accept (Recommended)\nQ3: Accept (Recommended)\nQ4: Accept (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q5 - backlog-open-minor-859c5c7b.1 (unused export isOpen)**: Still valid: lib/cmd/record.mjs:33 exports isOpen, only used inside record.mjs. Options: (A) accept (drop the word export); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q6 - backlog-open-minor-85e88546.1 (summary test coverage)**: Partly valid: test/summary.test.mjs covers the stop, skipped, merged, not run and failed lines; the trunk (constitution read), rulings, signals and report lines of lib/cmd/summary.mjs:36-44 have no test. Options: (A) accept, narrowed to those 4 untested lines; (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q7 - backlog-open-minor-8dfd3156.1 (error handling tests)**: Partly valid: test/errors.test.mjs covers begin and the plain error text of a non-run command; the `args run <x> <run>` run position (bin/harness.mjs:50) is untested. Options: (A) accept, narrowed to that 1 test; (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q8 - backlog-open-minor-99d01fb3.1 (refutation applied to check/merge findings)**: Still valid: lib/cmd/record.mjs:82-88 sets refuted/refutation on every Important finding, including check, merge and finish findings that no refuter judged. Options: (A) accept (apply only to review and ponytail findings + test); (B) reject; (C) keep pending.\n\nRecommended: A, it is a correctness bug in the ledger.\n",
+          "answer": "Q5: Accept (Recommended)\nQ6: Accept, narrowed (Recommended)\nQ7: Accept, narrowed (Recommended)\nQ8: Accept (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "**Q9 - backlog-open-minor-9a0db305.1 (duplicated findings-building in record.mjs)**: Still valid: lib/cmd/record.mjs:75-79 rebuilds `current` from toFindings, fromConcerns and findingsOf, which cur.flatMap(findingsOf) already gives; only the concern order changes. Options: (A) accept (replace with cur.flatMap(findingsOf), update any order-dependent test); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q10 - backlog-open-minor-a439daa4.1 (wrong header comment in bin/harness.mjs)**: Still valid: bin/harness.mjs:3 says a thrown error prints {error, code?, data?}, but run commands print {code, command, error_id}. Options: (A) accept (fix the comment); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q11 - backlog-open-minor-c3920e99.1 (strict key=value parser)**: Still valid: retro.mjs:41 and args-check.mjs:57-58 split on '=' and drop what follows a second '=', and a blank value passes Number() as 0. Options: (A) accept (one shared strict parser, exit 2 on a=1=2, empty key, blank or non-numeric value, tests in test/args.test.mjs); (B) reject; (C) keep pending.\n\nRecommended: A.\n\n**Q12 - backlog-open-minor-cc91a85c.1 (summary swallows unreadable jsonl lines)**: Still valid: lib/cmd/summary.mjs:8 has `catch {}` around JSON.parse. Options: (A) accept (count dropped lines, print 'N unreadable lines in <file>' in the summary, test); (B) reject; (C) keep pending.\n\nRecommended: A, it is also one of the empty catches P7 keeps finding.\n",
+          "answer": "Q9: Accept (Recommended)\nQ10: Accept (Recommended)\nQ11: Accept (Recommended)\nQ12: Accept (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "**Q13 - finding-P7.3 (P7 enforced by a verify test)**: A mechanical test cannot tell a swallowed error from a deliberate one: 49 of 52 catch lines in lib, bin, workflows and test have no ponytail: comment within 2 lines, about 30 of them rethrow, return a fallback or throw usage, and 15 are fully empty (`catch {}`). Options: (A) reject the verify test; in this spec, give each of the 15 empty catches a ponytail: comment naming what is lost, or make it rethrow or record the failure, and keep P7 a reviewer check; (B) reject outright; (C) accept as written.\n\nRecommended: A. It removes the cases reviewers keep finding without a false-positive test.\n\n**Q14 - verify-skipped-merges.1 (merges skipped verify)**: The skips are by design (R48, R159): W2's merge measured verify at 67.2 s over merge.verify_max_seconds 60 (default; the constitution has no merge key), so W3, W1, W4 and W5 skipped it; a skipped verify takes no new measure, so it stays skipped until the maximum is raised; finish still runs the full verify. Options: (A) reject \"verify by default\"; set merge.verify_max_seconds 90 in harness/constitution.json; (B) reject it; instead re-measure verify on every Nth merge so one slow measure does not skip all later merges (code change, the ponytail upgrade path in merge.mjs); (C) reject, keep as is; (D) accept as written.\n\nRecommended: A. One constitution line; the suite runs 47-67 s today.\n\n**Q15 - verify-seconds.1 (verify concurrency)**: Moot: package.json test is `node --test`, which already runs files in parallel on Node 25.4; the budget note numbers are wrong (67.2 s vs 60, not 58 vs 50). Options: (A) reject as moot; (B) accept the budget note only.\n\nRecommended: A.\n\n**Q16 - backlog-open-minor-e8aa9c3a.1 (planner rule for a minor at threshold)**: The minor is a test-structure nit: test/s4-plan.test.mjs:196-205 folds 2 review_focus cases into the S3 test; it passes and says \"split them out if wanted\". A planner rule that puts a fix item for every crossed minor in the next plan is out of proportion. Options: (A) reject the proposal and close the minor as wontfix; (B) reject the proposal and split the test in this spec; (C) accept as written.\n\nRecommended: A.\n",
+          "answer": "Q13: Fix 15 empty catches (Recommended)\nQ14: Max 90 in constitution (Recommended)\nQ15: Reject: moot (Recommended)\nQ16: Reject + wontfix (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "**Q17 - fidelity-item-token-cap.1 (gate 2 fidelity step)**: It misreads its signal: retro.mjs:164-166 counts first-pass fidelity refutations at spec time; R1, R3, R8 and R10 of item-token-cap were rewritten and passed before approval, not unmet after delivery. Lint rule P2 (lib/lint-plan.mjs:86-92) already fails a plan whose must requirement has no covering item. Only \"the final review lists requirement ids without test evidence\" is new. Options: (A) reject as a misread; (B) accept only the final-review half (workflow and reviewer prompt, medium); (C) keep pending.\n\nRecommended: A.\n",
+          "answer": "Q17: Reject: misread (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Approve (Recommended)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}

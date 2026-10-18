@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-3ccc212e.1",
+  "dictation": "In bin/harness.mjs:57 reject run ids made only of dots (or use /^[\\w][\\w.-]*$/) so errors.jsonl cannot be written outside .harness/runs/<run>; add one test with '.' and '..'. Expected effect: A run id of '.' or '..' no longer escapes the runs directory.",
+  "evidence": [
+    "minor-3ccc212e"
+  ]
+}
