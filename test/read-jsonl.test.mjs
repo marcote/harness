@@ -19,3 +19,11 @@ test('S3: render.mjs, memory.mjs, audit.mjs and args.mjs import readJsonl from i
     assert.match(src, /import \{[^}]*\breadJsonl\b[^}]*\} from '\.{1,2}\/io\.mjs'/, f);
   }
 });
+
+test('S3: begin.mjs, proposal.mjs, check.mjs, tokens.mjs and retro.mjs import readJsonl from io.mjs and tokens.mjs and retro.mjs define no lines helper', () => {
+  for (const f of ['begin', 'proposal', 'check', 'tokens', 'retro']) {
+    const src = readFileSync(new URL(`../lib/cmd/${f}.mjs`, import.meta.url), 'utf8');
+    assert.match(src, /import \{[^}]*\breadJsonl\b[^}]*\} from '\.{1,2}\/io\.mjs'/, f);
+    if (f === 'tokens' || f === 'retro') assert.doesNotMatch(src, /const lines\s*=/, f);
+  }
+});
