@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dispatcher: harness <cmd> ...args -> lib/cmd/<cmd>.mjs run(args, {root}).
-// A command signals a failed check with process.exitCode = 1. A thrown error prints {error, code?, data?} and exits e.exit, default 1.
+// A command signals a failed check with process.exitCode = 1. A thrown error of a run command prints {code, command, error_id} and exits e.exit, default 1;
+// other commands print {error, code?, data?}.
 // P3 with amendment A1: with --fp the process exits 0 and that exit code goes into the signed JSON body as field exit.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,7 +49,8 @@ try {
   // R11: an error of a command that names a run goes to the run dir; the runner sees only its code and id.
   // `tokens estimate` names a spec dir, not a run: its errors stay in the output.
   const run = RUN_COMMANDS.includes(cmd) && !(cmd === 'tokens' && args[0] === 'estimate') ? (cmd === 'args' ? args[0] === 'run' && args[2] : args[0]) : undefined;
-  if (run && /^[\w.-]+$/.test(run)) {
+  // F16: NAME is the run-id check of every run command; '.' and '..' fail it, so errors.jsonl stays under .harness/runs/<run>.
+  if (run && (await import('../lib/git-run.mjs')).NAME.test(run)) {
     const { appendJsonl } = await import('../lib/io.mjs');
     const id = `E-${randomBytes(4).toString('hex')}`;
     appendJsonl(join(process.cwd(), '.harness', 'runs', run, 'errors.jsonl'),
