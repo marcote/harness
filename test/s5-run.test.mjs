@@ -395,3 +395,17 @@ test('a concern resolved in an earlier round stays resolved when a later review 
   assert.equal((await runWorkflow(WF, args(fx), stub)).result.status, 'done');
   assert.equal(memory(fx.dir).some((e) => e.kind === 'concern' && e.text === 'retry is naive'), false);
 });
+
+test('S3: a final fix wave gets the spec worktree and leaves the HEAD of the repo that runs the tests in place', async () => {
+  const outer = () => execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const before = outer();
+  const fx = fixture([['W1']]);
+  const { calls, stub } = agents(fx.dir, { review: () => ({ issues: [{ severity: 'Minor', file: 'W1.mjs', line: 1, what: 'wording' }] }), final: (d) => ({ minor: d.minor.map(({ id }) => ({ id, to: 'fix' })) }) });
+  await runWorkflow(WF, args(fx), stub);
+  assert.equal(calls.find((c) => c.label === 'final:fix').d.worktree, join(fx.dir, '.harness/wt/spec-s'));
+  assert.equal(outer(), before);
+});
+
+test('S4: the fixture git() helper throws on a missing cwd and runs no git command', () => {
+  assert.throws(() => git(undefined, 'commit', '--allow-empty', '-m', 'x'), /cwd is missing/);
+});
