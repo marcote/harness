@@ -59,6 +59,13 @@
           "add_when": {
             "type": "string",
             "minLength": 1
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "additionalProperties": false

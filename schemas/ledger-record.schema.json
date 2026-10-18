@@ -199,6 +199,13 @@
         "why": {
           "type": "string",
           "minLength": 1
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }
