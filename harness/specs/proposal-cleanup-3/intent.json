@@ -33,6 +33,28 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "W1: Dividir W1\nPlan: Aprobar (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 2",
+          "answer": "Plan: Aprobar (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

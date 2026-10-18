@@ -1,0 +1,649 @@
+{
+  "spec": {
+    "id": "proposal-cleanup-3",
+    "sha256": "635d9bc447337afffe84399040ee3d9a8281c2071c5ab65cf8e4be828db9cc7d"
+  },
+  "base": "d507d70528529b43edabcf51d6339c2fa48b33a5",
+  "level": "full",
+  "constitution_version": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "agents/implementer.md never mentions catch; its ponytail rule and its self-review step do not ask the implementer to check the catches of its own diff.",
+      "file": "agents/implementer.md",
+      "blob": "6816efe29cfec55012718fae9d369fbb1829c02b"
+    },
+    {
+      "id": "F2",
+      "claim": "The latest P7 finding (run proposal-cleanup-2-202610181711, final) was a `catch { return {}; }` in lib/cmd/merge.mjs without a ponytail: comment naming what is lost."
+    },
+    {
+      "id": "F3",
+      "claim": "lib/io.mjs has readJson, writeJson and appendJsonl but no jsonl reader.",
+      "file": "lib/io.mjs",
+      "blob": "0769437b65dad35d3ef1661670e862c1f7fdd968"
+    },
+    {
+      "id": "F4",
+      "claim": "A strict inline jsonl read (existsSync, split, filter, JSON.parse) is repeated in lib/render.mjs (2), lib/cmd/memory.mjs, lib/cmd/audit.mjs, lib/cmd/args.mjs, lib/cmd/begin.mjs, lib/cmd/proposal.mjs and lib/cmd/check.mjs, and as identical lines() helpers in lib/cmd/tokens.mjs:17 and lib/cmd/retro.mjs:21; summary, merge and record parse tolerantly on purpose."
+    },
+    {
+      "id": "F5",
+      "claim": "record.mjs Rule 12 checks duplicate finding ids by looping over the read files plus a placeholder tuple ['', {role: '', data: null, added}] with a `name ? findingsOf(v) : added` branch.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        110,
+        120
+      ],
+      "blob": "24f84ee0155bd7e8f2d7b0428794e53172541a4e"
+    },
+    {
+      "id": "F6",
+      "claim": "The S7 test of test/record-files.test.mjs covers an unknown --backlog id, --backlog on a non-final item and success, but not a minor of another run or a non-open minor.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        190,
+        204
+      ],
+      "blob": "4bb60109296c22a2de215d66c3c7584caa2772b3"
+    },
+    {
+      "id": "F7",
+      "claim": "retro prints every signal (about 50 in recent runs) with needs_proposer and report; its runner copy failed the output fingerprint in run proposal-cleanup-2-202610181711 (OFP:retro), while retro.json and the lesson were written.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        205,
+        227
+      ],
+      "blob": "7f7c4dfeadb050024a6602ed31c4e42d820b857f"
+    },
+    {
+      "id": "F8",
+      "claim": "The run skill reads retro.json for evidence, rejected and open_corrections, and uses only the crossed, not-yet-proposed signals of the retro output.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        36,
+        39
+      ],
+      "blob": "96094b9ffbdaf08773a22b34ea2e2bf8d58bb08a"
+    },
+    {
+      "id": "F9",
+      "claim": "implement() in workflows/run.mjs sends the implementer the prompt field base (wt.base), the commit its item branch starts from.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        158,
+        172
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    },
+    {
+      "id": "F10",
+      "claim": "retro returns signals mapped to {signal, value, threshold, crossed, proposed?} from every entry of full.signals, and writes full to retro.json first.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        208,
+        226
+      ],
+      "blob": "7f7c4dfeadb050024a6602ed31c4e42d820b857f"
+    },
+    {
+      "id": "F11",
+      "claim": "Every retro writes the baseline signals needs-context, deviation, refuted, broken-plan, fix-rounds, merge-fail, lite-failures and gate-correction; with no gate corrections gate-correction has value 0 and crossed false. A fixture of 3 items with a P3 finding, a pending proposal finding-P3.1 and corrections.json ['Gate 1: scope'] prints finding-P3 crossed and proposed, gate-correction crossed without proposed, and 7 signals with crossed false."
+    },
+    {
+      "id": "F12",
+      "claim": "test/s12-retro.test.mjs reads from the retro stdout a signal with crossed false (finding-P3 at line 85) and a proposed signal (finding-P3 at lines 125-133); the other stdout reads (lines 104-110, 222-224, 285-287) use crossed, not-proposed signals, an absent signal or the key set.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        85,
+        133
+      ],
+      "blob": "fbc4cd24c9132cdcc7085bb0c6f8aa7fa037f4ad"
+    },
+    {
+      "id": "F13",
+      "claim": "The retro stdout is read only by the run skill (F8) and test/s12-retro.test.mjs; workflows/run.mjs passes it through as result.retro, and lib/cmd/summary.mjs reads retro.json.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        22,
+        47
+      ],
+      "blob": "208ea874c3000b194e8b6e77270436e596d88a0c"
+    },
+    {
+      "id": "F14",
+      "claim": "record refuses --backlog ids that are not open minor entries whose origin.run is the run (exit 2), so a minor of another run and a non-open minor already exit 2.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        169,
+        175
+      ],
+      "blob": "24f84ee0155bd7e8f2d7b0428794e53172541a4e"
+    },
+    {
+      "id": "F15",
+      "claim": "Today `harness record r1 W1 --level full --status DONE --round review-0.json --error W1-r0-1`, with review-0.json holding issue W1-r0-1, exits 2 with {code: 'USAGE', error_id}, and the errors.jsonl line of that id has error 'finding id W1-r0-1 repeats in the named files; usage: ...' and no file."
+    },
+    {
+      "id": "F16",
+      "claim": "test/agents.test.mjs reads the agent docs with readFileSync from AGENTS (agents/) and reads skills/*/SKILL.md as join(AGENTS, '..', 'skills', ...).",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        1,
+        40
+      ],
+      "blob": "8a30ffd4cd18469c8dddf9314bcf037f84899eb3"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "lib/io.mjs exports readJsonl(path): it returns [] when the path does not exist, else the file split on '\\n', blank lines dropped, each line JSON.parse'd (R2, F3). A bad line throws, as the strict copies do today (F4). io.mjs imports existsSync from node:fs for it. The strict inline reads of F4 in lib/render.mjs lines 123 and 128, lib/cmd/memory.mjs:19, lib/cmd/audit.mjs:19 and lib/cmd/args.mjs:22 use readJsonl instead (R3). Each of these 4 files imports readJsonl from its io.mjs import, and drops the node:fs names the change leaves unused. The other strict readers stay for W2. test/read-jsonl.test.mjs holds the S2 test, which imports readJsonl from lib/io.mjs, writes a temp file of 2 jsonl lines and asserts the 2 parsed objects, then asserts [] for a missing path (S2). It holds an S3 test, which reads the source of lib/render.mjs, lib/cmd/memory.mjs, lib/cmd/audit.mjs and lib/cmd/args.mjs and asserts each imports readJsonl from io.mjs (S3).",
+      "covers": [
+        "R2",
+        "R3"
+      ],
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [
+          "test/read-jsonl.test.mjs"
+        ],
+        "modify": [
+          "lib/io.mjs",
+          "lib/render.mjs",
+          "lib/cmd/memory.mjs",
+          "lib/cmd/audit.mjs",
+          "lib/cmd/args.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/io.mjs"
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              1,
+              12
+            ]
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              118,
+              130
+            ]
+          },
+          {
+            "path": "lib/cmd/memory.mjs",
+            "lines": [
+              1,
+              22
+            ]
+          },
+          {
+            "path": "lib/cmd/audit.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              1,
+              25
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/read-jsonl.test.mjs",
+          "name": "S2: readJsonl returns the 2 parsed objects of a 2-line jsonl file and [] for a missing path",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/read-jsonl.test.mjs",
+          "name": "S3: render.mjs, memory.mjs, audit.mjs and args.mjs import readJsonl from io.mjs",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "The strict inline reads of F4 in lib/cmd/begin.mjs:76, lib/cmd/proposal.mjs:107 and lib/cmd/check.mjs:28 use readJsonl from lib/io.mjs, which W1 adds, instead (R3). lib/cmd/tokens.mjs and lib/cmd/retro.mjs delete their lines() helper and call readJsonl at each former lines() call (R3). Each of these 5 files imports readJsonl from its io.mjs import, and drops the node:fs names the change leaves unused. check.mjs keeps its split helper, which other lines use. The tolerant parses of lib/cmd/summary.mjs, lib/cmd/merge.mjs and lib/cmd/record.mjs stay as they are (F4). test/read-jsonl.test.mjs adds an S3 test, which reads the source of lib/cmd/begin.mjs, lib/cmd/proposal.mjs, lib/cmd/check.mjs, lib/cmd/tokens.mjs and lib/cmd/retro.mjs and asserts each imports readJsonl from io.mjs (S3). It also asserts tokens.mjs and retro.mjs define no lines helper, matching /const lines\\s*=/ (S3).",
+      "covers": [
+        "R3"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/begin.mjs",
+          "lib/cmd/proposal.mjs",
+          "lib/cmd/check.mjs",
+          "lib/cmd/tokens.mjs",
+          "lib/cmd/retro.mjs",
+          "test/read-jsonl.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/io.mjs"
+          },
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              1,
+              8
+            ]
+          },
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              72,
+              78
+            ]
+          },
+          {
+            "path": "lib/cmd/proposal.mjs",
+            "lines": [
+              1,
+              10
+            ]
+          },
+          {
+            "path": "lib/cmd/proposal.mjs",
+            "lines": [
+              98,
+              110
+            ]
+          },
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/cmd/tokens.mjs",
+            "lines": [
+              1,
+              80
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              84,
+              88
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              196,
+              200
+            ]
+          },
+          {
+            "path": "test/read-jsonl.test.mjs"
+          }
+        ],
+        "facts": [
+          "F4"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/read-jsonl.test.mjs",
+          "name": "S3: begin.mjs, proposal.mjs, check.mjs, tokens.mjs and retro.mjs import readJsonl from io.mjs and tokens.mjs and retro.mjs define no lines helper",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In lib/cmd/record.mjs Rule 12 drops the placeholder tuple and the `name ? findingsOf(v) : added` branch (R4, F5). It uses 2 plain loops over 1 seen set: the first over the read files and findingsOf(v), the second over added. A repeat in the first loop blames its file, a repeat in the second names no file, as today (F15). The error text stays 'finding id <id> repeats in the named files' (R4). test/record-files.test.mjs adds the S4 test: review-0.json holds issue W1-r0-1 and record runs with --round review-0.json --error W1-r0-1 (F15). It asserts exit 2 and that the errors.jsonl line of out.error_id has an error naming W1-r0-1 (S4). The S7 test adds minor-m4, an open minor of run r2, and minor-m5, a minor of run r1 with status done (R5, F6). Before the success call it asserts that `record r1 final --backlog minor-m4` and `record r1 final --backlog minor-m5` each exit 2 (S5, F14). Its later assertions stay: memory minors r1 still prints {ids: ['minor-m1']}, since m4 is of r2 and m5 is not open.",
+      "covers": [
+        "R4",
+        "R5"
+      ],
+      "scenarios": [
+        "S4",
+        "S5"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              40,
+              120
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              165,
+              176
+            ]
+          },
+          {
+            "path": "lib/cmd/memory.mjs",
+            "lines": [
+              15,
+              22
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              159,
+              204
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6",
+          "F14",
+          "F15"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/record-files.test.mjs",
+          "name": "S4: a review finding id repeated by an added --error finding exits 2 and names the id",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/record-files.test.mjs",
+          "name": "S7: memory minors leaves out entries the final triaged and final-origin entries, and --backlog refuses a minor of another run or a non-open minor",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/s13-backlog.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "lib/cmd/retro.mjs prints only the signals of full.signals that are crossed and not proposed, each as {signal, value, threshold, crossed}, with needs_proposer and report (R6, F10). retro.json keeps the full signal list (R6). In test/s12-retro.test.mjs the reads of F12 at line 85 and lines 125-133 take the signal from retro.json through full(dir, 'r1') (F12). It adds the S6 test with the fixture of F11: 3 items with a P3 finding, a pending proposal finding-P3.1 and corrections.json ['Gate 1: scope']. It asserts the retro output signals deep-equal [{signal: 'gate-correction', value: 1, threshold: 0, crossed: true}] (S6). It asserts retro.json signals hold finding-P3 with proposed true, gate-correction with crossed true and needs-context with crossed false (S6). skills/run/SKILL.md step 7 says: 'Read `.harness/runs/<run>/retro.json` with the Read tool: it holds the full retro result (the full signal list, `open_corrections`, and the `evidence` and `rejected` of each signal); the retro output holds only the crossed, not-proposed signals, with their signal fields.' (R7, F8). Its proposer data lines stay: they already take only crossed signals with no proposed (F8, F13). In agents/implementer.md the Finish section adds, before the output file: 'Then grep your own diff for catch: run `git diff <base> HEAD | grep -n \"^+.*catch\"` with the prompt field `base`.' (R1, F1, F9). It goes on: 'Give each hit a rethrow, a record of the failure or a `ponytail:` comment naming what is lost, and commit again.' (R1, F2). test/agents.test.mjs adds the S1 test, which reads agents/implementer.md and asserts it includes 'grep your own diff for catch', 'rethrow', 'record' and '`ponytail:`' (S1, F16). It adds the S7 test, which reads skills/run/SKILL.md and asserts it includes 'the retro output holds only the crossed, not-proposed signals' and 'the full signal list' (S7).",
+      "covers": [
+        "R1",
+        "R6",
+        "R7"
+      ],
+      "scenarios": [
+        "S1",
+        "S6",
+        "S7"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "test/s12-retro.test.mjs",
+          "skills/run/SKILL.md",
+          "agents/implementer.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              196,
+              227
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              35
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              80,
+              134
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              275,
+              295
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              30,
+              45
+            ]
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              51,
+              64
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs"
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              158,
+              172
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12",
+          "F13",
+          "F16"
+        ],
+        "from_items": [
+          "W2"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/agents.test.mjs",
+          "name": "S1: implementer.md tells the implementer to grep its own diff for catch and give each hit a rethrow, a record or a ponytail: comment",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S6: retro prints only the crossed, not-proposed signals and retro.json holds every signal",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/agents.test.mjs",
+          "name": "S7: the run skill says the retro output holds only the crossed, not-proposed signals and retro.json the full signal list",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs test/agents.test.mjs test/summary.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R6",
+      "text": "S6 asks for a retro with 1 signal not crossed, but every retro writes 7 baseline signals that are not crossed in this fixture (F11). The S6 test asserts the output holds only the crossed unproposed signal, and that retro.json holds the 3 named signals (finding-P3 proposed, gate-correction crossed, needs-context not crossed)."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R6",
+      "text": "R6 does not say which fields each printed signal keeps. W4 keeps {signal, value, threshold, crossed}, the old shape without proposed, so the run skill and the key-set test keep working (F13)."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R1",
+      "text": "R1 does not name the diff to grep. W4 has the implementer grep the added lines of `git diff <base> HEAD`, base being the prompt field implement() already sends (F9), after its commit and before its output file."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T18:11:48Z",
+    "sha256": "e47e3ac5bef8cf62ed76e49d1b9029949c8019b5bd5e43db163f81dcaa68625a",
+    "by": [
+      "R5.Q1",
+      "R4.Q1"
+    ]
+  }
+}
