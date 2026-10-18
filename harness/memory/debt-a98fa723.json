@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-a98fa723",
+  "kind": "debt",
+  "text": "not a repo or detached, trunk stays main; upgrade: report it */ }",
+  "files": [
+    "lib/cmd/onboard.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/onboard.mjs:28",
+    "W1 at f87b83dc6a435f7ebd9fba5760576ec71e7f6d08"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "add_when": "report it */ }"
+}

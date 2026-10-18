@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger fence-followups-202610182044/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "fence-followups-202610182044",
+    "item": "W1"
+  },
+  "kind": "minor",
+  "text": "test/no-empty-catch.test.mjs:29 Test name differs from the planned name (says 'ponytail marker', not 'ponytail: comment'); keep the planned name so the scenario maps one to one.",
+  "files": [
+    "test/no-empty-catch.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-9711c669"
+}
