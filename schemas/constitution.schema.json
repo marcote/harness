@@ -129,7 +129,8 @@
             "depends_on": { "type": "integer" },
             "files": { "type": "integer" },
             "sentences": { "type": "integer" },
-            "breach": { "type": "integer" }
+            "breach": { "type": "integer" },
+            "tokens": { "type": "integer" }
           },
           "additionalProperties": false
         }
