@@ -1,0 +1,38 @@
+{
+  "dictation": "las 5 propuestas pendientes",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - finding-P7.5 (implementer checks its own catches)**: agents/implementer.md never mentions catch. The latest P7 finding (proposal-cleanup-2 final, merge.mjs `catch { return {}; }` without a ponytail: comment) would have been caught by the proposed line: grep the own diff for catch and give each hit a rethrow, a record or a ponytail: comment before reporting done. Options: (A) accept: one line in agents/implementer.md; (B) reject.\n\nRecommended: A.\n\n**Q2 - backlog-open-minor-32266c47.1 (shared readJsonl)**: lib/io.mjs has no jsonl reader; about 10 files repeat the strict read one-liner, and tokens.mjs and retro.mjs each define the same lines(). summary, merge and record keep tolerant parsing of their own. Options: (A) as proposed: readJsonl in lib/io.mjs, used by lib/render.mjs and lib/cmd/memory.mjs; (B) wide: readJsonl replaces every strict copy (about 10 files, including the lines() of tokens and retro); (C) reject.\n\nRecommended: A; the other copies switch when a spec touches them.\n\n**Q3 - backlog-open-minor-4ce75d68.1 and -832b38fc.1 (record cleanup and R13 tests)**: 4ce75d68: record.mjs Rule 12 still loops over a fake ['', {role:'', data:null, added}] tuple; replace with two plain loops. 832b38fc: the S7 test lacks the cases of a minor from another run and a non-open minor (both exit 2). Options: (A) accept both; (B) accept 832b38fc only; (C) reject both.\n\nRecommended: A, both trivial.\n\n**Q4 - backlog-open-minor-c9dd84b3.1 (refute before a reviewer retry)**: The failure it describes does not exist: record reads verdicts by the current finding ids, ignores verdicts for gone ids, and a new Important id without a verdict stays open (the doubt rule); nothing throws. The residue is that a retried review's new Important findings get no refutation, the conservative side. A fix means rerunning refute after a cli() retry (medium). Options: (A) reject as not a failure; (B) accept the medium fix; (C) keep pending.\n\nRecommended: A.\n",
+          "answer": "Q1: Aceptar (Recomendado)\nQ2: Amplio\nQ3: Aceptar ambas (Recomendado)\nQ4: Rechazar: no es fallo (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q5 - later-081fb416 (retro output fingerprint fails on a long stdout)**: The retro runner copies retro's full signal list (about 50 signals) and one copy error fails the OFP check (OFP:retro), although retro.json and the lesson are written. Neither the workflow nor the run skill needs the full list from stdout: the skill reads retro.json and uses only the crossed, not-yet-proposed signals. Options: (A) include in this spec: retro prints only the crossed, not-proposed signals plus needs_proposer and report, and the full list stays in retro.json; (B) leave it for a later spec.\n\nRecommended: A, small (lib/cmd/retro.mjs, its tests, the run skill wording).\n",
+          "answer": "Q5: Sumarlo (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Aprobar (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}

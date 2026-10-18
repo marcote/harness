@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-32266c47.1",
+  "dictation": "Add a shared readJsonl(path) helper to lib/io.mjs (existsSync, split, filter, JSON.parse). Use it in lib/cmd/memory.mjs:18 and lib/render.mjs:123. Do this in a spec that touches those files, not on its own. Expected effect: The duplicated ledger-reading one-liner stops being kept in two places, and the minor stops resurfacing.",
+  "evidence": [
+    "minor-32266c47"
+  ]
+}

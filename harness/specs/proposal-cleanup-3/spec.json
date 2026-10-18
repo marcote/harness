@@ -1,0 +1,321 @@
+{
+  "id": "proposal-cleanup-3",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 5,
+  "goal": {
+    "text": "las 5 propuestas pendientes",
+    "source": {
+      "quote": "las 5 propuestas pendientes"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Each of the 5 pending proposals is decided, and the accepted ones and the retro output defect are fixed in the code.",
+      "source": {
+        "quote": "las 5 propuestas pendientes"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "agents/implementer.md never mentions catch; its ponytail rule and its self-review step do not ask the implementer to check the catches of its own diff.",
+      "file": "agents/implementer.md",
+      "blob": "6816efe29cfec55012718fae9d369fbb1829c02b"
+    },
+    {
+      "id": "F2",
+      "claim": "The latest P7 finding (run proposal-cleanup-2-202610181711, final) was a `catch { return {}; }` in lib/cmd/merge.mjs without a ponytail: comment naming what is lost."
+    },
+    {
+      "id": "F3",
+      "claim": "lib/io.mjs has readJson, writeJson and appendJsonl but no jsonl reader.",
+      "file": "lib/io.mjs",
+      "blob": "0769437b65dad35d3ef1661670e862c1f7fdd968"
+    },
+    {
+      "id": "F4",
+      "claim": "A strict inline jsonl read (existsSync, split, filter, JSON.parse) is repeated in lib/render.mjs (2), lib/cmd/memory.mjs, lib/cmd/audit.mjs, lib/cmd/args.mjs, lib/cmd/begin.mjs, lib/cmd/proposal.mjs and lib/cmd/check.mjs, and as identical lines() helpers in lib/cmd/tokens.mjs:17 and lib/cmd/retro.mjs:21; summary, merge and record parse tolerantly on purpose."
+    },
+    {
+      "id": "F5",
+      "claim": "record.mjs Rule 12 checks duplicate finding ids by looping over the read files plus a placeholder tuple ['', {role: '', data: null, added}] with a `name ? findingsOf(v) : added` branch.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        110,
+        120
+      ],
+      "blob": "24f84ee0155bd7e8f2d7b0428794e53172541a4e"
+    },
+    {
+      "id": "F6",
+      "claim": "The S7 test of test/record-files.test.mjs covers an unknown --backlog id, --backlog on a non-final item and success, but not a minor of another run or a non-open minor.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        190,
+        204
+      ],
+      "blob": "4bb60109296c22a2de215d66c3c7584caa2772b3"
+    },
+    {
+      "id": "F7",
+      "claim": "retro prints every signal (about 50 in recent runs) with needs_proposer and report; its runner copy failed the output fingerprint in run proposal-cleanup-2-202610181711 (OFP:retro), while retro.json and the lesson were written.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        205,
+        227
+      ],
+      "blob": "7f7c4dfeadb050024a6602ed31c4e42d820b857f"
+    },
+    {
+      "id": "F8",
+      "claim": "The run skill reads retro.json for evidence, rejected and open_corrections, and uses only the crossed, not-yet-proposed signals of the retro output.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        36,
+        39
+      ],
+      "blob": "96094b9ffbdaf08773a22b34ea2e2bf8d58bb08a"
+    }
+  ],
+  "decisions": [],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The memory entries of the accepted proposals and later-081fb416 get status done by hand at the release after delivery, as for the earlier cleanups.",
+      "risk": "Entries stay open and their backlog signals cross again.",
+      "signal": "A backlog-open-minor signal for one of these ids crosses in a run after delivery."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "agent docs (agents/implementer.md, skills/run/SKILL.md)"
+    },
+    {
+      "id": "U2",
+      "name": "lib/io.mjs readJsonl and its callers"
+    },
+    {
+      "id": "U3",
+      "name": "harness record (lib/cmd/record.mjs)"
+    },
+    {
+      "id": "U4",
+      "name": "harness retro (lib/cmd/retro.mjs)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "agents",
+      "text": "agents/implementer.md tells the implementer to grep its own diff for catch before reporting done, and to give each hit a rethrow, a record or a ponytail: comment.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "io",
+      "text": "Q2 of R1.Q1 (wide readJsonl): lib/io.mjs exports readJsonl(path), the one jsonl reader that replaces the strict copies.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "io",
+      "text": "Q2 of R1.Q1 (wide readJsonl): Every strict inline jsonl read in lib/, including the lines() helpers of tokens.mjs and retro.mjs, uses readJsonl instead.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "record",
+      "text": "Q3 of R1.Q1 (backlog-open-minor-4ce75d68.1): record.mjs Rule 12 uses two plain loops instead of the fake ['', {role: '', data: null, added}] tuple.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "tests",
+      "text": "Q3 of R1.Q1 (backlog-open-minor-832b38fc.1): The S7 test of test/record-files.test.mjs asserts exit 2 for a --backlog minor of another run and for a non-open minor.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "retro",
+      "text": "retro prints only the signals that are crossed and not proposed, with needs_proposer and report, and the full signal list stays in retro.json.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "agents",
+      "text": "The run skill says that the retro output holds only the crossed, not-proposed signals and that retro.json holds the full list.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "The implementer checks its own catches",
+      "surface": "U1",
+      "given": [
+        "agents/implementer.md"
+      ],
+      "when": "the agent docs test reads it",
+      "then": [
+        "it tells the implementer to grep its own diff for catch before reporting done, and to give each hit a rethrow, a record or a ponytail: comment"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "readJsonl reads a jsonl file",
+      "surface": "U2",
+      "given": [
+        "a jsonl file with 2 lines, and a path that does not exist"
+      ],
+      "when": "readJsonl reads each",
+      "then": [
+        "it returns the 2 parsed objects for the file",
+        "it returns an empty array for the missing path"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "The strict readers use readJsonl",
+      "surface": "U2",
+      "given": [
+        "lib/render.mjs, lib/cmd/memory.mjs, lib/cmd/audit.mjs, lib/cmd/args.mjs, lib/cmd/begin.mjs, lib/cmd/proposal.mjs, lib/cmd/check.mjs, lib/cmd/tokens.mjs and lib/cmd/retro.mjs"
+      ],
+      "when": "a test reads their source",
+      "then": [
+        "each imports readJsonl from lib/io.mjs",
+        "tokens.mjs and retro.mjs define no lines() helper"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "record still refuses a repeated finding id",
+      "surface": "U3",
+      "given": [
+        "a last round whose review file and an added finding share a finding id"
+      ],
+      "when": "harness record runs",
+      "then": [
+        "it exits 2 and names the repeated id"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "--backlog refuses a foreign or closed minor",
+      "surface": "U3",
+      "given": [
+        "a minor entry of run r2, and a minor entry of run r1 with status done"
+      ],
+      "when": "harness record r1 final --backlog names each",
+      "then": [
+        "each call exits 2"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "retro prints only the crossed, not-proposed signals",
+      "surface": "U4",
+      "given": [
+        "a run whose retro has 1 crossed unproposed signal, 1 crossed proposed signal and 1 signal not crossed"
+      ],
+      "when": "harness retro runs",
+      "then": [
+        "its output signals hold only the crossed unproposed one",
+        "retro.json holds all 3"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "The run skill describes the short retro output",
+      "surface": "U1",
+      "given": [
+        "skills/run/SKILL.md"
+      ],
+      "when": "the agent docs test reads it",
+      "then": [
+        "it says the retro output holds only the crossed, not-proposed signals and retro.json holds the full list"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "backlog-open-minor-c9dd84b3.1: rerunning refute after a reviewer retry.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T18:03:39Z",
+    "sha256": "635d9bc447337afffe84399040ee3d9a8281c2071c5ab65cf8e4be828db9cc7d",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

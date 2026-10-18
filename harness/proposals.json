@@ -566,8 +566,8 @@
     ],
     "expected_effect": "Swallowed-error catches stop reaching review (and the final review) as P7 findings. This avoids both rejected routes: no false-positive test and no required catch list costing 5-10k tokens per run.",
     "id": "finding-P7.5",
-    "status": "pending",
-    "at": "2026-10-18T17:25:50.380Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:59:46.739Z"
   },
   {
     "target": "harness",
@@ -577,8 +577,8 @@
     ],
     "expected_effect": "The duplicated ledger-reading one-liner stops being kept in two places, and the minor stops resurfacing.",
     "id": "backlog-open-minor-32266c47.1",
-    "status": "pending",
-    "at": "2026-10-18T17:25:50.437Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:59:46.793Z"
   },
   {
     "target": "harness",
@@ -588,8 +588,8 @@
     ],
     "expected_effect": "The unused tuple fields and the branch go away, so the duplicate-id check is easier to read and the minor stops resurfacing.",
     "id": "backlog-open-minor-4ce75d68.1",
-    "status": "pending",
-    "at": "2026-10-18T17:25:50.490Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:59:46.846Z"
   },
   {
     "target": "harness",
@@ -599,8 +599,8 @@
     ],
     "expected_effect": "The R13 cases for a minor of another run and a non-open minor stop going untested, and the minor stops resurfacing.",
     "id": "backlog-open-minor-832b38fc.1",
-    "status": "pending",
-    "at": "2026-10-18T17:25:50.545Z"
+    "status": "accepted",
+    "at": "2026-10-18T17:59:46.905Z"
   },
   {
     "target": "harness",
@@ -610,7 +610,8 @@
     ],
     "expected_effect": "Refute files no longer cite ids the rewritten review lacks, so an item with a fixed reviewer no longer fails at the repeated merge (D6).",
     "id": "backlog-open-minor-c9dd84b3.1",
-    "status": "pending",
-    "at": "2026-10-18T17:25:50.601Z"
+    "status": "rejected",
+    "at": "2026-10-18T17:59:46.686Z",
+    "reason": "R1.Q1 (Q4): not a failure; record reads verdicts by the current finding ids and ignores verdicts for gone ids, and a new Important id without a verdict stays open under the doubt rule. Nothing throws; the residue is only a missed refutation on the conservative side."
   }
 ]

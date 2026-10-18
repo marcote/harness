@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-4ce75d68.1",
+  "dictation": "In lib/cmd/record.mjs:116, replace the duplicate-id loop that builds a fake ['', {role:'', data:null, added}] tuple with two plain loops, one over read and one over added. Remove the `name ? findingsOf(v) : added` branch. Expected effect: The unused tuple fields and the branch go away, so the duplicate-id check is easier to read and the minor stops resurfacing.",
+  "evidence": [
+    "minor-4ce75d68"
+  ]
+}

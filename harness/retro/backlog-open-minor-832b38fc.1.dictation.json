@@ -1,0 +1,7 @@
+{
+  "id": "backlog-open-minor-832b38fc.1",
+  "dictation": "Extend S7 in test/record-files.test.mjs:170 with two cases: exit 2 for a minor id from another run, and exit 2 for a non-open minor (the other R13 cases). Add them to the existing test, with no new file. Expected effect: The R13 cases for a minor of another run and a non-open minor stop going untested, and the minor stops resurfacing.",
+  "evidence": [
+    "minor-832b38fc"
+  ]
+}

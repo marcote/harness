@@ -1,0 +1,13 @@
+{
+  "id": "finding-P7.5",
+  "dictation": "Add one line to the implementer (worker) agent prompt, with no change to the reviewer prompt or its schema and no mechanical test. Before reporting done, the worker greps its own diff for `catch` and gives each hit a rethrow, a record, or a `ponytail:` comment naming what is lost. This moves the P7 catch from the reviewer to the author, who knows the intent. The reviewer still checks as before. Expected effect: Swallowed-error catches stop reaching review (and the final review) as P7 findings. This avoids both rejected routes: no false-positive test and no required catch list costing 5-10k tokens per run.",
+  "evidence": [
+    "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+    "no-free-text-in-runner-202610121752-W9-070ac21c",
+    "wire-agent-files-202610122104-W3-6dda373e",
+    "agent-file-retry-202610122340-W1-41ed94ae",
+    "item-token-cap-202610181512-final-8c5a27dc",
+    "proposal-cleanup-202610181604-W3-bf5aa7cd",
+    "proposal-cleanup-2-202610181711-final-7b2d4a4f"
+  ]
+}
