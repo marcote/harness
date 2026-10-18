@@ -1,0 +1,15 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "fence-stop-amend",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "fence-stop-amend"
+  },
+  "id": "decision-86daba97"
+}

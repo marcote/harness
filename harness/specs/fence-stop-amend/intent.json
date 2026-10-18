@@ -1,0 +1,38 @@
+{
+  "dictation": "An 'allow' resolution cannot clear a broken_plan stop caused by a short fence: harness check reads files.modify from plan.json, so the resumed item hits the same fence again (wire-agent-files W4 stopped twice on test/s13-backlog.test.mjs and the resume spent about 286k tokens). Wanted: the run skill offers 'allow' only for stop classes a resolution can clear (permission, irreversible), and for a fence stop names the file and offers a plan amendment (add the file to the item fence, approve the plan again, resume without abandoning merged items) or abandon.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - Which stop classes get 'allow'**: Stop classes are irreversible, security, outside_worktree, broken_plan and permission. The dictation offers 'allow' for permission and irreversible. Options: (A) as dictated: allow for permission and irreversible; security, outside_worktree and broken_plan get change-the-plan or cancel; (B) also allow security and outside_worktree, as the user's judgment like irreversible; (C) allow for every class except broken_plan.\n\nRecommended: A, as dictated.\n\n**Q2 - How the fence amendment reaches a running run**: Today begin refuses a run whose git.json plan sha differs from the approved plan (begin.mjs:29-34) and the run skill then offers only abandon. Options: (A) one new command, `harness fence <run> <item> --add <file>... --by <round id>`: it adds the files to the item's files.modify in plan.json, approves the plan again and moves the run's git.json plan sha to the new hash, so the run resumes with its merged items; (B) begin accepts a changed plan whose only difference from the started plan is added files.modify entries (needs the started plan kept in the run dir); (C) the user edits and re-approves the plan with /harness:plan, and the run skill moves the git.json sha by hand.\n\nRecommended: A: one command, one place that knows a fence amendment, and begin stays strict.\n\n**Q3 - How the run skill knows a fence stop and its files**: Today the implementer stops with class broken_plan and names the missing file only in the free-text why; check keeps fence_outside in <item>.check.json. Options: (A) the stop gets an optional files list (implementer and adjudicator result schemas); a broken_plan stop with files is a fence stop, and the skill offers the amendment for those files; (B) the skill reads fence_outside of the item's last <item>.check.json; (C) the skill asks the user which files, from the why text.\n\nRecommended: A: structured, and it also covers a stop raised before any check ran.\n\n**Q4 - What the amended item does on resume**: Today a stopped item reruns from scratch with previous_attempt; begin keeps commits only after a run error. Options: (A) rerun from scratch with previous_attempt, as today; (B) keep its commits, as after a run error, and finish on top of them.\n\nRecommended: A: no change to begin; the item already has its previous attempt as context.\n",
+          "answer": "Q1: permission e irreversible (Recomendado)\nQ2: Comando harness fence (Recomendado)\nQ3: Campo files en el stop (Recomendado)\nQ4: Rehacer con previous_attempt (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q5 - The stop files reach the ledger**: The run skill reads each stop from the item's last ledger record, and harness record writes that stop: it copies the implementer stop and builds {class, why} from an adjudicator stop ruling, so the files list of an adjudicator stop is dropped today, and the closed ledger schema may refuse a files field. Options: (A) harness record keeps the stop files in the ledger stop for both the implementer and the adjudicator path, and the ledger schema allows them; (B) the run skill reads the files from the agent files instead of the ledger.\n\nRecommended: A: the ledger stays the one place the skill reads a stop from.\n",
+          "answer": "Q5: record los guarda (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Gate 1: Aprobar (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}
