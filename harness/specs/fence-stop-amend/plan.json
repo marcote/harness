@@ -1,0 +1,552 @@
+{
+  "spec": {
+    "id": "fence-stop-amend",
+    "sha256": "0287ea2a8b2c14b763952453b4ec7f7e4d80d16171bd51b391826a6437cb8130"
+  },
+  "base": "246898ca05bd56536e2c373b0485783029ab8b25",
+  "level": "full",
+  "constitution_version": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "check builds an item fence from files.create, files.modify and the test paths of the plan items, and reports the files outside it as a finding.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        18,
+        72
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F2",
+      "claim": "begin refuses a run whose git.json plan sha differs from the approved plan.json sha: 'run <run> was started with another plan: run harness abandon <run>'.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        29,
+        34
+      ],
+      "blob": "e1925fa05d1e6c4175d88257e59e7e187045ba87"
+    },
+    {
+      "id": "F3",
+      "claim": "The run skill offers allow, change the plan or cancel for every stopped item, and a changed plan can only be abandoned.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        20,
+        22
+      ],
+      "blob": "0a1fece1f171a294ac3b11f0f97273025a611a8c"
+    },
+    {
+      "id": "F4",
+      "claim": "The implementer stop holds class and why only, with additionalProperties false.",
+      "file": "schemas/agents/implementer.schema.json",
+      "lines": [
+        47,
+        69
+      ],
+      "blob": "e5895ec9503d8c78768afd6e43b43de67be9c499"
+    },
+    {
+      "id": "F5",
+      "claim": "record copies the implementer stop (last?.stop), or builds {class, why} from an adjudicator stop ruling, into the ledger record.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        126,
+        147
+      ],
+      "blob": "282a01dbdf24af318efaacfa7ab6aeab1b1a2f78"
+    },
+    {
+      "id": "F6",
+      "claim": "args-check fingerprints the approved plan.json, so a plan approved again feeds the resume args without a change there.",
+      "file": "lib/cmd/args-check.mjs",
+      "blob": "dfe97d6c8fce329a6d25ce067cdef0a2ac31584f"
+    },
+    {
+      "id": "F7",
+      "claim": "approve plan writes approved {at, sha256, by} with by set to the --by ids only, files decision and later memory entries with the plan fence, and runs no plan lint; the plan skill lints before it approves.",
+      "file": "lib/cmd/approve.mjs",
+      "lines": [
+        10,
+        57
+      ],
+      "blob": "f1a7a48a242bdefa0ac3969bdc72bfec93c3e1c9"
+    },
+    {
+      "id": "F8",
+      "claim": "lintPlan(path) lints plan.json of a spec dir and applies lint-ignore.json; P4 needs each modify path to exist at the repo root or be created by an item and each referenced fact blob to match the working tree; P13 runs only when the plan is approved.",
+      "file": "lib/lint-plan.mjs",
+      "lines": [
+        106,
+        275
+      ],
+      "blob": "ef100b87c41fea7674e764161f134810b4fb0079"
+    },
+    {
+      "id": "F9",
+      "claim": "begin refuses a dirty root except the written files (harness/memory, intent.json, lessons.jsonl, proposals.json), re-saves git.json, and keeps an item branch only when its last ledger record is a run error; any other leftover branch is replaced from the spec branch head.",
+      "file": "lib/cmd/begin.mjs",
+      "lines": [
+        16,
+        58
+      ],
+      "blob": "e1925fa05d1e6c4175d88257e59e7e187045ba87"
+    },
+    {
+      "id": "F10",
+      "claim": "harness args run builds done from the ledger records with a commit and prior from the last ledger record of each item, stop included.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        19,
+        41
+      ],
+      "blob": "fc3180e9ddf3846fc1e79c4829e4a8bf352f47a9"
+    },
+    {
+      "id": "F11",
+      "claim": "saveState and loadState write and read .harness/runs/<run>/git.json {spec, slug, base, plan}; written() lists the root files begin accepts as dirty.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        29,
+        51
+      ],
+      "blob": "4dbaf71b877c8524814b6dec97880eb97b4ecedf"
+    },
+    {
+      "id": "F12",
+      "claim": "record validates each named agent file against schemas/agents/<role>.schema.json before it writes, so a stop field the schema lacks is refused with exit 2.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        53,
+        66
+      ],
+      "blob": "282a01dbdf24af318efaacfa7ab6aeab1b1a2f78"
+    },
+    {
+      "id": "F13",
+      "claim": "agents/implementer.md describes the stop fields class and why at line 58.",
+      "file": "agents/implementer.md",
+      "lines": [
+        58,
+        58
+      ],
+      "blob": "fcc4c88edb1b214bc370932a1ed1367287936aa0"
+    },
+    {
+      "id": "F14",
+      "claim": "agents/adjudicator.md describes the stop action and its class at line 16.",
+      "file": "agents/adjudicator.md",
+      "lines": [
+        16,
+        16
+      ],
+      "blob": "38eec333a0e8e89f159f8556b60a197fb47ef873"
+    },
+    {
+      "id": "F15",
+      "claim": "A command outside RUN_COMMANDS of bin/harness.mjs prints {error, code?, data?} on failure, so its caller sees the error text.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        1,
+        51
+      ],
+      "blob": "a98d971c84be48606fcd40dc632427c72ed0d6dd"
+    },
+    {
+      "id": "F16",
+      "claim": "The s4-plan test fixture builds a temp git repo with an approved spec and a plan that passes harness lint plan.",
+      "file": "test/s4-plan.test.mjs",
+      "lines": [
+        11,
+        50
+      ],
+      "blob": "cfc53bd2e12dc0c12ca07248cac197c440067184"
+    },
+    {
+      "id": "F17",
+      "claim": "test/agents.test.mjs reads agent and skill docs and asserts their text with regexes.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        1,
+        40
+      ],
+      "blob": "8ea31c7aae8d21f60ee1726dd3b108e3d8bb9eeb"
+    },
+    {
+      "id": "F18",
+      "claim": "The run workflow passes the prior stop and resolution of an item to its implementer as previous_attempt.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        137,
+        137
+      ],
+      "blob": "87f599792500e8c0e61571294812157529810f01"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "Add an optional `files` array of non-empty strings to the stop of schemas/agents/implementer.schema.json and to each ruling of schemas/agents/adjudicator.schema.json, so a stop can name the files outside the item fence (R2). Add the same optional `files` array to the stop of schemas/ledger-record.schema.json (R6). In lib/cmd/record.mjs, the stop built from an adjudicator stop ruling carries the ruling files when the ruling has them (R6). The implementer stop already reaches the ledger unchanged, so its files pass through once the schema allows them (R6). In agents/implementer.md, the stop field text says: for a broken_plan stop caused by a file outside the item fence, list those paths in `files` (R2). In agents/adjudicator.md, a stop ruling on a fence finding copies the files of that finding into `files` (R2). A stop without files keeps its old shape, so existing agent files and ledgers stay valid (R2).",
+      "covers": [
+        "R2",
+        "R6"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "schemas/agents/implementer.schema.json",
+          "schemas/agents/adjudicator.schema.json",
+          "schemas/ledger-record.schema.json",
+          "lib/cmd/record.mjs",
+          "agents/implementer.md",
+          "agents/adjudicator.md",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "schemas/agents/implementer.schema.json",
+            "lines": [
+              47,
+              69
+            ]
+          },
+          {
+            "path": "schemas/agents/adjudicator.schema.json"
+          },
+          {
+            "path": "schemas/ledger-record.schema.json",
+            "lines": [
+              130,
+              206
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              50,
+              150
+            ]
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              55,
+              60
+            ]
+          },
+          {
+            "path": "agents/adjudicator.md",
+            "lines": [
+              10,
+              20
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F12",
+          "F13",
+          "F14",
+          "F18"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/agents/implementer.schema.json: stop.files, optional array of file paths",
+          "schemas/agents/adjudicator.schema.json: rulings[].files, optional array of file paths",
+          "schemas/ledger-record.schema.json: stop.files, optional array of file paths"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/record-files.test.mjs",
+          "name": "S2: a BLOCKED implementer stop with files keeps files ['test/x.test.mjs'] in the ledger stop",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/record-files.test.mjs",
+          "name": "an adjudicator stop ruling with files puts those files in the ledger stop"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/validate.test.mjs test/agents.test.mjs test/s7-stop.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line"
+    },
+    {
+      "id": "W2",
+      "deliverable": "Create lib/cmd/fence.mjs for `harness fence <run> <item> --add <file>... --by <round id>` (R4). A missing run, item, --add file or --by, or an --add path that is absolute or holds '..', exits 2 with the usage (R4). An item that is not in plan.json exits 2 (R4). It loads the run state and exits 1 when git.json plan differs from plan.json approved.sha256 or plan.json changed since approval, with the begin message that names harness abandon (D1). It appends to the item files.modify each --add file not yet there, writes plan.json with approved null, and runs lintPlan of lib/lint-plan.mjs on the spec dir (A1). On lint failures it writes the original plan.json back and exits 1 with the failures as data (A1). Then it approves through the run function of lib/cmd/approve.mjs with by set to the previous approved.by plus the round id, so the gate-2 answers stay named (R4). It saves git.json with plan set to the new approved sha (R4). It commits only harness/specs/<slug>/plan.json at the project root with message `harness: fence <slug> <item>`, so harness begin finds a clean tree (R5). It prints 1 JSON object {fence: <item>, added: [files], approved: <sha>} (R4). It leaves the spec branch, the item branches and the ledger alone, so merged items stay merged and the amended item reruns from scratch with its stop as previous attempt (R5).",
+      "covers": [
+        "R4",
+        "R5"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "lib/cmd/fence.mjs",
+          "test/fence.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/begin.mjs",
+            "lines": [
+              1,
+              69
+            ]
+          },
+          {
+            "path": "lib/cmd/approve.mjs",
+            "lines": [
+              1,
+              57
+            ]
+          },
+          {
+            "path": "lib/cmd/abandon.mjs"
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              255,
+              280
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              13,
+              20
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              19,
+              41
+            ]
+          },
+          {
+            "path": "bin/harness.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F15",
+          "F16",
+          "F18"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness fence <run> <item> --add <file>... --by <round id>: prints {fence, added, approved}; exit 0 pass, 1 refused (plan changed or lint failures as data), 2 bad usage"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/fence.test.mjs",
+          "name": "S3: harness fence r1 W2 --add test/x.test.mjs amends and approves the plan, moves git.json plan, and begin starts W2 while W1 stays merged",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/fence.test.mjs",
+          "name": "harness fence exits 1 and leaves plan.json and git.json unchanged when the run started with another plan or the amended plan fails lint"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/fence.test.mjs test/git-run.test.mjs test/dispatcher.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F2",
+        "F7"
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "Rewrite the Stopped run bullet of step 4 in skills/run/SKILL.md. For each stopped item it shows the class and why, and the stop files when the ledger stop has them (R3). Class permission or irreversible: ask allow, change the plan or cancel; permission keeps its allow text and recommendation (R1). Class security, outside_worktree, or broken_plan without files: ask change the plan or cancel, with no allow (R1). Class broken_plan with files is a fence stop: name those files and ask fence amendment or abandon (R3). Fence amendment: run `harness intent append <dir> --phase plan --q \"Fence <item>: <files>\" --answer-file <file with the answer>`, then `harness fence <run> <item> --add <files> --by <returned id>` (R3). On fence exit 1, show the error and its data and offer abandon (R3). On success, resume with no --resolution for that item: the merged items stay and the amended item reruns from scratch (R5). Abandon runs `harness abandon <run>` and names `/harness:plan <slug>` as the next step (R3). The Resume bullet names each amended item as rerun from scratch (R5).",
+      "covers": [
+        "R1",
+        "R3",
+        "R5"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [
+        "W1",
+        "W2"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/run/SKILL.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              14,
+              27
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F10",
+          "F17"
+        ],
+        "from_items": [
+          "W1",
+          "W2"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "schemas/ledger-record.schema.json: stop.files (W1)",
+          "harness fence <run> <item> --add <file>... --by <round id> (W2)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/agents.test.mjs",
+          "name": "S1: run SKILL.md step 4 offers allow only for class permission or irreversible and the fence amendment, naming the files, for a broken_plan stop with files",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R4",
+      "text": "The spec does not say how the amended plan.json reaches the trunk. begin refuses a dirty root (F9), so harness fence commits only harness/specs/<slug>/plan.json at the project root with message 'harness: fence <slug> <item>'."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R4",
+      "text": "R4 names one --by round id. approve plan replaces approved.by with the --by ids (F7), which would drop the gate-2 answers P13 checks. harness fence approves with the previous approved.by plus the new round id."
+    },
+    {
+      "kind": "gap",
+      "requirement": "R4",
+      "text": "A1 lints the amended plan with every active rule (F8). P4 then refuses a fence when an --add file exists neither at the root nor in another item's files.create, or when a fact file changed on the trunk since gate 2; P3 refuses one when another item touches the file with no dependency path. In each case harness fence exits 1 and the user has to abandon."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-18T18:54:13Z",
+    "sha256": "b9e5ac2edae67e8ddf4730085cedf538b29749f1081e2fb40798d19e7f5f90d8",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}

@@ -6,7 +6,19 @@
     "ref": "D1"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "schemas/agents/implementer.schema.json",
+    "schemas/agents/adjudicator.schema.json",
+    "schemas/ledger-record.schema.json",
+    "lib/cmd/record.mjs",
+    "agents/implementer.md",
+    "agents/adjudicator.md",
+    "test/record-files.test.mjs",
+    "lib/cmd/fence.mjs",
+    "test/fence.test.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs"
+  ],
   "origin": {
     "by": "R3.Q1",
     "spec": "fence-stop-amend"
