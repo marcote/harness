@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0 (2026-10-18)
+
+Caps per-item context and warns about oversized items before they run. Built with harness itself (spec item-token-cap:
+5 items, from accepted proposal tokens-growth.2). 170 tests.
+
+### Added
+
+- `harness tokens` records `by_item` in tokens.json: the tokens of each plan item, summed over the agents whose label
+  names it, with the item's P15 measure sum.
+- `harness tokens estimate <spec dir>` estimates each plan item's tokens as its measure sum times the tokens per measure
+  unit of the last runs, and flags items over the mean tokens-per-item by more than `plan.slice.tokens` percent
+  (constitution, default 100). Gate 2 of `/harness:plan` runs it and asks split (recommended) or keep for each flagged
+  item.
+
+### Changed
+
+- A plan item `context` may list `decisions` and `outcomes` ids; the implementer (every fix round too), the reviewer and
+  the ponytail reviewer then get only those. A missing list sends the whole list, so older plans run as before.
+  Principles, goal, commands and the whole out-of-scope list stay in every per-item prompt, and reviewers now get
+  `commands` too. The planner fills both lists.
+- P15 reads its limits through the shared `sliceLimits(root)`.
+
 ## 0.3.1 (2026-10-18)
 
 Fixes the two known issues of 0.3.0. Built with harness itself (spec agent-output-and-test-commits: 3 items). 159 tests.
