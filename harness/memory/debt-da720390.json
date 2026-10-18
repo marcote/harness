@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-da720390",
+  "kind": "debt",
+  "text": "the measure is the last verify-seconds lesson of this run's merges, and a skipped verify takes no new measure. Ceiling: a verify that turns slow or fast is re-measured only at the next run. Upgrade: run verify every nth merge to re-measure.",
+  "files": [
+    "lib/cmd/merge.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/merge.mjs:62",
+    "W1 at bf34ff119daa7454cfe0ffd59449a0a85b460396"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "proposal-cleanup-2-202610181711",
+    "item": "W1"
+  },
+  "add_when": "run verify every nth merge to re-measure."
+}

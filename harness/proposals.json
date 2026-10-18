@@ -551,5 +551,66 @@
     "id": "backlog-open-minor-baeffa82.1",
     "status": "accepted",
     "at": "2026-10-18T17:02:21.627Z"
+  },
+  {
+    "target": "harness",
+    "change": "Add one line to the implementer (worker) agent prompt, with no change to the reviewer prompt or its schema and no mechanical test. Before reporting done, the worker greps its own diff for `catch` and gives each hit a rethrow, a record, or a `ponytail:` comment naming what is lost. This moves the P7 catch from the reviewer to the author, who knows the intent. The reviewer still checks as before.",
+    "evidence": [
+      "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+      "no-free-text-in-runner-202610121752-W9-070ac21c",
+      "wire-agent-files-202610122104-W3-6dda373e",
+      "agent-file-retry-202610122340-W1-41ed94ae",
+      "item-token-cap-202610181512-final-8c5a27dc",
+      "proposal-cleanup-202610181604-W3-bf5aa7cd",
+      "proposal-cleanup-2-202610181711-final-7b2d4a4f"
+    ],
+    "expected_effect": "Swallowed-error catches stop reaching review (and the final review) as P7 findings. This avoids both rejected routes: no false-positive test and no required catch list costing 5-10k tokens per run.",
+    "id": "finding-P7.5",
+    "status": "pending",
+    "at": "2026-10-18T17:25:50.380Z"
+  },
+  {
+    "target": "harness",
+    "change": "Add a shared readJsonl(path) helper to lib/io.mjs (existsSync, split, filter, JSON.parse). Use it in lib/cmd/memory.mjs:18 and lib/render.mjs:123. Do this in a spec that touches those files, not on its own.",
+    "evidence": [
+      "minor-32266c47"
+    ],
+    "expected_effect": "The duplicated ledger-reading one-liner stops being kept in two places, and the minor stops resurfacing.",
+    "id": "backlog-open-minor-32266c47.1",
+    "status": "pending",
+    "at": "2026-10-18T17:25:50.437Z"
+  },
+  {
+    "target": "harness",
+    "change": "In lib/cmd/record.mjs:116, replace the duplicate-id loop that builds a fake ['', {role:'', data:null, added}] tuple with two plain loops, one over read and one over added. Remove the `name ? findingsOf(v) : added` branch.",
+    "evidence": [
+      "minor-4ce75d68"
+    ],
+    "expected_effect": "The unused tuple fields and the branch go away, so the duplicate-id check is easier to read and the minor stops resurfacing.",
+    "id": "backlog-open-minor-4ce75d68.1",
+    "status": "pending",
+    "at": "2026-10-18T17:25:50.490Z"
+  },
+  {
+    "target": "harness",
+    "change": "Extend S7 in test/record-files.test.mjs:170 with two cases: exit 2 for a minor id from another run, and exit 2 for a non-open minor (the other R13 cases). Add them to the existing test, with no new file.",
+    "evidence": [
+      "minor-832b38fc"
+    ],
+    "expected_effect": "The R13 cases for a minor of another run and a non-open minor stop going untested, and the minor stops resurfacing.",
+    "id": "backlog-open-minor-832b38fc.1",
+    "status": "pending",
+    "at": "2026-10-18T17:25:50.545Z"
+  },
+  {
+    "target": "harness",
+    "change": "In workflows/run.mjs assess() (about line 193), validate the review files before refute() runs. If a reviewer retry rewrites a review, rerun refute on the new Important ids. Add a test where the retried review has different Important ids and the item must not fail on the D6 mismatch.",
+    "evidence": [
+      "minor-c9dd84b3"
+    ],
+    "expected_effect": "Refute files no longer cite ids the rewritten review lacks, so an item with a fixed reviewer no longer fails at the repeated merge (D6).",
+    "id": "backlog-open-minor-c9dd84b3.1",
+    "status": "pending",
+    "at": "2026-10-18T17:25:50.601Z"
   }
 ]

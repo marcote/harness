@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger proposal-cleanup-2-202610181711/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "proposal-cleanup-2-202610181711",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "test/s9-parallel.test.mjs:3 Removing the verify-skip test left `writeFileSync` imported but unused.",
+  "files": [
+    "test/s9-parallel.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-0eee4a09"
+}

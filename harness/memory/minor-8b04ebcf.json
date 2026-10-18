@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger proposal-cleanup-2-202610181711/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "proposal-cleanup-2-202610181711",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/merge.mjs:68 The rewritten parse catch `catch { return {}; }` swallows a malformed lessons line. The comment above it says the line is skipped, but it is not a `ponytail:` comment naming what is lost, which P7 requires for a silent catch.",
+  "files": [
+    "lib/cmd/merge.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-8b04ebcf"
+}
