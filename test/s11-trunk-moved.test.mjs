@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { lastError } from './support/last-error.mjs';
 
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 
@@ -107,7 +108,7 @@ test('finish refuses on a failed audit and leaves trunk and the spec branch as t
   const main = g(dir, 'rev-parse', 'main');
   const { code, out } = cli('finish', 'r1');
   assert.equal(code, 1);
-  assert.match(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/errors.jsonl'), 'utf8').trim().split('\n').at(-1)).error, /^audit failed: W1: no check evidence/);
+  assert.match(lastError(dir, 'r1').error, /^audit failed: W1: no check evidence/);
   assert.equal(g(dir, 'rev-parse', 'main'), main);
   assert.equal(existsSync(join(dir, 'harness/specs/s/delivered.json')), false);
   assert.notEqual(g(dir, 'for-each-ref', 'refs/heads/harness/'), '');
