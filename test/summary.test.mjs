@@ -54,6 +54,20 @@ test('S4: a ledger.jsonl with 1 line that is not JSON gives the summary line \'1
   assert.ok(out.includes('1 unreadable lines in ledger.jsonl'), out.join('\n'));
 });
 
+test('S3: summary run for r1 then r2 in one process counts unreadable lines per call', async () => {
+  const { run } = await import('../lib/cmd/summary.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'harness summary '));
+  const rec = (r) => JSON.stringify({ run: r, item: 'W1', level: 'full', status: 'DONE', commit: 'abc1234' }) + '\n';
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  mkdirSync(join(dir, '.harness/runs/r2'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), rec('r1') + 'not json\n');
+  writeFileSync(join(dir, '.harness/runs/r2/ledger.jsonl'), rec('r2'));
+  const r1 = run(['r1'], { root: dir }).summary.split('\n');
+  const r2 = run(['r2'], { root: dir }).summary.split('\n');
+  assert.ok(r1.includes('1 unreadable lines in ledger.jsonl'), r1.join('\n'));
+  assert.ok(!r2.some((l) => l.includes('unreadable')), r2.join('\n'));
+});
+
 test('S5: a finished run with 1 ruling, retro signals and report.html prints the trunk, rulings, signals and report lines', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness summary ')), r = join(dir, '.harness/runs/r1');
   mkdirSync(r, { recursive: true });
