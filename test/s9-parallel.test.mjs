@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runWorkflow } from './support/wf-stub.mjs';
@@ -26,7 +26,7 @@ test('independent items run in parallel worktrees and merge one at a time', asyn
   });
 
   const { result } = await runWorkflow(WF, args(fx, { max_parallel: 4 }), stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
 
   // then 0: W1 and W2 ran at the same time in 2 worktrees.
   assert.deepEqual([...inFlight].sort(), ['W1', 'W2']);
