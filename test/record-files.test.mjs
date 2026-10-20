@@ -167,6 +167,17 @@ test('record final with --round finish.json and --fixed <minor id> records final
   assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out.ids, []);
 });
 
+test('S2: a minor recorded for W1 keeps the triage add_when and a minor recorded for final says the final fix wave fixes it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record minor add_when '));
+  put(dir, { 'ponytail-0.json': review([minor]) });
+  mkdirSync(join(dir, '.harness/runs/r1/final'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/final/ponytail-0.json'), JSON.stringify(review([{ ...minor, id: 'final-p0-1' }])));
+  assert.equal(cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'ponytail-0.json').code, 0);
+  assert.equal(cli(dir, 'record', 'r1', 'final', '--level', 'full', '--status', 'DONE', '--round', 'ponytail-0.json').code, 0);
+  const addWhen = Object.fromEntries(readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8'))).map((e) => [e.origin.item, e.add_when]));
+  assert.deepEqual(addWhen, { W1: 'The final review triages it: fix in the final wave or keep in backlog.', final: 'The final fix wave fixes it.' });
+});
+
 // S10, R10: the outcome only comes from files.
 test('record with --outcome and a JSON object exits 2 and writes no ledger record', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness record outcome '));
