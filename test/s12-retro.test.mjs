@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -247,6 +247,18 @@ test('a run input with the wrong shape names its file (bad usage, exit 2)', () =
   const r = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', ''], { cwd: dir, encoding: 'utf8' });
   assert.equal(r.status, 2);
   assert.match(lastError(dir, 'r1').error, /corrections\.json must be an array of non-empty strings/);
+});
+
+test('S5: a retro that fails removes the retro.json of an earlier session, so summary does not report done', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/retro.json'), JSON.stringify({ status: 'done', signals: [] }));
+  writeFileSync(join(dir, '.harness/runs/r1/corrections.json'), JSON.stringify([{ text: 'Gate 1: scope' }]));
+  const r = spawnSync(process.execPath, [BIN, 'retro', 'r1', '--tokens', ''], { cwd: dir, encoding: 'utf8' });
+  assert.notEqual(r.status, 0);
+  assert.equal(existsSync(join(dir, '.harness/runs/r1/retro.json')), false);
+  const s = spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(JSON.parse(s.stdout).summary.split('\n')[0], 'run r1 (full): failed');
 });
 
 test('fix-rounds counts transcription items with 3+ fix rounds, and backlog-open counts later specs that left an entry open', () => {
