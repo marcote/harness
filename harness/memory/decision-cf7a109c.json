@@ -1,0 +1,28 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "minors-cleanup",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "test/s9-parallel.test.mjs",
+    "test/s14-level.test.mjs",
+    "lib/cmd/merge.mjs",
+    "test/no-empty-catch.test.mjs",
+    "lib/cmd/record.mjs",
+    "test/record-files.test.mjs",
+    "lib/cmd/summary.mjs",
+    "test/summary.test.mjs",
+    "lib/cmd/retro.mjs",
+    "test/s12-retro.test.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "minors-cleanup"
+  },
+  "id": "decision-cf7a109c"
+}

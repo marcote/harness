@@ -1,0 +1,518 @@
+{
+  "spec": {
+    "id": "minors-cleanup",
+    "sha256": "63c81a6d59e973d723696eae6fc361c22e089c7a95686b48d37824ed0b05ed76"
+  },
+  "base": "ebe642cfe6dfcadb4fc33a4c0ea4ac4c9a600de6",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "test/s9-parallel.test.mjs imports writeFileSync at line 3 and never uses it (minor-0eee4a09), and passes result.summary as the message of its status assert at line 29.",
+      "file": "test/s9-parallel.test.mjs",
+      "lines": [
+        3,
+        29
+      ],
+      "blob": "1d46a7eafe56d3a70aac3cd393e0b1e12ed5b6c5"
+    },
+    {
+      "id": "F2",
+      "claim": "test/s14-level.test.mjs passes result.summary as the message of its status assert, while the run workflow returns {status, stop?, phases, retro} with no summary (skipped-9928133c).",
+      "file": "test/s14-level.test.mjs",
+      "lines": [
+        18,
+        18
+      ],
+      "blob": "ee03a8d2919052e52b9e852ffa8e80e654641c91"
+    },
+    {
+      "id": "F3",
+      "claim": "record gives every minor entry the add_when 'The final review triages it: fix in the final wave or keep in backlog.', the final record's entries included (minor-1c3075b3).",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        191,
+        194
+      ],
+      "blob": "023d9aeb0625fd364be77d30c21a50cc1bfe02d1"
+    },
+    {
+      "id": "F4",
+      "claim": "record --fixed closes only open minor entries whose origin.run is the recorded run, so a run cannot close minors filed by earlier runs.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        243,
+        243
+      ],
+      "blob": "023d9aeb0625fd364be77d30c21a50cc1bfe02d1"
+    },
+    {
+      "id": "F5",
+      "claim": "A test fails finish once so it leaves finish.json, then runs finish again so it passes, and asserts finish.json is gone: the test minor-4c010e4a asks for already exists.",
+      "file": "test/s11-trunk-moved.test.mjs",
+      "lines": [
+        79,
+        98
+      ],
+      "blob": "c217843e351103d8f8512d077a0708a08c1cb2a1"
+    },
+    {
+      "id": "F6",
+      "claim": "summary.mjs keeps a module-level mutable unreadable array that lines() fills and run() resets with unreadable.length = 0 (minor-6dbe5e2c).",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        8,
+        20
+      ],
+      "blob": "208ea874c3000b194e8b6e77270436e596d88a0c"
+    },
+    {
+      "id": "F7",
+      "claim": "harness summary reads retro.json and takes the run status from it before it falls back to delivered.json and the ledger.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        24,
+        28
+      ],
+      "blob": "208ea874c3000b194e8b6e77270436e596d88a0c"
+    },
+    {
+      "id": "F8",
+      "claim": "The lessons parse in merge.mjs swallows a malformed line with catch { return {}; } under a plain comment, not a ponytail: comment (minor-8b04ebcf).",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        67,
+        68
+      ],
+      "blob": "821d2e822c71acbe4652a123c16d777408b8925d"
+    },
+    {
+      "id": "F9",
+      "claim": "retro writes retro.json only at its end, after the checks that can throw, so a retro that fails leaves the retro.json of an earlier session in place.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        168,
+        220
+      ],
+      "blob": "5aae3a1d197bf6aee3da95b6b10beed19338367d"
+    },
+    {
+      "id": "F10",
+      "claim": "Run skill step 7 reads .harness/runs/<run>/retro.json with no check that the retro of this session wrote it (minor-96f40e97).",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        40,
+        43
+      ],
+      "blob": "8c9008ba5e383e8db42e6e164f019d855b2d01d2"
+    },
+    {
+      "id": "F11",
+      "claim": "test/no-empty-catch.test.mjs scans the .mjs files of lib, bin, test and workflows for empty catch blocks; the merge.mjs lessons catch returns {} so this scan does not cover it.",
+      "file": "test/no-empty-catch.test.mjs",
+      "lines": [
+        1,
+        34
+      ],
+      "blob": "e2233ff35295d723d4e61507a1fcc891ed512a70"
+    },
+    {
+      "id": "F12",
+      "claim": "test/record-files.test.mjs has the helpers cli, put (writes agent files under .harness/runs/r1/W1), review and minor, and a test that records item final from a file under .harness/runs/r1/final with --round.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        9,
+        169
+      ],
+      "blob": "beb742a39eb71f31e8fc2d8c9232f385cc00e3c3"
+    },
+    {
+      "id": "F13",
+      "claim": "test/summary.test.mjs S4 checks the line '1 unreadable lines in ledger.jsonl' through the CLI, one run per process.",
+      "file": "test/summary.test.mjs",
+      "lines": [
+        49,
+        55
+      ],
+      "blob": "c3182e5e321af13a073a1ed263d1dfa8294d58b8"
+    },
+    {
+      "id": "F14",
+      "claim": "test/s12-retro.test.mjs makes harness retro exit 2 with a corrections.json of the wrong shape; the check that throws runs after the lesson signals are built and before retro.json is written.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        243,
+        250
+      ],
+      "blob": "cc8bcc0ae0219eb182efce0323fc766dc583a2be"
+    },
+    {
+      "id": "F15",
+      "claim": "When harness retro fails, the workflow sets result.retro to {error, report_error?}, with no signals and no needs_proposer, and renders the report itself.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        416,
+        427
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F16",
+      "claim": "test/agents.test.mjs S7 asserts the run skill keeps the phrases 'the retro output holds only the crossed, not-proposed signals' and 'the full signal list'.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        81,
+        84
+      ],
+      "blob": "ef67a806691f33cc3d1688a418ecd1cf6d965593"
+    },
+    {
+      "id": "F17",
+      "claim": "retro.json has 2 readers: lib/cmd/summary.mjs (F7) and run skill step 7 (F10); lib/render.mjs and workflows/run.mjs do not read it.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        24,
+        24
+      ],
+      "blob": "208ea874c3000b194e8b6e77270436e596d88a0c"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "test/s9-parallel.test.mjs imports only readFileSync from node:fs, so the unused writeFileSync import goes (R1, F1). The workflow result has no summary (F2). So the status asserts at test/s9-parallel.test.mjs:29 and test/s14-level.test.mjs:18 drop their result.summary message (R2, F1). In lib/cmd/merge.mjs the plain comment above the lessons parse becomes a ponytail: comment (R5, F8). It says the parse skips a malformed lessons line, so its measure is lost (R5). It keeps that a missing file means no measure yet. The parse code itself stays as it is (R5). test/no-empty-catch.test.mjs adds the S1 test, which reads the source of both test files. It asserts each still holds assert.equal(result.status, 'done'), and npm test runs both (S1). It asserts the node:fs import of test/s9-parallel.test.mjs does not name writeFileSync (S1). It asserts neither source matches /result\\.summary/ (S1). The same file adds the S4 test, which reads lib/cmd/merge.mjs and finds the line that defines const parse. It asserts that line or the line above holds a ponytail: comment (S4). That comment names a malformed lessons line and its lost measure (S4).",
+      "covers": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "scenarios": [
+        "S1",
+        "S4"
+      ],
+      "depends_on": [],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "test/s9-parallel.test.mjs",
+          "test/s14-level.test.mjs",
+          "lib/cmd/merge.mjs",
+          "test/no-empty-catch.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "test/s9-parallel.test.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "test/s14-level.test.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "lib/cmd/merge.mjs",
+            "lines": [
+              60,
+              72
+            ]
+          },
+          {
+            "path": "test/no-empty-catch.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F8",
+          "F11"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/no-empty-catch.test.mjs",
+          "name": "S1: test/s9-parallel.test.mjs does not import writeFileSync and neither it nor test/s14-level.test.mjs names result.summary",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/no-empty-catch.test.mjs",
+          "name": "S4: the lessons parse catch of lib/cmd/merge.mjs carries a ponytail: comment naming the skipped malformed line and its lost measure",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In lib/cmd/record.mjs a minor entry of item final gets add_when 'The final fix wave fixes it.' (R3, F3). A minor entry of any other item keeps the triage add_when (R3). Nothing else in record changes; --fixed still closes only the run's own minors (F4). In lib/cmd/summary.mjs the module-level unreadable array and the reset line unreadable.length = 0 go (R4, F6). run() makes its own unreadable array and passes it to lines(f, unreadable) for ledger.jsonl and errors.jsonl, the two callers of lines() (R4). The summary text stays the same, with the unreadable lines at the same place (R4, F13). test/record-files.test.mjs adds the S2 test with a review file of one Minor finding for W1 and one for final (F12). It runs harness record for W1, then for final. It asserts each minor entry has the add_when of its item above (S2). test/summary.test.mjs adds the S3 test, which imports run from lib/cmd/summary.mjs. The ledger.jsonl of r1 has 1 unreadable line and that of r2 has none. The test calls run for r1, then for r2, in the same process. It asserts the r1 summary has the line '1 unreadable lines in ledger.jsonl' (S3). It asserts no r2 summary line holds 'unreadable' (S3).",
+      "covers": [
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "test/record-files.test.mjs",
+          "lib/cmd/summary.mjs",
+          "test/summary.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              155,
+              245
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              1,
+              170
+            ]
+          },
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "test/summary.test.mjs",
+            "lines": [
+              1,
+              56
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F6",
+          "F7",
+          "F12",
+          "F13"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/record-files.test.mjs",
+          "name": "S2: a minor recorded for W1 keeps the triage add_when and a minor recorded for final says the final fix wave fixes it",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/summary.test.mjs",
+          "name": "S3: summary run for r1 then r2 in one process counts unreadable lines per call",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "harness retro removes .harness/runs/<run>/retro.json with rmSync and force true (R6, F9). It does so right after the run id passes the NAME check, before the --tokens check and before it reads any file (R6). A retro that fails after that point leaves no retro.json, so harness summary falls back to delivered.json and the ledger for the status (R6, F7). A retro that passes writes retro.json at its end as before (F9). retro.json has 2 readers, summary and run skill step 7 (F17), so run skill step 7 changes in this item too. In skills/run/SKILL.md the step 7 sentence on retro.json starts with 'When `.harness/runs/<run>/retro.json` exists, read it with the Read tool' (R7, F10). The rest of that sentence keeps the phrases 'the full signal list' and 'the retro output holds only the crossed, not-proposed signals' (F16). A failed retro gives result.retro with no signals and no needs_proposer (F15), so step 7 needs no other change. test/s12-retro.test.mjs adds the S5 test: a run dir r1 with a retro.json holding status done and a corrections.json of the wrong shape (F14). It runs harness retro r1 --tokens '' and asserts a non-zero exit and no retro.json in the run dir (S5). It then runs harness summary r1 and asserts the first summary line is 'run r1 (full): failed', not done (S5). test/agents.test.mjs adds the S6 test: it reads skills/run/SKILL.md and asserts it says 'When `.harness/runs/<run>/retro.json` exists, read it with the Read tool' (S6).",
+      "covers": [
+        "R6",
+        "R7"
+      ],
+      "scenarios": [
+        "S5",
+        "S6"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "stdlib",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "test/s12-retro.test.mjs",
+          "skills/run/SKILL.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              160,
+              225
+            ]
+          },
+          {
+            "path": "lib/cmd/summary.mjs",
+            "lines": [
+              18,
+              31
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              14
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              243,
+              250
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              36,
+              46
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              10
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              81,
+              92
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              412,
+              427
+            ]
+          }
+        ],
+        "facts": [
+          "F7",
+          "F9",
+          "F10",
+          "F14",
+          "F15",
+          "F16",
+          "F17"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S5: a retro that fails removes the retro.json of an earlier session, so summary does not report done",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/agents.test.mjs",
+          "name": "S6: run SKILL.md step 7 reads retro.json only when it exists",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "flags": [],
+  "approved": {
+    "at": "2026-10-20T01:38:08Z",
+    "sha256": "7d4a626856425f01808b3d9716d283293efbd197219951ba8fc202b3808980a4",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}
