@@ -15,7 +15,7 @@ test('level lite lowers effort and rounds and keeps the same audit', async () =>
   // The args come from harness args run, as /harness:run passes them: its slim levels pass the workflow's own args-check.
   const printed = JSON.parse(execFileSync(process.execPath, [BIN, 'args', 'run', 's', 'r1', 'lite'], { cwd: lite.dir, encoding: 'utf8' }));
   const { result } = await runWorkflow(WF, printed, l.stub);
-  assert.equal(result.status, 'done', result.summary);
+  assert.equal(result.status, 'done');
 
   // then 0: item reviewers run with effort low (the final review at lite is sonnet, agent default effort).
   const reviewers = l.calls.filter((c) => c.label.startsWith('review:'));
