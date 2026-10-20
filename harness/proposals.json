@@ -699,5 +699,27 @@
     "status": "rejected",
     "at": "2026-10-18T21:55:21.636Z",
     "reason": "Already delivered: W2 of run close-final-minors-202610182131 sends the run's open final-origin minor entries to a resumed final fix wave without triage and closes them once it passes, with a resume test in test/final-backlog.test.mjs. The gate correction was applied in that same run.\n"
+  },
+  {
+    "target": "harness",
+    "change": "Make the backlog-open signal skip minors whose status is done. minor-0eee4a09 (unused writeFileSync import in test/s9-parallel.test.mjs) was fixed in W1 (e0ff4b8) and is already status done, yet it still crossed the threshold of 5. Count only minors whose status is open, so a fixed minor stops being reported as backlog once the closing merge lands.",
+    "evidence": [
+      "minor-0eee4a09"
+    ],
+    "expected_effect": "A minor fixed in a wave no longer raises a backlog-open proposal after it is closed. The proposer stops being asked to act on already-fixed minors.",
+    "id": "backlog-open-minor-0eee4a09.1",
+    "status": "pending",
+    "at": "2026-10-20T01:54:40.656Z"
+  },
+  {
+    "target": "harness",
+    "change": "Same fix as for minor-0eee4a09, because minor-8b04ebcf (silent `catch { return {}; }` in lib/cmd/merge.mjs:68 with no ponytail: comment) is also status done after W1 (e0ff4b8). The backlog-open signal should count only open minors and ignore done ones. Separately, add a note to the final-review prompt: check every non-empty catch that swallows an error, such as one that only returns a literal, against P7. P9 only covers empty catches, so P7 review is the only guard for these.",
+    "evidence": [
+      "minor-8b04ebcf"
+    ],
+    "expected_effect": "Fixed minors stop re-triggering backlog proposals. The final review catches silent non-empty catches in the diff, so they stop reaching the backlog as minors.",
+    "id": "backlog-open-minor-8b04ebcf.1",
+    "status": "pending",
+    "at": "2026-10-20T01:54:40.711Z"
   }
 ]

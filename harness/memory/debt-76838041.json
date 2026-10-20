@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-76838041",
+  "kind": "debt",
+  "text": "a malformed lessons line is skipped, so its measure is lost; a missing file means no measure yet. Ceiling: one lost measure per bad line, upgrade: count skipped lines into the merge record.",
+  "files": [
+    "lib/cmd/merge.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/merge.mjs:68",
+    "W1 at e0ff4b85b63e18599de1a52f2942e2da86524dc7"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "minors-cleanup-202610200138",
+    "item": "W1"
+  },
+  "add_when": "count skipped lines into the merge record."
+}
