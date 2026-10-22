@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.5 (2026-10-21)
+
+The minor backlog is empty. Built with harness itself (spec minors-cleanup: 3 items). 209 tests.
+
+### Fixed
+
+- `harness retro` removes the run's `retro.json` when it starts, so a retro that fails on a resumed run leaves no
+  `retro.json` of an earlier session. `harness summary` no longer reports that session's status, and run skill step 7
+  reads `retro.json` only when it exists.
+- A minor entry filed by the final review gets the add_when "The final fix wave fixes it.", not the triage text.
+- `harness summary` no longer keeps its unreadable-line count in module state, so 2 calls in 1 process do not share it.
+
+### Changed
+
+- The lessons parse in `lib/cmd/merge.mjs` names what a malformed line loses in a `ponytail:` comment.
+- Tests drop a dead import and assert messages that named the removed `result.summary`.
+
 ## 0.4.4 (2026-10-18)
 
 The backlog counts only minors that are still open. Built with harness itself (spec close-final-minors: 2 items,
