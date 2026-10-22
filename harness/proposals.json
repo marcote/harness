@@ -708,8 +708,9 @@
     ],
     "expected_effect": "A minor fixed in a wave no longer raises a backlog-open proposal after it is closed. The proposer stops being asked to act on already-fixed minors.",
     "id": "backlog-open-minor-0eee4a09.1",
-    "status": "pending",
-    "at": "2026-10-20T01:54:40.656Z"
+    "status": "rejected",
+    "at": "2026-10-22T00:38:45.344Z",
+    "reason": "Misdiagnosis: the backlog-open signal already counts only open minors. The retro of run minors-cleanup-202610200138 measured it while minor-0eee4a09 and minor-8b04ebcf were still open; spec minors-cleanup D1 closes them by hand after the run reaches the trunk, which happened after the retro. The final-review note on non-empty catches was rejected before (finding-P7): P7 stays a reviewer check.\n"
   },
   {
     "target": "harness",
@@ -719,7 +720,8 @@
     ],
     "expected_effect": "Fixed minors stop re-triggering backlog proposals. The final review catches silent non-empty catches in the diff, so they stop reaching the backlog as minors.",
     "id": "backlog-open-minor-8b04ebcf.1",
-    "status": "pending",
-    "at": "2026-10-20T01:54:40.711Z"
+    "status": "rejected",
+    "at": "2026-10-22T00:38:45.397Z",
+    "reason": "Misdiagnosis: the backlog-open signal already counts only open minors. The retro of run minors-cleanup-202610200138 measured it while minor-0eee4a09 and minor-8b04ebcf were still open; spec minors-cleanup D1 closes them by hand after the run reaches the trunk, which happened after the retro. The final-review note on non-empty catches was rejected before (finding-P7): P7 stays a reviewer check.\n"
   }
 ]
