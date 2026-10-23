@@ -1,0 +1,558 @@
+{
+  "id": "auto-goal",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Add goal mode to harness, mostly for small changes and prototypes: one command takes a dictation to a delivered spec with no human stop until a single review at the end.",
+    "source": {
+      "quote": "one command takes a dictation to a delivered spec with no human stop until a single review at the end"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A small change or prototype goes from dictation to delivered spec with 1 human interruption instead of 3 or 4.",
+      "source": {
+        "quote": "a small change or prototype goes from dictation to delivered spec with 1 human interruption instead of 3 or 4"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Every decision the user did not make stays visible and reversible.",
+      "source": {
+        "quote": "every decision the user did not make stays visible and reversible"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run workflow calls harness finish at the end of the final phase, and finish fast-forwards the trunk, so the trunk moves with no human gate; harness never pushes.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        374,
+        383
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F2",
+      "claim": "After the fix loop, the breaker asks the adjudicator; a ruling that does not stop lets the item merge, and the workflow never reads its deviation field.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        270,
+        281
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F3",
+      "claim": "record turns each ruling with deviation true into a deviation memory entry with the requirement it departs from.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        146,
+        208
+      ],
+      "blob": "3061e4990dc7c212ca0306ec884d1526f00c2e46"
+    },
+    {
+      "id": "F4",
+      "claim": "An intent.json question holds id, q, an optional recommended, answer and an optional phase, and the schema rejects any other field.",
+      "file": "schemas/intent.schema.json",
+      "lines": [
+        44,
+        67
+      ],
+      "blob": "fff56636e97297d8e9277c1c061c384e56fa0b1b"
+    },
+    {
+      "id": "F5",
+      "claim": "harness approve checks only that --by names at least 1 id; it never reads intent.json.",
+      "file": "lib/cmd/approve.mjs",
+      "lines": [
+        12,
+        14
+      ],
+      "blob": "f1a7a48a242bdefa0ac3969bdc72bfec93c3e1c9"
+    },
+    {
+      "id": "F6",
+      "claim": "render shows a source as its first key and 80 characters of its value, for example 'answer R3.Q1', with no answer text.",
+      "file": "lib/render.mjs",
+      "lines": [
+        83,
+        83
+      ],
+      "blob": "c3f7ef138f3f43d18d3164d749931bf77dc24f38"
+    },
+    {
+      "id": "F7",
+      "claim": "harness fence takes any number of files and re-approves the plan with the old by ids plus the new round id.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        18,
+        44
+      ],
+      "blob": "18efe1e3854d34ba6ad6097350b4e87d738d8066"
+    },
+    {
+      "id": "F8",
+      "claim": "args run takes --resolution item=id only when the item has a ledger record and the id is an answer in intent.json.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        26,
+        31
+      ],
+      "blob": "fc3180e9ddf3846fc1e79c4829e4a8bf352f47a9"
+    },
+    {
+      "id": "F9",
+      "claim": "Run skill step 4 already uses 'auto mode' for the Claude Code permission mode that allows a denied command.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        22,
+        22
+      ],
+      "blob": "e0d7b62755e7f07d3d38ac26618ab850e28cb53a"
+    },
+    {
+      "id": "F10",
+      "claim": "The spec, plan and run skills set disable-model-invocation, so one skill cannot start another.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "78068ff26944c490995f17d98bbfc3cff97a143d"
+    },
+    {
+      "id": "F11",
+      "claim": "The fix loop runs at most the fix-loop rounds of the level, 5 at full.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        235,
+        235
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F12",
+      "claim": "retro counts the deviation memory entries of the run as the deviation signal.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        91,
+        93
+      ],
+      "blob": "ae0ba02361ca137bcd2d81281357f7eb13320c69"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The final gate comes before harness finish: in goal mode the run stops with a review stop before the trunk moves; approve resumes the run and finishes, revert is harness abandon.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "skills/goal/SKILL.md reads skills/spec, skills/plan and skills/run SKILL.md by path, follows them in order and lists its overrides; it copies none of their steps.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "In goal mode a deviation goes as a finding toward its requirement to 2 extra fix rounds; when it still does not converge it merges as today, marked as an auto amendment for the final gate, and spec.json is not edited during the run.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The feature is named goal mode, and an answer it takes is marked auto; 'auto mode' stays the permission mode of the session.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "goal is a word of the run call, like the level, kept in the run dir so a resume keeps it; one spec can run with or without goal mode.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The cap on an automatic fence amendment is 3 added files per item in a run; a fence stop over the cap waits for the user.",
+      "risk": "A goal run stops on fence stops that a higher cap would have let through, or a cap too high lets an item sprawl.",
+      "signal": "A goal run stops on a fence stop over the cap, or an auto fence amendment adds 3 files and the item still fails."
+    },
+    {
+      "id": "A2",
+      "text": "In goal mode, pending proposals stay pending and the final gate lists them; a plan conflict follows its requirement; a flagged token estimate or a P15 failure splits the item; uncommitted files and a spec gap stop goal mode.",
+      "risk": "A goal run stops at one of these waits, or a split makes the plan larger than the user wanted.",
+      "signal": "A goal run stops on uncommitted files, a spec gap or a plan conflict."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness intent append"
+    },
+    {
+      "id": "U2",
+      "name": "harness render (spec, plan, report)"
+    },
+    {
+      "id": "U3",
+      "name": "/harness:goal skill (skills/goal/SKILL.md)"
+    },
+    {
+      "id": "U4",
+      "name": "harness args run"
+    },
+    {
+      "id": "U5",
+      "name": "run workflow (workflows/run.mjs)"
+    },
+    {
+      "id": "U6",
+      "name": "/harness:run skill (skills/run/SKILL.md)"
+    },
+    {
+      "id": "U7",
+      "name": "harness summary"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "In goal mode the recommended answer is taken and recorded in intent.json with source auto, never as the user's words.",
+      "source": {
+        "quote": "in auto mode the recommended answer is taken and recorded in intent.json with source auto, never as the user's words"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "harness approve accepts auto round ids, and render spec, render plan and the run report mark each auto decision.",
+      "source": {
+        "quote": "harness approve accepts auto round ids, and render spec, render plan and the run report mark each auto decision"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "skill",
+      "text": "A /harness:goal <dictation> skill chains spec, plan and run in one session, taking the recommended answer at each question and gate.",
+      "source": {
+        "quote": "A /harness:goal <dictation> skill chains spec, plan and run in one session, taking the recommended answer at each question and gate"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "skill",
+      "text": "Q2 of R2.Q1: in goal mode the grilling builds its rounds until the frontier is empty, and each question takes its recommended answer, marked auto.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "skill",
+      "text": "Q3 of R2.Q1: /harness:goal uses the constitution level unless its last word is lite, full or ultra.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "cli",
+      "text": "Q1 of R2.Q1: harness args run takes a goal word after the level, the run dir keeps it, and a resumed run stays in goal mode.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "workflow",
+      "text": "Q1 of R1.Q1: in goal mode the run workflow stops with a review stop on item final before harness finish, so the trunk does not move before the final gate.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "skill",
+      "text": "Q1 of R1.Q1: at a review stop the run skill asks approve or revert; approve resumes the run, which runs harness finish, and revert runs harness abandon.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "cli",
+      "text": "The final gate lists every auto answer, auto fence amendment, deviation and auto amendment of the run, and the user approves the result or reverts it.",
+      "source": {
+        "quote": "it lists every auto answer, auto fence amendment, deviation and auto amendment of the run, and the user approves the result or reverts it"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "skill",
+      "text": "In goal mode a broken_plan fence stop amends the fence by itself through harness fence, with a cap on the number of added files.",
+      "source": {
+        "quote": "a broken_plan fence stop amends the fence by itself through harness fence, with a cap on the number of added files"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "skill",
+      "text": "In goal mode permission, security, irreversible and outside_worktree stops always stop the run and wait for the user.",
+      "source": {
+        "quote": "permission, security, irreversible and outside_worktree stops always stop the run and wait for the user, never automated"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "workflow",
+      "text": "Q3 of R1.Q1: in goal mode a deviation ruling sends its finding toward its requirement to 2 extra fix rounds; a deviation still open after them merges as today and its entry is marked as an auto amendment.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "An auto answer is marked auto in intent.json",
+      "surface": "U1",
+      "given": [
+        "a spec dir with intent.json"
+      ],
+      "when": "harness intent append runs once for a user answer and once for an auto answer",
+      "then": [
+        "the auto question carries the auto mark and the user question does not",
+        "intent.json still passes its schema"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Render marks auto decisions",
+      "surface": "U2",
+      "given": [
+        "a spec whose R1 cites an auto answer and whose R2 cites a user answer, approved by an auto round id"
+      ],
+      "when": "harness approve spec and harness render spec run",
+      "then": [
+        "approve passes",
+        "the spec HTML marks R1's source as auto and leaves R2's unmarked"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "The goal skill follows the 3 skills with its overrides",
+      "surface": "U3",
+      "given": [
+        "skills/goal/SKILL.md"
+      ],
+      "when": "it is read",
+      "then": [
+        "it names skills/spec/SKILL.md, skills/plan/SKILL.md and skills/run/SKILL.md and follows them in that order",
+        "it takes the recommended answer at each grilling question and gate and records it as auto",
+        "it uses the constitution level unless its last word is lite, full or ultra",
+        "it amends a fence stop through harness fence up to the file cap",
+        "it stops and waits on a permission, security, irreversible or outside_worktree stop"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The goal word survives a resume",
+      "surface": "U4",
+      "given": [
+        "an approved plan"
+      ],
+      "when": "harness args run <slug> <run> full goal runs, then harness args run <slug> <run> full runs for the same run",
+      "then": [
+        "both outputs put the run in goal mode",
+        "a run started without the goal word is not in goal mode"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "A goal run stops for review before finish",
+      "surface": "U5",
+      "given": [
+        "a goal run whose items merge and whose final checks pass"
+      ],
+      "when": "the run workflow reaches the end of the final phase",
+      "then": [
+        "it returns status stop with a review stop on item final",
+        "the trunk head is the head it had before the run",
+        "the same run without goal mode finishes and moves the trunk"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "The run skill resolves a review stop",
+      "surface": "U6",
+      "given": [
+        "skills/run/SKILL.md"
+      ],
+      "when": "step 4 is read for a review stop",
+      "then": [
+        "approve resumes the run with a resolution so it runs harness finish",
+        "revert runs harness abandon"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "The final gate lists what goal mode decided",
+      "surface": "U7",
+      "given": [
+        "a goal run with 2 auto answers, 1 auto fence amendment and 1 deviation"
+      ],
+      "when": "harness summary runs for it",
+      "then": [
+        "the summary lists the 2 auto answer ids, the fence amendment and the deviation entry"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "A deviation gets 2 extra fix rounds in goal mode",
+      "surface": "U5",
+      "given": [
+        "an item whose breaker ruling is a deviation from R1 with action accept"
+      ],
+      "when": "the run workflow handles the ruling in goal mode and without it",
+      "then": [
+        "in goal mode the item gets 2 more fix rounds with a finding toward R1 before it merges",
+        "a deviation still open after them merges and its entry is marked as an auto amendment",
+        "without goal mode the item merges with no extra round, as today"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A git push by harness; the user still pushes.",
+      "source": {
+        "fact": "F1"
+      }
+    },
+    {
+      "text": "Editing spec.json during a run to carry an auto amendment.",
+      "source": {
+        "decision": "D3"
+      }
+    },
+    {
+      "text": "Deciding pending proposals in goal mode.",
+      "source": {
+        "assumption": "A2"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-23T01:05:31Z",
+    "sha256": "8ce1bb7a07440840bcbe2d74b2b4b2d521f89f4d1c99814becd1cba102b44b86",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "(4) Deviations join the fix loop: when the adjudicator rules a deviation from a requirement, auto mode sends it back to a fix round toward that requirement instead of accepting it; the fix loop round cap bounds it, and a deviation that still does not converge becomes an auto amendment of the spec, recorded for review.",
+      "label": "noise"
+    }
+  ]
+}

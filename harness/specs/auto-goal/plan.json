@@ -1,0 +1,1106 @@
+{
+  "spec": {
+    "id": "auto-goal",
+    "sha256": "8ce1bb7a07440840bcbe2d74b2b4b2d521f89f4d1c99814becd1cba102b44b86"
+  },
+  "base": "8c08c9b4efa0e2bc6c65ba2503a990bc236886bf",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run workflow calls harness finish at the end of the final phase, and finish fast-forwards the trunk, so the trunk moves with no human gate; harness never pushes.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        374,
+        383
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F2",
+      "claim": "After the fix loop, the breaker asks the adjudicator; a ruling that does not stop lets the item merge, and the workflow never reads its deviation field.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        270,
+        281
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F3",
+      "claim": "record turns each ruling with deviation true into a deviation memory entry with the requirement it departs from.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        146,
+        208
+      ],
+      "blob": "3061e4990dc7c212ca0306ec884d1526f00c2e46"
+    },
+    {
+      "id": "F4",
+      "claim": "An intent.json question holds id, q, an optional recommended, answer and an optional phase, and the schema rejects any other field.",
+      "file": "schemas/intent.schema.json",
+      "lines": [
+        44,
+        67
+      ],
+      "blob": "fff56636e97297d8e9277c1c061c384e56fa0b1b"
+    },
+    {
+      "id": "F5",
+      "claim": "harness approve checks only that --by names at least 1 id; it never reads intent.json.",
+      "file": "lib/cmd/approve.mjs",
+      "lines": [
+        12,
+        14
+      ],
+      "blob": "f1a7a48a242bdefa0ac3969bdc72bfec93c3e1c9"
+    },
+    {
+      "id": "F6",
+      "claim": "render shows a source as its first key and 80 characters of its value, for example 'answer R3.Q1', with no answer text.",
+      "file": "lib/render.mjs",
+      "lines": [
+        83,
+        83
+      ],
+      "blob": "c3f7ef138f3f43d18d3164d749931bf77dc24f38"
+    },
+    {
+      "id": "F7",
+      "claim": "harness fence takes any number of files and re-approves the plan with the old by ids plus the new round id.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        18,
+        44
+      ],
+      "blob": "18efe1e3854d34ba6ad6097350b4e87d738d8066"
+    },
+    {
+      "id": "F8",
+      "claim": "args run takes --resolution item=id only when the item has a ledger record and the id is an answer in intent.json.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        26,
+        31
+      ],
+      "blob": "fc3180e9ddf3846fc1e79c4829e4a8bf352f47a9"
+    },
+    {
+      "id": "F9",
+      "claim": "Run skill step 4 already uses 'auto mode' for the Claude Code permission mode that allows a denied command.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        22,
+        22
+      ],
+      "blob": "e0d7b62755e7f07d3d38ac26618ab850e28cb53a"
+    },
+    {
+      "id": "F10",
+      "claim": "The spec, plan and run skills set disable-model-invocation, so one skill cannot start another.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "78068ff26944c490995f17d98bbfc3cff97a143d"
+    },
+    {
+      "id": "F11",
+      "claim": "The fix loop runs at most the fix-loop rounds of the level, 5 at full.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        235,
+        235
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F12",
+      "claim": "retro counts the deviation memory entries of the run as the deviation signal.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        91,
+        93
+      ],
+      "blob": "ae0ba02361ca137bcd2d81281357f7eb13320c69"
+    },
+    {
+      "id": "F13",
+      "claim": "The ledger record schema takes any non-empty string as stop.class, so a stop of class review needs no schema change.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        188,
+        211
+      ],
+      "blob": "e35f1d782b5cfeb4a082b8b1ecde347be511fc65"
+    },
+    {
+      "id": "F14",
+      "claim": "record and merge take only the flags of the FLAGS list as --flag value pairs; record takes its stop from a stop ruling or the last impl file.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        27,
+        27
+      ],
+      "blob": "3061e4990dc7c212ca0306ec884d1526f00c2e46"
+    },
+    {
+      "id": "F15",
+      "claim": "prepare reads the flags in pairs and refuses a flag outside FLAGS or a repeated one with exit 2.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        155,
+        164
+      ],
+      "blob": "3061e4990dc7c212ca0306ec884d1526f00c2e46"
+    },
+    {
+      "id": "F16",
+      "claim": "The workflow RULINGS result schema holds only id and action per ruling, with additionalProperties false.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        28,
+        28
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F17",
+      "claim": "The adjudicator stub of the workflow test fixture returns only id and action per ruling.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        113,
+        119
+      ],
+      "blob": "8740bf9e27de098fbfb61492c21f6cc63dc760f4"
+    },
+    {
+      "id": "F18",
+      "claim": "memory-entry.schema.json sets additionalProperties false, so a new entry field needs a schema property.",
+      "file": "schemas/memory-entry.schema.json",
+      "lines": [
+        115,
+        115
+      ],
+      "blob": "62d8b640e8094365c0ceab9d2a1ee48076f7552c"
+    },
+    {
+      "id": "F19",
+      "claim": "args-check and the workflow fingerprint only plan, goal, decisions, requirements, outcomes, scenarios, out_of_scope, review_focus, principles, commands, max_parallel and levels, so a new args field passes args-check unchanged.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        25,
+        38
+      ],
+      "blob": "dfe97d6c8fce329a6d25ce067cdef0a2ac31584f"
+    },
+    {
+      "id": "F20",
+      "claim": "harness fence saves git.json as the old state with the new plan sha; harness summary reads git.json for the slug.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        41,
+        42
+      ],
+      "blob": "18efe1e3854d34ba6ad6097350b4e87d738d8066"
+    },
+    {
+      "id": "F21",
+      "claim": "finalPhase ends in a loop that runs harness finish and sends a red finish to the fix wave; nothing between the final checks and that loop stops the run.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        347,
+        384
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F22",
+      "claim": "On resume, previousOf keeps the stop and the resolution of the last record of each item that is not done; final is never done, as it has no commit.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        129,
+        138
+      ],
+      "blob": "b60bad1ae6cb6961fd7be4f6f6991f9840d03d11"
+    },
+    {
+      "id": "F23",
+      "claim": "renderReport lists the open deviation entries of the run in a Deviations table with columns ref and text.",
+      "file": "lib/render.mjs",
+      "lines": [
+        119,
+        146
+      ],
+      "blob": "c3f7ef138f3f43d18d3164d749931bf77dc24f38"
+    },
+    {
+      "id": "F24",
+      "claim": "test/s1-install.test.mjs requires each skills/*/SKILL.md to set disable-model-invocation: true.",
+      "file": "test/s1-install.test.mjs",
+      "lines": [
+        30,
+        32
+      ],
+      "blob": "a7150fa1bf933df1c2fca554872da4058e49a013"
+    },
+    {
+      "id": "F25",
+      "claim": "Run skill step 4 asks 1 question per stopped item by stop class; a fence stop amends through harness intent append and harness fence, and resume passes --resolution <item>=<id>.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        21,
+        25
+      ],
+      "blob": "e0d7b62755e7f07d3d38ac26618ab850e28cb53a"
+    },
+    {
+      "id": "F26",
+      "claim": "harness summary prints 1 line each for status, merged, trunk, rulings, signals and report, joined with newlines.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        41,
+        50
+      ],
+      "blob": "11f166ec01bd6f64234a114241a1c1fdf0eeff73"
+    },
+    {
+      "id": "F27",
+      "claim": "intent append adds 1 round with 1 question {id, q, answer, phase} and validates intent.json against its schema before it writes.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        15,
+        45
+      ],
+      "blob": "1f65f7a687bc64045d25f2e3b779164a47ab27fb"
+    },
+    {
+      "id": "F28",
+      "claim": "The spec skill caps the grilling rounds with grilling[<level>].rounds of baseline/levels.json; null means until the frontier is empty.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        23,
+        23
+      ],
+      "blob": "78068ff26944c490995f17d98bbfc3cff97a143d"
+    },
+    {
+      "id": "F29",
+      "claim": "Plan skill gate 2 appends each gate message and approves with the approval round id plus each plan-phase round id.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        31,
+        34
+      ],
+      "blob": "f2e11515fe63d14957c46b38a9ee2b2bc4140c98"
+    },
+    {
+      "id": "F30",
+      "claim": "The implementer prompt describes a fix round as fix_round, findings, files and ledger.",
+      "file": "agents/implementer.md",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "3c730f63d42e8e6d140368f33c2740648047d6bf"
+    },
+    {
+      "id": "F31",
+      "claim": "The adjudicator prompt says its structured result holds only ids, statuses and counts and out.",
+      "file": "agents/adjudicator.md",
+      "lines": [
+        28,
+        28
+      ],
+      "blob": "46c26015ef2fa178ba678864d552bb30f25d4ef8"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "harness intent append takes a boolean flag --auto (R1). With --auto, the question it appends carries auto: true; without it, the question has no auto field (R1). The answer is the text the caller passes, which in goal mode is the recommended answer, so intent.json never records it as the user's words (R1). schemas/intent.schema.json gets an optional boolean property auto on a question, so an intent.json with it still passes the schema (F4, R1). The USAGE text and the head comment of lib/cmd/intent.mjs name --auto. lib/cmd/intent.mjs exports autoAnswers(dir): the questions with auto true of <dir>/intent.json in file order, or [] when the file does not exist. W2 and W6 import it. test/goal-intent.test.mjs holds the S1 test: in a temp dir it runs harness intent init and 2 harness intent append calls through bin/harness.mjs, the second with --auto. It asserts that only the second question has auto true, and that intent.json passes schemas/intent.schema.json with lib/validate.mjs (S1).",
+      "covers": [
+        "R1"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "one line",
+      "files": {
+        "create": [
+          "test/goal-intent.test.mjs"
+        ],
+        "modify": [
+          "schemas/intent.schema.json",
+          "lib/cmd/intent.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/intent.mjs"
+          },
+          {
+            "path": "schemas/intent.schema.json"
+          },
+          {
+            "path": "lib/validate.mjs",
+            "lines": [
+              1,
+              12
+            ]
+          }
+        ],
+        "facts": [
+          "F4",
+          "F27"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D4"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness intent append --auto: the appended question carries auto: true",
+          "schemas/intent.schema.json: optional boolean auto on a question",
+          "lib/cmd/intent.mjs autoAnswers(dir): the auto questions of <dir>/intent.json, [] without the file"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/goal-intent.test.mjs",
+          "name": "S1: intent append --auto marks only the auto question and intent.json passes its schema",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-intent.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "renderSpec in lib/render.mjs builds the Set of auto ids from autoAnswers(dir) of lib/cmd/intent.mjs (W1). src() shows a source as its first key and 80 characters (F6); it takes that Set, and an answer source whose id is in it gets the pill 'auto' after it (R2). So each auto source in the decisions, requirements, later and amendments tables of spec.html is marked, and a user answer stays unmarked (R2). The spec.html meta line lists approved.by after 'approved by', each auto id followed by the pill 'auto' (R2). renderPlan does the same for plan.approved.by in the plan.html meta line, with autoAnswers of the plan dir (R2). harness approve needs no change, as it checks only that --by names at least 1 id (F5). test/goal-render.test.mjs holds the S2 test. In a temp root it writes harness/specs/s/intent.json with auto question R1.Q1, user question R2.Q1 and auto question R3.Q1, and a spec.json whose first requirement cites answer R1.Q1 and whose second requirement cites answer R2.Q1. It runs harness approve spec harness/specs/s --by R3.Q1 and harness render spec harness/specs/s through bin/harness.mjs. It asserts approve exits 0, and that the row of the first requirement in spec.html holds the auto pill and the row of the second does not (S2).",
+      "covers": [
+        "R2"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/goal-render.test.mjs"
+        ],
+        "modify": [
+          "lib/render.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              1,
+              117
+            ]
+          },
+          {
+            "path": "lib/cmd/render.mjs"
+          },
+          {
+            "path": "lib/cmd/approve.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/render.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D4"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "lib/cmd/intent.mjs autoAnswers(dir)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/goal-render.test.mjs",
+          "name": "S2: approve spec passes with an auto round id and spec.html marks only the auto source",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-render.test.mjs test/render.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "harness args run <slug> <run> [lite|full|ultra] [goal] takes the word goal as its last word, after the optional level (R6). Any other unknown word still exits 2. With goal, args run writes .harness/runs/<run>/goal.json, {at: <ISO time>}, with writeJson, unless that file exists (R6). The printed run args gain the boolean goal_mode: true when .harness/runs/<run>/goal.json exists, else false, so a resumed run called without the goal word stays in goal mode (R6). args spec-check refuses the goal word with exit 2. args-check needs no change, since it fingerprints only named keys and goal_mode is not one of them (F19). USAGE and the head comment of lib/cmd/args.mjs name the goal word. test/args.test.mjs gets the S4 test. With its fixture it runs harness args run s <run> full goal, then harness args run s <run> full for the same run, and asserts goal_mode is true in both outputs. Then harness args run s <another run> full prints goal_mode false (S4).",
+      "covers": [
+        "R6"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "test/args.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              25,
+              51
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F8",
+          "F19"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D5"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness args run output field goal_mode (boolean)",
+          ".harness/runs/<run>/goal.json: {at}, written when the goal word is given"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/args.test.mjs",
+          "name": "S4: the goal word puts the run in goal mode, a resume without it stays there, and another run is not",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "workflows/run.mjs reads goal_mode, default false, from its args: the field harness args run prints (W3, D5). In finalPhase with goal_mode true, once the final review, its fix wave and the final checks have passed, the workflow runs harness record <run> final --level <level> --status DONE --stop review before the harness finish loop (F21). It then sets stopped to {item: 'final', class: 'review'} and returns, so the run ends with status stop and the trunk does not move (R7, D1). When the prior record of final has stop class review and a resolution (F22), finalPhase skips the final review, the fix wave and the final checks and runs the harness finish loop at once, so an approved run finishes (R8). Without goal_mode, finalPhase is unchanged and harness finish moves the trunk (F1, R7). harness record takes --stop review for item final only, and the record gets stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'} (R7). Another value or another item exits 2 (F15). The ledger schema takes the class as it is (F13), and the record usage text names --stop. Step 4 of skills/run/SKILL.md gets a bullet for class review (F25). It says the run stopped before harness finish and the trunk did not move, runs harness summary <run> and shows its summary, which lists the goal-mode decisions of the run (R9), and asks approve or revert (R8). Approve runs harness intent append <dir> --phase plan --q 'Stop final: review' --answer-file <file with the answer> and keeps --resolution final=<returned id> for step 5, so the resumed run runs harness finish (R8). Revert runs harness abandon <run>, and the trunk stays as it was (R8). test/goal-review.test.mjs holds the S5 test with the wf-fixture: a goal run of 1 item returns status stop with stop {item: 'final', class: 'review'}, the trunk head is the one before the run, and no harness finish ran (S5). With goal_mode false the same fixture finishes and moves the trunk (S5). The file also holds a test that resumes the stopped goal run with the ledger records as prior and a resolution on final, and asserts that no final review agent runs and that harness finish moves the trunk. test/agents.test.mjs gets the S6 test: it reads step 4 of skills/run/SKILL.md and asserts the class review bullet names --resolution final= for approve and harness abandon for revert (S6).",
+      "covers": [
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "scenarios": [
+        "S5",
+        "S6"
+      ],
+      "depends_on": [],
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "F1",
+        "F21"
+      ],
+      "files": {
+        "create": [
+          "test/goal-review.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs",
+          "lib/cmd/record.mjs",
+          "skills/run/SKILL.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              125,
+              140
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              300,
+              427
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              1,
+              35
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              125,
+              165
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              80,
+              100
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F13",
+          "F14",
+          "F15",
+          "F21",
+          "F22",
+          "F25"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1",
+          "D5"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness record --stop review (item final only)",
+          "ledger record stop {class: 'review'} on item final (schemas/ledger-record.schema.json)",
+          "workflow result stop {item: 'final', class: 'review'}"
+        ],
+        "consumes": [
+          "Workflow args field goal_mode (boolean) from harness args run"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/goal-review.test.mjs",
+          "name": "S5: a goal run stops for review on final before harness finish and leaves the trunk head; without goal mode it finishes",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/goal-review.test.mjs",
+          "name": "a goal run resumed with a resolution on its review stop skips the final review and finishes"
+        },
+        {
+          "scenario": "S6",
+          "path": "test/agents.test.mjs",
+          "name": "S6: run SKILL.md step 4 resolves a review stop: approve resumes with --resolution final, revert runs harness abandon",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-review.test.mjs test/agents.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "deliverable": "The RULINGS result schema in workflows/run.mjs gains deviation (boolean, required) and ref (string, optional) per ruling, so the workflow reads the deviation of each ruling (F2, F16). agents/adjudicator.md says the structured result holds per ruling its id, action, deviation and ref (F31), and the adjudicator stub of test/support/wf-fixture.mjs returns them (F17). adjudicate() returns the rulings, and its callers test them for a stop as today. In goal mode, when the breaker rules with no stop and a ruling has deviation true, the item gets up to 2 extra fix rounds before it merges (R12, D3). Each extra round calls the implementer with the next fix_round, the open findings, files and ledger as a fix round gets them plus rulings.json, and toward: [{finding, requirement}] from the id and ref of each deviation ruling (R12). Each extra round then runs assess and harness merge without --rulings, with the stop and blocked handling of the fix loop. A merge that passes ends the item as merged, with no deviation entry. When findings are still open after the 2 extra rounds, the adjudicator rules again on the open ids into rulings.json, since the extra rounds give the findings new ids. A stop ruling stops the run as the breaker does. Else harness merge runs with --rulings rulings.json --mode goal (R12). harness record takes --mode goal: each deviation memory entry its outcome writes (F3) carries auto_amendment: true (R12). Another value exits 2 (F15). schemas/memory-entry.schema.json gets the optional boolean property auto_amendment (F18). agents/implementer.md says a fix round with toward fixes each named finding so that the code meets the named requirement (F30). Without goal_mode the breaker path is unchanged and the item merges with no extra round (R12). test/goal-deviation.test.mjs holds the S8 test with the wf-fixture: the W1 reviewer keeps an Important finding each round, and the adjudicator rules deviation true, action accept and as ref the id of a fixture spec requirement. With goal_mode true it asserts 2 implementer calls after the breaker whose toward names that requirement, then a second adjudicator call, a merged W1 and a deviation memory entry with auto_amendment true (S8). With goal_mode false it asserts 1 adjudicator call, no implementer call after it, and a deviation entry without auto_amendment (S8).",
+      "covers": [
+        "R12"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [
+        "W4"
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "F2",
+        "F11",
+        "F16"
+      ],
+      "files": {
+        "create": [
+          "test/goal-deviation.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs",
+          "agents/adjudicator.md",
+          "agents/implementer.md",
+          "lib/cmd/record.mjs",
+          "schemas/memory-entry.schema.json",
+          "test/support/wf-fixture.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              11,
+              30
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              150,
+              285
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              125,
+              215
+            ]
+          },
+          {
+            "path": "agents/adjudicator.md"
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "schemas/memory-entry.schema.json"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/s14-level.test.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F3",
+          "F11",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F30",
+          "F31"
+        ],
+        "from_items": [
+          "W4"
+        ],
+        "decisions": [
+          "D3"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/memory-entry.schema.json: optional boolean auto_amendment on a deviation entry",
+          "harness record --mode goal",
+          "adjudicator structured result: id, action, deviation and ref per ruling",
+          "implementer fix round field toward: [{finding, requirement}]"
+        ],
+        "consumes": [
+          "Workflow args field goal_mode (boolean)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/goal-deviation.test.mjs",
+          "name": "S8: a deviation ruling gets 2 extra fix rounds toward its requirement in goal mode and merges as an auto amendment; without goal mode it merges at once",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-deviation.test.mjs test/s5-run.test.mjs test/s6-breaker.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "deliverable": "harness fence appends {item, added, by} to a fences array of .harness/runs/<run>/git.json, in the saveState call that moves the plan sha (F20). When --by is an auto answer (autoAnswers of the spec dir, W1), fence sums the files that the earlier fences of this item with an auto by added. When that sum plus the new added files is over 3, it exits 1 with code FENCE_CAP and data {item, cap, auto_added, added}, before any write (R10, A1). The cap is a constant with a ponytail: comment that names A1. A fence with a user answer as --by has no cap, as today (F7). harness summary adds lines after the rulings line, each only when it is not empty (F26). The line 'auto answers: <ids>' lists the auto questions of the spec intent.json (R9). The line 'auto fence amendments: <item> +<files> by <id>' lists the git.json fences whose by is auto, joined with '; ' (R9). The line 'deviations: <entry id> (<ref>)' lists each deviation memory entry of the run, with ', auto amendment' inside the parentheses when the entry has auto_amendment true (R9). renderReport in lib/render.mjs adds a Goal mode section with the auto answers (id, question, answer) and the auto fence amendments (item, files, by), and the Deviations table gets an 'auto amendment' column (R2, R9, F23). test/goal-summary.test.mjs holds the S7 test. In a temp root it writes git.json with slug s and 1 fence by one of the 2 auto answers of intent.json, and 1 deviation memory entry of the run. It runs harness summary through bin/harness.mjs and asserts the 2 auto answer ids, the fence amendment and the deviation entry id are in the summary (S7). The same file holds a test that renderReport of that run dir lists the 2 auto answers and marks an auto_amendment deviation. test/fence.test.mjs gets a test: with auto answers in intent.json, a fence of 3 files by an auto id passes and is logged in git.json, a 4th file by another auto id exits 1 with code FENCE_CAP and leaves plan.json unchanged, and the same file by a user id passes.",
+      "covers": [
+        "R2",
+        "R9",
+        "R10"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W2",
+        "W5"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/goal-summary.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/fence.mjs",
+          "lib/cmd/summary.mjs",
+          "lib/render.mjs",
+          "test/fence.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/fence.mjs"
+          },
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              119,
+              146
+            ]
+          },
+          {
+            "path": "lib/memory.mjs"
+          },
+          {
+            "path": "test/fence.test.mjs",
+            "lines": [
+              1,
+              45
+            ]
+          },
+          {
+            "path": "test/summary.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          }
+        ],
+        "facts": [
+          "F7",
+          "F12",
+          "F20",
+          "F23",
+          "F26"
+        ],
+        "from_items": [
+          "W1",
+          "W5"
+        ],
+        "decisions": [
+          "D3",
+          "D4"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          ".harness/runs/<run>/git.json field fences: [{item, added, by}], written by harness fence",
+          "harness fence exit 1 with code FENCE_CAP for an auto fence amendment over 3 files per item in a run",
+          "harness summary lines auto answers, auto fence amendments and deviations"
+        ],
+        "consumes": [
+          "lib/cmd/intent.mjs autoAnswers(dir)",
+          "schemas/memory-entry.schema.json auto_amendment"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/goal-summary.test.mjs",
+          "name": "S7: harness summary lists the 2 auto answer ids, the auto fence amendment and the deviation entry of a goal run",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/goal-summary.test.mjs",
+          "name": "renderReport lists the auto answers and fence amendments of the run and marks an auto amendment deviation"
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/fence.test.mjs",
+          "name": "an auto fence amendment over 3 files per item in a run exits 1 with FENCE_CAP and writes nothing; a user fence has no cap"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-summary.test.mjs test/fence.test.mjs test/summary.test.mjs test/render.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W7",
+      "deliverable": "skills/goal/SKILL.md is the /harness:goal <dictation> [lite|full|ultra] skill, with disable-model-invocation: true like the other skills (F10, F24). It reads ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md, then skills/plan/SKILL.md, then skills/run/SKILL.md by path, and follows them in that order in 1 session, copying none of their steps (R3, D2). It lists its overrides of those steps. The level is the constitution level unless the last word is lite, full or ultra, and that level goes to each skill (R5). Each question the 3 skills put to the user (grilling, a multiple-choice question, gate 1, gate 2, split or keep) takes its recommended answer, written to a file under .harness/tmp/ and appended with harness intent append --auto (R3, R4). The grilling builds rounds until the frontier is empty, whatever grilling[<level>].rounds says (R4, F28). Gate 1 and gate 2 approve with those auto round ids (R3, F29). A plan flag of kind conflict takes the answer that follows its requirement, and a flagged token estimate or a P15 failure takes split (A2). A plan flag of kind gap, or uncommitted files at run step 3, stop goal mode: the skill asks the user and waits (A2). Pending proposals stay pending. Run step 5 adds the word goal after the level to harness args run (D5). A broken_plan stop with files takes the fence amendment of run step 4 with an auto answer (R10). When harness fence exits 1 with code FENCE_CAP, over 3 added files per item in a run (A1), the skill asks the user and waits (R10). A permission, security, irreversible or outside_worktree stop, or a broken_plan stop without files, stops the run and waits for the user (R11). A review stop on item final is the final gate, the one stop that asks the user: after run steps 7 to 10 the skill follows run step 4 for it in the same session and names the pending proposals (D1). The skill calls the feature goal mode and never auto mode, which names the permission mode (D4, F9). test/goal-skill.test.mjs holds the S3 test: it reads skills/goal/SKILL.md and asserts the 3 SKILL.md paths in that order, --auto with the recommended answer, the constitution level with lite, full and ultra, harness fence with FENCE_CAP, and the 4 stop classes with wait (S3).",
+      "covers": [
+        "R3",
+        "R4",
+        "R5",
+        "R10",
+        "R11"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W3",
+        "W6"
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "F10"
+      ],
+      "files": {
+        "create": [
+          "skills/goal/SKILL.md",
+          "test/goal-skill.test.mjs"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md"
+          },
+          {
+            "path": "skills/spec/grilling.md"
+          },
+          {
+            "path": "skills/plan/SKILL.md"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "test/s1-install.test.mjs",
+            "lines": [
+              25,
+              35
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              80,
+              100
+            ]
+          }
+        ],
+        "facts": [
+          "F9",
+          "F10",
+          "F24",
+          "F25",
+          "F28",
+          "F29"
+        ],
+        "from_items": [
+          "W1",
+          "W4"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D4",
+          "D5"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "/harness:goal skill (skills/goal/SKILL.md)"
+        ],
+        "consumes": [
+          "harness intent append --auto",
+          "harness args run goal word",
+          "ledger stop class review on item final and run skill step 4 for it",
+          "harness fence exit 1 with code FENCE_CAP"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/goal-skill.test.mjs",
+          "name": "S3: the goal skill follows the spec, plan and run skills in order with its overrides",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-skill.test.mjs test/s1-install.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "harness args run s r1 full goal, then harness args run s r1 full",
+      "expect": "both outputs print goal_mode true; harness args run s r2 full prints goal_mode false",
+      "test_in": "W3"
+    },
+    {
+      "input": "a goal run whose items merge and whose final checks pass",
+      "expect": "status stop with a review stop on final, no harness finish call, trunk head unchanged",
+      "test_in": "W4"
+    },
+    {
+      "input": "an auto fence amendment that adds a 4th file to one item in a run",
+      "expect": "harness fence exits 1 with code FENCE_CAP and plan.json and git.json are unchanged",
+      "test_in": "W6"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R12",
+      "text": "R12 says a deviation still open after the 2 extra rounds merges as today, but the extra rounds review again and give the open findings new ids, so the first rulings.json matches none of them and harness record refuses it. W5 asks the adjudicator once more on the ids still open and merges with those rulings and --mode goal. That second ruling can stop the run or drop the deviation."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-23T01:52:14Z",
+    "sha256": "ac786b34281e73e9434b0bffab9bc1485fb332fe0cfbc423a687733caef5de41",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}

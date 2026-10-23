@@ -1,0 +1,39 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "auto-goal",
+    "ref": "D4"
+  },
+  "evidence": [],
+  "files": [
+    "test/goal-intent.test.mjs",
+    "schemas/intent.schema.json",
+    "lib/cmd/intent.mjs",
+    "test/goal-render.test.mjs",
+    "lib/render.mjs",
+    "lib/cmd/args.mjs",
+    "test/args.test.mjs",
+    "test/goal-review.test.mjs",
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs",
+    "test/goal-deviation.test.mjs",
+    "agents/adjudicator.md",
+    "agents/implementer.md",
+    "schemas/memory-entry.schema.json",
+    "test/support/wf-fixture.mjs",
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "test/fence.test.mjs",
+    "skills/goal/SKILL.md",
+    "test/goal-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "auto-goal"
+  },
+  "id": "decision-1c817d09"
+}

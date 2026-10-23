@@ -1,0 +1,49 @@
+{
+  "dictation": "Add an auto mode to harness, mostly for small changes and prototypes: one command takes a dictation to a delivered spec with no human stop until a single review at the end. (1) Auto answers: every grilling question and gate already carries a recommended answer; in auto mode the recommended answer is taken and recorded in intent.json with source auto, never as the user's words. harness approve accepts auto round ids, and render spec, render plan and the run report mark each auto decision so the fidelity chain still shows what the user decided and what auto mode decided. (2) A /harness:goal <dictation> skill chains spec, plan and run in one session, taking the recommended answer at each question and gate; it carries the steps itself, since skills cannot invoke each other. (3) Stop policy in auto mode: a broken_plan fence stop amends the fence by itself through harness fence, with a cap on the number of added files; permission, security, irreversible and outside_worktree stops always stop the run and wait for the user, never automated. (4) Deviations join the fix loop: when the adjudicator rules a deviation from a requirement, auto mode sends it back to a fix round toward that requirement instead of accepting it; the fix loop round cap bounds it, and a deviation that still does not converge becomes an auto amendment of the spec, recorded for review. (5) One final gate before the push: it lists every auto answer, auto fence amendment, deviation and auto amendment of the run, and the user approves the result or reverts it. Expected effect: a small change or prototype goes from dictation to delivered spec with 1 human interruption instead of 3 or 4, and every decision the user did not make stays visible and reversible.\n",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "1. Where does the final gate go? Today the run workflow calls harness finish, which fast-forwards the trunk locally with no gate (workflows/run.mjs:378, lib/cmd/finish.mjs:50-57); harness never pushes. Before finish (recommended: in goal mode the run stops with a 'review' stop before the trunk moves; approve resumes and finishes, revert is harness abandon), or after finish (the trunk moves locally and the gate comes before the user's push; revert rewrites the local trunk)?\n2. How is /harness:goal built, since skills cannot invoke each other? A short goal/SKILL.md that reads skills/spec, skills/plan and skills/run by path, follows them in order and lists its overrides (recommended), or a skill that copies all their steps?\n3. Deviations: today the adjudicator rules them after the fix loop is spent and the item merges anyway (record.mjs:146,207; run.mjs:278). In goal mode: send the deviation as a finding toward its requirement to 2 extra fix rounds, and when it still does not converge merge it as today, marked as an auto amendment the final gate lists, with no spec.json edit during the run (recommended); or stop the run at once; or edit spec.json during the run?\n4. Glossary: 'auto mode' already names the Claude Code permission mode (skills/run/SKILL.md:22). Call this 'goal mode' (recommended; avoid 'auto mode' and 'auto approve' for it; answers taken by it are marked auto), or 'auto mode'?\n",
+          "answer": "1. Antes de finish (Recomendado)\n2. Lee los 3 skills (Recomendado)\n3. 2 rondas extra y gate (Recomendado)\n4. goal mode (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "1. How does the run workflow know it runs in goal mode (it must stop before finish and add the deviation fix rounds)? A run word like the level, 'harness args run <slug> <run> <level> goal', kept in the run dir so a resume keeps it, so one spec can run with or without goal mode (recommended); or a mode: goal field in spec.json, approved in its sha?\n2. In goal mode, is there grilling? Yes: build the rounds until the frontier is empty as today and answer each question with its recommended answer, marked auto, so the reasoning shows at the final gate (recommended); or no grilling, with the gaps as assumptions?\n3. Which level does /harness:goal use when none is given? The constitution level, as the other skills do (recommended), or lite by default?\n",
+          "answer": "1. Palabra del run (Recomendado)\n2. Sí, auto-respondido (Recomendado)\n3. El de la constitución (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2: R12 gap, a deviation still open after the 2 extra rounds gets a second adjudicator ruling on the ids still open (recommended), or the original ruling is mapped to the new ids?",
+          "answer": "Aprobar con 2do ruling (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}
