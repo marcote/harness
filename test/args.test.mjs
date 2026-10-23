@@ -81,6 +81,15 @@ test('harness args run prints the slim run args, which pass args-check; a resume
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution').code, 2);
 });
 
+test('S4: the goal word puts the run in goal mode, a resume without it stays there, and another run is not', () => {
+  const f = fixture();
+  assert.equal(f.cli('args', 'run', 's', 'r-goal', 'full', 'goal').out.goal_mode, true);
+  assert.equal(f.cli('args', 'run', 's', 'r-goal', 'full').out.goal_mode, true);
+  assert.equal(f.cli('args', 'run', 's', 'r-plain', 'full').out.goal_mode, false);
+  assert.equal(f.cli('args', 'spec-check', 's', 'full', 'goal').code, 2);
+  assert.equal(f.cli('args', 'run', 's', 'r-x', 'goal', 'full').code, 2);
+});
+
 test('harness args spec-check prints each requirement source text, previous verdicts and uncited sentences', () => {
   const f = fixture();
   mkdirSync(join(f.root, '.harness/specs/s'), { recursive: true });
