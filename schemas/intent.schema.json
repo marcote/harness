@@ -53,6 +53,9 @@
                     "spec",
                     "plan"
                   ]
+                },
+                "auto": {
+                  "type": "boolean"
                 }
               },
               "additionalProperties": false
