@@ -1,0 +1,204 @@
+{
+  "spec": {
+    "id": "idea-part2",
+    "sha256": "725f6accb5f0f04ab2f0ed861cc075ee1e9fe0c281a4179a674708f7314496d0"
+  },
+  "base": "41cec7d595f5e6f67793aca2585a64d4c4036b5e",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The idea skill resumes an open idea by its slug with harness intent card and steps 12 to 15, with no new dictation.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        23,
+        23
+      ],
+      "blob": "04cddafd1ccc418e75551123ee009a4f6e5fadb0"
+    },
+    {
+      "id": "F2",
+      "claim": "harness intent card counts only the rounds that hold an idea-phase question.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        37,
+        48
+      ],
+      "blob": "2ce0e3e7e58dbb9f76987997d7eae558b9243686"
+    },
+    {
+      "id": "F3",
+      "claim": "harness intent init writes intent.json with the dictation and rounds [].",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        68,
+        71
+      ],
+      "blob": "2ce0e3e7e58dbb9f76987997d7eae558b9243686"
+    },
+    {
+      "id": "F4",
+      "claim": "Spec step 3 treats a dir with intent.json, no spec.json and card rounds 0 as an interrupted spec and asks continue or new.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        21,
+        22
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F5",
+      "claim": "test/idea-skill.test.mjs checks the idea skill text with regex asserts (scenario S8 of idea-core); one assert matches /Resume it: run `harness intent card <dir>`/.",
+      "file": "test/idea-skill.test.mjs",
+      "lines": [
+        8,
+        35
+      ],
+      "blob": "d8cb15f2df065355a42f4d06cda9e765581390da"
+    },
+    {
+      "id": "F6",
+      "claim": "The idea skill reads a JSON file with the Read tool and compares its values itself; a python, node or jq lookup stops the session for a permission prompt.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        14,
+        14
+      ],
+      "blob": "04cddafd1ccc418e75551123ee009a4f6e5fadb0"
+    },
+    {
+      "id": "F7",
+      "claim": "Idea steps 4 and 5 read the files the idea names and run harness memory match only when it names files; steps 6 to 9 grill and append with --phase idea.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        27,
+        58
+      ],
+      "blob": "04cddafd1ccc418e75551123ee009a4f6e5fadb0"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In skills/idea/SKILL.md step 2, the open-idea entry point (a dir with intent.json, no spec.json and no discarded.json) reads intent.json with the Read tool and branches on its rounds list itself, not on the rounds count of harness intent card (D2, R1, fact F6). When the rounds list is empty, the idea is new: the skill skips intent init and runs steps 4 to 9 on the dictation of intent.json (R1). When a round holds an idea-phase question, the skill resumes as today: harness intent card and steps 12 to 15, with no new dictation (fact F1). When the rounds hold spec-phase questions and no idea-phase question, the dir is an interrupted spec: the skill tells the user, points to /harness:spec <slug>, appends nothing and stops (R2). The discarded-slug entry point and step 3 do not change. test/idea-skill.test.mjs gains the S1 test, which reads the skill text and asserts the 3 then items with regex. The S8 test keeps passing: when the resume sentence changes, its regex changes in this item to the new text (fact F5).",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/idea/SKILL.md",
+          "test/idea-skill.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/idea/SKILL.md",
+            "lines": [
+              8,
+              60
+            ]
+          },
+          {
+            "path": "test/idea-skill.test.mjs"
+          },
+          {
+            "path": "lib/cmd/intent.mjs",
+            "lines": [
+              37,
+              72
+            ]
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              17,
+              25
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/idea/SKILL.md step 2 open-idea entry point with 3 branches on the rounds of intent.json: empty, idea-phase, spec-phase only"
+        ],
+        "consumes": [
+          "intent.json {dictation, rounds: [{questions: [{phase, kind, ...}]}]} as written by harness intent init and append"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/idea-skill.test.mjs",
+          "name": "S1: the idea skill resumes a 0-round dir as a new idea",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-skill.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "an idea dir whose intent.json has rounds [] and a dictation",
+      "expect": "the skill skips intent init and runs steps 4 to 9 on that dictation, with no harness intent card branch on rounds 0",
+      "test_in": "W1"
+    },
+    {
+      "input": "an idea dir whose intent.json has only spec-phase rounds",
+      "expect": "the skill names /harness:spec <slug>, runs no harness intent append and stops",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "Outcome O2 needs no plan item: R3 to R15 are priority later, and the spec skill already filed them as later entries under harness/memory/ (untracked in the working tree at plan time); they land with the run state commit."
+    },
+    {
+      "kind": "note",
+      "text": "The spec skill still treats a card rounds 0 dir as an interrupted spec (fact F4) and does not change (out of scope). A dir that /harness:spec inited and left with rounds [] now resumes in /harness:idea as a new idea (R1), and in /harness:spec as an interrupted spec; both paths keep the same intent.json."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T21:06:52Z",
+    "sha256": "add662141d10d666580903f8f71b9217272b2457fea7a8935040b398c97f1640",
+    "by": [
+      "R21.Q1"
+    ]
+  }
+}

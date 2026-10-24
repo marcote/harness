@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "kind": "later",
+  "spec": {
+    "id": "idea-part2",
+    "ref": "R3"
+  },
+  "add_when": "An idea session meets a load-bearing assumption that the code cannot settle.",
+  "evidence": [],
+  "files": [
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R20.Q1",
+    "spec": "idea-part2"
+  },
+  "id": "later-43121cbe"
+}

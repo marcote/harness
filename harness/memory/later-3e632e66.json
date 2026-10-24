@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "kind": "later",
+  "spec": {
+    "id": "idea-part2",
+    "ref": "R4"
+  },
+  "add_when": "Delivered specs use a level other than full often enough for a recommendation to learn from.",
+  "evidence": [],
+  "files": [
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R20.Q1",
+    "spec": "idea-part2"
+  },
+  "id": "later-3e632e66"
+}

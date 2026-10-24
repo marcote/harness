@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "kind": "later",
+  "spec": {
+    "id": "idea-part2",
+    "ref": "R14"
+  },
+  "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split.",
+  "evidence": [],
+  "files": [
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R20.Q1",
+    "spec": "idea-part2"
+  },
+  "id": "later-43b2acee"
+}

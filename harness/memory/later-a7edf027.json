@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "kind": "later",
+  "spec": {
+    "id": "idea-part2",
+    "ref": "R6"
+  },
+  "add_when": "A delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop that the retro ties to its size.",
+  "evidence": [],
+  "files": [
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R20.Q1",
+    "spec": "idea-part2"
+  },
+  "id": "later-a7edf027"
+}

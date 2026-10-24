@@ -1,0 +1,323 @@
+{
+  "dictation": "Part 2 of /harness:idea: a web research agent for assumptions the code cannot settle, a size estimate of the idea against the history of delivered runs, a recommended spec level, and splitting a big idea into sub-ideas, each its own slug and later its own spec.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Version: which version of part 2 do we build? Idea was used 0 times on a real project, and the freeze rule sends a new feature with no evidence to later. Options: (a) size + split: only the size warning against the history and the split into sub-ideas as its answer; evidence: idea-core (27 requirements) needed 2 splits at gate 2; web research and spec level go to later with add_when. (b) all 4 pieces as dictated. (c) nothing now: freeze and use idea on real projects; the 4 pieces go to later. (d) split part 2 into sub-ideas, each its own spec, in order.\nRecommended: (a), the only pieces with evidence in the history; 20 of 22 delivered specs are full, so a level recommendation has nothing to learn from, and no real idea has yet hit an assumption the code cannot settle.\n",
+          "answer": "\"¿Qué versión de la parte 2 hacemos? Idea se usó 0 veces en un proyecto real, y tu regla de freeze dice que una feature nueva sin evidencia va a later.\"=\"Tamaño + split (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Size measure: what does the size warning of an idea measure, when there is no spec or plan yet? Options: (a) projected requirements: at finish idea drafts the list of capabilities the spec will have (1 line each); a CLI command compares its count with the requirements of delivered specs and projects items with the historical ratio (about 0.5 item per requirement); it is the only measure that tracks items in the history. (b) dictation sentences: mechanical count of the sentences of the dictation and answers; the history shows it does not predict (1 sentence gave 13 requirements). (c) judgment without CLI: the skill reads the history and gives an opinion, no command, no number; not testable nor calibrable in part 3.\nRecommended: (a). History of 22 delivered specs: requirements track items (about 2 requirements per item), median 8 to 9 requirements, max 16 before idea-core (27).\n",
+          "answer": "\"¿Qué mide el aviso de tamaño de una idea, si aún no hay spec ni plan?\"=\"Requisitos proyectados (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Threshold: when does the size warning say an idea is big and offer to split it into sub-ideas? Options: (a) mean + plan.slice.tokens percent: reuse the item-token-cap D5 rule; warn when the projected requirements exceed the historical mean x (1 + plan.slice.tokens / 100); today the mean is about 10, so it warns above about 20 (idea-core 27 yes, no-free-text-in-runner 16 no); 1 knob per project, follows the history. (b) historical max: warn above the largest delivered spec; no new knob, but the threshold only grows (27 after idea-core). (c) a new fixed plan.slice.requirements in the constitution (for example 15); simple, does not learn from history, 1 more knob.\nRecommended: (a).\n",
+          "answer": "\"¿Cuándo dice el aviso que una idea es grande y ofrece partirla en sub-ideas?\"=\"Media + plan.slice.tokens % (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Split: when an idea is split into sub-ideas, what happens to the parent idea and the answers already given? Options: (a) parent discarded, new children: each child is a new harness intent init whose dictation is the text of that sub-idea, approved by the user at the split question, naming the parent and the round ids whose decisions it inherits; the parent is discarded with reason 'split into <slugs>' and its dir keeps the verbatim answers; reuses init and discard, almost no new code. (b) parent stays open as an umbrella and each child spec cites parent answers by id; full verbatim chain, but lint, coverage and args read 2 intent.json. (c) copy the parent rounds each child needs into its intent.json; spec cites as usual, but text is duplicated and R<n> ids clash or need renumbering.\nRecommended: (a).\n",
+          "answer": "\"Cuando partimos una idea en sub-ideas, ¿qué pasa con la idea madre y con las respuestas que ya diste?\"=\"Madre descartada, hijas nuevas (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Assumption: the capability list idea drafts at finish approximates the spec's final requirement count; if it does not, the size warning is noise. Destination? Options: (a) accept the risk: the code cannot settle it, there are no idea projections yet to compare, so research would find nothing; risk: warnings too many or too few; retro signal: the spec ends more than 50% away from the projection; part 3 calibrates exactly this. (b) investigate: the researcher reads code and history, but there is no projection data, so it most likely returns no facts; 1 sonnet agent. (c) drop: the idea no longer relies on it, which means removing the size warning and keeping only the split on request.\nRecommended: (a).\n",
+          "answer": "\"Assumption: la lista de capacidades que idea redacta al terminar se acerca a la cantidad final de requisitos del spec. Si no se acerca, el aviso de tamaño es ruido. ¿Qué destino le damos?\"=\"Accept el riesgo (Recommended)\" — selected option: \"El código no lo puede resolver: todavía no hay proyecciones de idea para comparar, así que un research no encontraría nada. Riesgo: avisos de más o de menos. Señal de retro: el spec termina con más de 50% de diferencia contra la proyección. Es justo lo que calibra la parte 3.\"\n",
+          "phase": "idea",
+          "kind": "assumption",
+          "destination": "accept"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "R1.Q1 cites idea-core (27 requirements, 2 splits at gate 2) as the evidence for a size warning before spec. The 2 gate-2 splits were item splits made by the existing harness tokens estimate (W3, W4, W6, W9 over the token threshold), not spec splits. The 27-requirement spec was then delivered in 1 run of 13 items, and its tokens-growth was 36 against a threshold of 100. So the history shows the current gate-2 guard absorbed the big spec. It does not show a harm that a pre-spec warning would have prevented.\nEvidence: harness/specs/idea-core/intent.json:36-70, harness/lessons.jsonl:173-173, lib/cmd/tokens.mjs:46-65\nThe only big spec on record was delivered after the existing gate-2 token guard split its items. Which harm does the idea-time size warning prevent that gate 2 does not already catch?",
+          "recommended": "None is on record yet. Build only the split into sub-ideas on the user's request. Move the size warning to later with add_when: a delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop that the retro ties to its size.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R6.Q2",
+          "q": "If the warning stays, the projection is the expensive part: a new capability list at finish, a new stored artifact, and the R5.Q1 accepted risk that the list misses the real count (part 3 has to calibrate it). The real requirement count exists one step later, at spec gate 1, when spec.json is written and before plan or run cost anything. A harness command could compare that count with the requirements of delivered specs, with the same mean x (1 + plan.slice.tokens / 100) rule. It would be an action, not a lint rule, as item-token-cap D4 chose. Splitting at that point is still cheap, because no plan exists yet.\nEvidence: lib/cmd/tokens.mjs:46-65, harness/specs/idea-part2/intent.json:56-66, baseline/constitution.json:78-87\nShould the size warning count the real requirements of spec.json at gate 1, instead of a capability list projected at idea finish?",
+          "recommended": "Yes: count spec.json at gate 1. That needs no projection artifact and no new intent field, and the R5.Q1 accepted risk goes away. The split still goes back to sub-ideas, before any plan exists.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R6.Q3",
+          "q": "R4.Q1 (a) has each child name the parent round ids whose decisions it inherits. But spec lint resolves source.answer only against the child's own intent.json. Each child starts at R1 (intent append numbers rounds from that file only). So a parent id is either reported as missing by L1, or it silently matches the child's own R1.Q1 or R2.Q1, which is a different question. The parent's verbatim answers can never be cited from the child spec, because L2 quotes only match the child's dictation and answers.\nEvidence: lib/lint-spec.mjs:37-43, lib/lint-spec.mjs:66-73, lib/cmd/intent.mjs:68-72, lib/cmd/intent.mjs:109-111\nHow does a child spec cite a decision it inherits from its discarded parent, when lint only knows the child's own round ids and those ids restart at R1?",
+          "recommended": "The child cites the parent decisions in a qualified form <parent slug>:R<n>.Q<m>. Lint resolves it against harness/specs/<parent>/intent.json only when that dir has a discarded.json whose reason names the child. Plain R ids stay local to the child.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R6.Q4",
+          "q": "R2.Q1 and R5.Q1 rely on a stored projection: part 3 calibrates it, and the retro signal compares the final spec with it ('more than 50% away'). The idea does not say where the capability list and its count are stored, or who reads them. intent.json cannot hold them: its schema has additionalProperties false at the top level and only question fields per round. intent.json is also the verbatim, append-only record of the user's words, not CLI output. A new file that crosses from idea to retro needs its own JSON Schema by P8.\nEvidence: schemas/intent.schema.json:1-20, schemas/intent.schema.json:136-140, harness/constitution.json:53-58, harness/specs/idea-part2/intent.json:56-66\nWhere is the projected capability list and its count stored, so that the retro and part 3 can compare it with the delivered spec?",
+          "recommended": "In a committed sibling file harness/specs/<slug>/projection.json {capabilities, requirements, items, threshold, mean, at}. The CLI command writes it and a new schema validates it. Each child of a split gets its own file. In this part, the retro only reads it for the R5.Q1 signal.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R6.Q5",
+          "q": "The threshold is mean x (1 + plan.slice.tokens / 100) over delivered specs. In a target project, which is where idea has 0 uses so far, there are no delivered specs at first. So the mean is 0 and every idea warns, or the division is undefined. harness tokens estimate handles this case explicitly: with no earlier data it flags nothing and prints a reason. The idea does not say what the size warning does with no history or a thin history.\nEvidence: lib/cmd/tokens.mjs:50-58, lib/lint-plan.mjs:28-32, harness/specs/idea-part2/intent.json:32-42\nWhat does the size warning do in a project with no delivered specs, or only a few?",
+          "recommended": "As tokens estimate does: with fewer than 3 delivered specs, flag nothing and print {reason: 'fewer than 3 delivered specs'}. The split stays available on request.",
+          "phase": "idea",
+          "kind": "challenge"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Challenge R6.Q1 (assumption): the only big spec on record (idea-core) was delivered after the existing gate-2 token guard split its items; the 2 splits were item splits, not spec splits, and tokens-growth was 36 of 100. Which harm does an idea-time size warning prevent that gate 2 does not already catch? Options: (a) none yet: build only the split into sub-ideas on request; the size warning goes to later with add_when: a delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop the retro ties to its size. (b) keep the warning: splitting before spec grilling saves spec and spec-check rounds (idea-core used 30 fidelity agents). (c) nothing: freeze now, everything to later.\nRecommended: (a).\n",
+          "answer": "\"Challenge 1/5 (premisa). El único spec grande registrado (idea-core) lo absorbió el guard de tokens de gate 2, y se entregó bien (evidencia: harness/specs/idea-core/intent.json:36-70, harness/lessons.jsonl:173, lib/cmd/tokens.mjs:46-65). ¿Qué daño evita un aviso de tamaño en la etapa de idea que gate 2 no atrape ya?\"=\"Ninguno aún: aviso a later (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R6.Q1"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "questions": [
+        {
+          "id": "R8.Q1",
+          "q": "Challenge R6.Q3 (missing): R4.Q1 has each child name the parent round ids whose decisions it inherits, but lint resolves source.answer only against the child's own intent.json and its ids restart at R1. How does a child spec cite an inherited decision? Options: (a) cite it in the child dictation: the child dictation copies each inherited parent answer verbatim with its id (<parent>:R<n>.Q1) as text; the spec cites it as a dictation quote, which lint already resolves; no lint or args change. (b) qualified ids in lint: the spec cites <parent>:R<n>.Q<m> and lint resolves it against the parent intent.json when the parent is discarded with a reason naming the child; touches L1, L2, L12 and args spec-check. (c) back to an umbrella parent (revisit R4.Q1).\nRecommended: (a).\n",
+          "answer": "\"Challenge 3/5 (falta algo). R4.Q1 dice que cada hija nombra los ids de los rounds de la madre cuyas decisiones hereda. Pero lint resuelve `source.answer` solo contra el intent.json de la hija, y sus ids arrancan en R1, así que un id de la madre falla o choca con otro de la hija (evidencia: lib/lint-spec.mjs:37-43, 66-73; lib/cmd/intent.mjs:68-72). ¿Cómo cita el spec de una hija una decisión heredada?\"=\"Citar en el dictado de la hija (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R6.Q3"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "questions": [
+        {
+          "id": "R9.Q1",
+          "q": "Challenge R6.Q2 (cheaper): if the size warning comes back, does it count the real requirements of spec.json at gate 1 instead of a capability list projected at idea finish? Options: (a) yes, in the later: count spec.json at gate 1 with the mean x (1 + plan.slice.tokens / 100) rule; no projection, no new artifact, the R5.Q1 accepted risk goes away. (b) do not decide now.\nRecommended: (a).\n",
+          "answer": "\"Challenge 2/5 (más barato). Si el aviso de tamaño vuelve algún día, ¿cuenta los requisitos reales de spec.json en gate 1, en vez de una lista proyectada al terminar idea? (lib/cmd/tokens.mjs:46-65, baseline/constitution.json:78-87)\"=\"Sí, en el later (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R6.Q2"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "questions": [
+        {
+          "id": "R10.Q1",
+          "q": "Challenge R6.Q4 (missing): where is the projected capability list and its count stored, so the retro and part 3 can compare it with the delivered spec? Options: (a) not applicable: with the warning in later, counting spec.json if it comes back, there is no projection to store, no new file, no schema. (b) projection.json in the later: harness/specs/<slug>/projection.json with its own schema.\nRecommended: (a).\n",
+          "answer": "\"Challenge 4/5 (falta algo). ¿Dónde se guarda la lista proyectada y su conteo, para que la retro y la parte 3 lo comparen? (schemas/intent.schema.json:1-20, harness/constitution.json:53-58)\"=\"No aplica: sin proyección (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R6.Q4"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "questions": [
+        {
+          "id": "R11.Q1",
+          "q": "Challenge R6.Q5 (missing): what does the size warning do in a project with no delivered specs, or only a few? Options: (a) in the later: as tokens estimate, with fewer than 3 delivered specs it flags nothing and prints a reason; the split on request stays available. (b) do not decide now.\nRecommended: (a).\n",
+          "answer": "\"Challenge 5/5 (falta algo). ¿Qué hace el aviso en un proyecto sin specs entregados, o con pocos? (lib/cmd/tokens.mjs:50-58)\"=\"En el later: <3, nada (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R6.Q5"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "questions": [
+        {
+          "id": "R12.Q1",
+          "q": "R8.Q1 (a) has the child dictation copy each inherited parent answer verbatim with its id. But in this intent, as in any idea run through the multiple-choice prompt, an answer holds only the user's question label and the chosen option label, such as =\"Tamaño + split (Recommended)\" or =\"Madre descartada, hijas nuevas (Recommended)\". What the decision means (parent discarded, child via intent init, reason 'split into <slugs>') lives in the agent-written q, and its options and rejected alternatives are there too. A child spec that quotes the copied answer cites a label, not a rule. If the child copies the q as well, every sentence of the rejected options (b), (c) and (d) becomes a dictation sentence. L12 then reports each one as uncited, so spec-check has to label each one.\nEvidence: harness/specs/idea-part2/intent.json:9-10, harness/specs/idea-part2/intent.json:45-46, lib/lint-spec.mjs:94-104, lib/coverage.mjs:13-30\nAn inherited answer is usually just the label of the chosen option, and the option's meaning sits in the agent-written question next to the rejected options. What text of each inherited decision goes into the child dictation?",
+          "recommended": "One line per inherited decision: '<parent>:R<n>.Q<m>: <the chosen option's text only>'. The idea skill drafts it, and the user approves it as part of the child dictation at the split question, so it is the user's text. Do not copy rejected options or the bare answer label.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R12.Q2",
+          "q": "The split is on the user's request, so it can come while the parent card still has open items: an investigate assumption with no research round, or unanswered challenges. Once the parent is discarded, idea and spec both refuse its slug, so those open ids can no longer be closed. The idea does not say whether a split needs ready: true, or which child takes each open item. Research files are kept under .harness/specs/<parent>/idea/, which is git-ignored, so a child cannot cite a parent research outcome after the parent dir is gone from the working tree.\nEvidence: lib/cmd/intent.mjs:37-55, skills/idea/SKILL.md:23-24, skills/spec/SKILL.md:20-20, .gitignore:1-1\nWhat happens to the parent's open assumptions and challenges, and to its research outcomes, when the user asks to split before the card is ready?",
+          "recommended": "The split question lists the card's open ids. Each one is assigned to 1 child as a line in its dictation ('open: <text>'), and that child's idea session asks it again. A research outcome already confirmed as holds is copied, with its file and lines, as a line in the child dictation, as for inherited decisions. No ready: true is needed.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R12.Q3",
+          "q": "After the split, each child is a dir with an intent.json of 0 rounds. The idea does not say what the next step for a child is, and both existing entry points handle a 0-round dir wrongly. /harness:spec <child> reads rounds 0 as 'an interrupted spec' and asks continue or new, and goal mode sends it there too. /harness:idea <child> takes it as an open idea to resume: it skips intent init and goes to steps 12 to 15 'with no new dictation'. With 0 open items the card is ready, so the child goes straight to the challenger without reading its files, without memory match and without grilling (steps 4 to 9).\nEvidence: skills/spec/SKILL.md:21-24, skills/idea/SKILL.md:23-23, skills/goal/SKILL.md:22-22, lib/cmd/intent.mjs:37-55\nAfter the split, how does each child reach a spec: through its own idea session, or straight to /harness:spec, and how do the entry points treat a 0-round child?",
+          "recommended": "The split ends the parent session and names '/harness:idea <child>' as the next step for each child. The idea skill's resume path treats a dir with 0 rounds as a new idea: it skips only intent init and runs steps 4 to 9 on the child dictation. Spec's 'interrupted spec' question stays as it is.",
+          "phase": "idea",
+          "kind": "challenge"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "questions": [
+        {
+          "id": "R13.Q1",
+          "q": "Challenge R12.Q1 (assumption): an inherited answer is usually just the label of the chosen option; its meaning sits in the agent-written question next to the rejected options. What text of each inherited decision goes into the child dictation? Options: (a) 1 line per inherited decision: '<parent>:R<n>.Q<m>: <the chosen option's text only>'; idea drafts it and the user approves it as part of the child dictation at the split question, so it is the user's text; rejected options and the bare label are not copied. (b) the whole question and answer verbatim; every sentence of the rejected options becomes a dictation sentence that L12 makes spec-check label. (c) the label only; the child spec cites a label that means nothing without the question.\nRecommended: (a).\n",
+          "answer": "\"Challenge 1/3. Una respuesta heredada suele ser solo la etiqueta de la opción elegida, y su significado está en la pregunta, junto a las opciones descartadas (harness/specs/idea-part2/intent.json:9-10, 45-46; lib/coverage.mjs:13-30). ¿Qué texto de cada decisión heredada va al dictado de la hija?\"=\"1 línea con la opción elegida (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R12.Q1"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "questions": [
+        {
+          "id": "R14.Q1",
+          "q": "Challenge R12.Q2 (missing): the split is on request, so it can come while the parent card has open items (investigate assumptions with no research round, unanswered challenges); once the parent is discarded nobody closes them. What happens to them and to confirmed research? Options: (a) assign to a child: the split question lists the open ids, each goes to 1 child as an 'open: <text>' line in its dictation, and that child's idea session asks it again; a research outcome confirmed as holds is copied with its file and lines, like inherited decisions; no ready needed. (b) split only when ready: true, with 0 open items.\nRecommended: (a).\n",
+          "answer": "\"Challenge 2/3. El split es a pedido, así que puede llegar con items abiertos en la card de la madre (assumptions en investigate, challenges sin responder). Una vez descartada la madre, nadie los cierra (lib/cmd/intent.mjs:37-55, skills/idea/SKILL.md:23-24). ¿Qué pasa con esos items y con los research ya confirmados?\"=\"Asignar a una hija (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R12.Q2"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "questions": [
+        {
+          "id": "R15.Q1",
+          "q": "Challenge R12.Q3 (missing): after the split each child is a dir with an intent.json of 0 rounds; /harness:spec takes it as an interrupted spec and /harness:idea resumes it skipping steps 4 to 9. How does a child reach its spec? Options: (a) own idea session + 0-round fix: the split ends the parent session and names '/harness:idea <child>' as the next step of each child; the idea resume path treats a dir with 0 rounds as a new idea: it skips only intent init and runs steps 4 to 9; this also fixes an idea cut before its first round; spec does not change. (b) straight to /harness:spec with its dictation; no challenger for the child, and the 0-round fix in idea is still needed. (c) as (a), with the 0-round fix done now as a part 1 bug fix (patch, with test).\nRecommended: (a).\n",
+          "answer": "\"Challenge 3/3. Después del split, cada hija es un dir con intent.json de 0 rounds. /harness:spec la toma como 'spec interrumpido'. /harness:idea la retoma y saltea los pasos 4 a 9 (skills/spec/SKILL.md:21-24, skills/idea/SKILL.md:23, skills/goal/SKILL.md:22). ¿Cómo llega una hija a su spec?\"=\"Idea propia + fix de 0 rounds (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R12.Q3"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "questions": [
+        {
+          "id": "R16.Q1",
+          "q": "R1.Q1 picked size + split because they were 'the only pieces with evidence in the history', and it cited the freeze rule: a new feature with no evidence goes to later. R7.Q1 then moved the size warning to later, because the idea-core evidence showed item splits at gate 2, not a spec that needed splitting. What is left of part 2 is the split on request, and its only evidence was that same size case. A manual split already works with today's skill: step 16 discards the parent with the user's reason, and step 3 starts each child as a new idea from its own text. Idea still has 0 uses on a real project, so no session has asked for a split yet.\nEvidence: harness/specs/idea-part2/intent.json:8-12, harness/specs/idea-part2/intent.json:109-117, skills/idea/SKILL.md:25-25, skills/idea/SKILL.md:85-87\nThe size warning is in later now, so the split on request has no trigger and no case on record. Do we still build it now, or does it follow the freeze rule like the other 3 pieces?",
+          "recommended": "Freeze it. File the split as a later with add_when: 'a user discards an idea to split it by hand, or a spec over the size threshold needs a split'. Ship only the 0-round resume fix (R15.Q1) as a part 1 patch with its test, because that bug exists without the split: an idea cut after intent init and before its first round.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R16.Q2",
+          "q": "R4.Q1 (a) builds the split from N calls to harness intent init plus 1 harness intent discard. These are separate commands with no transaction. intent init exits 1 when the child dir already has an intent.json, for example when a slug clashes with an existing idea or spec, or when the user picks the parent's own slug. intent discard exits 1 once the parent is discarded. The idea does not say the order of these calls, or what happens when call k of N fails. Child 1 can exist while child 2 failed and the parent is still open. Or the parent can be discarded before any child exists. A retry of the split then fails at the first child that already exists.\nEvidence: lib/cmd/intent.mjs:68-72, lib/cmd/intent.mjs:77-83, harness/specs/idea-part2/intent.json:44-49\nIn what order does the split run its init and discard calls, and what does it do when one of them fails partway through?",
+          "recommended": "Check first, before any write: each child slug differs from the parent's and from every other child's, and harness/specs/<child> has no intent.json. Then init every child, and discard the parent last. When an init fails, stop before the discard, and name the children that already exist and the one that failed. A retry skips the children whose intent.json already holds the approved dictation.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R16.Q3",
+          "q": "R15.Q1 (a) has the idea resume path treat 'a dir with 0 rounds' as a new idea, but harness has 2 counts of rounds. harness intent card counts only rounds that hold an idea-phase question. The spec skill appends spec-phase grilling rounds (step 7) before it writes spec.json (step 9). So an interrupted spec with several grilling rounds and no spec.json has card rounds 0, and spec step 3 calls it 'an interrupted spec'. If the idea skill keys on card rounds, /harness:idea <that slug> would grill it again as a new idea and append idea rounds after its spec rounds. A split child, by contrast, has intent.json rounds [].\nEvidence: lib/cmd/intent.mjs:37-48, skills/spec/SKILL.md:21-22, skills/spec/SKILL.md:33-33, skills/idea/SKILL.md:23-23\nWhich count does the 0-round fix in the idea resume path read: intent.json rounds being empty, or the card's rounds (idea-phase only), and what does /harness:idea do with an interrupted spec that has only spec-phase rounds?",
+          "recommended": "Read intent.json itself: rounds [] is a new idea, and the skill runs steps 4 to 9 on its dictation. A dir with spec-phase rounds and no idea-phase round is an interrupted spec: tell the user, and point to /harness:spec <slug> without appending anything.",
+          "phase": "idea",
+          "kind": "challenge"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "questions": [
+        {
+          "id": "R17.Q1",
+          "q": "Challenge R16.Q1 (cheaper): with the size warning in later, the split on request has no trigger and no case on record, and a manual split already works today (step 16 discards the parent with the user's reason, step 3 starts each child as a new idea). Build it now or follow the freeze rule like the other 3 pieces? Options: (a) freeze, only the 0-round fix: the split goes to later with add_when 'a user discards an idea to split it by hand, or a spec over the size threshold needs a split'; only the 0-round resume fix (R15.Q1) ships now, as a part 1 patch with its test, because that bug exists without the split. (b) build the split anyway with decisions R4, R8, R12 to R15. (c) discard the whole idea; the 0-round fix leaves as a separate bug.\nRecommended: (a).\n",
+          "answer": "\"Challenge 1/3 (más barato). Con el aviso en later, el split a pedido no tiene disparador ni ningún caso registrado. Un split a mano ya funciona hoy: el paso 16 descarta la madre con tu motivo y el paso 3 arranca cada hija como idea nueva (skills/idea/SKILL.md:25, 85-87). ¿Lo construimos igual o sigue la regla del freeze como las otras 3 piezas?\"=\"Freeze: solo el fix de 0 rounds (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R16.Q1"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "questions": [
+        {
+          "id": "R18.Q1",
+          "q": "Challenge R16.Q2 (missing): the split is N harness intent init calls plus 1 harness intent discard, with no transaction. In what order do they run, and what happens when one fails partway? Options: (a) goes to the split later: it keeps the rule: check every slug before any write, init every child, discard the parent last; when an init fails, stop before the discard and name what exists; a retry skips the children that exist. (b) do not decide now.\nRecommended: (a).\n",
+          "answer": "\"Challenge 2/3. El split son N `intent init` más 1 `intent discard`, sin transacción. ¿En qué orden corren y qué pasa si uno falla a mitad de camino? (lib/cmd/intent.mjs:68-72, 77-83)\"=\"Va al later del split (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R16.Q2"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "questions": [
+        {
+          "id": "R19.Q1",
+          "q": "Challenge R16.Q3 (missing): harness has 2 counts of rounds: harness intent card counts only idea-phase rounds, intent.json holds all; an interrupted spec with spec-phase grilling rounds has card rounds 0. Which count does the 0-round fix read, and what does /harness:idea do with an interrupted spec? Options: (a) intent.json rounds []: rounds empty is a new idea and the skill runs steps 4 to 9 on its dictation; a dir with spec-phase rounds and no idea-phase round is an interrupted spec: idea tells the user, points to /harness:spec <slug> and appends nothing. (b) card rounds 0: simpler to read, but an interrupted spec would be grilled again as an idea, with idea rounds after its spec rounds.\nRecommended: (a).\n",
+          "answer": "\"Challenge 3/3. Hay 2 conteos de rounds: `intent card` cuenta solo los rounds de phase idea, e intent.json tiene todos. Un spec interrumpido con rounds de grilling de spec tiene card rounds 0 (lib/cmd/intent.mjs:37-48, skills/spec/SKILL.md:21-22). ¿Qué lee el fix de 0 rounds y qué hace /harness:idea con un spec interrumpido?\"=\"intent.json rounds [] (Recommended)\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R16.Q3"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "questions": [
+        {
+          "id": "R20.Q1",
+          "q": "Gate 1",
+          "answer": "aprobamos",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "questions": [
+        {
+          "id": "R21.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

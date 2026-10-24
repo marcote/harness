@@ -1,0 +1,18 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "idea-part2",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R20.Q1",
+    "spec": "idea-part2"
+  },
+  "id": "decision-0e031b5a"
+}

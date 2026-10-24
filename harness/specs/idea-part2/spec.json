@@ -1,0 +1,371 @@
+{
+  "id": "idea-part2",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Ship only the 0-round resume fix of /harness:idea, as a part 1 patch with its test, and file the 4 part 2 pieces as later work.",
+    "source": {
+      "answer": "R17.Q1"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An idea dir with no round yet is grilled as a new idea, and an interrupted spec is sent back to /harness:spec.",
+      "source": {
+        "answer": "R19.Q1"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The 4 part 2 pieces stay on record as later work, with the decisions the idea settled for them.",
+      "source": {
+        "answer": "R17.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The idea skill resumes an open idea by its slug with harness intent card and steps 12 to 15, with no new dictation.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        23,
+        23
+      ],
+      "blob": "04cddafd1ccc418e75551123ee009a4f6e5fadb0"
+    },
+    {
+      "id": "F2",
+      "claim": "harness intent card counts only the rounds that hold an idea-phase question.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        37,
+        48
+      ],
+      "blob": "2ce0e3e7e58dbb9f76987997d7eae558b9243686"
+    },
+    {
+      "id": "F3",
+      "claim": "harness intent init writes intent.json with the dictation and rounds [].",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        68,
+        71
+      ],
+      "blob": "2ce0e3e7e58dbb9f76987997d7eae558b9243686"
+    },
+    {
+      "id": "F4",
+      "claim": "Spec step 3 treats a dir with intent.json, no spec.json and card rounds 0 as an interrupted spec and asks continue or new.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        21,
+        22
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F5",
+      "claim": "test/idea-skill.test.mjs checks the idea skill text with regex asserts (scenario S8 of idea-core).",
+      "file": "test/idea-skill.test.mjs",
+      "lines": [
+        8,
+        35
+      ],
+      "blob": "d8cb15f2df065355a42f4d06cda9e765581390da"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Part 2 ships only the 0-round resume fix, as a part 1 patch with its test; the split goes to later like the other 3 pieces.",
+      "source": {
+        "answer": "R17.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The 0-round fix reads the rounds of intent.json itself, not the rounds count of harness intent card.",
+      "source": {
+        "answer": "R19.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "A capability list that idea drafts at finish approximates the final requirement count of the spec.",
+      "risk": "Too many or too few size warnings.",
+      "signal": "The spec ends more than 50% away from the projection.",
+      "source": {
+        "answer": "R5.Q1"
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "/harness:idea skill (skills/idea/SKILL.md)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "skill",
+      "text": "Resuming an idea by its slug, the idea skill reads intent.json: when its rounds list is empty, the idea is new, and the skill skips intent init and runs steps 4 to 9 on the dictation of intent.json.",
+      "source": {
+        "answer": "R19.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "skill",
+      "text": "A dir whose intent.json has spec-phase rounds and no idea-phase round is an interrupted spec: the idea skill tells the user, points to /harness:spec <slug> and appends nothing.",
+      "source": {
+        "answer": "R19.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "agents",
+      "text": "A web research agent for assumptions the code cannot settle.",
+      "source": {
+        "quote": "a web research agent for assumptions the code cannot settle"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R1.Q1",
+      "add_when": "An idea session meets a load-bearing assumption that the code cannot settle."
+    },
+    {
+      "id": "R4",
+      "area": "skill",
+      "text": "A recommended spec level, sent to later by R1.Q1 because 20 of 22 delivered specs are full and a recommendation has nothing to learn from.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R1.Q1",
+      "add_when": "Delivered specs use a level other than full often enough for a recommendation to learn from."
+    },
+    {
+      "id": "R5",
+      "area": "skill",
+      "text": "A size warning for an idea, sent to later because the existing gate-2 token guard already absorbed the only big spec on record.",
+      "source": {
+        "answer": "R7.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R7.Q1",
+      "add_when": "A delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop that the retro ties to its size."
+    },
+    {
+      "id": "R6",
+      "area": "cli",
+      "text": "When the size warning comes back, it counts the requirements of spec.json at gate 1, not a capability list projected at idea finish.",
+      "source": {
+        "answer": "R9.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R7.Q1",
+      "add_when": "A delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop that the retro ties to its size."
+    },
+    {
+      "id": "R7",
+      "area": "cli",
+      "text": "The size warning flags a requirement count above the mean of delivered specs x (1 + plan.slice.tokens / 100), the item-token-cap D5 rule.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R7.Q1",
+      "add_when": "A delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop that the retro ties to its size."
+    },
+    {
+      "id": "R8",
+      "area": "cli",
+      "text": "With fewer than 3 delivered specs, the size warning flags nothing and prints a reason, as harness tokens estimate does; the split on request stays available.",
+      "source": {
+        "answer": "R11.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R7.Q1",
+      "add_when": "A delivered spec over the threshold crosses tokens-growth, or needs a fix round or fence stop that the retro ties to its size."
+    },
+    {
+      "id": "R9",
+      "area": "skill",
+      "text": "Splitting a big idea into sub-ideas, each its own slug and later its own spec.",
+      "source": {
+        "quote": "splitting a big idea into sub-ideas, each its own slug and later its own spec"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    },
+    {
+      "id": "R10",
+      "area": "skill",
+      "text": "A split discards the parent idea with reason 'split into <slugs>', and each child is a new harness intent init whose dictation is the text of that sub-idea, approved by the user at the split question.",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    },
+    {
+      "id": "R11",
+      "area": "skill",
+      "text": "A child spec cites a decision inherited from its parent as a quote of the child dictation, which carries that decision with its id <parent>:R<n>.Q<m>; lint and args do not change.",
+      "source": {
+        "answer": "R8.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    },
+    {
+      "id": "R12",
+      "area": "skill",
+      "text": "The child dictation holds 1 line per inherited decision, '<parent>:R<n>.Q<m>: <the chosen option's text only>', drafted by idea and approved by the user; rejected options and the bare answer label are not copied.",
+      "source": {
+        "answer": "R13.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    },
+    {
+      "id": "R13",
+      "area": "skill",
+      "text": "The split question lists the open ids of the parent card; each one goes to 1 child as an 'open: <text>' line of its dictation, a research outcome confirmed as holds is copied with its file and lines, and the split needs no ready: true.",
+      "source": {
+        "answer": "R14.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    },
+    {
+      "id": "R14",
+      "area": "skill",
+      "text": "The split checks every child slug before any write, inits every child, and discards the parent last; when an init fails it stops before the discard and names what exists, and a retry skips the children that exist.",
+      "source": {
+        "answer": "R18.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    },
+    {
+      "id": "R15",
+      "area": "skill",
+      "text": "The split ends the parent session and names /harness:idea <child> as the next step of each child.",
+      "source": {
+        "answer": "R15.Q1"
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "cut_by": "R17.Q1",
+      "add_when": "A user discards an idea to split it by hand, or a spec over the size threshold needs a split."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "The idea skill resumes a 0-round dir as a new idea",
+      "surface": "U1",
+      "given": [
+        "skills/idea/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "its resume path reads the rounds of intent.json, not the rounds count of harness intent card",
+        "an empty rounds list is a new idea that runs steps 4 to 9 on the dictation of intent.json",
+        "a dir with spec-phase rounds and no idea-phase round points to /harness:spec <slug> and appends nothing"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A stored projection of the idea's size, its file and its schema.",
+      "source": {
+        "answer": "R10.Q1"
+      }
+    },
+    {
+      "text": "Any change to the spec skill or to goal mode.",
+      "source": {
+        "answer": "R15.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T21:02:07Z",
+    "sha256": "725f6accb5f0f04ab2f0ed861cc075ee1e9fe0c281a4179a674708f7314496d0",
+    "by": [
+      "R20.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "R2.Q1",
+      "label": "noise",
+      "sentence": "\"¿Qué mide el aviso de tamaño de una idea, si aún no hay spec ni plan?\"=\"Requisitos proyectados (Recommended)\""
+    }
+  ]
+}
