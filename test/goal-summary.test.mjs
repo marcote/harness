@@ -32,6 +32,17 @@ test('S7: harness summary lists the 2 auto answer ids, the auto fence amendment 
   assert.ok(lines.includes('deviations: deviation-aaaa1111 (R1, auto amendment)'), lines.join('\n'));
 });
 
+test('S3: a goal run whose last final record has a review stop and that delivered.json names reads \'run r1 (full): done\' with no stop text', () => {
+  const { root, run } = fixture();
+  const spec = join(root, 'harness/specs/s');
+  writeFileSync(join(spec, 'delivered.json'), JSON.stringify({ run: 'r1', head: 'c'.repeat(40) }));
+  writeFileSync(join(run, 'ledger.jsonl'), JSON.stringify({ id: 'r1-final', at: '2026-01-01T00:00:00Z', run: 'r1', item: 'final', level: 'full', status: 'DONE', stop: { class: 'review', why: 'final review found a problem' } }) + '\n');
+  const r = spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout);
+  const lines = JSON.parse(r.stdout).summary.split('\n');
+  assert.equal(lines[0], 'run r1 (full): done', lines.join('\n'));
+});
+
 test('renderReport lists the auto answers and fence amendments of the run and marks an auto amendment deviation', () => {
   const { root, run } = fixture();
   renderReport(run);
