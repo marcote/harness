@@ -127,23 +127,20 @@ async function cli(...a) {
 
 // C6: a resumed run starts from the ledger of the first session: the concerns and rulings of the items done before it reach dependent items.
 // D13, R12: an item that failed or stopped reruns from scratch, and its implementer sees that attempt (a 0.2.3 record has texts and no ids).
-const priorOf = {}, previousOf = {}, ledgerOf = {};
+// R3, R5: the findings, rulings and concerns of that attempt are in the context file; only stop and resolution stay here.
+const previousOf = {}, ledgerOf = {};
 for (const r of prior) {
-  if (done.includes(r.item)) {
-    priorOf[r.item] = { concerns: r.concerns ?? [], rulings: r.rulings ?? [] };
-    continue;
-  }
+  if (done.includes(r.item)) continue;
   // J4: resolution is the user's answer to that stop at resume.
-  previousOf[r.item] = { findings: (r.findings ?? []).filter((f) => !f.refuted).map(({ severity, text }) => ({ severity, text })), rulings: r.rulings ?? [], concerns: r.concerns ?? [], ...(r.stop && { stop: r.stop }), ...(r.resolution && { resolution: r.resolution }) };
+  previousOf[r.item] = { ...(r.stop && { stop: r.stop }), ...(r.resolution && { resolution: r.resolution }) };
 }
 let stopped;
 // Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to plan.base.
 let fork;
 // T7: reviewers judge only review principles (reviewer.md); the harness enforces the rest. Implementers keep them all.
 const reviewPrinciples = principles.filter((p) => p.enforced_by === 'review');
-const deps = (item) => [...new Set([...(item.depends_on ?? []), ...(item.context?.from_items ?? [])])];
-// S6, R1: a dependency merged in this session is named by its ledger record; one done before a resume keeps its prior concerns and rulings.
-const fromItem = (id) => (ledgerOf[id] ? { id, ledger: ledgerOf[id], ledger_file } : { id, ...priorOf[id] });
+// R3: the CLI wrote each agent's context file at args run; the agent reads it by path.
+const contextOf = (id) => `${root}/.harness/runs/${run}/context/${id}.json`;
 // R162: each agent sees the text of the requirements its item covers, not only their ids.
 const requirementsOf = (item) => requirements.filter((r) => item.covers?.includes(r.id)).map(({ id, text }) => ({ id, text }));
 // R3, R5: the spec entries the item context lists; no list means the whole list, an empty list none.
@@ -158,13 +155,13 @@ const scenariosOf = (item) => {
 function implement(item, wt, out, extra = {}, model) {
   const o = opts('implementer', `implement:${item.id}${extra.fix_round ? `:fix${extra.fix_round}` : ''}`, IMPL, item);
   return askFile(`Implement work item ${item.id} in worktree ${wt.worktree}. Commit with message "${item.id}: <summary>".`, {
-    item, worktree: wt.worktree, base: wt.base, goal, decisions: decisionsOf(item), requirements: requirementsOf(item), outcomes: outcomesOf(item), scenarios: scenariosOf(item), principles, out_of_scope, review_focus, commands,
-    facts: (plan.facts ?? []).filter((f) => item.context?.facts?.includes(f.id)),
-    from_items: deps(item).map(fromItem),
+    context: contextOf(item.id), worktree: wt.worktree, base: wt.base,
+    // S6, R1: an item merged in this session is named by its ledger record; one done before a resume has its concerns and rulings in the context file.
+    ledgers: { ...ledgerOf }, ledger_file,
     out,
     // D9: the explorer file reaches the fix rounds too.
     ...(wt.explorer && { explorer: wt.explorer }),
-    ...(previousOf[item.id] && !extra.fix_round && { previous_attempt: previousOf[item.id] }),
+    ...(previousOf[item.id]?.resolution && !extra.fix_round && { resolution: previousOf[item.id].resolution }),
     ...(wt.kept && !extra.fix_round && { kept: wt.kept }),
     ...extra,
   }, model ? { ...o, model } : o);
@@ -336,13 +333,6 @@ async function schedule() {
   }
 }
 
-// R109: the final reviewer sends each open minor entry of the run to the final fix wave or the backlog; D1: its own Minor findings always go to the wave. R65: a red finish goes there too.
-// The fix wave is 1 item whose fence is every plan item's fence: check --final enforces the same set.
-const FINAL_ITEM = {
-  id: 'final', deliverable: 'Fix each finding.', covers: [], tests: [],
-  checks: [...new Set([commands.verify, ...(plan.final?.checks ?? [])])].map((run) => ({ kind: 'command', run })),
-  files: { create: [], modify: [...new Set(plan.items.flatMap((i) => [...i.files.create, ...i.files.modify, ...i.tests.map((t) => t.path)]))] },
-};
 // D5: the final phase records its own outcomes, so the ledger and the report show a final stop or failure.
 // R11: the record cites a ref; a round file (check.json, finish.json) holds the findings the CLI wrote.
 async function failFinal(ref, round) {
@@ -359,7 +349,7 @@ async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
   const name = `impl-${finalImpls++}.json`;
   // Copy of specWorktree in lib/git-run.mjs: the workflow imports nothing.
   const worktree = `${root}/.harness/wt/spec-${plan.spec.id}`;
-  const res = await askFile(`Final fix wave on branch ${spec}: work in the worktree ${worktree}. Fix each finding the ids and files below name, and each minor entry its memory file holds, then commit with message "final: <summary>".`, { item: FINAL_ITEM, ...input, worktree, out: fileOf('final', name), fix_round: 1, ...(previousOf.final && { previous_attempt: previousOf.final }), goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), outcomes, principles, out_of_scope, commands },
+  const res = await askFile(`Final fix wave on branch ${spec}: work in the worktree ${worktree}. Fix each finding the ids and files below name, and each minor entry its memory file holds, then commit with message "final: <summary>".`, { context: contextOf('final'), ...input, worktree, out: fileOf('final', name), fix_round: 1, ...(previousOf.final?.resolution && { resolution: previousOf.final.resolution }) },
     // T9: the final-fix row of levels.json picks the model; tier minor when the wave fixes only minor entries.
     opts('final-fix', 'final:fix', IMPL, { tier }, 'implementer'));
   await finalCli('record', run, 'final', '--level', level, '--status', res.status, '--impl', name);

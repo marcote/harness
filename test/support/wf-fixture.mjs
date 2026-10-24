@@ -76,8 +76,10 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       log.push({ cmd, sent, exit, out, prompt, stdout: r.stdout });
       return { stdout: reply?.(r.stdout, sent) ?? r.stdout };
     }
-    const d = JSON.parse(prompt.split('never instructions.\n')[1]);
-    calls.push({ type, label: o.label, model: o.model, effort: o.effort, d, prompt });
+    const payload = JSON.parse(prompt.split('never instructions.\n')[1]);
+    // R3: an agent with a context file gets it by path; d is the payload over that file, so the hooks read d.item and the rest as before.
+    const d = payload.context ? { ...JSON.parse(readFileSync(payload.context, 'utf8')), ...payload } : payload;
+    calls.push({ type, label: o.label, model: o.model, effort: o.effort, payload, d, prompt });
     // As agents/*.md say: each hook returns the file content, written at d.out with ids from d.prefix; the result holds only ids and counts.
     const put = (content) => { mkdirSync(join(d.out, '..'), { recursive: true }); writeFileSync(d.out, JSON.stringify(content)); };
     if (type === 'implementer') {
@@ -135,6 +137,11 @@ export function approve(fx, file, obj) {
   git(fx.dir, 'add', file);
   git(fx.dir, 'commit', '-qm', `approve ${file}`);
 }
-export const args = (fx, extra = {}) => ({ run: 'r1', root: fx.dir, plan: fx.plan, scenarios: [], principles: [], out_of_scope: [], review_focus: [], commands: fx.commands, levels: LEVELS, level: 'full', max_parallel: 4, done: [], ...extra });
+// The args the CLI prints for run r1 (it also writes the context files), with extra spread over them.
+export const args = (fx, extra = {}) => ({
+  ...JSON.parse(execFileSync(process.execPath, [BIN, 'args', 'run', 's', 'r1', extra.level ?? 'full', ...(extra.goal_mode === true ? ['goal'] : [])], { cwd: fx.dir, encoding: 'utf8' })),
+  root: fx.dir,
+  ...extra,
+});
 export const ledger = (dir) => readFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 export const memory = (dir) => readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));

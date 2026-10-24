@@ -29,7 +29,7 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   assert.deepEqual(last.findings.filter((f) => f.ruling).map((f) => [f.text, f.ruling]), [['W2.mjs:2 export name W2 says nothing', ruling]]);
   // then 1: the ruling is in the prompt of the item that depends on W2.
   const w3 = calls.find((c) => c.label === 'implement:W3');
-  const named = w3.d.from_items.find((x) => x.id === 'W2').ledger;
+  const named = w3.d.ledgers.W2;
   assert.equal(ledger(dir).find((r) => r.id === named).rulings[0].ruling, ruling);
   // then 2: the run continues to the end with 0 user questions: only harness agents ran.
   assert.equal(result.status, 'done');
