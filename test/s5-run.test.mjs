@@ -233,7 +233,7 @@ test('the test floor grows with the tests the plan names for the item', () => {
 // Second review (data between steps): each test pins one handoff the review found lost.
 const finalRecs = (dir) => ledger(dir).filter((r) => r.item === 'final');
 
-test('Minor findings and notes of an earlier round reach the record and the final triage; reviewers get only review principles (D3, T7)', async () => {
+test('Minor findings and notes of an earlier round reach the record and the final triage; reviewers get no principles inline and their context file holds all (D3, T7)', async () => {
   const fx = fixture([['W1']]);
   let n = 0;
   const principles = [{ id: 'P1', rule: 'verify', enforced_by: 'verify' }, { id: 'P2', rule: 'review', enforced_by: 'review' }];
@@ -249,7 +249,9 @@ test('Minor findings and notes of an earlier round reach the record and the fina
   assert.ok(last.findings.some((f) => f.severity === 'Minor' && /round 1 wording/.test(f.text)));
   assert.ok(last.concerns.includes('cannot verify: round 1 perf'));
   assert.deepEqual(calls.find((c) => c.label === 'final:review').d.minor.map((m) => JSON.parse(readFileSync(m.file, 'utf8')).text), ['W1.mjs:1 round 1 wording']);
-  assert.deepEqual(calls.find((c) => c.label === 'review:W1').d.principles.map((p) => p.id), ['P2']);
+  const review = calls.find((c) => c.label === 'review:W1');
+  assert.equal('principles' in review.payload, false);
+  assert.deepEqual(JSON.parse(readFileSync(review.payload.context, 'utf8')).principles.map((p) => p.id), ['P1', 'P2']);
   assert.deepEqual(calls.find((c) => c.label === 'implement:W1').d.principles.map((p) => p.id), ['P1', 'P2']);
 });
 

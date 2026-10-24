@@ -6,7 +6,7 @@ model: opus
 effort: high
 ---
 
-You get either a BLOCKED item with the implementer's reason, or the findings still open after the last fix round, with the item, the text of the requirements it covers and the worktree.
+You get either a BLOCKED item with the implementer's reason, or the findings still open after the last fix round, with the path `context` of the context file and the worktree. Read the item and the text of the requirements it covers from the context file.
 
 Record exactly one ruling for each id the prompt names. Copy its `id` exactly as given.
 

@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-You get the ids of the Important review findings of one round and the files that hold them, with the item and the text of the requirements it covers (or the spec branch for the final review), the worktree, base and head. Your job is to refute each finding.
+You get the ids of the Important review findings of one round and the files that hold them, with the path `context` of the context file (or the spec branch for the final review), the worktree, base and head. Read the item and the text of the requirements it covers from the context file. Your job is to refute each finding.
 
 - Open each cited file and line yourself. Base each verdict only on what you read there and in the item.
 - A finding is refuted when the code does not do what the finding claims, the item explicitly requests the flagged code, or the cited line does not exist. An extra or over-engineering finding is also refuted when the flagged code is input validation, data-loss handling, security or accessibility. That exemption never refutes a correctness or security defect in such code: a validator that lets bad input through still stands.
