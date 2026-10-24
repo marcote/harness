@@ -1,0 +1,222 @@
+{
+  "id": "principle-amend-view",
+  "profile": "code",
+  "level": "lite",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Make principle amendments safe to read at gate 1.",
+    "source": {
+      "quote": "Make principle amendments safe to read at gate 1."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An amendment can no longer silently drop the rule it amends: the user sees the old and new rule before approving, and lint flags delta wording.",
+      "source": {
+        "quote": "an amendment can no longer silently drop the rule it amends; the user sees the old and new rule before approving, and lint flags delta wording"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness approve spec replaces each amended principle rule with the amendment change and logs {amendment, spec, at} in the constitution changelog, keeping no copy of the replaced rule.",
+      "file": "lib/cmd/approve.mjs",
+      "lines": [
+        57,
+        66
+      ],
+      "blob": "f1a7a48a242bdefa0ac3969bdc72bfec93c3e1c9"
+    },
+    {
+      "id": "F2",
+      "claim": "render spec shows an amendment as 'This spec breaks <principle>: <change>' with its source, and never the rule it replaces.",
+      "file": "lib/render.mjs",
+      "lines": [
+        97,
+        97
+      ],
+      "blob": "2714a2e450c4fdad9d4f0253ab9d986098402498"
+    },
+    {
+      "id": "F3",
+      "claim": "Lint rule L9 checks that an amendment names a principle of the constitution and returns failures only.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        165,
+        175
+      ],
+      "blob": "6632e44f98815fd7ecce43cba049c0a872c5f25b"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "harness approve spec stores the replaced rule as old in the changelog entry it writes, so render spec can show the old rule after approval.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "later-8e0b1ce1 is closed by hand once this spec is delivered, as no run step closes a later entry.",
+      "source": {
+        "quote": "Then close later-8e0b1ce1."
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness render spec"
+    },
+    {
+      "id": "U2",
+      "name": "harness approve spec"
+    },
+    {
+      "id": "U3",
+      "name": "harness lint spec"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "render spec shows each amended principle as its current rule from harness/constitution.json and the new rule the amendment sets, side by side.",
+      "source": {
+        "quote": "render spec shows each amended principle as its current rule from harness/constitution.json and the new rule the amendment sets, side by side"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "Q3 of R1.Q1: harness approve spec stores the replaced rule as old in its changelog entry, and render spec shows that old rule for an applied amendment.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "harness lint spec warns when an amendment change reads as a delta of the rule it replaces instead of a full rule.",
+      "source": {
+        "quote": "harness lint spec warns when an amendment change reads as a delta of the rule it replaces instead of a full rule"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "Q1 and Q2 of R1.Q1: lint rule L9 returns that warning when the amendment change holds 'as written', 'holds' or 'unchanged' as whole words, case-insensitive.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Gate 1 shows the old and the new rule",
+      "surface": "U1",
+      "given": [
+        "a constitution whose P3 rule is 'Exit 0 pass, 1 failed check, 2 bad usage.'",
+        "an unapproved spec with amendment A1 on P3 whose change is 'Exit 0 pass, 1 failed check, 2 bad usage, 3 stop.'"
+      ],
+      "when": "harness render spec runs",
+      "then": [
+        "spec.html shows A1 with the old P3 rule and the new rule side by side"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "The old rule survives approval",
+      "surface": "U2",
+      "given": [
+        "the spec and constitution of S1"
+      ],
+      "when": "harness approve spec runs, then harness render spec",
+      "then": [
+        "the constitution changelog entry for A1 holds the old P3 rule",
+        "spec.html still shows the old P3 rule next to the new rule"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Lint flags a delta amendment",
+      "surface": "U3",
+      "given": [
+        "a spec with amendment A1 whose change is 'Without --fp P3 holds as written'",
+        "a spec with amendment A1 whose change is a full rule"
+      ],
+      "when": "harness lint spec runs on each",
+      "then": [
+        "the first gets an L9 warning at /amendments/0/change",
+        "the second gets no L9 warning"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Showing the old and new rule in render plan or on the constitution page.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Closing later-8e0b1ce1 inside the run.",
+      "source": {
+        "decision": "D2"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T01:08:57Z",
+    "sha256": "7ed87d1cd53c0b04246ba84ac9692f1326dcfdbd4a3b942164e70aca9eee54f5",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Today harness approve spec replaces a principle rule with the amendment change as it is (lib/cmd/approve.mjs:59-61), so an amendment written as a delta loses the rule it amends: spec runner-exit-in-body wrote A1 as 'Without --fp P3 holds as written' and P3 lost its 0/1/2 rule until gate 2 restored it by hand.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Then close later-8e0b1ce1.",
+      "label": "lost_intent",
+      "ref": "/out_of_scope/1"
+    }
+  ]
+}

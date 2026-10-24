@@ -1,0 +1,52 @@
+{
+  "dictation": "Make principle amendments safe to read at gate 1. Today harness approve spec replaces a principle rule with the amendment change as it is (lib/cmd/approve.mjs:59-61), so an amendment written as a delta loses the rule it amends: spec runner-exit-in-body wrote A1 as 'Without --fp P3 holds as written' and P3 lost its 0/1/2 rule until gate 2 restored it by hand. (1) render spec shows each amended principle as its current rule from harness/constitution.json and the new rule the amendment sets, side by side, so the user sees at gate 1 what the constitution will say after approval. (2) harness lint spec warns when an amendment change reads as a delta of the rule it replaces instead of a full rule, for example when it says 'as written', 'holds' or 'unchanged'. Expected effect: an amendment can no longer silently drop the rule it amends; the user sees the old and new rule before approving, and lint flags delta wording. Then close later-8e0b1ce1.\n",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "1. Where does the delta warning live? Add it to lint rule L9, which already checks amendments (lib/lint-spec.mjs:165-175), returning {failures, warnings} (recommended), or a new rule L15?\n2. Which wording counts as a delta? The 3 phrases of the dictation, 'as written', 'holds' and 'unchanged', matched case-insensitively as whole words in the amendment change (recommended), or a longer list?\n3. After gate 1, harness approve spec writes the new rule into harness/constitution.json (lib/cmd/approve.mjs:59-61), so a render after approval would show the new rule as the current one. Store the replaced rule as old in the constitution changelog entry approve writes, and have render spec show that old rule for an applied amendment and the current constitution rule for one not yet applied (recommended); or show old and new only before approval?\n4. Scope: render spec only, since gate 1 is where an amendment is approved; render plan and the constitution page stay as they are (recommended), or show the old and new rule in render plan too?\n",
+          "answer": "1. Add it to L9, returning {failures, warnings}.\n2. The 3 phrases 'as written', 'holds' and 'unchanged', case-insensitive, as whole words.\n3. Store the replaced rule as old in the changelog entry approve writes; render spec shows that old rule for an applied amendment and the current constitution rule for one not yet applied.\n4. Render spec only.\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "Approve (goal mode, recommended).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2 gap R2: what does render spec show as the old rule of an amendment applied before this change, with no old field? 'not recorded' and go on (recommended), or hide the old rule?",
+          "answer": "'not recorded' y seguir (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "Approve (goal mode, recommended).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}

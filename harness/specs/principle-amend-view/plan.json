@@ -1,0 +1,324 @@
+{
+  "spec": {
+    "id": "principle-amend-view",
+    "sha256": "7ed87d1cd53c0b04246ba84ac9692f1326dcfdbd4a3b942164e70aca9eee54f5"
+  },
+  "base": "664fa34481bb831bb16d55efab603e4788b7b053",
+  "level": "lite",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness approve spec replaces each amended principle rule with the amendment change and logs {amendment, spec, at} in the constitution changelog, keeping no copy of the replaced rule; spec is basename of the spec dir.",
+      "file": "lib/cmd/approve.mjs",
+      "lines": [
+        57,
+        66
+      ],
+      "blob": "f1a7a48a242bdefa0ac3969bdc72bfec93c3e1c9"
+    },
+    {
+      "id": "F2",
+      "claim": "renderSpec shows an amendment as 'This spec breaks <principle>: <change>' with its source, and never the rule it replaces; render.mjs already has paths(root).constitution, a json(file, default) reader and a table(rows, cols) helper.",
+      "file": "lib/render.mjs",
+      "lines": [
+        87,
+        97
+      ],
+      "blob": "2714a2e450c4fdad9d4f0253ab9d986098402498"
+    },
+    {
+      "id": "F3",
+      "claim": "Lint rule L9 checks that an amendment names a principle of the constitution and returns failures only, as a plain array.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        165,
+        175
+      ],
+      "blob": "6632e44f98815fd7ecce43cba049c0a872c5f25b"
+    },
+    {
+      "id": "F4",
+      "claim": "The constitution schema changelog entry allows only amendment, spec and at (additionalProperties false), so an old field fails validation until the schema lists it.",
+      "file": "schemas/constitution.schema.json",
+      "lines": [
+        164,
+        186
+      ],
+      "blob": "12d1a1f514be7edb7560431a2536ea2f093e13e7"
+    },
+    {
+      "id": "F5",
+      "claim": "harness render spec <dir> calls renderSpec(dir, root) with the CLI root and prints {path}.",
+      "file": "lib/cmd/render.mjs",
+      "lines": [
+        6,
+        16
+      ],
+      "blob": "331981d597b133876f6f585c208e40796714c645"
+    },
+    {
+      "id": "F6",
+      "claim": "lintSpec accepts a rule result as an array of failures or as {failures, warnings} and tags each with the rule id.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        214,
+        227
+      ],
+      "blob": "6632e44f98815fd7ecce43cba049c0a872c5f25b"
+    },
+    {
+      "id": "F7",
+      "claim": "test/amendments.test.mjs builds a temp root with harness/constitution.json and harness/specs/demo, runs bin/harness.mjs approve spec, and validates the amended constitution against schemas/constitution.schema.json.",
+      "file": "test/amendments.test.mjs",
+      "lines": [
+        15,
+        50
+      ],
+      "blob": "d1e59ba2f922eefd2d8699ba1ef7568afb667974"
+    },
+    {
+      "id": "F8",
+      "claim": "test/lint-spec.test.mjs has a good() spec, a fixture(mut) that writes it under <tmp>/harness/specs/demo, and a BIN path to run harness lint spec.",
+      "file": "test/lint-spec.test.mjs",
+      "lines": [
+        12,
+        42
+      ],
+      "blob": "8e972f168831f28a47a7896f749dd6daa634f473"
+    },
+    {
+      "id": "F9",
+      "claim": "baseline/lint-rules.json describes L9 as an active spec rule about amendment principle ids and requirement amendment refs.",
+      "file": "baseline/lint-rules.json",
+      "lines": [
+        50,
+        55
+      ],
+      "blob": "0e6fbbffe0b4663ea2fce5e056a4794c47ce1916"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/cmd/approve.mjs, each applied amendment writes its changelog entry as {amendment, spec, at, old} (R2, D1, F1). Old is the principle rule read before the change replaces it (R2). schemas/constitution.schema.json lists old as an optional string of the changelog entry, so the amended constitution still validates (F4). In lib/render.mjs, renderSpec reads the constitution at paths(root).constitution with the json helper (F2, F5). For each amendment it shows one row with the principle, the old rule and the new rule side by side, plus the source (R1). The new rule is the amendment change (R1). For an applied amendment, the old rule is the old field of its changelog entry (R2). That entry matches the amendment id and the spec dir name (F1). Otherwise the old rule is the current rule of that principle in the constitution (R1). An applied entry without old, or a principle missing from the constitution, shows 'not recorded' as the old rule (see flags). The 'This spec breaks <principle>' heading stays in the block. The S1 test and the S2 test go in test/amendments.test.mjs and run bin/harness.mjs render spec and approve spec on a temp root (F7).",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/approve.mjs",
+          "lib/render.mjs",
+          "schemas/constitution.schema.json",
+          "test/amendments.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/approve.mjs",
+            "lines": [
+              40,
+              70
+            ]
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              80,
+              100
+            ]
+          },
+          {
+            "path": "lib/cmd/render.mjs"
+          },
+          {
+            "path": "schemas/constitution.schema.json",
+            "lines": [
+              160,
+              190
+            ]
+          },
+          {
+            "path": "test/amendments.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F4",
+          "F5",
+          "F7"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness/constitution.json changelog entry {amendment, spec, at, old?}, described by schemas/constitution.schema.json"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/amendments.test.mjs",
+          "name": "S1: harness render spec shows A1 with the old P3 rule 'Exit 0 pass, 1 failed check, 2 bad usage.' and the new rule side by side",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/amendments.test.mjs",
+          "name": "S2: after harness approve spec the changelog entry for A1 holds the old P3 rule as old, and harness render spec still shows it next to the new rule",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/amendments.test.mjs test/render.test.mjs test/validate.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W2",
+      "deliverable": "In lib/lint-spec.mjs, L9 returns {failures, warnings} in place of a plain array, keeping its failures as they are (F3, F6). L9 adds a warning at /amendments/<i>/change when the change holds 'as written', 'holds' or 'unchanged' as whole words, case-insensitive (R3, R4). The warning message says the change reads as a delta of the rule it replaces and asks for the full rule (R3). In baseline/lint-rules.json, the L9 rule text adds that warning (F9). The S3 test in test/lint-spec.test.mjs writes harness/constitution.json with P3 into the fixture root of F8. It runs bin/harness.mjs lint spec with amendment A1 on P3, once per change of S3.",
+      "covers": [
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/lint-spec.mjs",
+          "baseline/lint-rules.json",
+          "test/lint-spec.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/lint-spec.mjs",
+            "lines": [
+              40,
+              50
+            ]
+          },
+          {
+            "path": "lib/lint-spec.mjs",
+            "lines": [
+              160,
+              230
+            ]
+          },
+          {
+            "path": "baseline/lint-rules.json",
+            "lines": [
+              48,
+              56
+            ]
+          },
+          {
+            "path": "test/lint-spec.test.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          },
+          {
+            "path": "test/lint-spec.test.mjs",
+            "lines": [
+              120,
+              145
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F6",
+          "F8",
+          "F9"
+        ],
+        "from_items": [],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/lint-spec.test.mjs",
+          "name": "S3: harness lint spec gives an L9 warning at /amendments/0/change for 'Without --fp P3 holds as written' and none for a full rule",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/lint-spec.test.mjs test/amendments.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "requirement": "R2",
+      "text": "Changelog entries written before this spec carry no old field (for example A1 of runner-exit-in-body in harness/constitution.json). The spec does not say what render spec shows for such an applied amendment; W1 shows 'not recorded' as the old rule rather than the current rule, which already equals the new rule after approval. The same text covers an amendment whose principle is missing from the constitution."
+    },
+    {
+      "kind": "gap",
+      "text": "D2: later-8e0b1ce1 is closed by hand after delivery; no item closes it (out of scope 1)."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T01:12:58Z",
+    "sha256": "4e89eeda46098bb147b7a53250bb361cc39d2d5e682f2daf428c724de5e0a64a",
+    "by": [
+      "R4.Q1",
+      "R3.Q1"
+    ]
+  }
+}
