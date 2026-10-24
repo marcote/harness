@@ -68,3 +68,16 @@ test('S3: harness begin r1 W1 and harness fence r1 W1 fail with the same \'was s
   assert.match(begin.error, /was started with another plan/);
   assert.equal(fence.out.error, begin.error);
 });
+test('an auto fence amendment over 3 files per item in a run exits 1 with FENCE_CAP and writes nothing; a user fence has no cap', () => {
+  const f = fixture();
+  const q = (id, auto) => ({ id, q: 'q', answer: 'a', ...(auto && { auto: true }) });
+  put(join(f.root, 'harness/specs/s/intent.json'), JSON.stringify({ dictation: 'd', rounds: [{ n: 1, phase: 'spec', questions: [q('A.Q1', true), q('A.Q2', true), q('U.Q1')] }] }));
+  for (const n of ['a', 'b', 'c', 'd']) put(join(f.root, `test/${n}.test.mjs`), 'x\n');
+  const ok = f.cli('fence', 'r1', 'W2', '--add', 'test/a.test.mjs', 'test/b.test.mjs', 'test/c.test.mjs', '--by', 'A.Q1');
+  assert.equal(ok.code, 0, JSON.stringify(ok.out));
+  assert.deepEqual(JSON.parse(get(f.stateFile, 'utf8')).fences, [{ item: 'W2', added: ['test/a.test.mjs', 'test/b.test.mjs', 'test/c.test.mjs'], by: 'A.Q1' }]);
+  const before = [f.planFile, f.stateFile].map((p) => get(p, 'utf8'));
+  const over = f.cli('fence', 'r1', 'W2', '--add', 'test/d.test.mjs', '--by', 'A.Q2');
+  assert.deepEqual([over.code, over.out.code, over.out.data, ...[f.planFile, f.stateFile].map((p) => get(p, 'utf8'))], [1, 'FENCE_CAP', { item: 'W2', cap: 3, auto_added: 3, added: 1 }, ...before]);
+  assert.equal(f.cli('fence', 'r1', 'W2', '--add', 'test/d.test.mjs', '--by', 'U.Q1').code, 0);
+});
