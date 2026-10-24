@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-b1070e46",
+  "kind": "debt",
+  "text": "the line needs a ref, so a deviation without a spec ref is left out; upgrade: print the id alone.",
+  "files": [
+    "lib/cmd/summary.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/summary.mjs:46",
+    "W6 at 9537a74704a05c9a9b58cb08668cd6f814f86cce"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "add_when": "print the id alone."
+}

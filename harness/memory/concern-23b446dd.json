@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W6"
+  ],
+  "origin": {
+    "by": "W6 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "kind": "concern",
+  "text": "W6-r3-1 can only be fixed in test/s5-run.test.mjs:96, which is outside the W6 fence. Its summary regex needs an optional deviations line after the rulings line, e.g. insert (?:deviations: deviation-[0-9a-f]+\\n) after 'rulings: 1 \\(1 deviation\\)\\n'. Item rounds r0 and r2 ruled that the summary must list every deviation entry of the run, so the fix cannot go in lib/cmd/summary.mjs.",
+  "files": [
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "lib/render.mjs",
+    "test/fence.test.mjs"
+  ],
+  "id": "concern-23b446dd"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W6"
+  ],
+  "origin": {
+    "by": "W6 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "kind": "concern",
+  "text": "cannot verify: test/s5-run.test.mjs expects no deviations line. The controller must decide whether to update that test (outside the W6 fence) or amend the fence.",
+  "files": [
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "lib/render.mjs",
+    "test/fence.test.mjs"
+  ],
+  "id": "concern-1a8c4a29"
+}

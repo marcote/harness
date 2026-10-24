@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "auto-goal-202610232351",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:171 The F15 usage guard (--stop with another value or on another item exits 2) has no test; a regression in that condition would go unnoticed. Broader coverage, not a scenario test.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-febb2177"
+}

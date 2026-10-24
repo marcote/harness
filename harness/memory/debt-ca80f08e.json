@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-ca80f08e",
+  "kind": "debt",
+  "text": "A1 caps the files an auto fence amendment adds per item in a run at 3; a constant, move to the constitution if a project needs another cap.",
+  "files": [
+    "lib/cmd/fence.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/fence.mjs:11",
+    "W6 at 9537a74704a05c9a9b58cb08668cd6f814f86cce"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "add_when": "A1 caps the files an auto fence amendment adds per item in a run at 3; a constant, move to the constitution if a project needs another cap."
+}

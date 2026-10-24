@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W4"
+  },
+  "kind": "skipped",
+  "text": "A record test that --stop with another value or another item exits 2",
+  "add_when": "The plan lists a test for the record --stop usage errors.",
+  "files": [
+    "test/goal-review.test.mjs",
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs"
+  ],
+  "id": "skipped-54194293"
+}

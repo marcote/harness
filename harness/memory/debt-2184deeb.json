@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-2184deeb",
+  "kind": "debt",
+  "text": "a deviation without a requirement ref or auto flag is already counted on the rulings line, add it here if the gate needs every id.",
+  "files": [
+    "lib/cmd/summary.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/summary.mjs:47",
+    "W6 at a1ce210d964277f5d4d58c3b3a2d03cd24eb7723"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "add_when": "a deviation without a requirement ref or auto flag is already counted on the rulings line, add it here if the gate needs every id."
+}

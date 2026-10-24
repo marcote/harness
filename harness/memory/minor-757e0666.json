@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W5"
+  ],
+  "origin": {
+    "by": "W5 review",
+    "run": "auto-goal-202610232351",
+    "item": "W5"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:172 The F15 usage error (--mode with a value other than goal exits 2) has no test; the implementer skipped it. Broader coverage.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-757e0666"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W6"
+  ],
+  "origin": {
+    "by": "W6 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "kind": "concern",
+  "text": "harness summary deviations line lists only deviation entries with a spec ref or auto_amendment; entries without either stay on the rulings line only, because test/s5-run.test.mjs (outside the W6 fence) expects no deviations line for a ref-less deviation.",
+  "files": [
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "lib/render.mjs",
+    "test/fence.test.mjs"
+  ],
+  "id": "concern-99ed7ae0"
+}

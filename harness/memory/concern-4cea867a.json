@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "cannot verify: R9: the review bullet relies on harness summary <run> listing every auto answer, auto fence amendment, deviation and auto amendment; lib/cmd/summary.mjs has no goal-mode output in this diff. The controller should check that another item of the plan delivers that summary content.",
+  "files": [
+    "test/goal-review.test.mjs",
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs"
+  ],
+  "id": "concern-4cea867a"
+}
