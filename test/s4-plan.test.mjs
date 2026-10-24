@@ -221,3 +221,12 @@ test('S4: a lint-ignore.json entry drops the W9 P15 failure, lists it under igno
   writeFileSync(join(f.dir, 'lint-ignore.json'), JSON.stringify([{ rule: 'P15', pointer: '/items/1' }]));
   assert.ok(f.hit('L1').some((x) => x.pointer === '/ignore/0'));
 });
+
+test('S1: a plan with a note flag and no requirement passes lint and plan.html lists the note in its flags table', () => {
+  const f = fixture();
+  f.mutate((p) => { p.flags = [{ kind: 'note', text: 'W2 reuses the W1 parser.' }]; });
+  assert.equal(f.lint().out.ok, true, JSON.stringify(f.lint().out));
+  assert.equal(f.cli('render', 'plan', 'harness/specs/s').code, 0);
+  const html = readFileSync(join(f.dir, 'plan.html'), 'utf8');
+  assert.match(html, /Flags[\s\S]*note[\s\S]*W2 reuses the W1 parser/);
+});
