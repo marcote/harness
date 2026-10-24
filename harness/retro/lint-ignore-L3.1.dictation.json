@@ -1,0 +1,8 @@
+{
+  "id": "lint-ignore-L3.1",
+  "dictation": "Let a requirement that the user agreed has no acceptance test say so in the spec itself. Add an optional field `no_scenario` (a string naming the answer id and the reason) to the requirement in the spec schema. Lint L3 (lib/lint-spec.mjs) then skips a requirement that has `no_scenario` and no scenarios. L3 still fails if a requirement has neither scenarios nor `no_scenario`. The spec-writing step sets `no_scenario` when the user answers that a requirement needs no test, instead of writing a lint-ignore.json entry for L3. The lint-ignore mechanism stays for other rules. Expected effect: Stops each requirement the user chose to leave without a scenario from needing a separate L3 lint-ignore entry. The waiver and its reason live on the requirement, and L3 still catches a requirement with no scenario and no waiver.",
+  "evidence": [
+    "lint harness/specs/proposal-cleanup/requirements/11/scenarios",
+    "lint harness/specs/args-shrink/requirements/6/scenarios"
+  ]
+}

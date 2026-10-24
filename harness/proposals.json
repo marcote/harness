@@ -733,7 +733,7 @@
     ],
     "expected_effect": "Stops each requirement the user chose to leave without a scenario from needing a separate L3 lint-ignore entry. The waiver and its reason live on the requirement, and L3 still catches a requirement with no scenario and no waiver.",
     "id": "lint-ignore-L3.1",
-    "status": "pending",
-    "at": "2026-10-24T02:43:33.443Z"
+    "status": "accepted",
+    "at": "2026-10-24T02:45:43.490Z"
   }
 ]
