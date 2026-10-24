@@ -116,6 +116,12 @@ test('S2: harness args run writes a context file per item and final.json, and co
   assert.deepEqual(fin.requirements.map((r) => r.id), ['R1', 'R2', 'R3', 'R5']);
   assert.equal(fin.scenarios.length, 1);
   assert.equal(before.run, run); // the printed args stay
+  // A context file edited into invalid JSON is named in data.differ.
+  const a = f.cli('args', 'run', 's', run, 'full', '--resolution', 'W2=R2.Q1').out;
+  writeFileSync(join(f.root, '.harness/runs', run, 'context', 'W1.json'), '{not json');
+  const r = f.cli('args-check', run, 's', 'full', '--hashes', Object.entries(fingerprint(a, 'full')).map(([k, v]) => `${k}=${v}`).join(','));
+  assert.equal(r.code, 1);
+  assert.deepEqual(JSON.parse(readFileSync(join(f.root, '.harness/runs', run, 'errors.jsonl'), 'utf8').trim().split('\n').pop()).data.differ, ['context/W1.json']);
 });
 
 test('S4: the goal word puts the run in goal mode, a resume without it stays there, and another run is not', () => {
