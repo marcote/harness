@@ -34,6 +34,33 @@ test('S8: a resumed final phase does not triage the backlog or final-origin mino
   assert.deepEqual(second.calls.find((c) => c.label === 'final:review').d.minor, []);
 });
 
+test('a skipped entry sent to backlog is accepted by record --backlog and not triaged again on resume', async () => {
+  const fx = baseFixture([['W1']], 'final-skipped-backlog');
+  const { dir } = fx;
+  let trunk = false;
+  const first = agents(dir, {
+    // Trunk moves once the item is done, so finish conflicts and the fixer leaves it, which fails the final.
+    implement: (d) => {
+      if (d.item.id === 'final') return;
+      if (trunk) return;
+      trunk = true;
+      writeItem(d);
+      writeFileSync(join(dir, 'W1.mjs'), 'export const W1 = 2;\n');
+      git(dir, 'add', 'W1.mjs');
+      git(dir, 'commit', '-qm', 'trunk moved');
+      return { status: 'DONE', concerns: [], skipped: [{ what: 'left out X', add_when: 'X is needed' }] };
+    },
+    final: (d) => ({ issues: [], minor: d.minor.map(({ id }) => ({ id, to: 'backlog' })) }),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), first.stub)).result.status, 'failed');
+  const entry = memory(dir).find((e) => e.kind === 'skipped');
+  assert.deepEqual(ledger(dir).find((r) => r.item === 'final' && r.backlog).backlog, [entry.id]);
+
+  const second = agents(dir);
+  await runWorkflow(WF, args(fx, { done: ['W1'] }), second.stub);
+  assert.deepEqual(second.calls.find((c) => c.label === 'final:review').d.minor, []);
+});
+
 test('resume: a final-origin minor left open by a failed final wave goes to the resumed final fix wave without triage and is closed', async () => {
   const fx = baseFixture([['W1']], 'final-resume');
   const first = agents(fx.dir, {
