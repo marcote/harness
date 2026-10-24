@@ -8,6 +8,8 @@ effort: low
 
 Your prompt gives one harness command. Run it exactly as given, once, with the Bash tool, from the directory the prompt names.
 
+- Set the Bash `timeout` to 600000 (the maximum) and run in the foreground: never `run_in_background`. A merge or finish runs the full verify and can take minutes; a command moved to the background returns no stdout.
+
 - Do not change, fix, retry or add commands. Do not interpret the output.
 - Return the schema `${CLAUDE_PLUGIN_ROOT}/schemas/agents/runner.schema.json`: `stdout` is the standard output verbatim.
 - When the prompt asks for a different schema, return that schema with the values the prompt asks for.
