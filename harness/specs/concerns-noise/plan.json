@@ -1,0 +1,628 @@
+{
+  "spec": {
+    "id": "concerns-noise",
+    "sha256": "7c3cf036364a73210407c76151c8a4e23e7c569ba55891516d4e3792f94679e8"
+  },
+  "base": "6118a18b1a91e3beacf0910f0c3428a9587912ca",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The implementer result has a required concerns array of strings and no other field for status notes.",
+      "file": "schemas/agents/implementer.schema.json",
+      "lines": [
+        7,
+        25
+      ],
+      "blob": "031a943d56d4c781c0c9d8e47287c10bf00e57fb"
+    },
+    {
+      "id": "F2",
+      "claim": "implementer.md says concerns are decisions later items must know and doubts about correctness.",
+      "file": "agents/implementer.md",
+      "lines": [
+        56,
+        56
+      ],
+      "blob": "92a4b5035d24c0d66d6d49fc8190baebe31f0592"
+    },
+    {
+      "id": "F3",
+      "claim": "record keeps the concerns of every impl file of the item, fix rounds included, without a resolved or not_applicable verdict, adds 'cannot verify:' notes of every review round and 'explorer could not find:' notes, and writes each as an open concern entry whose origin.by is '<item> implementer'.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        91,
+        199
+      ],
+      "blob": "f2ce18f33392c056dcb794be0a8172ded8754292"
+    },
+    {
+      "id": "F4",
+      "claim": "The final reviewer gets context, minor, out and prefix; minor lists only minor and skipped entries, so open concern entries of the run are never triaged.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        344,
+        356
+      ],
+      "blob": "4415fc62ea57f2756ede1120ac64307f87a15c6f"
+    },
+    {
+      "id": "F5",
+      "claim": "harness memory has the subcommands match, show, counts and minors, and none closes an entry.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        7,
+        23
+      ],
+      "blob": "f7e376ea323f6113de2ce2fe50e8b067c1e12d78"
+    },
+    {
+      "id": "F6",
+      "claim": "setStatus is the only writer of an entry status, and only record --fixed (minor, skipped) and approve (decision) call it.",
+      "file": "lib/memory.mjs",
+      "lines": [
+        71,
+        78
+      ],
+      "blob": "20ac859532cadf54f7ef9d144653e606180b1db2"
+    },
+    {
+      "id": "F7",
+      "claim": "reviewer.md asks one concern verdict per concern (resolved, finding, not_applicable); a concern it cannot judge reaches memory.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        51,
+        59
+      ],
+      "blob": "e7cd3266b8a0b67b8cd20a1b73df31059aae87ec"
+    },
+    {
+      "id": "F8",
+      "claim": "record --fixed sets status done on the open entries of kind minor or skipped of the run whose id it names; an id that matches none is ignored.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        176,
+        249
+      ],
+      "blob": "f2ce18f33392c056dcb794be0a8172ded8754292"
+    },
+    {
+      "id": "F9",
+      "claim": "The workflow names every impl file of the item in --impl and one --round per round, the current round last; the reviewer of each round gets all impl files.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        166,
+        197
+      ],
+      "blob": "4415fc62ea57f2756ede1120ac64307f87a15c6f"
+    },
+    {
+      "id": "F10",
+      "claim": "A record-files test asserts the exact output of memory minors as {ids, final}.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        229,
+        245
+      ],
+      "blob": "3da52dcce88abe7cdd5fc8d78ec069616209411a"
+    },
+    {
+      "id": "F11",
+      "claim": "The FINAL structured result schema of the final reviewer holds findings and minor, both required.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        25,
+        25
+      ],
+      "blob": "4415fc62ea57f2756ede1120ac64307f87a15c6f"
+    },
+    {
+      "id": "F12",
+      "claim": "The workflow test stub takes minor out of the final hook result, writes the rest as the reviewer file and returns minor only in the final:review result.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        94,
+        110
+      ],
+      "blob": "c27a967fba0edd5de24a48754ef301621661030e"
+    },
+    {
+      "id": "F13",
+      "claim": "The run report Items table shows item, status, commit and the concerns of each ledger record.",
+      "file": "lib/render.mjs",
+      "lines": [
+        151,
+        151
+      ],
+      "blob": "2e52ebc2c27c4b22fad287a1892e4043a31b2d12"
+    },
+    {
+      "id": "F14",
+      "claim": "The ledger record schema has a concerns array of strings, no notes property and additionalProperties false.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        105,
+        213
+      ],
+      "blob": "e35f1d782b5cfeb4a082b8b1ecde347be511fc65"
+    },
+    {
+      "id": "F15",
+      "claim": "The memory entry schema has no reason property and additionalProperties false.",
+      "file": "schemas/memory-entry.schema.json",
+      "lines": [
+        1,
+        118
+      ],
+      "blob": "0c4f8ee9b036e0d5a5f845883ac3b25d0791f741"
+    },
+    {
+      "id": "F16",
+      "claim": "fileOf exits 2 on an unsafe id, readEntry exits 1 on a missing entry, and patch validates and writes one entry at a time.",
+      "file": "lib/memory.mjs",
+      "lines": [
+        8,
+        78
+      ],
+      "blob": "20ac859532cadf54f7ef9d144653e606180b1db2"
+    },
+    {
+      "id": "F17",
+      "claim": "One s5-run test expects a round 0 concern to reach memory though the fix-round implementer raised none; another expects the last record's concerns to hold a round 0 cannot verify note.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        100,
+        257
+      ],
+      "blob": "01210c747323ccd2fa8a8709a224938e6cfd46f4"
+    },
+    {
+      "id": "F18",
+      "claim": "reviewer.md says the final reviewer triages minor entries by memory id in its structured result only, and returns an empty concern_verdicts array at final review.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        9,
+        73
+      ],
+      "blob": "e7cd3266b8a0b67b8cd20a1b73df31059aae87ec"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "The implementer file gets an optional notes field, an array of non-empty strings, for status notes (R2); concerns stays required (F1), so earlier impl files stay valid. agents/implementer.md (F2) says concerns hold only what a later item or the user must act on: decisions later items must know and doubts about correctness (R1). It says status notes, such as the commit, the tests that pass or the edits reverted, go in notes (R1, R2). harness record writes the notes of the impl files it names, deduplicated in order, to a notes field of the ledger record when there is at least one (R2). schemas/ledger-record.schema.json adds notes as an optional array of non-empty strings (F14). Notes never become memory entries (R2). The run report Items table gets a notes column after concerns (R2, F13).",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "schemas/agents/implementer.schema.json",
+          "agents/implementer.md",
+          "lib/cmd/record.mjs",
+          "schemas/ledger-record.schema.json",
+          "lib/render.mjs",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "schemas/agents/implementer.schema.json"
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              51,
+              64
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "schemas/ledger-record.schema.json",
+            "lines": [
+              100,
+              214
+            ]
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              140,
+              155
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F13",
+          "F14"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "implementer file field notes in schemas/agents/implementer.schema.json",
+          "ledger record field notes in schemas/ledger-record.schema.json"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/record-files.test.mjs",
+          "name": "S1: an impl file with a status note and no concerns gives a ledger record that keeps the note and no concern entry",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/agents.test.mjs test/render.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "harness record (F3) writes as concern memory entries only the concerns of the last impl file it names that have no resolved or not_applicable verdict, plus the cannot verify notes of the reviewer files of the last round it names (R3). Concerns of earlier impl files and cannot verify notes of earlier rounds do not reach memory (R3, R4). Explorer could-not-find notes stay as today. The ledger record concerns stay as today, every round's unresolved concerns and cannot verify notes plus the explorer notes, so dependent items and the report keep the full history (R3, F3, F14). Each concern entry names its source in origin.by: '<item> implementer' for an implementer concern, '<item> reviewer' for a cannot verify note and '<item> explorer' for an explorer note (R7); the ledger concerns stay plain strings (F14). agents/implementer.md says a fix round repeats in concerns each earlier concern of its own that is still open, since only the last round reaches memory (R3). The s5-run test that expects a round 0 concern in memory though the fix-round implementer raised none (F17) moves to R3: the fix-round implementer restates its open concern. The s5-run test that expects a round 0 cannot verify note in the last ledger record (F17) stays as it is.",
+      "covers": [
+        "R3",
+        "R4",
+        "R7"
+      ],
+      "scenarios": [
+        "S2",
+        "S5"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/record.mjs",
+          "agents/implementer.md",
+          "test/record-files.test.mjs",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs"
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              160,
+              230
+            ]
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              51,
+              64
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              100,
+              257
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F7",
+          "F9",
+          "F14",
+          "F17"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "ledger record field notes in schemas/ledger-record.schema.json"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/record-files.test.mjs",
+          "name": "S2: record after round 1 writes concern B and the round 1 cannot verify note as open concerns, and not concern A nor the round 0 note",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/record-files.test.mjs",
+          "name": "S5: a cannot verify entry has origin.by W1 reviewer and an explorer entry has origin.by W1 explorer",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/record-files.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "harness memory close <ids...> --reason-file <file> sets each named entry to status done, stores the trimmed text of the file in a new reason field of the entry and prints {closed: [ids]} (R6, P3). The reason file path is relative to the project root. schemas/memory-entry.schema.json adds reason as an optional non-empty string (F15). An id with no entry file, a missing or empty reason file, no ids or no --reason-file exits 2 before any entry changes (R6). lib/memory.mjs gets close(root, id, reason) through patch, next to setStatus (F6, F16). The usage text of harness memory names close (F5).",
+      "covers": [
+        "R6"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/memory.mjs",
+          "lib/memory.mjs",
+          "schemas/memory-entry.schema.json",
+          "test/s15-memory.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/memory.mjs"
+          },
+          {
+            "path": "lib/memory.mjs"
+          },
+          {
+            "path": "schemas/memory-entry.schema.json"
+          },
+          {
+            "path": "test/s15-memory.test.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6",
+          "F15",
+          "F16"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness memory close output {closed} and memory entry field reason in schemas/memory-entry.schema.json"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/s15-memory.test.mjs",
+          "name": "S4: memory close with an unknown id exits 2 and changes nothing, then closes concern-a and concern-b with the reason",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s15-memory.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "harness memory minors <run> adds concerns, the ids of the open concern entries of the run whose origin.item is not final (R5, F5); the record-files test of its exact output (F10) adds the key. The final phase of workflows/run.mjs passes them to the final reviewer as concerns [{id, file}], as it passes minor (R5, F4). The FINAL result schema (F11) gets a required concerns array of {id, verdict} with verdict resolved or not_applicable. The first final record passes --fixed with the ids among those sent that the reviewer ruled resolved or not_applicable, so they close; the others stay open (R5, R4). harness record --fixed also closes open concern entries of the run, not only minor and skipped (F8). agents/reviewer.md says the final reviewer reads each concern entry from its memory file and lists in concerns, in its structured result only, those the branch resolves or that do not apply, and leaves out the others (R5, F18). test/support/wf-fixture.mjs takes concerns out of the final hook result and returns it in the final:review result (F12). The final review sees the whole branch, so a concern a dependent item settles closes there (R4).",
+      "covers": [
+        "R4",
+        "R5"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W2",
+        "W3"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/memory.mjs",
+          "lib/cmd/record.mjs",
+          "workflows/run.mjs",
+          "agents/reviewer.md",
+          "test/support/wf-fixture.mjs",
+          "test/final-backlog.test.mjs",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/memory.mjs"
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              170,
+              260
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              14,
+              30
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              340,
+              395
+            ]
+          },
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              80,
+              147
+            ]
+          },
+          {
+            "path": "test/final-backlog.test.mjs"
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              225,
+              245
+            ]
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F6",
+          "F8",
+          "F10",
+          "F11",
+          "F12",
+          "F18"
+        ],
+        "from_items": [
+          "W2",
+          "W3"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness memory minors output key concerns",
+          "FINAL structured result field concerns in workflows/run.mjs"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/final-backlog.test.mjs",
+          "name": "S3: the final reviewer rules concern X resolved and gives Y no verdict, so X is done and Y stays open",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/final-backlog.test.mjs test/record-files.test.mjs test/s5-run.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "an item whose last round is check.json only, with no review, and whose last impl file raised concern C",
+      "expect": "C reaches memory as an open concern with origin.by '<item> implementer' and no cannot verify note of an earlier round does",
+      "test_in": "W2"
+    },
+    {
+      "input": "a final reviewer that rules resolved on a concern id it was not given",
+      "expect": "record --fixed gets only the ids the workflow sent, so that entry stays open",
+      "test_in": "W4"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "text": "R3 drops the concerns of earlier rounds; the spec does not say what happens to a round 0 concern that is still open. W2 has implementer.md tell a fix round to repeat each earlier concern of its own that is still open, else that concern is lost."
+    }
+  ],
+  "final": {
+    "checks": [
+      "npm test"
+    ]
+  },
+  "approved": {
+    "at": "2026-10-24T03:40:52Z",
+    "sha256": "d49ad87e35ac4bfa8931dacc1540524b1ff8f0f1b8c43fe8be77704d6da31a89",
+    "by": [
+      "R4.Q1",
+      "R3.Q1"
+    ]
+  }
+}

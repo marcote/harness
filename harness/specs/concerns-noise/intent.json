@@ -1,0 +1,49 @@
+{
+  "dictation": "Stop concerns from flooding the backlog. Implementers use concerns as a status log ('Reverted the out-of-fence edits', 'Only test/transcription.test.mjs changed in this round', 'full suite passes'), ask for fence changes that are later resolved, and write 'cannot verify: ...' notes that a later item or the final review settles; the reviewer leaves many of them without a verdict, and record turns each into an open concern memory entry. The backlog now holds 70 open concerns, most of them noise, from runs as old as wire-agent-files and record-outcome-transcription. Wanted: (1) a concern holds only what a later item or the user must act on; status notes go elsewhere or nowhere. (2) A concern that the item's own later rounds, a dependent item or the final review settles does not stay open in memory. (3) The 70 open concern entries are triaged once: each one still true and actionable stays open, every other one closes with a reason. Expected effect: the open concern count reflects real work, so the backlog is readable again, and new runs add only concerns someone must act on. Then close later-f487e235.\n",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "1. What reaches memory as a concern? The implementer gets a notes field for status (kept in the ledger and report, never in memory), and only the concerns of the item's last round without a resolved or not_applicable verdict, plus the last review's cannot verify notes, reach memory (recommended); or only a stricter implementer prompt, still keeping every round?\n2. Who closes concerns settled later in the same run? The final reviewer gets the run's open concern entries, as it gets minor and skipped entries; the ones it finds resolved or not applicable close, the others stay open (recommended); or nothing closes them automatically?\n3. How are the 70 open concerns triaged? The spec adds harness memory close <ids> --reason-file, which does not exist today; after delivery the session groups the 70 with a reason each, the user approves, and the session closes them with the CLI (recommended); or a run item where an agent classifies and closes them?\n4. A concern entry's origin says '<item> implementer' even when its text comes from the reviewer (cannot verify) or the explorer. Fix it here, so origin.by names the reviewer or explorer it came from (recommended), or not now?\n",
+          "answer": "1. Notes + última ronda (Recomendado)\n2. La revisión final (Recomendado)\n3. CLI + yo los agrupo (Recomendado)\n4. Sí, de paso (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo. vamos\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2 gap 2: does the ledger keep the concerns of every round (recommended), or only the last round's, like memory?",
+          "answer": "Ledger completo (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "Aprobar (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

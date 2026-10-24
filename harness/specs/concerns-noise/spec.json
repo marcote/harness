@@ -1,0 +1,337 @@
+{
+  "id": "concerns-noise",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Stop concerns from flooding the backlog.",
+    "source": {
+      "quote": "Stop concerns from flooding the backlog."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The open concern count reflects real work, so the backlog is readable again, and new runs add only concerns someone must act on.",
+      "source": {
+        "quote": "the open concern count reflects real work, so the backlog is readable again, and new runs add only concerns someone must act on"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The implementer result has a required concerns array of strings and no other field for status notes.",
+      "file": "schemas/agents/implementer.schema.json",
+      "lines": [
+        7,
+        25
+      ],
+      "blob": "031a943d56d4c781c0c9d8e47287c10bf00e57fb"
+    },
+    {
+      "id": "F2",
+      "claim": "implementer.md says concerns are decisions later items must know and doubts about correctness.",
+      "file": "agents/implementer.md",
+      "lines": [
+        56,
+        56
+      ],
+      "blob": "92a4b5035d24c0d66d6d49fc8190baebe31f0592"
+    },
+    {
+      "id": "F3",
+      "claim": "record keeps the concerns of every impl file of the item, fix rounds included, without a resolved or not_applicable verdict, adds 'cannot verify:' notes of every review round and 'explorer could not find:' notes, and writes each as an open concern entry whose origin.by is '<item> implementer'.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        91,
+        199
+      ],
+      "blob": "f2ce18f33392c056dcb794be0a8172ded8754292"
+    },
+    {
+      "id": "F4",
+      "claim": "The final reviewer gets context, minor, out and prefix; minor lists only minor and skipped entries, so open concern entries of the run are never triaged.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        344,
+        356
+      ],
+      "blob": "4415fc62ea57f2756ede1120ac64307f87a15c6f"
+    },
+    {
+      "id": "F5",
+      "claim": "harness memory has the subcommands match, show, counts and minors, and none closes an entry.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        7,
+        23
+      ],
+      "blob": "f7e376ea323f6113de2ce2fe50e8b067c1e12d78"
+    },
+    {
+      "id": "F6",
+      "claim": "setStatus is the only writer of an entry status, and only record --fixed (minor, skipped) and approve (decision) call it.",
+      "file": "lib/memory.mjs",
+      "lines": [
+        71,
+        78
+      ],
+      "blob": "20ac859532cadf54f7ef9d144653e606180b1db2"
+    },
+    {
+      "id": "F7",
+      "claim": "reviewer.md asks one concern verdict per concern (resolved, finding, not_applicable); a concern it cannot judge reaches memory.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        51,
+        59
+      ],
+      "blob": "e7cd3266b8a0b67b8cd20a1b73df31059aae87ec"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "After delivery the session groups the 70 open concern entries with a reason each, the user approves, and the session closes them with harness memory close; the run does not triage them.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "later-f487e235 is closed by hand once this spec is delivered.",
+      "source": {
+        "quote": "Then close later-f487e235."
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness record"
+    },
+    {
+      "id": "U2",
+      "name": "run workflow final phase (workflows/run.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "harness memory close"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "agents",
+      "text": "A concern holds only what a later item or the user must act on; status notes go elsewhere or nowhere.",
+      "source": {
+        "quote": "a concern holds only what a later item or the user must act on; status notes go elsewhere or nowhere"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "agents",
+      "text": "Q1 of R1.Q1: the implementer result gets a notes field for status, which the ledger and the report keep and memory never gets, and implementer.md puts status in notes and only actionable items in concerns.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "Q1 of R1.Q1: only the concerns of the item's last round without a resolved or not_applicable verdict, and the cannot verify notes of its last review, reach memory.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "workflow",
+      "text": "A concern that the item's own later rounds, a dependent item or the final review settles does not stay open in memory.",
+      "source": {
+        "quote": "A concern that the item's own later rounds, a dependent item or the final review settles does not stay open in memory."
+      },
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "workflow",
+      "text": "Q2 of R1.Q1: the final reviewer gets the run's open concern entries, as it gets minor and skipped entries; those it finds resolved or not applicable close, and the others stay open.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "cli",
+      "text": "Q3 of R1.Q1: harness memory close <ids> --reason-file <file> sets each named entry to done and records the reason.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "cli",
+      "text": "Q4 of R1.Q1: a concern entry whose text comes from the reviewer or the explorer names that agent in origin.by instead of the implementer.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Status notes stay out of memory",
+      "surface": "U1",
+      "given": [
+        "an implementer file with notes ['Committed as abc1234, full suite passes'] and no concerns"
+      ],
+      "when": "harness record runs for the item",
+      "then": [
+        "the ledger record keeps the note",
+        "no concern entry is written"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Only the last round's concerns reach memory",
+      "surface": "U1",
+      "given": [
+        "an item whose round 0 implementer raised concern A and whose round 1 implementer raised concern B, with a cannot verify note in each review round and no verdicts"
+      ],
+      "when": "harness record runs after round 1",
+      "then": [
+        "concern B and the round 1 cannot verify note are open concern entries",
+        "concern A and the round 0 cannot verify note are not"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "The final review closes settled concerns",
+      "surface": "U2",
+      "given": [
+        "a run with open concern entries X and Y filed by W1"
+      ],
+      "when": "the final reviewer rules X resolved and gives Y no verdict",
+      "then": [
+        "X has status done",
+        "Y stays open"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "memory close closes named entries with a reason",
+      "surface": "U3",
+      "given": [
+        "open entries concern-a and concern-b and a reason file"
+      ],
+      "when": "harness memory close concern-a concern-b --reason-file <file> runs",
+      "then": [
+        "both entries have status done and hold the reason",
+        "an unknown id exits 2 and changes nothing"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Concern origin names its agent",
+      "surface": "U1",
+      "given": [
+        "a review round with a cannot verify note and an explorer file with a missing entry"
+      ],
+      "when": "harness record writes their concern entries",
+      "then": [
+        "the cannot verify entry has origin.by '<item> reviewer'",
+        "the explorer entry has origin.by '<item> explorer'"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Triaging the 70 open concern entries inside the run; the session triages them after delivery with harness memory close.",
+      "source": {
+        "decision": "D1"
+      }
+    },
+    {
+      "text": "Closing later-f487e235 inside the run.",
+      "source": {
+        "decision": "D2"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T03:31:32Z",
+    "sha256": "7c3cf036364a73210407c76151c8a4e23e7c569ba55891516d4e3792f94679e8",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Implementers use concerns as a status log ('Reverted the out-of-fence edits', 'Only test/transcription.test.mjs changed in this round', 'full suite passes'), ask for fence changes that are later resolved, and write 'cannot verify: ...' notes that a later item or the final review settles; the reviewer leaves many of them without a verdict, and record turns each into an open concern memory entry.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "The backlog now holds 70 open concerns, most of them noise, from runs as old as wire-agent-files and record-outcome-transcription.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "(3) The 70 open concern entries are triaged once: each one still true and actionable stays open, every other one closes with a reason.",
+      "label": "noise"
+    }
+  ]
+}

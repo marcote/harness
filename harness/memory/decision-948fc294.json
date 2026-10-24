@@ -1,0 +1,31 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "concerns-noise",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "schemas/agents/implementer.schema.json",
+    "agents/implementer.md",
+    "lib/cmd/record.mjs",
+    "schemas/ledger-record.schema.json",
+    "lib/render.mjs",
+    "test/record-files.test.mjs",
+    "test/s5-run.test.mjs",
+    "lib/cmd/memory.mjs",
+    "lib/memory.mjs",
+    "schemas/memory-entry.schema.json",
+    "test/s15-memory.test.mjs",
+    "workflows/run.mjs",
+    "agents/reviewer.md",
+    "test/support/wf-fixture.mjs",
+    "test/final-backlog.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "concerns-noise"
+  },
+  "id": "decision-948fc294"
+}
