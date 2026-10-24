@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "harness memory close closes an entry that is already closed and replaces its reason without a word. On 2026-10-24 parked-baf58283 and parked-e772d5f3 were closed by hand in 9dc2d9b with a reason naming the harness gap; a second close from another session overwrote that reason with a weaker one, and only a read of the release diff caught it. Wanted: harness memory close refuses, with exit 1 and before any write, an id whose entry is not open, naming each such id and its current status and reason, so a closed entry keeps the reason it was closed with. Test: closing an open entry and then closing it again with another reason exits 1 and the entry keeps the first reason; a call that mixes an open and a closed id changes nothing.",
+  "files": [
+    "lib/cmd/memory.mjs",
+    "lib/memory.mjs",
+    "test/s15-memory.test.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/memory.mjs:27-36 close checks only that each id exists, not that it is open",
+    "proto commits 9dc2d9b (first close) and e3a9280 (release, the overwritten reason restored by hand)"
+  ],
+  "origin": {
+    "by": "user decision"
+  },
+  "add_when": "Next small fix on proto, or the next spec that touches lib/cmd/memory.mjs.",
+  "id": "later-f6ad51e5"
+}
