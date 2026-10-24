@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runWorkflow } from './support/wf-stub.mjs';
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
 const WF = fileURLToPath(new URL('../workflows/spec-check.mjs', import.meta.url));
-test('S4: the coverage critics read check/coverage.json by path and n, labels keep {from, sentence, label} and unlabeled names n', async () => {
+test('S4: the coverage critics read check/coverage.json by path and n, labels carry {from, at, label} and unlabeled names n', async () => {
   const root = mkdtempSync(join(tmpdir(), 'spec check args '));
   mkdirSync(join(root, 'harness/specs/demo'), { recursive: true });
   const w = (f, x) => writeFileSync(join(root, f), JSON.stringify(x));
@@ -17,9 +17,9 @@ test('S4: the coverage critics read check/coverage.json by path and n, labels ke
   w('harness/specs/demo/spec.json', { id: 'demo', goal: { text: 'Validate.', source: { quote: 'validate the input' } }, out_of_scope: [{ text: 'A GUI.' }], requirements: [{ id: 'R1', text: 'Rejects bad input.', priority: 'must', source: { quote: 'validate the input' } }] });
   const a = JSON.parse(spawnSync(process.execPath, [BIN, 'args', 'spec-check', 'demo'], { cwd: root, encoding: 'utf8' }).stdout);
   assert.deepEqual(JSON.parse(readFileSync(a.coverage, 'utf8')), { uncited: [{ from: 'dictation', sentence: 'Hola a todos.' }, { from: 'dictation', sentence: 'Y que guarde un historial.' }], requirements: [{ id: 'R1', text: 'Rejects bad input.', priority: 'must' }], out_of_scope: ['A GUI.'] });
-  assert.deepEqual(a.uncited, [{ n: 1, from: 'dictation' }, { n: 2, from: 'dictation' }]);
-  const full = await runWorkflow(WF, a, { agent: async (prompt, o) => (o.agentType === 'harness:fidelity-judge' ? { id: 'R1', refuted: false, why: 'ok' } : JSON.parse(prompt.split('\n')[1]).n === 1 ? { sentence: 'Hola a todos.', label: 'noise' } : null) });
-  assert.deepEqual(full.result.labels, [{ from: 'dictation', sentence: 'Hola a todos.', label: 'noise' }]);
+  assert.deepEqual(a.uncited, [{ n: 1, from: 'dictation', at: 2 }, { n: 2, from: 'dictation', at: 3 }]);
+  const full = await runWorkflow(WF, a, { agent: async (prompt, o) => (o.agentType === 'harness:fidelity-judge' ? { id: 'R1', refuted: false, why: 'ok' } : JSON.parse(prompt.split('\n')[1]).n === 1 ? { label: 'noise' } : null) });
+  assert.deepEqual(full.result.labels, [{ from: 'dictation', at: 2, label: 'noise' }]);
   assert.deepEqual(full.result.unlabeled, [2]);
   const prompts = full.calls.filter((c) => c.fn === 'agent' && c.args[1].agentType === 'harness:coverage-critic').map((c) => c.args[0]);
   assert.deepEqual(JSON.parse(prompts[1].split('\n')[1]), { path: a.coverage, n: 2 });
@@ -38,7 +38,7 @@ function twoReqs() {
   const args = () => JSON.parse(spawnSync(process.execPath, [BIN, 'args', 'spec-check', 'demo'], { cwd: root, encoding: 'utf8' }).stdout);
   return { root, w, args };
 }
-const judge = async (prompt, o) => (o.agentType === 'harness:fidelity-judge' ? { id: JSON.parse(prompt.split('\n')[1]).id, refuted: false, why: 'ok' } : { sentence: 'x', label: 'noise' });
+const judge = async (prompt, o) => (o.agentType === 'harness:fidelity-judge' ? { id: JSON.parse(prompt.split('\n')[1]).id, refuted: false, why: 'ok' } : { label: 'noise' });
 
 test('S2: each fidelity-judge prompt carries the requirement id and its context file path and no source text, and fidelity-judge.md tells the judge to read it', async () => {
   const { args } = twoReqs();
@@ -94,4 +94,26 @@ test('S7: the spec-check args have the same byte count when the dictation senten
     return Buffer.byteLength(out);
   });
   assert.equal(sizes[0], sizes[1]);
+});
+
+// Run spec-check-args-202610241735 R6: the label sentence was the critic's copy, so a critic that dropped the period left
+// a label L12 never matches and the sentence uncited on every pass. The CLI now names each sentence by from and at.
+test('a critic that mangles its sentence still labels the exact sentence: labels carry from and at, coverage set reads the sentence from intent.json', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'spec check args '));
+  mkdirSync(join(root, 'harness/specs/demo'), { recursive: true });
+  const w = (f, x) => writeFileSync(join(root, f), JSON.stringify(x));
+  w('harness/constitution.json', { level: 'lite', profile: 'code' });
+  w('harness/specs/demo/intent.json', { dictation: 'Validate the input. Hola a todos.', rounds: [] });
+  w('harness/specs/demo/spec.json', { id: 'demo', goal: { text: 'Validate.', source: { quote: 'validate the input' } }, requirements: [{ id: 'R1', text: 'Rejects bad input.', priority: 'must', source: { quote: 'validate the input' } }] });
+  const cli = (...a) => spawnSync(process.execPath, [BIN, ...a], { cwd: root, encoding: 'utf8' });
+  const a = JSON.parse(cli('args', 'spec-check', 'demo').stdout);
+  const { result } = await runWorkflow(WF, a, { agent: async (p, o) => (o.agentType === 'harness:fidelity-judge' ? { id: 'R1', refuted: false, why: 'ok' } : { sentence: 'hola a todos', label: 'noise' }) });
+  assert.deepEqual(result.labels, [{ from: 'dictation', at: 2, label: 'noise' }]);
+  writeFileSync(join(root, 'labels.json'), JSON.stringify(result.labels));
+  assert.equal(cli('coverage', 'set', 'harness/specs/demo', 'labels.json').status, 0);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, 'harness/specs/demo/spec.json'), 'utf8')).coverage, [{ from: 'dictation', sentence: 'Hola a todos.', label: 'noise' }]);
+  assert.deepEqual(JSON.parse(cli('coverage', 'uncited', 'harness/specs/demo').stdout), []);
+  // An at past the sentences of its source is refused, not stored.
+  writeFileSync(join(root, 'labels.json'), JSON.stringify([{ from: 'dictation', at: 3, label: 'noise' }]));
+  assert.equal(cli('coverage', 'set', 'harness/specs/demo', 'labels.json').status, 1);
 });

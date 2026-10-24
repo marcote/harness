@@ -80,7 +80,7 @@ test('dictation becomes an approved spec through lint, judges, render and approv
     if (o.agentType === 'harness:fidelity-judge') return { id: data.id, refuted: data.id === 'R2', why: data.id === 'R2' ? 'The assumption names no author.' : 'Source asks about errors.' };
     // The critic reads its sentence from the coverage file by path and n, as the agent file says.
     const { sentence } = JSON.parse(readFileSync(data.path, 'utf8')).uncited[data.n - 1];
-    return { sentence, label: /historial/.test(sentence) ? 'lost_intent' : 'noise', ref: 'ignored' };
+    return { label: /historial/.test(sentence) ? 'lost_intent' : 'noise', ref: 'ignored' };
   };
   // /harness:spec builds each pass's args with harness args spec-check and writes the passed rows to fidelity.json between passes.
   const checkArgs = () => cli('args', 'spec-check', 'demo').json;
@@ -91,8 +91,8 @@ test('dictation becomes an approved spec through lint, judges, render and approv
   assert.equal(agents.filter((o) => o.agentType === 'harness:fidelity-judge' && o.model === 'sonnet').length, 2);
   assert.equal(agents.filter((o) => o.agentType === 'harness:coverage-critic').length, 2);
   assert.deepEqual(result.labels, [
-    { from: 'dictation', sentence: 'Hola a todos.', label: 'noise' },
-    { from: 'dictation', sentence: 'Y que guarde un historial.', label: 'lost_intent' },
+    { from: 'dictation', at: 4, label: 'noise' },
+    { from: 'dictation', at: 5, label: 'lost_intent' },
   ]);
 
   // /spec rewrites the refuted requirement and turns lost intent into an out-of-scope item (R120, R123).

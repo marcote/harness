@@ -48,7 +48,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 12. Act on the result:
     - Append each entry of `refuted` as `{id, refuted: true, why}` and each entry of `passed` unchanged to `.harness/specs/<slug>/fidelity.json` (an array; create it when missing). Rewrite each refuted requirement so its source supports it, or ask it as a grilling question when the source cannot.
     - Each `lost_intent` label becomes a requirement, a later requirement or an out-of-scope item. Set its `ref` to that requirement id or `/out_of_scope/<i>`.
-    - Write all labels as `[{from, sentence, label, ref?}]` to `.harness/specs/<slug>/coverage.json` and run `harness coverage set <dir> .harness/specs/<slug>/coverage.json`.
+    - Write all labels as `[{from, at, label, ref?}]`, as the workflow returned them plus `ref`, to `.harness/specs/<slug>/coverage.json` and run `harness coverage set <dir> .harness/specs/<slug>/coverage.json`. It reads each sentence from `intent.json` by `from` and `at`: never copy a sentence into a label.
     - `unjudged` requirements and `unlabeled` sentences had no answer: they go to the next pass.
     - Go back to step 10 until lint passes with no refuted requirement and nothing unjudged or unlabeled.
 
