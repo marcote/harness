@@ -154,17 +154,16 @@ test('S4: the goal word puts the run in goal mode, a resume without it stays the
   assert.equal(f.cli('args', 'run', 's', 'r-x', 'goal', 'full').code, 2);
 });
 
-test('harness args spec-check prints each requirement source text, previous verdicts and uncited sentences', () => {
+test('S1: harness args spec-check writes check/<id>.json per requirement with its source text, and the args carry only id, path and key', () => {
   const f = fixture();
-  mkdirSync(join(f.root, '.harness/specs/s'), { recursive: true });
-  f.w('.harness/specs/s/fidelity.json', [{ id: 'R1', refuted: false, key: 'k' }]);
   assert.equal(f.cli('args', 'spec-check', 's', 'fulll').code, 2);
   const r = f.cli('args', 'spec-check', 's');
   assert.equal(r.code, 0, JSON.stringify(r.out));
   const a = r.out;
   assert.equal(a.level, 'lite');
   assert.equal(a.requirements.length, 5);
-  assert.deepEqual(a.sources, {
+  const texts = Object.fromEntries(a.requirements.map((q) => [q.id, JSON.parse(readFileSync(q.path, 'utf8')).source_text]));
+  assert.deepEqual(texts, {
     R1: 'Sort the Columns by name.', // a quote names the text it comes from: the dictation...
     R2: 'Uppercase first, please.\nAmended by R2.Q1:\nQ: Stop W2: irreversible\nA: Allow the migration.', // ...or the answer that holds it
     R3: 'header is Object.keys(rows[0]).\nNames are ASCII.',
@@ -172,9 +171,13 @@ test('harness args spec-check prints each requirement source text, previous verd
     // An answer carries its question: "agree with the recommendations" means nothing without it (a spec in proto, 2026-10-11).
     R5: 'Q: Case?\nA: Uppercase first, please.',
   });
+  const r1 = JSON.parse(readFileSync(a.requirements[0].path, 'utf8'));
+  assert.deepEqual([r1.id, r1.text, r1.source], ['R1', 'Sorts by name.', { quote: 'sort the columns' }]);
+  assert.ok(a.requirements.every((q) => Object.keys(q).join() === 'id,path,key' && q.path.startsWith('/') && q.path.endsWith(`/check/${q.id}.json`)));
+  assert.equal(a.sources, undefined);
+  assert.equal(a.previous, undefined);
   assert.equal(a.out_of_scope, undefined);
   assert.deepEqual(JSON.parse(readFileSync(a.coverage, 'utf8')).out_of_scope, ['locale']);
-  assert.deepEqual(a.previous, [{ id: 'R1', refuted: false, key: 'k' }]);
   assert.ok(Array.isArray(a.uncited));
   assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
 });

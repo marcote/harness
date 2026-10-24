@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, WebFetch
 model: sonnet
 ---
 
-You get one requirement and its source: a dictation quote, a grilling answer, a decision, an assumption or a fact with its ref. Try to refute that the source supports the requirement.
+You get a requirement id and the path of a JSON file. Read the file: it holds `{id, text, source, source_text}`, the requirement, its source and the full source text. The source is a dictation quote, a grilling answer, a decision, an assumption or a fact with its ref. Try to refute that the source supports the requirement.
 
 - Refuted: the source says something else, says less (the requirement adds scope, a number or a constraint the source lacks), or does not exist.
 - Not refuted: a careful reader of the source alone would write this requirement.
