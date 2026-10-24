@@ -388,7 +388,8 @@
           "kind": {
             "enum": [
               "conflict",
-              "gap"
+              "gap",
+              "note"
             ]
           },
           "requirement": {
@@ -405,7 +406,10 @@
           {
             "properties": {
               "kind": {
-                "const": "gap"
+                "enum": [
+                  "gap",
+                  "note"
+                ]
               }
             }
           },

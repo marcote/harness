@@ -25,3 +25,11 @@ test('S3: the goal skill follows the spec, plan and run skills in order with its
   // The feature is goal mode, never auto mode (D4).
   assert.doesNotMatch(skill, /auto mode/);
 });
+
+test('S2: plan step 6 lists a note without asking and the goal skill stops on a gap, not on a note', () => {
+  const plan = readFileSync(join(ROOT, 'skills/plan/SKILL.md'), 'utf8');
+  const goal = readFileSync(join(ROOT, 'skills/goal/SKILL.md'), 'utf8');
+  assert.match(plan, /a `note` needs none, so list it without asking/);
+  assert.match(goal, /kind `gap` stops goal mode/);
+  assert.match(goal, /kind `note` does not stop goal mode/);
+});

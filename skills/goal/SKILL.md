@@ -18,7 +18,7 @@ Follow those skills as written, with only the overrides below. Their steps are n
 
 ## Overrides
 
-- Recommended answers. Each question those skills put to the user (a grilling question, a multiple-choice question, gate 1, gate 2, split or keep) takes its recommended answer instead. Write that answer with the Write tool to a file under `.harness/tmp/` and append it as the skill says, adding `--auto`: `harness intent append <dir> --phase <phase> --q-file <file> --answer-file <file> --auto`. A question with no recommended answer stops goal mode: ask the user and wait.
+- Recommended answers. Each question those skills put to the user (a grilling question, a multiple-choice question, gate 1, gate 2, split or keep) takes its recommended answer instead. Write that answer with the Write tool to a file under `.harness/tmp/` and append it as the skill says, adding `--auto`: `harness intent append <dir> --phase <phase> --q-file <file> --answer-file <file> --auto`. A question with no recommended answer stops goal mode: ask the user and wait. A flag of kind `note` does not stop goal mode.
 - Grilling (spec step 4 and step 7): build rounds until the frontier is empty, whatever `grilling[<level>].rounds` says. Each question of a round takes its recommended answer, appended with `--auto`.
 - Gate 1 (spec step 14): the auto message approves. Run `harness approve spec <dir> --by <round id of that auto message>`.
 - Plan lint (plan step 5): a P15 failure takes split. After 3 failed passes, each question takes its recommended answer. A spec gap stops goal mode: tell the user as plan step 5 says and wait.

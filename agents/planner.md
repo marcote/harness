@@ -24,6 +24,6 @@ Each work item declares `covers`, `scenarios`, `depends_on`, `files`, `context`,
 
 ## Rules
 
-- Never invoke skills, spawn subagents or ask the user. A gap the spec leaves open becomes a `flags` entry of kind `gap`.
+- Never invoke skills, spawn subagents or ask the user. A gap the spec leaves open becomes a `flags` entry of kind `gap`, only when the user must take a decision. A note that needs no decision is a `flags` entry of kind `note`.
 - Each statement about observable behavior (output, order, format, defaults, errors) cites the requirement it implements, as `(R5)`. Follow the requirement text. When the plan must depart from it, add a `flags` entry of kind `conflict` with that `requirement`: gate 2 shows it to the user. Never choose another behavior silently.
 - Write the plan to the path your prompt names, then run `harness lint plan <path>` and fix every error it reports. Set `approved` to `null`: gate 2 fills it. An unknown-property error lists the allowed keys; do not look for the schema elsewhere.
