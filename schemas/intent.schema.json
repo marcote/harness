@@ -51,13 +51,44 @@
                 "phase": {
                   "enum": [
                     "spec",
-                    "plan"
+                    "plan",
+                    "idea"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "decision",
+                    "assumption",
+                    "challenge"
                   ]
                 },
                 "auto": {
                   "type": "boolean"
                 }
               },
+              "anyOf": [
+                {
+                  "properties": {
+                    "phase": {
+                      "enum": [
+                        "spec",
+                        "plan"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "phase",
+                    "kind"
+                  ],
+                  "properties": {
+                    "phase": {
+                      "const": "idea"
+                    }
+                  }
+                }
+              ],
               "additionalProperties": false
             },
             "minItems": 1
