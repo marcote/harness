@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger goal-polish-202610240254/W3"
+  ],
+  "origin": {
+    "by": "W3 review",
+    "run": "goal-polish-202610240254",
+    "item": "W3"
+  },
+  "kind": "minor",
+  "text": "test/final-backlog.test.mjs:66 review_focus (test_in W3): a skipped entry sent to backlog is accepted by record --backlog and not re-triaged on resume. No test covers the skipped case; S8 covers only minors. Code path is shared and looks correct.",
+  "files": [
+    "test/final-backlog.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-3c016f21"
+}
