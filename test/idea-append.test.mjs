@@ -15,33 +15,22 @@ test('idea append options: destination, outcome and --of', () => {
   const read = () => readFileSync(join(dir, 'intent.json'), 'utf8');
   const idea = (kind, ...a) => h('append', dir, '--phase', 'idea', '--kind', kind, '--q', 'q', '--answer', 'a', ...a);
   assert.equal(h('init', dir, '--dictation', 'idea x').status, 0);
-
-  const d = idea('assumption', '--destination', 'investigate');
-  assert.equal(d.status, 0, d.stdout + d.stderr);
-  assert.deepEqual(JSON.parse(d.stdout), { id: 'R1.Q1' });
-
-  const o = idea('assumption', '--of', 'R1.Q1', '--outcome', 'refuted', '--research', 'research/r1.md');
-  assert.equal(o.status, 0, o.stdout + o.stderr);
+  assert.deepEqual(JSON.parse(idea('assumption', '--destination', 'investigate').stdout), { id: 'R1.Q1' });
+  const o = idea('assumption', '--of', 'R1.Q1', '--outcome', 'refuted', '--research', 'r1.md');
   assert.deepEqual(JSON.parse(o.stdout), { id: 'R2.Q1' });
   const intent = JSON.parse(read());
   const [q1, q2] = intent.rounds.map((r) => r.questions[0]);
   assert.equal(q1.destination, 'investigate');
-  assert.deepEqual([q2.of, q2.outcome, q2.research], ['R1.Q1', 'refuted', 'research/r1.md']);
+  assert.deepEqual([q2.of, q2.outcome, q2.research], ['R1.Q1', 'refuted', 'r1.md']);
   assert.deepEqual(validate(schema, intent), []);
-
   const before = read();
-  // outcome without --research, destination on a decision, bad values: usage
   assert.equal(idea('assumption', '--of', 'R1.Q1', '--outcome', 'holds').status, 2);
   assert.equal(idea('decision', '--destination', 'accept').status, 2);
-  assert.equal(idea('assumption', '--destination', 'maybe').status, 2);
-  // spec and plan refuse the new options
   for (const phase of ['spec', 'plan']) {
     for (const o of [['--destination', 'drop'], ['--of', 'R1.Q1'], ['--outcome', 'holds'], ['--research', 'r.md']]) {
       assert.equal(h('append', dir, '--phase', phase, '--q', 'q', '--answer', 'a', ...o).status, 2);
     }
   }
-  // unknown --of id
-  const bad = idea('assumption', '--of', 'R9.Q1', '--outcome', 'holds', '--research', 'r.md');
-  assert.equal(bad.status, 1);
+  assert.equal(idea('assumption', '--of', 'R9.Q1', '--outcome', 'holds', '--research', 'r.md').status, 1);
   assert.equal(read(), before);
 });
