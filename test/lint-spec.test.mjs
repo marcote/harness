@@ -165,3 +165,17 @@ test('S3: harness lint spec gives an L9 warning at /amendments/0/change for \'Wi
   assert.equal(w[0].pointer, '/amendments/0/change');
   assert.deepEqual(run('Each CLI command prints 1 JSON object on stdout and exits 0 or 1.'), []);
 });
+
+test('S5: L3 fails only the must requirement without scenarios, not the one with no_scenario nor the later one', () => {
+  const f = fails((s) => {
+    const r = s.requirements[0];
+    s.requirements = [
+      { ...r, id: 'R1', scenarios: [], no_scenario: 'R1.Q1: no test possible' },
+      { ...r, id: 'R2', scenarios: [], priority: 'later', add_when: 'After launch' },
+      { ...r, id: 'R3', scenarios: [] },
+    ];
+    s.scenarios[0].id = 'S1';
+    s.requirements[2].scenarios = [];
+  }).filter((x) => x.message === 'requirement has no scenario');
+  assert.deepEqual(f.map((x) => x.pointer), ['/requirements/2/scenarios']);
+});

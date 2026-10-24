@@ -257,6 +257,10 @@
               "later"
             ]
           },
+          "no_scenario": {
+            "type": "string",
+            "minLength": 1
+          },
           "add_when": {
             "type": "string",
             "minLength": 1
