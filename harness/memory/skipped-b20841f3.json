@@ -15,5 +15,6 @@
     "test/idea-spec-skill.test.mjs",
     "skills/spec/SKILL.md"
   ],
-  "id": "skipped-b20841f3"
+  "id": "skipped-b20841f3",
+  "reason": "Already delivered by W13 of run idea-core-202610241934: skills/goal/SKILL.md:22 stops goal mode on a not-ready idea and shows the open ids of its card. W12 filed this skip before W13 merged."
 }

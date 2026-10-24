@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger idea-core-202610241934/W10"
   ],
@@ -14,5 +14,6 @@
     "skills/idea/SKILL.md"
   ],
   "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
-  "id": "minor-cc0378eb"
+  "id": "minor-cc0378eb",
+  "reason": "Fixed by hand after run idea-core-202610241934: skills/idea/SKILL.md step 13 numbers the challenger file by the count of challenge-*.json files already in the idea dir plus 1, not by the card's passes, so a pass with 0 challenges no longer gets overwritten. test/idea-skill.test.mjs pins the rule (fails on the old text)."
 }
