@@ -346,10 +346,10 @@ async function finalPhase() {
   const approved = previousOf.final?.stop?.class === 'review' && previousOf.final.resolution;
   if (!approved) {
     const base = fork ?? planBase;
-    // R3: the final reviewer triages the open minor entries of the run by memory id; each memory file holds the text.
+    // R3: the final reviewer triages the open minor or skipped entries of the run by memory id; each memory file holds the text.
     const { ids, final: left } = (await finalCli('memory', 'minors', run)).out;
     const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
-    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog.`, { context: contextOf('final'), minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-' },
+    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor or skipped memory entry by its id: to fix or to backlog.`, { context: contextOf('final'), minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-' },
       opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
     const files = ['review-0.json'];
     files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));
