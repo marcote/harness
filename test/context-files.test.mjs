@@ -19,26 +19,19 @@ test('S3: each agent payload names its context file and carries no requirement, 
   const issue = { severity: 'Important', file: 'W1.mjs', line: 1, what: 'vague name' };
   let finals = 0;
   const { calls, stub } = agents(fx.dir, {
-    // The first implementer asks for context (explorer); the review never converges (adjudicator); the final review finds one issue (final fix wave).
     implement: (d) => (d.fix_round || d.item.id === 'final' || calls.some((c) => c.type === 'explorer') ? undefined : { status: 'NEEDS_CONTEXT', concerns: ['where is X'], skipped: [] }),
     review: () => ({ issues: [issue] }),
     final: () => (finals++ ? {} : { issues: [issue] }),
   });
   const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions, principles }), stub);
   assert.equal(result.status, 'done');
-  const labels = { implement: 'implement:W1', reviewer: 'review:W1', refuter: 'W1:refute', adjudicator: 'adjudicate:W1', explorer: 'explore:W1', finalReviewer: 'final:review', finalFix: 'final:fix' };
-  for (const label of Object.values(labels)) {
-    const c = calls.find((x) => x.label === label || x.label.startsWith(label));
+  for (const label of ['implement:W1', 'review:W1', 'W1:refute', 'adjudicate:W1', 'explore:W1', 'final:review', 'final:fix']) {
+    const c = calls.find((x) => x.label.startsWith(label));
     assert.ok(c, label);
-    // then 0: the payload names the file and holds no spec text.
-    assert.equal(c.payload.context, join(fx.dir, `.harness/runs/r1/context/${label.endsWith('final:review') || label === 'final:fix' ? 'final' : 'W1'}.json`), label);
+    assert.equal(c.payload.context, join(fx.dir, `.harness/runs/r1/context/${label.startsWith('final') ? 'final' : 'W1'}.json`), label);
     for (const k of ['item', 'goal', 'decisions', 'requirements', 'outcomes', 'scenarios', 'principles', 'out_of_scope', 'review_focus', 'commands']) assert.equal(k in c.payload, false, `${label} ${k}`);
     for (const text of [requirements[0].text, decisions[0].text, 'review rule text', 'verify rule text']) assert.ok(!c.prompt.includes(text), `${label} ${text}`);
-    // then 1: the file holds the spec text the agent got inline before.
     const file = JSON.parse(readFileSync(c.payload.context, 'utf8'));
-    assert.equal(file.goal, goal, label);
-    assert.deepEqual(file.decisions, decisions, label);
-    assert.deepEqual(file.requirements, [{ id: 'R1', text: requirements[0].text }], label);
-    assert.deepEqual(file.principles.map((p) => p.id), ['P1', 'P2'], label);
+    assert.deepEqual([file.goal, file.decisions, file.requirements, file.principles.map((p) => p.id)], [goal, decisions, [{ id: 'R1', text: requirements[0].text }], ['P1', 'P2']], label);
   }
 });
