@@ -8,9 +8,9 @@ worktree, its own tests and its own review before it reaches your trunk. You mak
 recorded, checked and reported.
 
 ```
-/harness:onboard   →   /harness:spec   →   /harness:plan   →   /harness:run
-  once per repo          gate 1: you         gate 2: you          builds, reviews,
-                         approve the spec    approve the plan     merges, reports
+/harness:onboard   →  [/harness:idea]  →   /harness:spec   →   /harness:plan   →   /harness:run
+  once per repo        optional: is it      gate 1: you         gate 2: you          builds, reviews,
+                       worth building?      approve the spec    approve the plan     merges, reports
 ```
 
 <p align="center"><img src="docs/img/spec-gate.png" width="760" alt="Gate 1: the spec page, with the traceability map from outcomes to scenarios to requirement areas"></p>
@@ -52,8 +52,15 @@ claude-h          # start Claude Code with the plugin, in auto permission mode
 /harness:run stats
 ```
 
-Not sure the idea is worth building yet? Start with `/harness:idea <idea>`: it challenges the premise, offers smaller
-versions and settles each assumption with you, then `/harness:spec <slug>` continues from it.
+Not sure the idea is worth building yet? Start with `/harness:idea <idea>`. It asks whether to build it and which
+version, one decision at a time, and gives each load-bearing assumption a destination: research it, accept the risk, or
+drop it. Then a challenger agent that never saw the conversation reads the idea and the code and pushes back. The idea
+never writes code. `/harness:spec <slug>` continues from it and cites your idea answers by id. An idea you drop keeps
+its record with your reason. In the first real session, 3 challenger passes cut a 4-piece feature down to a 1-item patch.
+
+Know what you want and trust the recommended answers? `/harness:goal <dictation>` runs spec, plan and run in one
+session. It takes each recommended answer itself and marks it `auto` in `intent.json`. It stops once, before the trunk
+moves, so you can approve or revert the whole result with every auto decision listed.
 
 Run sessions in **auto** permission mode: the run spawns many agents, and a permission prompt stalls one you cannot see.
 harness coexists with other plugins and never changes your user settings.
@@ -142,8 +149,9 @@ Small things a run decides not to do (a minor finding, a skipped idea, a concern
 | path | committed | what |
 |---|---|---|
 | `harness/constitution.json` | yes | principles, commands, trunk, level, parallelism |
-| `harness/specs/<slug>/` | yes | `intent.json` (your words, verbatim), `spec.json`, `plan.json`, `spec.html`, `plan.html`, `delivered.json` |
+| `harness/specs/<slug>/` | yes | `intent.json` (your words, verbatim, idea rounds included), `spec.json`, `plan.json`, `spec.html`, `plan.html`, `delivered.json`, or `discarded.json` for a dropped idea |
 | `harness/memory/`, `lessons.jsonl`, `proposals.json` | yes | the backlog, retro lessons and pending proposals |
+| `harness/glossary.json` | yes | the terms your answers settled, and the words to avoid |
 | `.harness/` | no (git-ignored) | worktrees, run dirs (ledger, diffs, `report.html`, tokens), temp files |
 
 Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a run needs to `.claude/settings.json`.
@@ -165,12 +173,16 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 | `workflows/` | `run.mjs` and `spec-check.mjs` (no file system: they call the CLI through runner agents) |
 | `bin/`, `lib/` | the `harness` CLI: `lib/cmd/<command>.mjs` per command, stdlib only |
 | `schemas/`, `baseline/` | JSON Schemas, lint rules, levels, retro patterns, baseline constitution |
-| `specs/harness/` | harness's own intent, spec and plan: every decision behind it, built with itself |
+| `specs/harness/` | the bootstrap intent, spec and plan of harness (October 2026) |
+| `harness/specs/` | every later change to harness, each built with harness itself: 23 delivered specs, 1 discarded idea |
 | `test/` | `npm test` (node:test, no dependencies) |
 
 ## Status
 
 Version 0.5.3. Validated by 30 live runs and 4 review rounds, with 260 tests (see [CHANGELOG](CHANGELOG.md)).
+
+Feature freeze since 0.5.3: the next releases fix bugs found in real use, each with a failing test first. New ideas go
+to `harness/memory/` as `later` entries with their "add when" condition.
 
 Known limits:
 
