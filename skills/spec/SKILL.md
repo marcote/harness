@@ -2,7 +2,7 @@
 name: spec
 description: Turns a dictation or a backlog id into an approved spec.json through grilling, lint, fidelity and coverage checks and gate 1.
 disable-model-invocation: true
-argument-hint: "<dictation | backlog id> [lite|full|ultra]"
+argument-hint: "<dictation | backlog id | idea slug> [lite|full|ultra]"
 ---
 
 Write and approve one spec. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language; spec.json, glossary.json and intent questions are in English, answers stay verbatim.
@@ -17,7 +17,11 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 2. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The rest is the dictation; when it is empty, ask the user what to build or which spec to change. When the rest is only a memory entry id, run `harness memory show <id>` and use its `dictation` as the dictation, its `evidence` as starting facts, and its `files` (when present) as the files to read first and to pass to `harness memory match`. When the rest is only a path to a `.dictation.json` file (an accepted harness proposal, often from another repo), read it and use its `dictation` as the dictation and its `evidence` as starting facts.
 3. Delivered spec: when the first word of the rest is the slug of a dir with a `delivered.json`, that spec is history (its run reached the trunk). Tell the user, and offer a new spec for the change (the rest after the slug is its dictation, under a new slug; it may supersede the old spec's decisions) or cancel.
    Amend mode: when the first word of the rest is the slug of a dir `harness/specs/<slug>` that has a `spec.json` and no `delivered.json`, the spec dir is that dir and the words after the slug are the amendment (ask for it when there are none). Run `harness intent append <dir> --phase spec --q "Amend" --answer-file <file with the amendment verbatim>`. Grill only what the amendment leaves open (steps 5 to 8). Then edit `spec.json` in place: a changed requirement gets `amended_by` with the returned id, a new item gets `source: {"answer": <id>}`, unchanged items stay as they are, and `approved` becomes `null`. Go to step 10.
-   When the first word is the slug of a dir with an `intent.json` but no `spec.json` (an interrupted spec), ask: continue it (keep its `intent.json`, skip `intent init`, go on from step 5) or start a new spec under another slug.
+   When the first word is the slug of a dir with a `discarded.json`, that idea was discarded: tell the user its `reason` and do not continue it. A new spec takes another slug.
+   When the first word is the slug of a dir with an `intent.json` but no `spec.json`, run `harness intent card <dir>`.
+   - `rounds` 0: an interrupted spec. Ask: continue it (keep its `intent.json`, skip `intent init`, go on from step 5) or start a new spec under another slug.
+   - `rounds` above 0 and `ready` true: an idea that is ready. Continue it without a question: keep its `intent.json`, skip `intent init`, go on from step 5.
+   - `rounds` above 0 and `ready` false: an idea that is not ready. Show the ids in `assumptions.ids` and `challenges.ids` (the open items) and ask: go back to `/harness:idea <slug>` (recommended) or continue.
    When the first word is not such a slug and `harness/specs/` has dirs with a `spec.json`, ask 1 multiple-choice question before anything else: an amendment of one of those specs (list each slug without a `delivered.json`) or a new spec. For an amendment, the whole rest is the amendment: continue as amend mode above.
    Otherwise pick a short kebab-case slug. The spec dir is `harness/specs/<slug>`. Run `harness intent init <dir> --dictation-file <file>` with the dictation verbatim in that file.
 4. Read `${CLAUDE_PLUGIN_ROOT}/baseline/levels.json`: `grilling[<level>].rounds` caps the grilling rounds (null means until the frontier is empty).
@@ -25,15 +29,16 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 ## Grill
 
 5. Read the code the dictation touches. Each fact you find gets file, lines and git blob (`git hash-object <file>`).
-6. When the facts name files, run `harness memory match <files of the facts>`. Round 1 opens with the open entries, active decisions and fresh facts it returns.
-7. Grill the user as [grilling.md](grilling.md) says. Append each user reply verbatim with `harness intent append <dir> --phase spec --q-file <file with the numbered questions it answers> --answer-file <file with the reply>`. The returned id (`R<n>.Q1`) is the `answer` source for what that reply settles.
+6. When the facts name files, run `harness memory match <files of the facts>`. Round 1 opens with the open entries, active decisions and fresh facts it returns, except each entry whose id appears in the `q` text of an idea-phase question of `intent.json`: the idea already asked it.
+7. Grill the user as [grilling.md](grilling.md) says. Do not ask again what an idea-phase answer settled. Append each user reply verbatim with `harness intent append <dir> --phase spec --q-file <file with the numbered questions it answers> --answer-file <file with the reply>`. The returned id (`R<n>.Q1`) is the `answer` source for what that reply settles.
 8. Each term a reply resolves goes to `harness/glossary.json`, an array of `{term, avoid}`: read the file, add or update that term with the words to avoid, write it back.
 
 ## Write
 
 9. Write `<dir>/spec.json` to `${CLAUDE_PLUGIN_ROOT}/schemas/spec.schema.json`, with `level` set to this call's level, `constitution_version` from the constitution and `approved: null`.
    - `surfaces`: each thing a user or another program touches, such as a CLI, a module or an endpoint, as `{"id": "U<n>", "name"}`. Each scenario names its `surface`: its acceptance test runs through it.
-   - Each decision, requirement and out-of-scope item has exactly 1 source: a verbatim `quote` of the dictation, an `answer` id, a `fact`, an `assumption` or a `decision`.
+   - Each decision, requirement and out-of-scope item has exactly 1 source: a verbatim `quote` of the dictation, an `answer` id (an idea-phase answer id counts), a `fact`, an `assumption` or a `decision`.
+   - `assumptions`: each assumption whose idea round has destination `accept` is a `spec.assumptions` entry `{id, text, risk, signal, source: {"answer": <that round id>}}`, with the risk and signal from that answer. It is never a `must` requirement.
    - A quote- or answer-sourced requirement is `must`. An assumption-sourced one is `later` with `add_when`. Only the user moves a requirement to later.
    - A requirement that breaks a principle gets an amendment naming that principle.
    - A decision that replaces an active decision lists it in `supersedes` as `<slug>:<Dn>`.
