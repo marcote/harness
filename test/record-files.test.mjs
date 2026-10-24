@@ -17,6 +17,7 @@ const important = { id: 'W1-r0-1', severity: 'Important', file: 'a.mjs', line: 3
 const minor = { id: 'W1-p0-1', severity: 'Minor', file: 'b.mjs', line: 1, what: 'drop the helper' };
 const impl = { status: 'DONE', concerns: ['c1'], skipped: [{ what: 's1', add_when: 'a1' }] };
 const ledger = (dir) => readFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const memoryOf = (dir) => readdirSync(join(dir, 'harness/memory')).map((f) => JSON.parse(readFileSync(join(dir, 'harness/memory', f), 'utf8')));
 
 test('record builds the outcome from the named files only and prints only ids', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness record files '));
@@ -251,4 +252,33 @@ test('S7: memory minors leaves out entries the final triaged and final-origin en
   assert.equal(r.code, 0, JSON.stringify(r.out));
   assert.deepEqual(ledger(dir)[0].backlog, ['minor-m2']);
   assert.deepEqual(cli(dir, 'memory', 'minors', 'r1').out, { ids: ['minor-m1'], final: ['minor-m3'] });
+});
+
+test('S2: record after round 1 writes concern B and the round 1 cannot verify note as open concerns, and not concern A nor the round 0 note', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record last round '));
+  put(dir, {
+    'impl-0-1.json': { status: 'DONE', concerns: ['concern A'], skipped: [] },
+    'impl-1-1.json': { status: 'DONE', concerns: ['concern B'], skipped: [] },
+    'review-0.json': { ...review([]), cannot_verify: ['note 0'] },
+    'review-1.json': { ...review([]), cannot_verify: ['note 1'] },
+  });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json,impl-1-1.json',
+    '--round', 'review-0.json', '--round', 'review-1.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  const texts = memoryOf(dir).filter((e) => e.kind === 'concern').map((e) => e.text).sort();
+  assert.deepEqual(texts, ['cannot verify: note 1', 'concern B']);
+  assert.deepEqual(ledger(dir)[0].concerns.sort(), ['cannot verify: note 0', 'cannot verify: note 1', 'concern A', 'concern B']);
+});
+
+test('S5: a cannot verify entry has origin.by W1 reviewer and an explorer entry has origin.by W1 explorer', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record origin '));
+  put(dir, {
+    'impl-0-1.json': { status: 'DONE', concerns: ['own concern'], skipped: [] },
+    'explore-0.json': { facts: [], missing: ['the loader'] },
+    'review-0.json': { ...review([]), cannot_verify: ['perf'] },
+  });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json', '--explore', 'explore-0.json', '--round', 'review-0.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  const by = Object.fromEntries(memoryOf(dir).filter((e) => e.kind === 'concern').map((e) => [e.text, e.origin.by]));
+  assert.deepEqual(by, { 'own concern': 'W1 implementer', 'cannot verify: perf': 'W1 reviewer', 'explorer could not find: the loader': 'W1 explorer' });
 });
