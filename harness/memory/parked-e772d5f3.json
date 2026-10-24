@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger spec-check-args-202610241735/W1"
   ],
@@ -19,5 +19,6 @@
     "test/s3-spec.test.mjs"
   ],
   "add_when": "the next item that touches workflows/spec-check.mjs or test/spec-check-args.test.mjs, or when the test-ratio allowance has room",
-  "id": "parked-e772d5f3"
+  "id": "parked-e772d5f3",
+  "reason": "Fixed by the final wave of run spec-check-args-202610241735 (commit b2f8480): test/spec-check-args.test.mjs S4 now stubs a critic that returns nothing for sentence 2 of 2 and asserts labels and unlabeled [2]. Closed by hand: the final wave closes minor and skipped entries, not parked ones."
 }
