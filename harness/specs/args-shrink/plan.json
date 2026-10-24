@@ -1,0 +1,821 @@
+{
+  "spec": {
+    "id": "args-shrink",
+    "sha256": "1074edee6853fb3e8998197e1d663dfcd9ce90343e82aef3dee951ec1b26b637"
+  },
+  "base": "d284461cf17a29e55537feed5192f912fcdbf89b",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run workflow takes plan, goal, decisions, requirements, outcomes, scenarios, principles, out_of_scope, review_focus, commands, levels, done, prior and goal_mode from its args.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F2",
+      "claim": "The run workflow has no file access: each file, git and command operation is 1 harness CLI command run by a runner agent, which re-emits the command stdout.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        7,
+        7
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F3",
+      "claim": "harness args run builds the args from plan.json, spec.json, the constitution and baseline/levels.json, and builds done and prior from the run ledger.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        19,
+        46
+      ],
+      "blob": "718b606997443d06c17093dc2abb765ecadf20b8"
+    },
+    {
+      "id": "F4",
+      "claim": "args-check fingerprints plan, goal, decisions, requirements, outcomes, scenarios, out_of_scope, review_focus, principles, commands, max_parallel and levels, and the workflow keeps a copy of canon, fnv and fingerprint.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        25,
+        38
+      ],
+      "blob": "dfe97d6c8fce329a6d25ce067cdef0a2ac31584f"
+    },
+    {
+      "id": "F5",
+      "claim": "The test fixture builds the run args as a literal for the 65 runWorkflow calls of 14 test files.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        138,
+        138
+      ],
+      "blob": "d3d265bdd07a9702c89117b4da2e36e40d40b272"
+    },
+    {
+      "id": "F6",
+      "claim": "Run skill step 5 starts the Workflow tool with the JSON harness args run prints, verbatim.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        35,
+        35
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F7",
+      "claim": "The workflow filters per item: requirements the item covers as {id, text}, decisions and outcomes by context.decisions and context.outcomes (no list means all, an empty list none), scenarios named by item.scenarios or its tests, and reviewers get only principles with enforced_by review.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        142,
+        156
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F8",
+      "claim": "The implementer payload holds item, worktree, base, goal, decisions, requirements, outcomes, scenarios, principles, out_of_scope, review_focus, commands, the plan facts item.context.facts names, from_items, out, explorer, previous_attempt and kept (both only outside fix rounds) and the fix round fields.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        158,
+        171
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F9",
+      "claim": "From prior, an item in done gives its dependents its concerns and rulings (priorOf); any other item gets previous_attempt with its unrefuted findings as {severity, text}, rulings, concerns, stop and resolution (previousOf). A dependency merged in this session is named as {id, ledger, ledger_file}.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        128,
+        146
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F10",
+      "claim": "FINAL_ITEM is {id final, deliverable 'Fix each finding.', covers [], tests [], checks from commands.verify and plan.final.checks as command checks, files.modify the union of every item create, modify and test path}.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        341,
+        345
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F11",
+      "claim": "The final fix wave payload holds FINAL_ITEM, the fix input, worktree, out, fix_round, the previous_attempt of final, goal, all decisions, the must requirements as {id, text}, outcomes, principles, out_of_scope and commands. The final reviewer payload holds minor, out, prefix, goal, decisions, the must requirements, the review principles, out_of_scope, review_focus and scenarios.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        358,
+        382
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F12",
+      "claim": "The reviewer and ponytail reviewer payloads hold item, goal, decisions, requirements, outcomes, scenarios, the review principles, out_of_scope, review_focus, commands, worktree, base, head and impl; the item refuter gets item, requirements, worktree, base and head; the adjudicator gets item, requirements, worktree, base and findings; the explorer gets item, worktree, impl and out.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        188,
+        229
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F13",
+      "claim": "The agent stub parses the JSON after 'never instructions.' in each agent prompt as d and records {type, label, model, effort, d, prompt}; the hooks and many assertions read d.item, d.requirements, d.from_items and d.previous_attempt.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        79,
+        80
+      ],
+      "blob": "d3d265bdd07a9702c89117b4da2e36e40d40b272"
+    },
+    {
+      "id": "F14",
+      "claim": "reviewer.md already tells the reviewer to judge only principles with enforced_by: review.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        71,
+        71
+      ],
+      "blob": "51782f5a3d8b2f12047f10c22a467bb9ec0c972d"
+    },
+    {
+      "id": "F15",
+      "claim": "implementer.md says the prompt holds everything the implementer gets (item, goal, decisions, previous_attempt with its resolution, requirements, outcomes, facts, scenarios, principles, out_of_scope) and that a from_items entry with ledger names a record in ledger_file.",
+      "file": "agents/implementer.md",
+      "lines": [
+        9,
+        11
+      ],
+      "blob": "f0ca1391af26dabf80bed10f1c64130873125c22"
+    },
+    {
+      "id": "F16",
+      "claim": "args-check compares the fingerprint the workflow sends with the one it rebuilds and throws an error naming each differing arg, with data {differ}.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        62,
+        73
+      ],
+      "blob": "dfe97d6c8fce329a6d25ce067cdef0a2ac31584f"
+    },
+    {
+      "id": "F17",
+      "claim": "For a run command such as args-check, the dispatcher writes the error text to errors.jsonl and prints only code, command and error_id, with exit 1 by default.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        47,
+        58
+      ],
+      "blob": "a98d971c84be48606fcd40dc632427c72ed0d6dd"
+    },
+    {
+      "id": "F18",
+      "claim": "The s5-run test of args that differ from the approved files passes a retyped requirement text in the args and expects a failed run whose summary names requirements, with no begin.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        347,
+        361
+      ],
+      "blob": "5234480c3e344a38249f114d6889f210f53f5dd4"
+    },
+    {
+      "id": "F19",
+      "claim": "s6-breaker reads the ledger record id of W2 from w3.d.from_items, and s7-stop reads d.previous_attempt.resolution of implement:W3.",
+      "file": "test/s6-breaker.test.mjs",
+      "lines": [
+        30,
+        33
+      ],
+      "blob": "9b8cf6e051347497fba40808063591a594e3ac54"
+    },
+    {
+      "id": "F20",
+      "claim": "s7-stop builds prior from the ledger, adds a resolution to W3 and asserts previous_attempt.stop, previous_attempt.resolution and 2 from_items for implement:W3.",
+      "file": "test/s7-stop.test.mjs",
+      "lines": [
+        41,
+        52
+      ],
+      "blob": "ed2365e01dde624a7437043072cd056f3367bb05"
+    },
+    {
+      "id": "F21",
+      "claim": "An s5-run test asserts the review:W1 payload principles are only P2 (enforced_by review) and the implement:W1 payload principles are P1 and P2.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        236,
+        255
+      ],
+      "blob": "5234480c3e344a38249f114d6889f210f53f5dd4"
+    },
+    {
+      "id": "F22",
+      "claim": "writeJson creates the parent directories and writes 2-space JSON with a trailing newline.",
+      "file": "lib/io.mjs",
+      "lines": [
+        12,
+        15
+      ],
+      "blob": "c81a0626a1a9f052a073b2fff879701594db6a65"
+    },
+    {
+      "id": "F23",
+      "claim": "lib/validate.mjs exports validate(schema, value), which returns the list of schema errors.",
+      "file": "lib/validate.mjs",
+      "lines": [
+        16,
+        16
+      ],
+      "blob": "b8f47be7690b70d5da1f10f10c1d8c09c91a341f"
+    },
+    {
+      "id": "F24",
+      "claim": "agents.test S4 matches the workflow source for the explorer spread, the fix round call implementNext({ fix_round: round + 1, ...previous }) and previous = { findings: open, files, ledger: m.out.ledger, ledger_file }.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        62,
+        68
+      ],
+      "blob": "aa6c2438fc7498f63afc161ae62084a1d27ebd60"
+    },
+    {
+      "id": "F25",
+      "claim": "refuter.md says it gets the finding ids and files with the item and the text of the requirements it covers, the worktree, base and head.",
+      "file": "agents/refuter.md",
+      "lines": [
+        9,
+        9
+      ],
+      "blob": "b4d9ded11de259786f45018f6e219efc3d50cd1e"
+    },
+    {
+      "id": "F26",
+      "claim": "adjudicator.md says it gets a BLOCKED item or the open findings with the item, the text of the requirements it covers and the worktree.",
+      "file": "agents/adjudicator.md",
+      "lines": [
+        9,
+        9
+      ],
+      "blob": "7ccff43862962ee697de6b11d359bc31cf84c450"
+    },
+    {
+      "id": "F27",
+      "claim": "explorer.md says it gets an item and the context its worker said is missing.",
+      "file": "agents/explorer.md",
+      "lines": [
+        9,
+        9
+      ],
+      "blob": "dea37beed6febf888537845f36ba7c887dd2289d"
+    },
+    {
+      "id": "F28",
+      "claim": "The args test asserts the big args shape: plan without approved and review_focus, review_focus, decisions, requirements, outcomes, and a resume prior with concerns, rulings, findings, stop and resolution.",
+      "file": "test/args.test.mjs",
+      "lines": [
+        39,
+        75
+      ],
+      "blob": "71a2dcdf2d6ab9bec65c3f5523e0d05d5c441697"
+    },
+    {
+      "id": "F29",
+      "claim": "The workflow runs harness args-check <run> <spec id> <level> --hashes <fingerprint pairs> in phase items before schedule, so a mismatch fails the run before any item begins.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        428,
+        432
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "harness args run writes .harness/runs/<run>/context/<item>.json for each plan item and context/final.json, on each start and resume (R4). Its printed args stay as they are until W4. A new export contexts(root, slug, runId) in lib/cmd/args-check.mjs builds both from expectedArgs and the run ledger, so args-check can rebuild them later. Each item file holds item (the plan item as is), goal, decisions, requirements, outcomes, scenarios, principles, out_of_scope, review_focus, commands and facts (R4). The filters are the ones the workflow applies today (fact F7). requirements are the covered ones as {id, text}; decisions and outcomes are {id, text} entries the context lists name (R4). scenarios are the ones item.scenarios or its tests name, and facts the plan facts context.facts names (R4). A missing context list means the whole spec list and an empty list means none (R4). principles holds every constitution principle with its enforced_by field. from_items lists each id of depends_on and context.from_items; an id done before this run carries the concerns and rulings of its last ledger record (R4). An item that is not done and has a ledger record gets previous_attempt: unrefuted findings as {severity, text}, rulings, concerns and stop (R4). previous_attempt has no resolution: the resolution stays in the args. final.json holds item (the final fix item of fact F10), goal, all decisions, the must requirements as {id, text} and all outcomes (R4). It also holds all principles, out_of_scope, review_focus, all scenarios, commands and the previous_attempt of final (R4). An item without covers, tests, scenarios or context, and a spec dir without spec.json, read as empty lists. schemas/context-file.schema.json describes both file shapes, and the test validates each written file against it.",
+      "covers": [
+        "R4"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "schemas/context-file.schema.json"
+        ],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "lib/cmd/args-check.mjs",
+          "test/args.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs"
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              128,
+              171
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              339,
+              382
+            ]
+          },
+          {
+            "path": "lib/io.mjs"
+          },
+          {
+            "path": "lib/validate.mjs"
+          },
+          {
+            "path": "schemas/ledger-record.schema.json"
+          },
+          {
+            "path": "test/args.test.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F3",
+          "F4",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F22",
+          "F23"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "contexts(root, slug, runId) exported from lib/cmd/args-check.mjs: {<item id>: <item context>, final: <final context>}",
+          "context file .harness/runs/<run>/context/<item>.json and context/final.json, shape in schemas/context-file.schema.json"
+        ],
+        "consumes": [
+          "expectedArgs(root, slug, level) of lib/cmd/args-check.mjs",
+          "the run ledger .harness/runs/<run>/ledger.jsonl"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/args.test.mjs",
+          "name": "S2: harness args run writes a context file per item and final.json, and context/W2.json holds the failed W2 attempt",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "The workflow passes the implementer and the final fix wave the absolute path of their context file as payload field context (R3). Their payloads drop item, goal, decisions, requirements, outcomes, scenarios, principles, out_of_scope, review_focus, commands, facts, from_items and previous_attempt (R3). The path is <root>/.harness/runs/<run>/context/<item id>.json, or final.json for the final fix wave. The payload keeps worktree, base, out, explorer, kept and every fix round field inline (R5). The payload field ledgers maps each item merged in this session to its ledger record id (R5). With ledger_file, it replaces the ledger entries of from_items (R5). A first attempt payload carries resolution when args.prior gives the item one; the final fix wave carries the resolution of final (R5). FINAL_ITEM, fromItem and priorOf go from the workflow; previousOf keeps only stop and resolution, and the args destructuring stays as it is. The source lines agents.test S4 matches stay as they are (fact F24). implementer.md says to read the context file at the prompt field context first: it holds what the prompt held before (R3). It also says a from_items id named in ledgers has its record in ledger_file (R5). resolution answers the stop of previous_attempt, and a fix round ignores previous_attempt (R5). The fixture args(fx, extra) runs harness args run s r1 with extra.level, default full, and adds the word goal when extra.goal_mode is true. It then spreads extra over the printed args. The agent stub records the payload as sent. It sets d to the payload over the JSON of its context file, so the hooks keep reading d.item. s6-breaker reads the W2 record id from d.ledgers and s7-stop reads d.resolution.",
+      "covers": [
+        "R3",
+        "R5"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "test/support/wf-fixture.mjs",
+          "agents/implementer.md",
+          "test/s6-breaker.test.mjs",
+          "test/s7-stop.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "schemas/context-file.schema.json"
+          },
+          {
+            "path": "test/s6-breaker.test.mjs",
+            "lines": [
+              10,
+              42
+            ]
+          },
+          {
+            "path": "test/s7-stop.test.mjs",
+            "lines": [
+              11,
+              92
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              60,
+              75
+            ]
+          },
+          {
+            "path": "test/s14-level.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F5",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F13",
+          "F15",
+          "F19",
+          "F20",
+          "F24"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "implementer and final fix payload: context (absolute path of context/<item>.json or context/final.json), ledgers {<item id>: <ledger record id>}, resolution",
+          "test/support/wf-fixture.mjs: args(fx, extra) runs harness args run; each calls entry has payload (as sent) and d (payload over its context file)"
+        ],
+        "consumes": [
+          "context files of W1, shape in schemas/context-file.schema.json"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "regression",
+          "path": "test/s7-stop.test.mjs",
+          "name": "an irreversible stop ends the run, runs retro and resumes at W3"
+        },
+        {
+          "reason": "regression",
+          "path": "test/s6-breaker.test.mjs",
+          "name": "round 5 ends in a ruling that reaches dependent items"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "The reviewer, the ponytail reviewer, the item refuter, the adjudicator and the explorer get the item context file path as payload field context (R3). These payloads no longer carry item, goal, decisions, requirements, outcomes, scenarios, principles, out_of_scope, review_focus or commands inline (R3). The final reviewer gets context/final.json as context instead of goal, decisions, requirements, principles, out_of_scope, review_focus and scenarios (R3). The final refuter keeps its {branch, base} payload. Each payload keeps worktree, base, head, impl, previous, since, findings, files, ledger, ledger_file, minor, prefix and out inline (R5). The filtering helpers no payload uses any more go from the workflow: requirementsOf, decisionsOf, outcomesOf, scenariosOf, listed and reviewPrinciples. reviewer.md, refuter.md, adjudicator.md and explorer.md say to read the item and the spec text from the context file at the prompt field context (R3). reviewer.md keeps judging only principles with enforced_by review, now read from a context file that holds every principle (R5). The s5-run assertion that review:W1 gets only P2 becomes: the review:W1 payload as sent carries no principles, and its context file holds P1 and P2. test/context-files.test.mjs runs the workflow so that each of the 7 agents of S3 starts, and asserts both then items of S3 for each (R3, R5).",
+      "covers": [
+        "R3",
+        "R5"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/context-files.test.mjs"
+        ],
+        "modify": [
+          "workflows/run.mjs",
+          "agents/reviewer.md",
+          "agents/refuter.md",
+          "agents/adjudicator.md",
+          "agents/explorer.md",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "agents/refuter.md"
+          },
+          {
+            "path": "agents/adjudicator.md"
+          },
+          {
+            "path": "agents/explorer.md"
+          },
+          {
+            "path": "schemas/context-file.schema.json"
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              125,
+              175
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              236,
+              255
+            ]
+          },
+          {
+            "path": "test/item-context.test.mjs"
+          },
+          {
+            "path": "test/agents.test.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F7",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F21",
+          "F24",
+          "F25",
+          "F26",
+          "F27"
+        ],
+        "from_items": [
+          "W1",
+          "W2"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "reviewer, ponytail reviewer, refuter, adjudicator, explorer and final reviewer payloads: context (absolute path of context/<item>.json or context/final.json)"
+        ],
+        "consumes": [
+          "context files of W1, shape in schemas/context-file.schema.json",
+          "test/support/wf-fixture.mjs calls entries {payload, d} of W2"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/context-files.test.mjs",
+          "name": "S3: each agent payload names its context file and carries no requirement, decision or principle text; the file holds what the agent got inline",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "deliverable": "harness args run prints only run, root, level, goal_mode, max_parallel, levels, spec, base, items, done and prior (R1, R2). levels is the slice of the level, and spec is the spec id (R2). items holds {id, depends_on, model, tier} per plan item (R2). prior holds one {item, stop?, resolution?} entry per item whose last ledger record has a stop or that a --resolution names, and nothing else (R2). It still writes the context files of W1 on each start and resume. The workflow reads these args: spec replaces plan.spec.id, base replaces plan.base, items replaces plan.items, and prior gives each item only its stop and resolution. fingerprint in lib/cmd/args-check.mjs and its copy in workflows/run.mjs cover spec, base, items, max_parallel and levels, the fields the approved files decide (R6). harness args-check rebuilds those args with the builder args run uses, and each context file with contexts() (R6). It compares the fingerprints and the files on disk (R6). On any mismatch it exits 1 and names each differing arg and each differing or missing file as context/<id>.json (R6). The workflow still runs args-check before any item, so a mismatch fails the run before any begin (R6). The slim args test of args.test.mjs asserts the S1 shape instead of the old args (fact F28). The s5-run test of fact F18 becomes the S4 acceptance test. The comments at the top of workflows/run.mjs, lib/cmd/args.mjs and lib/cmd/args-check.mjs describe the small args and the context files.",
+      "covers": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "scenarios": [
+        "S1",
+        "S4"
+      ],
+      "depends_on": [
+        "W3"
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "lib/cmd/args-check.mjs",
+          "workflows/run.mjs",
+          "test/args.test.mjs",
+          "test/s5-run.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs"
+          },
+          {
+            "path": "workflows/run.mjs"
+          },
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/args.test.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              347,
+              361
+            ]
+          },
+          {
+            "path": "test/transcription.test.mjs"
+          },
+          {
+            "path": "test/s14-level.test.mjs"
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              33,
+              36
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F6",
+          "F16",
+          "F17",
+          "F18",
+          "F28",
+          "F29"
+        ],
+        "from_items": [
+          "W1",
+          "W3"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness args run stdout: {run, root, level, goal_mode, max_parallel, levels, spec, base, items: [{id, depends_on, model, tier}], done, prior: [{item, stop?, resolution?}]}",
+          "harness args-check <run> <slug> <level> --hashes spec=..,base=..,items=..,max_parallel=..,levels=..: exit 1 with errors.jsonl data {differ} naming args and context/<id>.json files"
+        ],
+        "consumes": [
+          "contexts(root, slug, runId) of W1",
+          "context file payloads of W2 and W3"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/args.test.mjs",
+          "name": "S1: harness args run prints only the small run args, with no deliverable, fact, requirement, decision, scenario or principle text",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/s5-run.test.mjs",
+          "name": "S4: an edited context/W1.json or args with an item missing fail args-check, naming what differs, and the run before any item",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "a resumed run whose W2 stopped and the user answered the stop",
+      "expect": "context/W2.json holds previous_attempt with the stop and no resolution; the first implement:W2 payload carries the resolution inline",
+      "test_in": "W2"
+    },
+    {
+      "input": "context/W1.json edited between harness args run and the workflow start",
+      "expect": "args-check exits 1 naming context/W1.json, and no harness begin runs",
+      "test_in": "W4"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "text": "One context file per item serves every role, so reviewers and the final reviewer now read every principle from it, not only the review ones the workflow sent them before. reviewer.md already judges only enforced_by review principles (fact F14), so no context is lost; the reviewer reads a few more lines."
+    },
+    {
+      "kind": "gap",
+      "text": "args-check fingerprints spec, base, items, max_parallel and levels, the args the approved files decide. done, prior and goal_mode come from the ledger and the run dir and stay unchecked, as today."
+    },
+    {
+      "kind": "gap",
+      "text": "The resolution of a stop stays in the args (R2) and reaches the implementer payload inline; context files hold no resolution, so args-check rebuilds them from the approved files and the ledger alone."
+    },
+    {
+      "kind": "gap",
+      "text": "Args items no longer carry context.from_items, so the implementer payload carries ledgers, the record id of every item merged in this session; the agent reads only the ids its context from_items names."
+    },
+    {
+      "kind": "gap",
+      "text": "With the levels slice R2 keeps (865 bytes at level full), the args of a 7-item run are about 1.5 KB, not the few hundred bytes of O1; they no longer grow with deliverables, facts or spec text."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T02:00:58Z",
+    "sha256": "04d0927b82c6e5a63697a4444689cadb33661a47e441f8474ea9af8040739e94",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "id": "args-shrink",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Shrink the Workflow args of /harness:run.",
+    "source": {
+      "quote": "Shrink the Workflow args of /harness:run."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Launching or resuming a run copies a few hundred bytes instead of tens of KB, whatever the plan size, and no agent loses context it gets today.",
+      "source": {
+        "quote": "launching or resuming a run copies a few hundred bytes instead of tens of KB, whatever the plan size, and no agent loses context it gets today"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run workflow takes plan, goal, decisions, requirements, outcomes, scenarios, principles, out_of_scope, review_focus, commands, levels, done, prior and goal_mode from its args.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        11,
+        11
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F2",
+      "claim": "The run workflow has no file access: each file, git and command operation is 1 harness CLI command run by a runner agent, which re-emits the command stdout.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        7,
+        7
+      ],
+      "blob": "6aad2e2b85c40b0efb6ddd5e79787dcb1a79cc00"
+    },
+    {
+      "id": "F3",
+      "claim": "harness args run builds the args from plan.json, spec.json, the constitution and baseline/levels.json, and builds done and prior from the run ledger.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        19,
+        46
+      ],
+      "blob": "718b606997443d06c17093dc2abb765ecadf20b8"
+    },
+    {
+      "id": "F4",
+      "claim": "args-check fingerprints plan, goal, decisions, requirements, outcomes, scenarios, out_of_scope, review_focus, principles, commands, max_parallel and levels, and the workflow keeps a copy of canon, fnv and fingerprint.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        25,
+        38
+      ],
+      "blob": "dfe97d6c8fce329a6d25ce067cdef0a2ac31584f"
+    },
+    {
+      "id": "F5",
+      "claim": "The test fixture builds the run args as a literal for the 65 runWorkflow calls of 14 test files.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        138,
+        138
+      ],
+      "blob": "d3d265bdd07a9702c89117b4da2e36e40d40b272"
+    },
+    {
+      "id": "F6",
+      "claim": "Run skill step 5 starts the Workflow tool with the JSON harness args run prints, verbatim.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        35,
+        35
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "harness args run writes a context file per item and one for the final phase under .harness/runs/<run>/context/, on each start and resume, and the workflow passes each agent only its path.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "later-ec38c793 is closed by hand once this spec is delivered.",
+      "source": {
+        "quote": "Then close later-ec38c793."
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "A context file holds what the agents of its item get inline today, with the same per-item filtering, so the agent prompts change only in where they read it.",
+      "risk": "An agent gets less context than today and works blind on a field that used to be inline.",
+      "signal": "An item ends NEEDS_CONTEXT or a reviewer finding names a field the payload used to carry inline."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness args run"
+    },
+    {
+      "id": "U2",
+      "name": "run workflow (workflows/run.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "harness args-check"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "The Workflow args shrink to what the workflow itself needs to schedule the run: run id, root, level, goal mode, item ids with their dependencies and models, and the resolutions of a resume.",
+      "source": {
+        "quote": "the Workflow args shrink to what the workflow itself needs to schedule the run (run id, root, level, goal mode, item ids with their dependencies and models, and the resolutions of a resume)"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "Q2 of R1.Q1: the args hold run, root, level, goal_mode, max_parallel, the levels slice of the level, the spec id, the base, items as {id, depends_on, model, tier}, done, and per item only its stop and resolution; nothing else.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "workflow",
+      "text": "Every agent gets its context (deliverable, facts, requirements, decisions, scenarios, principles, prior attempt) from a file the CLI writes and the agent reads by path.",
+      "source": {
+        "quote": "every agent gets its context (deliverable, facts, requirements, decisions, scenarios, principles, prior attempt) from a file the CLI writes and the agent reads by path"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "Q1 of R1.Q1: harness args run writes .harness/runs/<run>/context/<item>.json for each item and final.json for the final phase on each start and resume, with the per-item filtering the workflow does today.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "workflow",
+      "text": "No agent loses context it gets today.",
+      "source": {
+        "quote": "no agent loses context it gets today"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "cli",
+      "text": "Q3 of R1.Q1: args-check rebuilds the small args and each context file from the approved files, compares their fingerprints, and fails the run on any mismatch.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "cli",
+      "text": "Q4 of R1.Q1: a separate later item shrinks the spec-check Workflow args, which today repeat the dictation once per requirement.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "serves": [
+        "O1"
+      ],
+      "priority": "later",
+      "cut_by": "R1.Q1",
+      "add_when": "A spec-check launch copies more than 20 KB of args, or after this spec is delivered."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "The run args are a small skeleton",
+      "surface": "U1",
+      "given": [
+        "an approved plan of 7 items with facts, deliverables, requirements, scenarios and principles"
+      ],
+      "when": "harness args run <slug> <run> full runs",
+      "then": [
+        "its output holds only run, root, level, goal_mode, max_parallel, levels, the spec id, the base, items as {id, depends_on, model, tier}, done and per-item stop and resolution",
+        "its output has no deliverable, fact, requirement, decision, scenario or principle text"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "args run writes the context files",
+      "surface": "U1",
+      "given": [
+        "the approved plan of S1, and a resumed run whose ledger has a failed W2 attempt"
+      ],
+      "when": "harness args run <slug> <run> full runs",
+      "then": [
+        "each item has .harness/runs/<run>/context/<item>.json with its deliverable, facts, filtered requirements, decisions, outcomes and scenarios, and the principles",
+        "final.json holds the final phase context",
+        "context/W2.json holds the previous attempt of W2"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Agents read their context by path",
+      "surface": "U2",
+      "given": [
+        "a run started with the small args and its context files"
+      ],
+      "when": "the run workflow starts the implementer, reviewer, refuter, adjudicator, explorer, final reviewer and final fix agents",
+      "then": [
+        "each payload names its context file path and carries no requirement, decision or principle text inline",
+        "each context file holds the fields that agent got inline before this change"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "args-check catches a changed context file",
+      "surface": "U3",
+      "given": [
+        "the context files harness args run wrote for a run"
+      ],
+      "when": "context/W1.json is edited, or the small args are copied with one item missing, and the workflow runs harness args-check",
+      "then": [
+        "args-check exits non-zero and names what differs",
+        "the run ends with status failed before any item starts"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Closing later-ec38c793 inside the run.",
+      "source": {
+        "decision": "D2"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T01:49:38Z",
+    "sha256": "1074edee6853fb3e8998197e1d663dfcd9ce90343e82aef3dee951ec1b26b637",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Today harness args run prints the whole approved plan (every item deliverable, facts, flags), the spec requirements, scenarios, decisions, outcomes, principles, commands and levels, plus the prior ledger of a resumed run, and the session model types that JSON by hand into the Workflow tool on each start and resume: 13 KB for a 2-item lite run, 39 KB and 43 KB for the 7-item auto-goal run.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "Copying it by hand costs tokens and time on every launch, and a bad copy is caught only by args-check.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "args-check keeps its guarantee that the run executes exactly the approved files.",
+      "label": "noise"
+    }
+  ]
+}

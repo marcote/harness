@@ -1,0 +1,38 @@
+{
+  "dictation": "Shrink the Workflow args of /harness:run. Today harness args run prints the whole approved plan (every item deliverable, facts, flags), the spec requirements, scenarios, decisions, outcomes, principles, commands and levels, plus the prior ledger of a resumed run, and the session model types that JSON by hand into the Workflow tool on each start and resume: 13 KB for a 2-item lite run, 39 KB and 43 KB for the 7-item auto-goal run. Copying it by hand costs tokens and time on every launch, and a bad copy is caught only by args-check. Wanted: the Workflow args shrink to what the workflow itself needs to schedule the run (run id, root, level, goal mode, item ids with their dependencies and models, and the resolutions of a resume), and every agent gets its context (deliverable, facts, requirements, decisions, scenarios, principles, prior attempt) from a file the CLI writes and the agent reads by path. args-check keeps its guarantee that the run executes exactly the approved files. Expected effect: launching or resuming a run copies a few hundred bytes instead of tens of KB, whatever the plan size, and no agent loses context it gets today. Then close later-ec38c793.\n",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "1. Where does each agent get its context (deliverable, facts, filtered requirements, decisions, principles, prior attempt)? harness args run writes .harness/runs/<run>/context/<item>.json and final.json, filtered as today, and the workflow passes the agent only that path, with no extra runner since they are written once per start or resume (recommended); or a harness context <run> <item> <role> command the workflow calls before each agent, one more runner per call?\n2. What stays in the Workflow args? A skeleton plus levels: run, root, level, goal_mode, max_parallel, the levels slice of the level, spec id, base, items {id, depends_on, model, tier}, done, and per item only stop and resolution (recommended); or the minimal skeleton without levels, with each agent's model and effort in the context file?\n3. How does args-check keep its guarantee that the run executes exactly the approved files? It rebuilds the small args and each context file from the approved files and compares their fingerprints, failing on any mismatch (recommended); or it checks only the small args and trusts the CLI-written context files?\n4. The spec-check Workflow args are also copied by hand (23 KB for auto-goal, the dictation repeated once per requirement). A later requirement in this spec with its add_when (recommended), include it now, or out of scope?\n",
+          "answer": "1. args run los escribe (Recomendado)\n2. Esqueleto + levels (Recomendado)\n3. Chequea args y contexto (Recomendado)\n4. Later aparte (Recomendado)\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2: approve the plan with its 5 gap flags as the planner resolves them (one context file per item for all roles, done/prior/goal_mode unchecked as today, resolution inline, ledgers map, about 1.5 KB of args for 7 items), or move levels out of the args?",
+          "answer": "Aprobar (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "args-shrink",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "schemas/context-file.schema.json",
+    "lib/cmd/args.mjs",
+    "lib/cmd/args-check.mjs",
+    "test/args.test.mjs",
+    "workflows/run.mjs",
+    "test/support/wf-fixture.mjs",
+    "agents/implementer.md",
+    "test/s6-breaker.test.mjs",
+    "test/s7-stop.test.mjs",
+    "test/context-files.test.mjs",
+    "agents/reviewer.md",
+    "agents/refuter.md",
+    "agents/adjudicator.md",
+    "agents/explorer.md",
+    "test/s5-run.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "args-shrink"
+  },
+  "id": "decision-8c3cd547"
+}
