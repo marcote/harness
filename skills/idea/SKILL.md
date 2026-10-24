@@ -7,7 +7,7 @@ argument-hint: "<idea | memory entry id | .dictation.json path | idea slug>"
 
 Discuss one idea until it is ready as the input of `/harness:spec`. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language; intent questions are in English, answers stay verbatim.
 
-This skill never implements anything: it edits no code, no test and no config, and it never writes `spec.json`. Its only writes are `harness intent init`, `harness intent append`, the files under `.harness/tmp/` they read, and the researcher and challenger output files under `.harness/specs/<slug>/idea/`.
+This skill never implements anything: it edits no code, no test and no config, and it never writes `spec.json`. Its only writes are `harness intent init`, `harness intent append`, `harness intent discard`, the files under `.harness/tmp/` they read, and the researcher and challenger output files under `.harness/specs/<slug>/idea/`.
 
 Free text (the idea, a user reply, a question) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file` or `--answer-file`.
 
@@ -20,7 +20,8 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    - Free text: the idea is the text. When it is empty, ask the user for the idea.
    - A memory entry id: run `harness memory show <id>` and use its `dictation` as the idea, its `evidence` as starting facts, and its `files` (when present) as the files to read first.
    - A path to a `.dictation.json` file: read it and use its `dictation` as the idea and its `evidence` as starting facts.
-   - The slug of an open idea: the first word is the slug of a dir `harness/specs/<slug>` with an `intent.json` and no `spec.json`. That dir is the idea dir: skip `intent init`.
+   - The slug of an open idea: the first word is the slug of a dir `harness/specs/<slug>` with an `intent.json`, no `spec.json` and no `discarded.json`. That dir is the idea dir: skip `intent init`. Resume it: run `harness intent card <dir>` and go on from its open items (`assumptions.ids`, `challenges.ids`, `ready`) by steps 12 to 15, with no new dictation.
+   - A discarded slug: the dir has a `discarded.json`. Refuse it: read the file, tell the user the idea was discarded with its `reason` and `at`, and stop. Do not continue it and do not run `harness intent init` over it.
 3. A new idea: pick a short kebab-case slug. The idea dir is `harness/specs/<slug>`. Run `harness intent init harness/specs/<slug> --dictation-file <file>` with the idea verbatim in that file.
 
 ## Start
@@ -80,3 +81,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 ## Finish
 
 15. When the card says `ready: true` after a challenger pass (its challenges all answered, or a pass with no challenge), ask the user: another pass (step 13) or finish (recommended when the pass found nothing new). On finish, tell the user the idea is ready and the next step is `/harness:spec <slug>`. Do not start it: spec is the user's call.
+
+## Discard
+
+16. When the user drops the idea, at any step, ask for the reason if they gave none. Write the reason verbatim with the Write tool to a file under `.harness/tmp/` and run `harness intent discard <dir> --reason-file <file>`. It writes `<dir>/discarded.json` `{reason, at}` and keeps the dir and `intent.json`. It exits 1 when the idea is already discarded: the first reason stays. Then stop: `/harness:spec` does not continue a discarded idea.
