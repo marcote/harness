@@ -24,7 +24,7 @@ const RUNNER = obj({ stdout: { type: 'string' } });
 const IMPL = withOut({ status: { enum: ['DONE', 'DONE_WITH_CONCERNS', 'NEEDS_CONTEXT', 'BLOCKED'] }, stop: { enum: ['irreversible', 'security', 'outside_worktree', 'broken_plan', 'permission'] } }, ['status']);
 const FINDINGS = arr(obj({ id: S, severity: { enum: ['Critical', 'Important', 'Minor'] } }));
 const REVIEW = withOut({ findings: FINDINGS });
-const FINAL = withOut({ findings: FINDINGS, minor: arr(obj({ id: S, to: { enum: ['fix', 'backlog'] } })) });
+const FINAL = withOut({ findings: FINDINGS, minor: arr(obj({ id: S, to: { enum: ['fix', 'backlog'] } })), concerns: arr(obj({ id: S, verdict: { enum: ['resolved', 'not_applicable'] } })) });
 const VERDICTS = withOut({ verdicts: N });
 const RULINGS = withOut({ rulings: { ...arr(obj({ id: S, action: { enum: ['accept', 'defer', 'stop'] }, deviation: { type: 'boolean' }, ref: S }, ['id', 'action', 'deviation'])), minItems: 1 } });
 const EXPLORE = withOut({ facts: N, missing: N });
@@ -347,16 +347,20 @@ async function finalPhase() {
   if (!approved) {
     const base = fork ?? planBase;
     // R3: the final reviewer triages the open minor or skipped entries of the run by memory id; each memory file holds the text.
-    const { ids, final: left } = (await finalCli('memory', 'minors', run)).out;
+    const { ids, final: left, concerns: concernIds } = (await finalCli('memory', 'minors', run)).out;
     const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
-    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor or skipped memory entry by its id: to fix or to backlog.`, { context: contextOf('final'), minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-' },
+    // R5: and rules each open concern entry resolved or not applicable by its id, or gives it no verdict.
+    const concerns = concernIds.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
+    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor or skipped memory entry by its id: to fix or to backlog. List in concerns the open concern entries the branch resolves or that do not apply.`, { context: contextOf('final'), minor, concerns, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-' },
       opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
     const files = ['review-0.json'];
     files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));
     // D1: the final reviewer's own Minor findings go to the final fix wave, not the backlog; cannot_verify and outside_fence notes reach memory too.
     // R8: the minor ids sent to backlog reach the ledger, so a resumed final phase does not triage them again.
     const backlog = r.minor.filter((m) => m.to === 'backlog' && ids.includes(m.id)).map((m) => m.id);
-    const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','), ...(backlog.length ? ['--backlog', backlog.join(',')] : []))).out;
+    // R4, R5: only the concern ids sent close; a verdict on any other id is ignored.
+    const settled = r.concerns.filter((c) => concernIds.includes(c.id)).map((c) => c.id);
+    const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','), ...(backlog.length ? ['--backlog', backlog.join(',')] : []), ...(settled.length ? ['--fixed', settled.join(',')] : []))).out;
     const fixed = r.minor.filter((m) => m.to === 'fix' && ids.includes(m.id)).map((m) => m.id);
     // D1: the minor entries the final review record filed (its own Minor findings) always go to the fix wave.
     // R1: final-origin entries a failed earlier final wave left open join them, with no triage.

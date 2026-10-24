@@ -106,3 +106,19 @@ test('S4: the final wave closes a skipped entry filed by W1 that the final revie
   assert.deepEqual(a.calls.find((c) => c.label === 'final:fix').d.minor.map((m) => m.id), [entry.id]);
   assert.equal(entry.status, 'done');
 });
+
+test('S3: the final reviewer rules concern X resolved and gives Y no verdict, so X is done and Y stays open', async () => {
+  const fx = baseFixture([['W1']], 'final-concerns');
+  const a = agents(fx.dir, {
+    implement: (d) => {
+      if (d.item.id !== 'W1') return;
+      writeItem(d);
+      return { status: 'DONE_WITH_CONCERNS', concerns: ['concern X', 'concern Y'], skipped: [] };
+    },
+    final: (d) => ({ issues: [], concerns: [{ id: d.concerns.find((c) => memory(fx.dir).find((e) => e.id === c.id).text === 'concern X').id, verdict: 'resolved' }, { id: 'concern-notsent', verdict: 'resolved' }] }),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), a.stub)).result.status, 'done');
+  const [x, y] = ['concern X', 'concern Y'].map((t) => memory(fx.dir).find((e) => e.kind === 'concern' && e.text === t));
+  assert.equal(x.status, 'done');
+  assert.equal(y.status, 'open');
+});

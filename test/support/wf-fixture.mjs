@@ -98,7 +98,7 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       if (h?.raw) { put(h.raw); return { findings: [], out: d.out }; }
       // A hook returning {skip} writes no file and names no out.
       if (h?.skip) return { findings: [] };
-      const { minor = [], ...c } = { ...CLEAN, ...h };
+      const { minor = [], concerns = [], ...c } = { ...CLEAN, ...h };
       let k = 0;
       const id = () => `${d.prefix}${++k}`;
       const issues = c.issues.map((i) => ({ id: id(), ...i }));
@@ -106,7 +106,7 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       const concern_verdicts = c.concern_verdicts.map((v) => ({ id: id(), ...v }));
       put({ ...c, issues, spec, concern_verdicts });
       const findings = [...issues, ...Object.values(spec).flat().map((s) => ({ ...s, severity: 'Important' })), ...concern_verdicts.filter((v) => v.verdict === 'finding').map((v) => ({ ...v, severity: 'Important' }))];
-      return { out: d.out, findings: findings.map((f) => ({ id: f.id, severity: f.severity })), ...(o.label === 'final:review' && { minor }) };
+      return { out: d.out, findings: findings.map((f) => ({ id: f.id, severity: f.severity })), ...(o.label === 'final:review' && { minor, concerns }) };
     }
     if (type === 'refuter') {
       put({ verdicts: d.findings.map((id) => ({ id, refuted: false, why: 'stands: read the cited line' })) });
