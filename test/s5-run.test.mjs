@@ -346,20 +346,23 @@ test('a fix-round review gets the previous open findings and reviews only what c
   assert.match(second.prompt, new RegExp(`new issues only in git diff ${first.d.head}\\.\\.${second.d.head}`));
 });
 
-test('Workflow args that differ from the approved files stop the run before any item (R172, T8)', async () => {
-  const fx = fixture([['W1']]);
-  approve(fx, 'harness/specs/s/spec.json', { requirements: [{ id: 'R1', text: 'W1 exports 1.', priority: 'must', area: 'core' }] });
-  // The copied args drop area (step 5 slims it) and keep key order free: still a match.
-  const ok = agents(fx.dir);
-  assert.equal((await runWorkflow(WF, args(fx, { requirements: [{ priority: 'must', text: 'W1 exports 1.', id: 'R1' }] }), ok.stub)).result.status, 'done');
-  // A retyped requirement text is a mismatch.
-  const fy = fixture([['W1']]);
-  approve(fy, 'harness/specs/s/spec.json', { requirements: [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }] });
-  const bad = agents(fy.dir);
-  const { result } = await runWorkflow(WF, args(fy, { requirements: [{ id: 'R1', text: 'W1 exports one.', priority: 'must' }] }), bad.stub);
-  assert.equal(result.status, 'failed');
-  assert.match(summaryOf(fy.dir), /the Workflow args differ from the approved files in: requirements\./);
-  assert.equal(bad.log.some((l) => l.cmd.startsWith('harness begin')), false);
+test('S4: an edited context/W1.json or args with an item missing fail args-check, naming what differs, and the run before any item', async () => {
+  // context/W1.json edited between harness args run and the workflow start.
+  const fx = fixture([['W1'], ['W2', ['W1']]]);
+  const a = args(fx);
+  const w1 = join(fx.dir, '.harness/runs/r1/context/W1.json');
+  writeFileSync(w1, JSON.stringify({ ...JSON.parse(readFileSync(w1, 'utf8')), goal: 'Edited goal.' }));
+  const edited = agents(fx.dir);
+  assert.equal((await runWorkflow(WF, a, edited.stub)).result.status, 'failed');
+  assert.match(summaryOf(fx.dir), /the Workflow args differ from the approved files in: context\/W1\.json\./);
+  assert.equal(edited.log.some((l) => l.cmd.startsWith('harness begin')), false);
+  // The small args copied with one item missing.
+  const fy = fixture([['W1'], ['W2', ['W1']]]);
+  const b = args(fy);
+  const missing = agents(fy.dir);
+  assert.equal((await runWorkflow(WF, { ...b, items: b.items.slice(0, 1) }, missing.stub)).result.status, 'failed');
+  assert.match(summaryOf(fy.dir), /the Workflow args differ from the approved files in: items\./);
+  assert.equal(missing.log.some((l) => l.cmd.startsWith('harness begin')), false);
 });
 
 test('a final fix wave of Minor findings only runs on sonnet; one with an Important finding on the final reviewer model (T9)', async () => {

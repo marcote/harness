@@ -37,24 +37,27 @@ function fixture() {
   return { root, w, cli };
 }
 
-test('harness args run prints the slim run args, which pass args-check; a resume carries done, prior and a resolution', () => {
+test('S1: harness args run prints only the small run args, with no deliverable, fact, requirement, decision, scenario or principle text', () => {
   const f = fixture();
+  const ids = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'];
+  f.w('harness/specs/s/plan.json', { spec: { id: 's' }, base: 'b0', facts: [{ id: 'F1', claim: 'Fact claim text.' }], review_focus: [], items: ids.map((id, n) => ({
+    id, deliverable: `Deliverable of ${id}.`, covers: ['R1'], scenarios: ['S1'], depends_on: n ? [ids[n - 1]] : [], model: 'sonnet', tier: 'design',
+    files: { create: [`${id}.mjs`], modify: [] }, context: { facts: ['F1'], decisions: ['D1'] }, tests: [{ scenario: 'S1', path: 't.mjs' }],
+  })) });
   let r = f.cli('args', 'run', 's', 's-202610111955');
   assert.equal(r.code, 0, JSON.stringify(r.out));
   const a = r.out;
-  assert.equal(a.run, 's-202610111955');
-  assert.equal(a.level, 'lite'); // the constitution level when the call names none
-  assert.equal(a.plan.approved, undefined);
-  assert.equal(a.plan.review_focus, undefined);
-  assert.deepEqual(a.review_focus, [{ input: 'i', expect: 'e', test_in: 'W1' }]);
-  assert.deepEqual(a.decisions, [{ id: 'D1', text: 'Use sort().' }]);
-  assert.deepEqual(a.requirements[0], { id: 'R1', text: 'Sorts by name.', priority: 'must' });
-  assert.deepEqual(a.outcomes, [{ id: 'O1', text: 'o' }]);
-  assert.equal(a.max_parallel, 2);
-  assert.deepEqual([a.done, a.prior], [[], []]);
+  const { levels, root, ...rest } = a;
+  assert.deepEqual(rest, {
+    run: 's-202610111955', level: 'lite', goal_mode: false, max_parallel: 2, spec: 's', base: 'b0', done: [], prior: [],
+    items: ids.map((id, n) => ({ id, depends_on: n ? [ids[n - 1]] : [], model: 'sonnet', tier: 'design' })),
+  });
+  assert.ok(root);
   // levels keep only this level's column.
-  assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
-  r = f.cli('args-check', 'r1', 's', 'lite', '--hashes', Object.entries(fingerprint(a, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
+  assert.ok(Object.values(levels).every((v) => Object.keys(v).join() === 'lite'));
+  const s = JSON.stringify(a);
+  for (const t of ['Deliverable of', 'Fact claim text.', 'Sorts by name.', 'Use sort().', '"rule"', '"then"', '"when"']) assert.equal(s.includes(t), false, t);
+  r = f.cli('args-check', 's-202610111955', 's', 'lite', '--hashes', Object.entries(fingerprint(a, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
   assert.equal(r.code, 0, JSON.stringify(r.out));
 
   mkdirSync(join(f.root, '.harness/runs/s-202610111955'), { recursive: true });
@@ -66,10 +69,7 @@ test('harness args run prints the slim run args, which pass args-check; a resume
   assert.equal(r.code, 0, JSON.stringify(r.out));
   assert.equal(r.out.level, 'full');
   assert.deepEqual(r.out.done, ['W1']);
-  assert.deepEqual(r.out.prior, [
-    { item: 'W1', concerns: ['c'], findings: [] },
-    { item: 'W2', concerns: [], rulings: [{ id: 'f1' }], stop: { class: 'irreversible', why: 'drops a table' }, findings: [{ severity: 'Important', text: 'f' }], resolution: { id: 'R2.Q1', text: 'Allow the migration.' } },
-  ]);
+  assert.deepEqual(r.out.prior, [{ item: 'W2', stop: { class: 'irreversible', why: 'drops a table' }, resolution: { id: 'R2.Q1', text: 'Allow the migration.' } }]);
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution', 'W2=R9.Q9').code, 2);
   assert.equal(f.cli('args', 'run', 's', '../x').code, 2);
   // Items in flight when one stops may stop too: each stopped item carries its own answer.
