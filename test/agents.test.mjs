@@ -95,3 +95,11 @@ test('S1: run SKILL.md step 4 offers allow only for class permission or irrevers
   assert.match(skill, /Class `broken_plan` with files[^\n]*name those files and ask fence amendment or abandon/);
   assert.match(skill, /harness fence <run> <item> --add <files> --by <returned id>/);
 });
+
+test('S6: run SKILL.md step 4 resolves a review stop: approve resumes with --resolution final, revert runs harness abandon', () => {
+  const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
+  const step4 = skill.split('\n4. ')[1].split('\n5. ')[0];
+  const bullet = step4.split('\n').find((l) => l.includes('Class `review`')) ?? '';
+  assert.match(bullet, /Approve[^\n]*--resolution final=<returned id>/);
+  assert.match(bullet, /Revert[^\n]*harness abandon <run>/);
+});

@@ -8,7 +8,7 @@ export const meta = {
 // The caller passes the approved plan, the spec requirements, outcomes and scenarios, the constitution principles and commands, out_of_scope,
 // review_focus, baseline/levels.json, the level of this call (R115), run.max_parallel, and on resume the ids already merged and
 // prior: their last ledger records ({item, concerns, rulings, findings}). D10: the spec goal and decisions reach every implementer and reviewer.
-const { run, root = '.', plan, goal = '', decisions = [], requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [] } = args;
+const { run, root = '.', plan, goal = '', decisions = [], requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false } = args;
 const spec = `harness/${plan.spec.id}`;
 
 // R1: each agent writes its file (schemas/agents/<role>.schema.json) at the prompt field out; its result holds only ids,
@@ -345,32 +345,42 @@ async function fixWave(input, tier = 'any', base = fork ?? plan.base) {
 }
 
 async function finalPhase() {
-  const base = fork ?? plan.base;
-  // R3: the final reviewer triages the open minor entries of the run by memory id; each memory file holds the text.
-  const { ids, final: left } = (await finalCli('memory', 'minors', run)).out;
-  const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
-  const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog.`, { minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-', goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios },
-    opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
-  const files = ['review-0.json'];
-  files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));
-  // D1: the final reviewer's own Minor findings go to the final fix wave, not the backlog; cannot_verify and outside_fence notes reach memory too.
-  // R8: the minor ids sent to backlog reach the ledger, so a resumed final phase does not triage them again.
-  const backlog = r.minor.filter((m) => m.to === 'backlog' && ids.includes(m.id)).map((m) => m.id);
-  const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','), ...(backlog.length ? ['--backlog', backlog.join(',')] : []))).out;
-  const fixed = r.minor.filter((m) => m.to === 'fix' && ids.includes(m.id)).map((m) => m.id);
-  // D1: the minor entries the final review record filed (its own Minor findings) always go to the fix wave.
-  // R1: final-origin entries a failed earlier final wave left open join them, with no triage.
-  const own = [...left, ...rec.memory.filter((id) => id.startsWith('minor-'))];
-  if (rec.open.length || fixed.length || own.length) {
-    const toFix = [...fixed, ...own];
-    const input = { findings: rec.open, files: files.map((f) => fileOf('final', f)), ledger: rec.ledger, ledger_file, minor: [...minor.filter((m) => fixed.includes(m.id)), ...own.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }))] };
-    if (!(await fixWave(input, rec.open.length ? 'any' : 'minor'))) return null;
-    // The fix wave passed its checks: the minor entries it got are done in memory.
-    if (toFix.length) await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--fixed', toFix.join(','));
-  } else {
-    // D4: plan.final.checks run even when the final review sends nothing to fix; red checks go to the fix wave.
-    const c = await finalCheck(base);
-    if (c.exit && !(await fixWave({ files: [fileOf('final', 'check.json')] }))) return null;
+  // R8: an approved review stop (F22: the last final record keeps its stop and resolution) goes straight to harness finish.
+  const approved = previousOf.final?.stop?.class === 'review' && previousOf.final.resolution;
+  if (!approved) {
+    const base = fork ?? plan.base;
+    // R3: the final reviewer triages the open minor entries of the run by memory id; each memory file holds the text.
+    const { ids, final: left } = (await finalCli('memory', 'minors', run)).out;
+    const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
+    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog.`, { minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-', goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios },
+      opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
+    const files = ['review-0.json'];
+    files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));
+    // D1: the final reviewer's own Minor findings go to the final fix wave, not the backlog; cannot_verify and outside_fence notes reach memory too.
+    // R8: the minor ids sent to backlog reach the ledger, so a resumed final phase does not triage them again.
+    const backlog = r.minor.filter((m) => m.to === 'backlog' && ids.includes(m.id)).map((m) => m.id);
+    const rec = (await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--round', files.join(','), ...(backlog.length ? ['--backlog', backlog.join(',')] : []))).out;
+    const fixed = r.minor.filter((m) => m.to === 'fix' && ids.includes(m.id)).map((m) => m.id);
+    // D1: the minor entries the final review record filed (its own Minor findings) always go to the fix wave.
+    // R1: final-origin entries a failed earlier final wave left open join them, with no triage.
+    const own = [...left, ...rec.memory.filter((id) => id.startsWith('minor-'))];
+    if (rec.open.length || fixed.length || own.length) {
+      const toFix = [...fixed, ...own];
+      const input = { findings: rec.open, files: files.map((f) => fileOf('final', f)), ledger: rec.ledger, ledger_file, minor: [...minor.filter((m) => fixed.includes(m.id)), ...own.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }))] };
+      if (!(await fixWave(input, rec.open.length ? 'any' : 'minor'))) return null;
+      // The fix wave passed its checks: the minor entries it got are done in memory.
+      if (toFix.length) await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--fixed', toFix.join(','));
+    } else {
+      // D4: plan.final.checks run even when the final review sends nothing to fix; red checks go to the fix wave.
+      const c = await finalCheck(base);
+      if (c.exit && !(await fixWave({ files: [fileOf('final', 'check.json')] }))) return null;
+    }
+    // R7, D1: in goal mode the run stops for the final gate before harness finish, so the trunk does not move.
+    if (goal_mode) {
+      await finalCli('record', run, 'final', '--level', level, '--status', 'DONE', '--stop', 'review');
+      stopped = { item: 'final', class: 'review' };
+      return null;
+    }
   }
   for (let wave = 0; ; wave++) {
     // finish audits first (smoke 3: 1 runner, not 2). An audit failure, like any finish error, is not a finding: the final records it.
