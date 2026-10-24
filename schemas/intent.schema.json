@@ -62,6 +62,27 @@
                     "challenge"
                   ]
                 },
+                "destination": {
+                  "enum": [
+                    "investigate",
+                    "accept",
+                    "drop"
+                  ]
+                },
+                "of": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outcome": {
+                  "enum": [
+                    "holds",
+                    "refuted"
+                  ]
+                },
+                "research": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "auto": {
                   "type": "boolean"
                 }
