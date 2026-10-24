@@ -5,10 +5,9 @@ export const meta = {
 };
 
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
-// The caller passes the approved plan, the spec requirements, outcomes and scenarios, the constitution principles and commands, out_of_scope,
-// review_focus, baseline/levels.json, the level of this call (R115), run.max_parallel, and on resume the ids already merged and
-// prior: their last ledger records ({item, concerns, rulings, findings}). D10: the spec goal and decisions reach every implementer and reviewer.
-const { run, root = '.', plan, goal = '', decisions = [], requirements = [], outcomes = [], scenarios = [], principles = [], out_of_scope = [], review_focus = [], commands = {}, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false } = args;
+// The caller passes the approved plan, baseline/levels.json, the level of this call (R115), run.max_parallel, and on resume the ids already merged and
+// prior: their last ledger records ({item, stop, resolution}). R3: the spec text of each agent is in its context file, which the agent reads by path.
+const { run, root = '.', plan, levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false } = args;
 const spec = `harness/${plan.spec.id}`;
 
 // R1: each agent writes its file (schemas/agents/<role>.schema.json) at the prompt field out; its result holds only ids,
@@ -137,20 +136,8 @@ for (const r of prior) {
 let stopped;
 // Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to plan.base.
 let fork;
-// T7: reviewers judge only review principles (reviewer.md); the harness enforces the rest. Implementers keep them all.
-const reviewPrinciples = principles.filter((p) => p.enforced_by === 'review');
 // R3: the CLI wrote each agent's context file at args run; the agent reads it by path.
 const contextOf = (id) => `${root}/.harness/runs/${run}/context/${id}.json`;
-// R162: each agent sees the text of the requirements its item covers, not only their ids.
-const requirementsOf = (item) => requirements.filter((r) => item.covers?.includes(r.id)).map(({ id, text }) => ({ id, text }));
-// R3, R5: the spec entries the item context lists; no list means the whole list, an empty list none.
-const listed = (all, ids) => (ids ? all.filter((x) => ids.includes(x.id)) : all);
-const decisionsOf = (item) => listed(decisions, item.context?.decisions);
-const outcomesOf = (item) => listed(outcomes, item.context?.outcomes);
-const scenariosOf = (item) => {
-  const ids = new Set([...(item.scenarios ?? []), ...item.tests.map((t) => t.scenario)]);
-  return scenarios.filter((s) => ids.has(s.id));
-};
 
 function implement(item, wt, out, extra = {}, model) {
   const o = opts('implementer', `implement:${item.id}${extra.fix_round ? `:fix${extra.fix_round}` : ''}`, IMPL, item);
@@ -187,7 +174,7 @@ async function assess(item, wt, round, impls, previous) {
   if (c.exit) return ['check.json'];
   const since = previous && wt.reviewed;
   wt.reviewed = c.out.head;
-  const ctx = { item, goal, decisions: decisionsOf(item), requirements: requirementsOf(item), outcomes: outcomesOf(item), scenarios: scenariosOf(item), principles: reviewPrinciples, out_of_scope, review_focus, commands, worktree: wt.worktree, base: wt.base, head: c.out.head, impl: impls.map((n) => fileOf(item.id, n)), ...(since && { previous, since }) };
+  const ctx = { context: contextOf(item.id), worktree: wt.worktree, base: wt.base, head: c.out.head, impl: impls.map((n) => fileOf(item.id, n)), ...(since && { previous, since }) };
   const ask = since
     ? `Re-review work item ${item.id} after a fix round in ${wt.worktree}: check each previous finding against git diff ${wt.base}..${c.out.head}, and look for new issues only in git diff ${since}..${c.out.head}.`
     : `Review work item ${item.id}: git diff ${wt.base}..${c.out.head} in ${wt.worktree}.`;
@@ -198,13 +185,13 @@ async function assess(item, wt, round, impls, previous) {
     reviews.push(askFile(`Review work item ${item.id} for over-engineering only: what to delete, simplify or replace with stdlib or native.`, { ...ctx, out: fileOf(item.id, files[1]), prefix: `${item.id}-p${round}-` }, opts('ponytail-reviewer', `ponytail:${item.id}`, REVIEW, item, 'reviewer')));
   }
   const rs = await Promise.all(reviews);
-  const refutes = await refute(item.id, round, rs.flatMap((r) => r.findings), files, lv('reviewer').refuter, { item, requirements: requirementsOf(item), worktree: wt.worktree, base: wt.base, head: c.out.head }, item.id);
+  const refutes = await refute(item.id, round, rs.flatMap((r) => r.findings), files, lv('reviewer').refuter, { context: contextOf(item.id), worktree: wt.worktree, base: wt.base, head: c.out.head }, item.id);
   return [...files, ...refutes];
 }
 
 // R35: 1 ruling per open finding or blocked item, written to rulings.json. D1: record and merge execute the actions; a stop ruling stops the run.
 async function adjudicate(item, wt, ids, why, ctx) {
-  const r = await askFile(`Rule on each of these ${why}. The files and the ledger record hold their text.`, { item, requirements: requirementsOf(item), worktree: wt.worktree, base: wt.base, findings: ids, ...ctx, out: fileOf(item.id, 'rulings.json') }, opts('adjudicator', `adjudicate:${item.id}`, RULINGS, item));
+  const r = await askFile(`Rule on each of these ${why}. The files and the ledger record hold their text.`, { context: contextOf(item.id), worktree: wt.worktree, base: wt.base, findings: ids, ...ctx, out: fileOf(item.id, 'rulings.json') }, opts('adjudicator', `adjudicate:${item.id}`, RULINGS, item));
   if (!ids.every((id) => r.rulings.some((x) => x.id === id))) throw fail(`RULING:${item.id}`);
   return r.rulings;
 }
@@ -223,7 +210,7 @@ async function runItem(item) {
   const flags = (status, ...more) => ['--level', level, '--status', status, '--impl', impls.join(','), ...(wt.explorer ? ['--explore', 'explore.json'] : []), ...rounds.flatMap((r) => ['--round', r.join(',')]), ...more];
   let res = await implementNext();
   if (res.status === 'NEEDS_CONTEXT' && !res.stop) {
-    await askFile(`Find the context work item ${item.id} is missing: its implementer named it in the concerns of its file.`, { item, worktree: wt.worktree, impl: fileOf(item.id, 'impl-0.json'), out: fileOf(item.id, 'explore.json') }, opts('explorer', `explore:${item.id}`, EXPLORE, item));
+    await askFile(`Find the context work item ${item.id} is missing: its implementer named it in the concerns of its file.`, { context: contextOf(item.id), worktree: wt.worktree, impl: fileOf(item.id, 'impl-0.json'), out: fileOf(item.id, 'explore.json') }, opts('explorer', `explore:${item.id}`, EXPLORE, item));
     // The retro needs-context signal counts this record. impl-0.json and the explorer file join the item's last record or merge (R2),
     // so this one names no file: its question would reach memory as a concern and its skipped entries twice.
     await harness('record', run, item.id, '--level', level, '--status', res.status);
@@ -368,7 +355,7 @@ async function finalPhase() {
     // R3: the final reviewer triages the open minor entries of the run by memory id; each memory file holds the text.
     const { ids, final: left } = (await finalCli('memory', 'minors', run)).out;
     const minor = ids.map((id) => ({ id, file: `${root}/harness/memory/${id}.json` }));
-    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog.`, { minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-', goal, decisions, requirements: requirements.filter((r) => r.priority === 'must').map(({ id, text }) => ({ id, text })), principles: reviewPrinciples, out_of_scope, review_focus, scenarios },
+    const r = await askFile(`Final review of branch ${spec}: git diff ${base}...${spec}. Triage each open minor memory entry by its id: to fix or to backlog.`, { context: contextOf('final'), minor, out: fileOf('final', 'review-0.json'), prefix: 'final-r0-' },
       opts('final-reviewer', 'final:review', FINAL, { tier: 'design' }, 'reviewer'));
     const files = ['review-0.json'];
     files.push(...(await refute('final', 0, r.findings, files, lv('final-reviewer').refuter, { branch: spec, base }, 'final')));

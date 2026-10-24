@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-You get an item and the context its worker said is missing. Find it in the repository.
+You get the path `context` of the context file, which holds the item, and the context its worker said is missing. Read the item from the context file. Find it in the repository.
 
 - Cover the full flow the item touches: entry point, callers and persistence.
 - Each fact is one short claim with the repo-relative `file` and `lines` (`start-end`) that prove it. Read the lines before you cite them. The harness adds the blob hash from git.
