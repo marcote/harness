@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger idea-core-202610241934/W9"
+  ],
+  "origin": {
+    "by": "W9 review",
+    "run": "idea-core-202610241934",
+    "item": "W9"
+  },
+  "kind": "minor",
+  "text": "skills/idea/SKILL.md:51 Step 8 gives the append command without --destination for all 3 kinds, kind assumption included. Step 9 (line 57) then requires --destination for an assumption. An agent that follows step 8 literally can append an assumption with no destination, and R13 does not allow that. Fix: make the step 8 command for decision and challenge only, and send assumptions to the step 9 command.",
+  "files": [
+    "skills/idea/SKILL.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-16a9fa6b"
+}

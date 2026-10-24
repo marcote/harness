@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger idea-core-202610241934/W10"
+  ],
+  "origin": {
+    "by": "W10 review",
+    "run": "idea-core-202610241934",
+    "item": "W10"
+  },
+  "kind": "minor",
+  "text": "skills/idea/SKILL.md:76 The challenger out name is challenge-<n>.json, where n is the card's passes plus 1. A pass with 0 challenges appends no round (lib/cmd/intent.mjs:84), so passes does not go up. A later pass asked for in step 15 then reuses the same n and overwrites the earlier file. Nothing reads that empty file, so nothing is lost. Still, the file name no longer tells the passes apart.",
+  "files": [
+    "skills/idea/SKILL.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-cc0378eb"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger idea-core-202610241934/W12"
+  ],
+  "origin": {
+    "by": "W12 implementer",
+    "run": "idea-core-202610241934",
+    "item": "W12"
+  },
+  "kind": "skipped",
+  "text": "goal-mode stop on a not-ready idea in skills/goal/SKILL.md",
+  "add_when": "an item covers goal-mode handling of R26",
+  "files": [
+    "test/idea-spec-skill.test.mjs",
+    "skills/spec/SKILL.md"
+  ],
+  "id": "skipped-b20841f3"
+}

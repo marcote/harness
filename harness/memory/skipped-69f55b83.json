@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger idea-core-202610241934/W7"
+  ],
+  "origin": {
+    "by": "W7 implementer",
+    "run": "idea-core-202610241934",
+    "item": "W7"
+  },
+  "kind": "skipped",
+  "text": "JSON Schema for discarded.json",
+  "add_when": "another item consumes discarded.json",
+  "files": [
+    "test/idea-discard.test.mjs",
+    "lib/cmd/intent.mjs"
+  ],
+  "id": "skipped-69f55b83"
+}

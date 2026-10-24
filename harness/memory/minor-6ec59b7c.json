@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger idea-core-202610241934/W9"
+  ],
+  "origin": {
+    "by": "W9 review",
+    "run": "idea-core-202610241934",
+    "item": "W9"
+  },
+  "kind": "minor",
+  "text": "skills/idea/SKILL.md:29 Step 5 always runs `harness memory match <those files>`. When the idea names no files, the argument list is empty and lib/cmd/memory.mjs:8 refuses the call with a usage error (exit 2). Spec step 6 guards this with 'When the facts name files'. Add the same guard here, and say that with no files the memory match step is skipped.",
+  "files": [
+    "skills/idea/SKILL.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-6ec59b7c"
+}
