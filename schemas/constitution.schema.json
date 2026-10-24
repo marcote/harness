@@ -182,6 +182,9 @@
           "at": {
             "type": "string",
             "minLength": 1
+          },
+          "old": {
+            "type": "string"
           }
         },
         "additionalProperties": false
