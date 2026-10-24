@@ -27,7 +27,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 ## Start
 
 4. Read the files the idea names (and the `files` of a memory entry). Each fact you find gets file, lines and git blob (`git hash-object <file>`).
-5. Run `harness memory match <those files>`. It returns `{open, decisions, facts}`. Each active decision the idea clashes with is a decision question (step 7) whose question cites the memory entry id, such as `Clash with <entry id>: ...`. Open entries and fresh facts are context for the questions.
+5. When the idea names files, run `harness memory match <those files>`; with no files, skip this step. It returns `{open, decisions, facts}`. Each active decision the idea clashes with is a decision question (step 7) whose question cites the memory entry id, such as `Clash with <entry id>: ...`. Open entries and fresh facts are context for the questions.
 
 ## Grill
 
@@ -44,12 +44,12 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    ```
 
    Facts are your job: read the code before you ask. Decisions are the user's.
-8. Append each user reply verbatim, with exactly 1 kind:
+8. Append each user reply verbatim, with exactly 1 kind (an `assumption` goes through step 9 instead, which adds its destination):
    - `decision`: the reply picks a version or settles a choice, a clash included.
    - `assumption`: a load-bearing assumption (step 9).
    - `challenge`: the reply answers a challenge to the premise, a risk or an alternative.
 
-   Run `harness intent append <dir> --phase idea --kind <decision|assumption|challenge> --q-file <file with the question> --answer-file <file with the reply>`. The returned id (`R<n>.Q1`) is the source spec cites for what that reply settles.
+   For `decision` and `challenge`, run `harness intent append <dir> --phase idea --kind <decision|challenge> --q-file <file with the question> --answer-file <file with the reply>`. The returned id (`R<n>.Q1`) is the source spec cites for what that reply settles.
 9. An assumption is load-bearing when a wrong default costs more than 1 fix round. Each one is a question of kind `assumption` whose destinations are:
    - `investigate` (recommended): research it before the spec relies on it. Nothing is researched without this yes.
    - `accept` the risk: go on as if it holds.
