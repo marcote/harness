@@ -20,6 +20,8 @@ test('S8: the idea skill text', () => {
   assert.match(skill, /Research starts only on the user's yes/);
   assert.match(skill, /subagent_type `harness:researcher`/);
   assert.match(skill, /When the card says `ready: true`, and whenever the user asks, start the Agent tool with subagent_type `harness:challenger`/);
+  // minor-cc0378eb: an empty pass appends no round, so the file number counts files, not passes.
+  assert.match(skill, /challenge-<n>\.json`, `n` being the number of `challenge-\*\.json` files already in that dir plus 1/);
   // 3: rounds only through intent append --phase idea --kind; no spec.json write.
   assert.match(skill, /harness intent append <dir> --phase idea --kind/);
   assert.match(skill, /never writes `spec\.json`/);

@@ -74,7 +74,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 
 13. When the card says `ready: true`, and whenever the user asks, start the Agent tool with subagent_type `harness:challenger` and a prompt that names only these values:
     - `intent` = `harness/specs/<slug>/intent.json`, constitution `harness/constitution.json`,
-    - `out` = `.harness/specs/<slug>/idea/challenge-<n>.json`, `n` being the card's `passes` plus 1.
+    - `out` = `.harness/specs/<slug>/idea/challenge-<n>.json`, `n` being the number of `challenge-*.json` files already in that dir plus 1 (not the card's `passes`: a pass with 0 challenges appends no round, so `passes` does not count it).
     The challenger reads nothing else from this conversation. Run `harness intent append <dir> --phase idea --kind challenge --pass-file <out>`. It prints `{ids}`, 1 id per challenge; an empty list means the pass found nothing.
 14. Ask each challenge 1 at a time, with its question, its evidence and its recommended answer, in the step 7 format. Append each reply verbatim with `harness intent append <dir> --phase idea --kind challenge --of <id> --q-file <file with the question> --answer-file <file with the reply>`. A reply that settles a choice or names a new assumption also leads to its step 8 or step 9 question.
 
