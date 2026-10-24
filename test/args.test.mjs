@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { validate } from '../lib/validate.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -119,6 +119,27 @@ test('S2: harness args run writes a context file per item and final.json, and co
   // A context file edited into invalid JSON is named in data.differ.
   const a = f.cli('args', 'run', 's', run, 'full', '--resolution', 'W2=R2.Q1').out;
   writeFileSync(join(f.root, '.harness/runs', run, 'context', 'W1.json'), '{not json');
+  const r = f.cli('args-check', run, 's', 'full', '--hashes', Object.entries(fingerprint(a, 'full')).map(([k, v]) => `${k}=${v}`).join(','));
+  assert.equal(r.code, 1);
+  assert.deepEqual(JSON.parse(readFileSync(join(f.root, '.harness/runs', run, 'errors.jsonl'), 'utf8').trim().split('\n').pop()).data.differ, ['context/W1.json']);
+});
+
+test('S6: harness args run writes empty requirements, scenarios and facts for a bare item and a spec dir without spec.json', () => {
+  const f = fixture();
+  rmSync(join(f.root, 'harness/specs/s/spec.json'));
+  f.w('harness/specs/s/plan.json', { spec: { id: 's' }, review_focus: [], items: [{ id: 'W1' }] });
+  const run = 's-202610240001';
+  const r = f.cli('args', 'run', 's', run, 'full');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  const w1 = JSON.parse(readFileSync(join(f.root, '.harness/runs', run, 'context/W1.json'), 'utf8'));
+  assert.deepEqual([w1.requirements, w1.scenarios, w1.facts], [[], [], []]);
+});
+
+test('S7: harness args-check exits 1 and names context/W1.json when that file is deleted', () => {
+  const f = fixture();
+  const run = 's-202610240002';
+  const a = f.cli('args', 'run', 's', run, 'full').out;
+  rmSync(join(f.root, '.harness/runs', run, 'context/W1.json'));
   const r = f.cli('args-check', run, 's', 'full', '--hashes', Object.entries(fingerprint(a, 'full')).map(([k, v]) => `${k}=${v}`).join(','));
   assert.equal(r.code, 1);
   assert.deepEqual(JSON.parse(readFileSync(join(f.root, '.harness/runs', run, 'errors.jsonl'), 'utf8').trim().split('\n').pop()).data.differ, ['context/W1.json']);
