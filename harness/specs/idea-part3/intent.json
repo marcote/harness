@@ -1,0 +1,82 @@
+{
+  "dictation": "Part 3 of /harness:idea: retro calibration. When a run delivers a spec that came from an idea (its intent.json has idea-phase rounds), the retro checks whether the idea's readiness card predicted the downstream work: it compares the card counts (decisions, assumptions by destination, challenges answered, challenger passes) with what came after the idea (spec grilling rounds, refuted requirements in spec-check, gate corrections, plan items, fix rounds, fence stops and deviations). When ideas with few passes or few challenges keep needing more downstream work, a retro pattern crosses and the proposer suggests a change to the idea skill, such as another challenger pass before finish. The retro also checks the signal of each assumption the idea accepted as a risk, which reaches spec.assumptions with an answer source.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Version: which version of part 3 do we build? Only 1 idea has history (idea-part2: 3 challenger passes, then 0 spec grilling rounds, 0 refuted requirements, 0 gate corrections, 1 plan item, 0 review findings, 0 fix rounds), so there is nothing to calibrate. The check of accepted assumptions already exists: idea-part2 A1 (source R5.Q1) reached spec.assumptions and the retro of run idea-part2-202610242107 recorded it as held (harness/lessons.jsonl:178, lib/cmd/retro.mjs:176-187). The downstream data is already committed: intent.json, plan.json, and the per-run signals in harness/lessons.jsonl, fidelity, gate-correction and fix-rounds included. Options: (a) nothing now, to later: part 3 becomes 1 later entry with add_when '3 delivered specs came from an idea', the same at-least-3 rule as harness tokens estimate; /harness:idea is closed and the freeze starts; the calibration can be rebuilt later from the committed data. (b) record only: the retro of an idea-origin spec writes the card next to the downstream counts in the lesson, with no pattern and no proposer. (c) full as dictated: card versus downstream comparison, a new retro pattern and the proposer suggesting idea skill changes; with 1 data point the threshold would be made up. (d) discard the idea, with no later.\nRecommended: (a).\n",
+          "answer": "\"¿Qué versión de la parte 3 hacemos? Hay 1 sola idea con historia (idea-part2: 3 passes y 0 trabajo extra después), así que no hay nada que calibrar. Además, el chequeo de assumptions aceptados ya existe: A1 de idea-part2 llegó a spec.assumptions y la retro lo marcó `held` (harness/lessons.jsonl:178). Y los datos de abajo ya quedan commiteados: intent.json, plan.json y las señales de cada corrida en lessons.jsonl, incluidas fidelity, gate-correction y fix-rounds.\"=\"Nada ahora: a later (Recommended)\" — selected option: \"La parte 3 va a 1 later con add_when 'hay 3 specs entregados que vinieron de una idea', la misma regla de mínimo 3 que usa tokens estimate. Se cierra /harness:idea y arranca el freeze. La calibración se puede reconstruir después con lo que ya está commiteado.\"\n",
+          "phase": "idea",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "R1.Q1 says the check of accepted assumptions already exists and recorded idea-part2 A1 as held. The retro does not check the assumption's signal: held means only that the run has ledger records and no assumptions-seen.json entry for the id, which the run skill fills by hand from gate messages; the ponytail comment names the real check (match the signal text against run data) as the upgrade. A1's signal ('the spec ends more than 50% away from the projection') cannot be seen at all, because the size projection went to later, so held carries no information; its evidence is just the run's W1 and final record ids. The cited line is also wrong: harness/lessons.jsonl:178 is the tokens lesson; the held record is on line 177.\nEvidence: lib/cmd/retro.mjs:176-187, skills/run/SKILL.md:31-31, harness/specs/idea-part2/spec.json:96-106, harness/lessons.jsonl:177-178\nThe last sentence of the dictation (check the signal of each accepted assumption) is not done: held is a placeholder. Does that piece go into the part 3 later, or is it dropped?",
+          "recommended": "Put it in the later text: 'the retro matches the signal of each accepted assumption against run data (the upgrade at lib/cmd/retro.mjs:177)', and cite harness/lessons.jsonl:177. Build nothing now.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R2.Q2",
+          "q": "The chosen option says its add_when follows 'the same at-least-3 rule as harness tokens estimate'. harness tokens estimate has no such rule. It averages the last 5 runs that have a tokens-per-item signal and gives an estimate from any history with measure above 0. The '<3 delivered = no flag' rule was the size-warning design of idea-part2, and that design went to later itself. If the later cites a rule that does not exist, whoever picks it up gets a wrong precedent.\nEvidence: lib/cmd/tokens.mjs:44-58\nShould the later's add_when stand on its own, without citing tokens estimate?",
+          "recommended": "Yes. add_when: '3 delivered specs whose intent.json has idea-phase rounds', with no reference to tokens estimate.",
+          "phase": "idea",
+          "kind": "challenge"
+        },
+        {
+          "id": "R2.Q3",
+          "q": "Option (a) produces 1 later entry, but the idea does not say how it gets filed. The idea skill can only init, append and discard. A later entry is written at gate 1 only as a pointer to a later requirement of an approved spec.json, which would mean a spec pass with nothing to build. There is a cheaper precedent: later-f6ad51e5 was filed by hand as 1 memory file with text, files, evidence and add_when, and no spec. Also, while harness/specs/idea-part3 has intent.json and no spec.json or discarded.json, the idea skill treats it as an open idea, and it is untracked now.\nEvidence: skills/idea/SKILL.md:10-10, skills/idea/SKILL.md:23-23, lib/cmd/approve.mjs:71-76, harness/memory/later-f6ad51e5.json:1-19\nHow is the part 3 later filed and the idea closed: hand-filed memory entry plus discard, or a spec with only later requirements?",
+          "recommended": "Hand-file 1 later entry like later-f6ad51e5 (text = the dictation scope plus the assumption-signal upgrade; files lib/cmd/retro.mjs, baseline/retro-patterns.json, skills/idea/SKILL.md; add_when as above). Then run harness intent discard on harness/specs/idea-part3 with a reason that names the later id, and commit both. No /harness:spec.",
+          "phase": "idea",
+          "kind": "challenge"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Challenge R2.Q1 (assumption): the retro does not check an assumption's signal; held means only that the run has ledger records and no assumptions-seen.json entry for the id, which the run skill fills by hand from gate messages; the real check (match the signal text against run data) is the upgrade named in the ponytail comment at lib/cmd/retro.mjs:177; A1's signal could never be seen; the held record is harness/lessons.jsonl:177. Does checking the signal of each accepted assumption go into the part 3 later, or is it dropped? Options: (a) into the later: its text adds 'the retro matches the signal of each accepted assumption against run data (the upgrade at lib/cmd/retro.mjs:177)', citing harness/lessons.jsonl:177; nothing is built now. (b) dropped: the later covers only the card calibration. (c) a separate later for the signal upgrade, since it applies to any spec assumption, not only ideas.\nRecommended: (a).\n",
+          "answer": "\"Challenge 1/3. Me equivoqué: la retro no chequea la señal de los assumptions. `held` solo significa que la corrida tuvo registros en el ledger y que assumptions-seen.json no nombra ese id. Ese archivo lo llena a mano el skill de run, a partir de los mensajes de los gates. El chequeo real (comparar el texto de la señal con los datos de la corrida) figura como upgrade pendiente en un comentario ponytail de lib/cmd/retro.mjs:177. Además, la señal de A1 no se podía ver nunca, porque la proyección se fue a later. Y el held está en lessons.jsonl:177, no en la 178. ¿Esa pieza (chequear la señal de cada assumption aceptado) entra en el later de la parte 3, o se descarta?\"=\"Entra en el later (Recommended)\" — selected option: \"El texto del later suma: 'la retro compara la señal de cada assumption aceptado con los datos de la corrida (el upgrade de lib/cmd/retro.mjs:177)', citando lessons.jsonl:177. No se construye nada ahora.\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R2.Q1"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Challenge R2.Q2 (assumption): the add_when chosen in R1.Q1 cites 'the same at-least-3 rule as harness tokens estimate', but tokens estimate has no such rule: it averages the last 5 runs with a tokens-per-item signal (lib/cmd/tokens.mjs:44-58). Should the later's add_when stand on its own? Options: (a) on its own: add_when '3 delivered specs whose intent.json has idea-phase rounds', with no reference to tokens estimate. (b) another count, such as 5 delivered specs from ideas. (c) no count: add_when 'an idea whose card was ready needed extra downstream work (refutations, gate corrections or fix rounds)'.\nRecommended: (a).\n",
+          "answer": "\"Challenge 2/3. El add_when que elegiste cita 'la misma regla de mínimo 3 de tokens estimate', pero esa regla no existe: tokens estimate promedia las últimas 5 corridas y no pone ningún mínimo (lib/cmd/tokens.mjs:44-58). Si el later cita un precedente falso, quien lo retome arranca con un dato equivocado. ¿El add_when queda solo, sin citar tokens estimate?\"=\"Solo, sin citar (Recommended)\" — selected option: \"add_when: '3 specs entregados cuyo intent.json tiene rounds de phase idea'. Sin referencia a tokens estimate.\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R2.Q2"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Challenge R2.Q3 (missing): option (a) of R1.Q1 yields 1 later entry, but the idea skill can only init, append and discard, and gate 1 writes a later only as a pointer to a later requirement of an approved spec.json (lib/cmd/approve.mjs:71-76). Precedent: later-f6ad51e5 was filed by hand as 1 memory file with text, files, evidence and add_when, with no spec. While harness/specs/idea-part3 has intent.json and no spec.json or discarded.json, the idea skill treats it as an open idea. How is the later filed and the idea closed? Options: (a) hand-filed later + discard: 1 later entry like later-f6ad51e5 (text = the dictation scope plus the assumption-signal upgrade; files lib/cmd/retro.mjs, baseline/retro-patterns.json, skills/idea/SKILL.md; add_when of R4.Q1), then harness intent discard on harness/specs/idea-part3 with a reason that names the later id, and commit both; no /harness:spec. (b) a spec with only later requirements: gate 1 writes the pointers; a whole spec-check, and an approved spec that is never delivered. (c) leave the idea open as the reminder, with no later entry.\nRecommended: (a).\n",
+          "answer": "\"Challenge 3/3. La opción (a) deja 1 later, pero no dice cómo se anota. El skill de idea solo puede hacer init, append y discard. Y gate 1 escribe un later solo como puntero a un requisito later de un spec aprobado, o sea que haría falta un spec sin nada para construir. Hay un precedente más barato: later-f6ad51e5 se anotó a mano, como 1 archivo de memory con text, files, evidence y add_when, sin spec. Además, mientras harness/specs/idea-part3 tenga intent.json y no tenga spec.json ni discarded.json, idea la sigue tratando como una idea abierta. ¿Cómo se anota el later y cómo se cierra la idea?\"=\"Later a mano + discard (Recommended)\" — selected option: \"1 later como later-f6ad51e5. El text lleva el alcance del dictado más el upgrade de la señal de los assumptions. Los files son lib/cmd/retro.mjs, baseline/retro-patterns.json y skills/idea/SKILL.md, y el add_when es el de R4.Q1. Después, harness intent discard de idea-part3 con un motivo que nombra el id del later, y commit de los 2. Sin /harness:spec.\"\n",
+          "phase": "idea",
+          "kind": "challenge",
+          "of": "R2.Q3"
+        }
+      ]
+    }
+  ]
+}
