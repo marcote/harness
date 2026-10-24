@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W4"
+  },
+  "kind": "skipped",
+  "text": "Test assertions beyond the scenario then items (ledger stop why text, finish exit and head equality checks) were cut to fit tests.max_test_ratio",
+  "add_when": "a regression in the record stop why text or in finish output needs its own guard",
+  "files": [
+    "test/goal-review.test.mjs",
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs"
+  ],
+  "id": "skipped-584e2855"
+}

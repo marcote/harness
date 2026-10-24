@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W6"
+  ],
+  "origin": {
+    "by": "W6 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "kind": "concern",
+  "text": "Removed the ref/auto_amendment filter in lib/cmd/summary.mjs: the deviations line now lists every deviation entry of the run (parentheses omitted when no ref and no auto flag). test/s5-run.test.mjs line 96 (outside the W6 fence) now fails because it expects no deviations line; the controller must update it or amend the fence.",
+  "files": [
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "lib/render.mjs",
+    "test/fence.test.mjs"
+  ],
+  "id": "concern-5c9cae71"
+}

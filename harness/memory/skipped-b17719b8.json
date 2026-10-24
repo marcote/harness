@@ -1,0 +1,24 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W5"
+  ],
+  "origin": {
+    "by": "W5 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W5"
+  },
+  "kind": "skipped",
+  "text": "A test for a goal-mode deviation ruling without ref (no extra round)",
+  "add_when": "the plan lists a scenario for a deviation ruling with no ref",
+  "files": [
+    "test/goal-deviation.test.mjs",
+    "workflows/run.mjs",
+    "agents/adjudicator.md",
+    "agents/implementer.md",
+    "lib/cmd/record.mjs",
+    "schemas/memory-entry.schema.json",
+    "test/support/wf-fixture.mjs"
+  ],
+  "id": "skipped-b17719b8"
+}

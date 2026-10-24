@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W6"
+  ],
+  "origin": {
+    "by": "W6 implementer",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "kind": "concern",
+  "text": "harness summary lists only deviation entries that have spec.ref: the existing summary.test.mjs S5 has a ref-less deviation and expects no deviations line, and the line format needs a ref.",
+  "files": [
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "lib/render.mjs",
+    "test/fence.test.mjs"
+  ],
+  "id": "concern-c353a94b"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/W5"
+  ],
+  "origin": {
+    "by": "W5 review",
+    "run": "auto-goal-202610232351",
+    "item": "W5"
+  },
+  "kind": "minor",
+  "text": "workflows/run.mjs:289 A deviation ruling with no ref (ref is optional in RULINGS, run.mjs:28) becomes a toward entry {finding, requirement: undefined}, which serializes without requirement, so the implementer gets an extra fix round toward no requirement. Filter toward to rulings with a ref (or skip the extra rounds for those) so R12's 'toward its requirement' always holds.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-45066d3e"
+}
