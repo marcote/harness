@@ -71,3 +71,29 @@ test('a new spec sees past decisions and fresh facts', () => {
   assert.equal(JSON.parse(readFileSync(join(dir, 'harness/memory', `${h.superseded[0]}.json`), 'utf8')).spec.id, 'e');
   assert.equal(JSON.parse(readFileSync(join(dir, 'harness/specs/g/spec.json'), 'utf8')).approved, null);
 });
+
+test('S4: memory close with an unknown id exits 2 and changes nothing, then closes concern-a and concern-b with the reason', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s4 '));
+  const run = (...a) => spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' });
+  mkdirSync(join(dir, 'harness/memory'), { recursive: true });
+  for (const id of ['concern-a', 'concern-b']) {
+    writeFileSync(join(dir, `harness/memory/${id}.json`), JSON.stringify({ id, kind: 'concern', status: 'open', text: 'x', evidence: ['e'], files: [], origin: { by: 'W1 implementer' } }));
+  }
+  writeFileSync(join(dir, 'why.txt'), '  covered by W2\n');
+  const status = (id) => JSON.parse(readFileSync(join(dir, `harness/memory/${id}.json`), 'utf8'));
+
+  // then[1]: an unknown id exits 2 and changes nothing.
+  const r = run('memory', 'close', 'concern-a', 'nope', '--reason-file', 'why.txt');
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.equal(status('concern-a').status, 'open');
+  assert.equal(status('concern-a').reason, undefined);
+  assert.equal(run('memory', 'close', 'concern-a').status, 2);
+  assert.equal(run('memory', 'close', '--reason-file', 'why.txt').status, 2);
+  assert.equal(run('memory', 'close', 'concern-a', '--reason-file', 'missing.txt').status, 2);
+
+  // then[0]: both entries are done and hold the trimmed reason.
+  const ok = run('memory', 'close', 'concern-a', 'concern-b', '--reason-file', 'why.txt');
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+  assert.deepEqual(JSON.parse(ok.stdout), { closed: ['concern-a', 'concern-b'] });
+  for (const id of ['concern-a', 'concern-b']) assert.deepEqual([status(id).status, status(id).reason], ['done', 'covered by W2']);
+});

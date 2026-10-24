@@ -111,6 +111,10 @@
       "type": "string",
       "minLength": 1
     },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
     "auto_amendment": {
       "type": "boolean"
     }
