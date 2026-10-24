@@ -99,10 +99,7 @@ test('S1: run SKILL.md step 4 offers allow only for class permission or irrevers
 test('S6: run SKILL.md step 4 resolves a review stop: approve resumes with --resolution final, revert runs harness abandon', () => {
   const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
   const step4 = skill.split('\n4. ')[1].split('\n5. ')[0];
-  const bullet = step4.split('\n').find((l) => l.includes('Class `review`'));
-  assert.ok(bullet, 'step 4 has a class review bullet');
-  // then 0: approve resumes the run with a resolution on final, so it runs harness finish.
+  const bullet = step4.split('\n').find((l) => l.includes('Class `review`')) ?? '';
   assert.match(bullet, /Approve[^\n]*--resolution final=<returned id>/);
-  // then 1: revert runs harness abandon.
   assert.match(bullet, /Revert[^\n]*harness abandon <run>/);
 });
