@@ -1,0 +1,23 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger spec-check-args-202610241735/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "spec-check-args-202610241735",
+    "item": "W1"
+  },
+  "kind": "parked",
+  "text": "missing: S4 acceptance test (test/spec-check-args.test.mjs:23) omits the labels and unlabeled then items (asserts 3 and 4). (Same gap as W1-r2-1: merge, and park adding S4 then-items 4 and 5 (labels shape, unlabeled n) to test/spec-check-args.test.mjs with the same backlog entry.)",
+  "files": [
+    "test/spec-check-args.test.mjs",
+    "lib/cmd/args.mjs",
+    "workflows/spec-check.mjs",
+    "agents/coverage-critic.md",
+    "test/args.test.mjs",
+    "test/s3-spec.test.mjs"
+  ],
+  "add_when": "the next item that touches workflows/spec-check.mjs or test/spec-check-args.test.mjs, or when the test-ratio allowance has room",
+  "id": "parked-e772d5f3"
+}

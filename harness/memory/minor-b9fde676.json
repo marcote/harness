@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger spec-check-args-202610241735/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "spec-check-args-202610241735",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "workflows/spec-check.mjs:13 `const todo = requirements;` is now only an alias, since the CLI does the filtering. Use `requirements` directly in the fan-out and the result, and drop the alias and its comment.",
+  "files": [
+    "workflows/spec-check.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-b9fde676"
+}
