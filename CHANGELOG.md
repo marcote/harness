@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.1 (2026-10-24)
+
+Small spec-check args, built with harness itself in goal mode (spec spec-check-args: 3 items). 246 tests.
+
+### Changed
+
+- The spec-check Workflow args shrink to ids and paths (item-token-cap: 33.8 KB to about 1 to 3 KB): `harness args
+  spec-check` writes a context file per requirement to judge under `.harness/specs/<slug>/check/` and one
+  `check/coverage.json` for the coverage critics; each judge and critic reads its file by path. The CLI computes the
+  fidelity key (the same string as before, so older `fidelity.json` rows still match) and does not send requirements
+  that passed unchanged.
+
+### Fixed
+
+- Coverage labels name their sentence by `from` and `at` (its place in its source), and `harness coverage set` reads
+  the sentence from `intent.json`. The critic returns only `{label}`, so a critic's sloppy copy can no longer leave a
+  sentence uncited on every pass.
+
 ## 0.5.0 (2026-10-24)
 
 Goal mode: one command takes a dictation to a delivered spec with 1 human stop. Built with harness itself (specs
