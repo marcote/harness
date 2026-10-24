@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger idea-part2-202610242107/final"
+  ],
+  "origin": {
+    "by": "final reviewer",
+    "run": "idea-part2-202610242107",
+    "item": "final"
+  },
+  "kind": "concern",
+  "text": "cannot verify: O2 (the 4 part 2 pieces filed as later work with their settled decisions) is not in this branch diff: the controller should check that the later entries exist in memory after finish.",
+  "files": [
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs"
+  ],
+  "id": "concern-6e8ab563"
+}
