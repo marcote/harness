@@ -172,7 +172,8 @@ test('harness args spec-check prints each requirement source text, previous verd
     // An answer carries its question: "agree with the recommendations" means nothing without it (a spec in proto, 2026-10-11).
     R5: 'Q: Case?\nA: Uppercase first, please.',
   });
-  assert.deepEqual(a.out_of_scope, [{ text: 'locale' }]);
+  assert.equal(a.out_of_scope, undefined);
+  assert.deepEqual(JSON.parse(readFileSync(a.coverage, 'utf8')).out_of_scope, ['locale']);
   assert.deepEqual(a.previous, [{ id: 'R1', refuted: false, key: 'k' }]);
   assert.ok(Array.isArray(a.uncited));
   assert.ok(Object.values(a.levels).every((v) => Object.keys(v).join() === 'lite'));
