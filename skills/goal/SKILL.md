@@ -1,0 +1,32 @@
+---
+name: goal
+description: Goal mode. Takes a dictation to a delivered spec in 1 session by following the spec, plan and run skills with their recommended answers, and stops once for a final review before the trunk moves.
+disable-model-invocation: true
+argument-hint: "<dictation> [lite|full|ultra]"
+---
+
+Goal mode: one dictation goes through spec, plan and run in this session, with 1 human stop at the end. Every answer goal mode takes instead of the user is marked auto in intent.json, so the user sees it in the summary and can revert it.
+
+## Steps
+
+1. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level` of `harness/constitution.json`. The rest is the dictation.
+2. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<dictation> <level>`.
+3. Read `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md` and follow it with arguments `<slug> <level>`, where `<slug>` is the slug step 2 approved.
+4. Read `${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md` and follow it with arguments `<slug> <level>`.
+
+Follow those skills as written, with only the overrides below. Their steps are not copied here: on any conflict their text holds, except where an override names the step.
+
+## Overrides
+
+- Recommended answers. Each question those skills put to the user (a grilling question, a multiple-choice question, gate 1, gate 2, split or keep) takes its recommended answer instead. Write that answer with the Write tool to a file under `.harness/tmp/` and append it as the skill says, adding `--auto`: `harness intent append <dir> --phase <phase> --q-file <file> --answer-file <file> --auto`. A question with no recommended answer stops goal mode: ask the user and wait.
+- Grilling (spec step 4 and step 7): build rounds until the frontier is empty, whatever `grilling[<level>].rounds` says. Each question of a round takes its recommended answer, appended with `--auto`.
+- Gate 1 (spec step 14): the auto message approves. Run `harness approve spec <dir> --by <round id of that auto message>`.
+- Plan lint (plan step 5): a P15 failure takes split. After 3 failed passes, each question takes its recommended answer. A spec gap stops goal mode: tell the user as plan step 5 says and wait.
+- Gate 2 (plan step 6 and step 7): each flagged token estimate takes split, a gate correction. A plan flag of kind `conflict` takes the answer that follows its requirement: rerun the planner with that answer. A plan flag of kind `gap` stops goal mode: ask the user and wait. Then the auto message approves: run `harness approve plan <dir> --by <ids>` with the auto approval round id plus each plan-phase round id.
+- Pending proposals (gate 1, gate 2, run step 8): list them and leave them pending. Goal mode never accepts or rejects one.
+- Uncommitted files (run step 3): files outside `harness/` stop goal mode: ask the user to commit or stash them and wait.
+- Run call (run step 5): add the word `goal` after the level: `harness args run <slug> <run> <level> goal`, with each `--resolution <item>=<id>`.
+- Run summary (run step 10): show the summary. When the workflow returned a stop, the summary is not the final message: handle each stopped item as run step 4 says, with the overrides below, in this session, then go back to run step 5.
+- Fence stop (run step 4, class `broken_plan` with files): take the fence amendment with an auto answer. Run `harness intent append <dir> --phase plan --q "Fence <item>: <files>" --answer-file <file> --auto`, then `harness fence <run> <item> --add <files> --by <returned id>`. When `harness fence` exits 1 with code `FENCE_CAP` (over 3 files added by auto amendments to 1 item in a run), stop goal mode: show the error and its data, ask the user fence amendment or abandon, and wait.
+- Other stops (run step 4): a `permission`, `security`, `irreversible` or `outside_worktree` stop, or a `broken_plan` stop without files, stops the run: ask the user the question run step 4 gives its class and wait. No auto answer.
+- Final gate (run step 4, class `review` on item `final`): the one stop that asks the user. After run steps 7 to 10, follow run step 4 for it: show the summary with its goal-mode decisions, name each pending proposal, and ask approve or revert. Append the user's answer verbatim, without `--auto`. Approve resumes the run with `--resolution final=<returned id>` and the word `goal`, and the run finishes; revert is `harness abandon <run>`.
