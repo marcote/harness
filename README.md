@@ -122,6 +122,26 @@ flowchart LR
   verify slower than `merge.verify_max_seconds` waits for the end), and `finish` runs verify again after merging the
   trunk back in.
 
+### Why parallel agents work here
+
+Cognition's [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (June 2025) argues
+that parallel subagents break because each action carries implicit decisions, and agents that don't share
+context make conflicting ones. harness agrees, and splits the work so it holds:
+
+- **The decisions that shape the work are single-threaded.** idea and spec are your conversation, and one
+  planner writes the plan from the whole spec.
+- **Parallel items get their decisions pinned.** Each item carries its exact files, the interface names it
+  produces and consumes, and the items it waits for. An implementer that lacks context returns `NEEDS_CONTEXT`
+  instead of guessing.
+- **Agents pass ids and paths, not paraphrases.** The CLI builds each context file deterministically, and no
+  model copies free text to another.
+- **Reviewers share no context on purpose.** A reviewer, refuter or challenger that never saw the conversation
+  cannot be anchored by it.
+
+What the plan does not pin, like an error format or a test convention two items each invent, only the final
+review catches. That is the price of parallelism. `run.max_parallel: 1` in the constitution lowers it: each item
+then starts from the code the earlier ones merged.
+
 ## Levels
 
 Pick a level per repo in the constitution, or per command (`/harness:run stats lite`).
