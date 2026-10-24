@@ -64,3 +64,32 @@ test('S3: a requirement whose older fidelity key matches is not sent and loses i
   assert.deepEqual(result.passed, [{ id: 'R2', refuted: false, key: a.requirements[0].key }]);
   assert.doesNotMatch(readFileSync(WF, 'utf8'), /0x811c9dc5|codePointAt/);
 });
+
+const stdoutOf = (root, slug) => spawnSync(process.execPath, [BIN, 'args', 'spec-check', slug, 'full'], { cwd: root, encoding: 'utf8' }).stdout;
+
+test('S6: harness args spec-check item-token-cap prints 5120 bytes or less', () => {
+  const root = mkdtempSync(join(tmpdir(), 'spec check args '));
+  const dir = join(root, 'harness/specs/item-token-cap');
+  mkdirSync(dir, { recursive: true });
+  for (const f of ['spec.json', 'intent.json']) writeFileSync(join(dir, f), readFileSync(fileURLToPath(new URL(`../harness/specs/item-token-cap/${f}`, import.meta.url))));
+  const out = stdoutOf(root, 'item-token-cap');
+  assert.ok(JSON.parse(out).requirements.length > 0);
+  assert.ok(Buffer.byteLength(out) <= 5120, `${Buffer.byteLength(out)} bytes`);
+});
+
+test('S7: the spec-check args have the same byte count when the dictation sentences are 10 times longer', () => {
+  const sizes = [1, 10].map((times) => {
+    const root = mkdtempSync(join(tmpdir(), 'spec check args '));
+    mkdirSync(join(root, 'harness/specs/demo'), { recursive: true });
+    const w = (f, x) => writeFileSync(join(root, f), JSON.stringify(x));
+    const filler = ' lorem ipsum dolor'.repeat(5 * times);
+    w('harness/specs/demo/intent.json', { dictation: `Validate the input${filler}. Keep a log${filler}. Hola a todos${filler}. Y mas texto${filler}.`, rounds: [] });
+    w('harness/specs/demo/spec.json', { id: 'demo', goal: { text: 'Validate.', source: { quote: 'validate the input' } }, requirements: [
+      { id: 'R1', text: 'Rejects bad input.', priority: 'must', source: { quote: 'validate the input' } },
+      { id: 'R2', text: 'Keeps a log.', priority: 'must', source: { quote: 'keep a log' } }] });
+    const out = stdoutOf(root, 'demo');
+    assert.equal(JSON.parse(out).uncited.length, 2);
+    return Buffer.byteLength(out);
+  });
+  assert.equal(sizes[0], sizes[1]);
+});
