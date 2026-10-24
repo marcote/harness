@@ -52,3 +52,37 @@ test('L9 fails an amendment with an unknown principle; approve applies a valid a
   // The amended constitution still passes its own schema (changelog is part of it).
   assert.deepEqual(validate(readJson(new URL('../schemas/constitution.schema.json', import.meta.url)), c).filter((e) => e.pointer.startsWith('/changelog')), []);
 });
+
+function s1Root() {
+  const root = mkdtempSync(join(tmpdir(), 'amend-view '));
+  const rel = 'harness/specs/demo', dir = join(root, rel);
+  mkdirSync(dir, { recursive: true });
+  const src = { quote: 'q' };
+  writeFileSync(join(root, 'harness', 'constitution.json'), JSON.stringify({ version: 1, principles: [{ id: 'P3', rule: 'Exit 0 pass, 1 failed check, 2 bad usage.', enforced_by: 'review', check: 'reviewer' }] }));
+  writeFileSync(join(dir, 'spec.json'), JSON.stringify({
+    id: 'demo', profile: 'code', goal: { text: 'g', source: src }, decisions: [], assumptions: [], out_of_scope: [], scenarios: [],
+    amendments: [{ id: 'A1', principle: 'P3', change: 'Exit 0 pass, 1 failed check, 2 bad usage, 3 stop.', source: src }],
+    requirements: [{ id: 'R1', area: 'a', text: 'The CLI parses flags.', source: src, priority: 'must', amendment: 'A1' }], approved: null,
+  }));
+  return { root, rel, dir };
+}
+const run = (root, ...args) => spawnSync(process.execPath, [BIN, ...args], { cwd: root, encoding: 'utf8' });
+const OLD = /Exit 0 pass, 1 failed check, 2 bad usage\.<\/td><td>Exit 0 pass, 1 failed check, 2 bad usage, 3 stop\./;
+
+test('S1: harness render spec shows A1 with the old P3 rule \'Exit 0 pass, 1 failed check, 2 bad usage.\' and the new rule side by side', () => {
+  const { root, rel, dir } = s1Root();
+  const r = run(root, 'render', 'spec', rel);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(readFileSync(join(dir, 'spec.html'), 'utf8'), OLD);
+});
+
+test('S2: after harness approve spec the changelog entry for A1 holds the old P3 rule as old, and harness render spec still shows it next to the new rule', () => {
+  const { root, rel, dir } = s1Root();
+  const ok = run(root, 'approve', 'spec', rel, '--by', 'R1.Q1');
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+  const c = JSON.parse(readFileSync(join(root, 'harness', 'constitution.json'), 'utf8'));
+  assert.equal(c.changelog[0].old, 'Exit 0 pass, 1 failed check, 2 bad usage.');
+  assert.deepEqual(validate(readJson(new URL('../schemas/constitution.schema.json', import.meta.url)), c).filter((e) => e.pointer.startsWith('/changelog')), []);
+  assert.equal(run(root, 'render', 'spec', rel).status, 0);
+  assert.match(readFileSync(join(dir, 'spec.html'), 'utf8'), OLD);
+});
