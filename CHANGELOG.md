@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.3 (2026-10-24)
+
+`/harness:idea`, part 2 of 3, cut to a patch by the first real idea session (spec idea-part2: 1 item). 260 tests.
+
+### Fixed
+
+- `/harness:idea <slug>` reads the `rounds` of `intent.json`, not the card count: an empty list is a new idea that runs
+  the grilling steps on its dictation, instead of jumping to the challenger with nothing asked; a dir with only
+  spec-phase rounds is an interrupted spec, sent to `/harness:spec <slug>` with nothing appended.
+
+### Deferred
+
+- The idea session (3 challenger passes) moved web research, a recommended spec level, a size warning and the split
+  into sub-ideas to 13 later entries, each with its `add_when` and the decisions settled for it.
+
 ## 0.5.2 (2026-10-24)
 
 `/harness:idea`, part 1 of 3 (the core), built with harness itself (spec idea-core: 13 items). 259 tests.
