@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "spec": {
     "id": "args-shrink",
@@ -28,5 +28,6 @@
     "by": "R2.Q1",
     "spec": "args-shrink"
   },
-  "id": "later-49189f5a"
+  "id": "later-49189f5a",
+  "reason": "Delivered by spec spec-check-args (run spec-check-args-202610241735): spec-check args use context files; item-token-cap args 33762 -> 2786 bytes (decision D2)."
 }
