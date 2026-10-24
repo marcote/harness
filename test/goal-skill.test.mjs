@@ -26,6 +26,14 @@ test('S3: the goal skill follows the spec, plan and run skills in order with its
   assert.doesNotMatch(skill, /auto mode/);
 });
 
+test('S10: goal mode never runs idea', () => {
+  const goal = readFileSync(join(ROOT, 'skills/goal/SKILL.md'), 'utf8');
+  // 0: the goal skill never reads the idea skill file.
+  assert.doesNotMatch(goal, /skills\/idea\/SKILL\.md/);
+  // 1: a not-ready idea stops goal mode and shows the open items of its card.
+  assert.match(goal, /not-ready idea stops goal mode[^\n]*open items of its card/);
+});
+
 test('S2: plan step 6 lists a note without asking and the goal skill stops on a gap, not on a note', () => {
   const plan = readFileSync(join(ROOT, 'skills/plan/SKILL.md'), 'utf8');
   const goal = readFileSync(join(ROOT, 'skills/goal/SKILL.md'), 'utf8');

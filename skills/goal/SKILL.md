@@ -2,14 +2,14 @@
 name: goal
 description: Goal mode. Takes a dictation to a delivered spec in 1 session by following the spec, plan and run skills with their recommended answers, and stops once for a final review before the trunk moves.
 disable-model-invocation: true
-argument-hint: "<dictation> [lite|full|ultra]"
+argument-hint: "<dictation or ready idea slug> [lite|full|ultra]"
 ---
 
 Goal mode: one dictation goes through spec, plan and run in this session, with 1 human stop at the end. Every answer goal mode takes instead of the user is marked auto in intent.json, so the user sees it in the summary and can revert it.
 
 ## Steps
 
-1. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level` of `harness/constitution.json`. The rest is the dictation.
+1. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level` of `harness/constitution.json`. The rest is the dictation, or the slug of a ready idea; it goes to spec step 2 as it is.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<dictation> <level>`.
 3. Read `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md` and follow it with arguments `<slug> <level>`, where `<slug>` is the slug step 2 approved.
 4. Read `${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md` and follow it with arguments `<slug> <level>`.
@@ -19,6 +19,7 @@ Follow those skills as written, with only the overrides below. Their steps are n
 ## Overrides
 
 - Recommended answers. Each question those skills put to the user (a grilling question, a multiple-choice question, gate 1, gate 2, split or keep) takes its recommended answer instead. Write that answer with the Write tool to a file under `.harness/tmp/` and append it as the skill says, adding `--auto`: `harness intent append <dir> --phase <phase> --q-file <file> --answer-file <file> --auto`. A question with no recommended answer stops goal mode: ask the user and wait. A flag of kind `note` does not stop goal mode.
+- Idea (spec step 3): goal mode never runs `/harness:idea`, which is always interactive, and never reads its skill file. A ready idea (`rounds` above 0 and `ready` true) continues with no question. A not-ready idea stops goal mode: show the open items of its card (the ids in `assumptions.ids` and `challenges.ids`) and wait, with no auto answer.
 - Grilling (spec step 4 and step 7): build rounds until the frontier is empty, whatever `grilling[<level>].rounds` says. Each question of a round takes its recommended answer, appended with `--auto`.
 - Gate 1 (spec step 14): the auto message approves. Run `harness approve spec <dir> --by <round id of that auto message>`.
 - Plan lint (plan step 5): a P15 failure takes split. After 3 failed passes, each question takes its recommended answer. A spec gap stops goal mode: tell the user as plan step 5 says and wait.
