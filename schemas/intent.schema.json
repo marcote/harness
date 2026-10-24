@@ -29,8 +29,7 @@
               "type": "object",
               "required": [
                 "id",
-                "q",
-                "answer"
+                "q"
               ],
               "properties": {
                 "id": {
@@ -89,6 +88,9 @@
               },
               "anyOf": [
                 {
+                  "required": [
+                    "answer"
+                  ],
                   "properties": {
                     "phase": {
                       "enum": [
@@ -101,11 +103,26 @@
                 {
                   "required": [
                     "phase",
+                    "kind",
+                    "answer"
+                  ],
+                  "properties": {
+                    "phase": {
+                      "const": "idea"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "phase",
                     "kind"
                   ],
                   "properties": {
                     "phase": {
                       "const": "idea"
+                    },
+                    "kind": {
+                      "const": "challenge"
                     }
                   }
                 }
