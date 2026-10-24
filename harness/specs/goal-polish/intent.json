@@ -36,6 +36,17 @@
           "auto": true
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Stop final: review",
+          "answer": "Aprobar\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
