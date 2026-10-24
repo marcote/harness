@@ -864,7 +864,8 @@
           "lib/cmd/fence.mjs",
           "lib/cmd/summary.mjs",
           "lib/render.mjs",
-          "test/fence.test.mjs"
+          "test/fence.test.mjs",
+          "test/s5-run.test.mjs"
         ]
       },
       "context": {
@@ -1097,10 +1098,11 @@
     }
   ],
   "approved": {
-    "at": "2026-10-23T01:52:14Z",
-    "sha256": "ac786b34281e73e9434b0bffab9bc1485fb332fe0cfbc423a687733caef5de41",
+    "at": "2026-10-24T00:46:53Z",
+    "sha256": "2c67496c22f82b92f11347288d887e8b8ed5a54378f660f6762b510b7a954c48",
     "by": [
-      "R4.Q1"
+      "R4.Q1",
+      "R5.Q1"
     ]
   }
 }
