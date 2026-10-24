@@ -115,7 +115,7 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       const r = adjudicate?.({ ...d, findings: d.findings.map((id) => ({ id })) }) ?? { rulings: d.findings.map((id) => ({ id, ruling: 'accept the code as it is', why: 'R1 holds', cost_if_wrong: 'a vague name', deviation: false })) };
       const rulings = r.rulings.map((x) => ({ action: 'accept', ...x }));
       put({ rulings });
-      return { out: d.out, rulings: rulings.map((x) => ({ id: x.id, action: x.action })) };
+      return { out: d.out, rulings: rulings.map((x) => ({ id: x.id, action: x.action, deviation: x.deviation, ...(x.ref && { ref: x.ref }) })) };
     }
     if (type === 'explorer') {
       const r = explore?.(d) ?? { facts: [], missing: [] };

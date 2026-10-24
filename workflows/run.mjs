@@ -25,7 +25,7 @@ const FINDINGS = arr(obj({ id: S, severity: { enum: ['Critical', 'Important', 'M
 const REVIEW = withOut({ findings: FINDINGS });
 const FINAL = withOut({ findings: FINDINGS, minor: arr(obj({ id: S, to: { enum: ['fix', 'backlog'] } })) });
 const VERDICTS = withOut({ verdicts: N });
-const RULINGS = withOut({ rulings: { ...arr(obj({ id: S, action: { enum: ['accept', 'defer', 'stop'] } })), minItems: 1 } });
+const RULINGS = withOut({ rulings: { ...arr(obj({ id: S, action: { enum: ['accept', 'defer', 'stop'] }, deviation: { type: 'boolean' }, ref: S }, ['id', 'action', 'deviation'])), minItems: 1 } });
 const EXPLORE = withOut({ facts: N, missing: N });
 
 // R11: an error carries a ref, never text: the error_id the CLI printed, else a fixed code <KIND>:<command or item>.
@@ -209,8 +209,9 @@ async function assess(item, wt, round, impls, previous) {
 async function adjudicate(item, wt, ids, why, ctx) {
   const r = await askFile(`Rule on each of these ${why}. The files and the ledger record hold their text.`, { item, requirements: requirementsOf(item), worktree: wt.worktree, base: wt.base, findings: ids, ...ctx, out: fileOf(item.id, 'rulings.json') }, opts('adjudicator', `adjudicate:${item.id}`, RULINGS, item));
   if (!ids.every((id) => r.rulings.some((x) => x.id === id))) throw fail(`RULING:${item.id}`);
-  return r.rulings.some((x) => x.action === 'stop');
+  return r.rulings;
 }
+const stops = (rulings) => rulings.some((x) => x.action === 'stop');
 
 async function runItem(item) {
   const wt = (await harness('begin', run, item.id, '--from', spec)).out;
@@ -235,7 +236,8 @@ async function runItem(item) {
   const max = lv('fix-loop').rounds ?? 5;
   const counts = [];
   let open = [], previous, round = 0, stalled = false;
-  for (; ; round++) {
+  // 1 round: the stop and blocked handling, assess, then merge. Returns the item end state, or nothing with findings still open.
+  const step = async () => {
     // R36: only these 5 classes stop the run; the record reads the stop from the last impl file.
     if (res.stop) {
       stopped = { item: item.id, class: res.stop };
@@ -244,7 +246,7 @@ async function runItem(item) {
     }
     // A worker that cannot go on goes to the adjudicator as <item>-blocked; the loop does not retry it.
     if (res.status === 'NEEDS_CONTEXT' || res.status === 'BLOCKED') {
-      const stop = await adjudicate(item, wt, [`${item.id}-blocked`], 'blocked items', { files: [fileOf(item.id, impls.at(-1))] });
+      const stop = stops(await adjudicate(item, wt, [`${item.id}-blocked`], 'blocked items', { files: [fileOf(item.id, impls.at(-1))] }));
       if (stop) stopped = { item: item.id };
       await cli('record', run, item.id, ...flags(res.status, '--rulings', 'rulings.json'));
       return stop ? 'stopped' : 'failed';
@@ -260,22 +262,45 @@ async function runItem(item) {
     if (m.out.open.includes(`${item.id}-merge`)) rounds.at(-1).push('merge.json');
     open = m.out.open;
     previous = { findings: open, files: rounds.at(-1).map((n) => fileOf(item.id, n)), ledger: m.out.ledger, ledger_file };
+  };
+  // R34: rounds 4 and 5 (and later) use a model one tier higher.
+  const up = () => (round + 1 >= 4 ? UP[item.model] : undefined);
+  for (; ; round++) {
+    const end = await step();
+    if (end) return end;
     // T1: no fewer open findings for 2 rounds in a row means the loop is not converging: the adjudicator rules now.
     counts.push(open.length);
     stalled = round >= 2 && counts[round] >= counts[round - 1] && counts[round - 1] >= counts[round - 2];
     if (round === max || stalled) break;
-    // R34: rounds 4 and 5 use a model one tier higher.
-    res = await implementNext({ fix_round: round + 1, ...previous }, round + 1 >= 4 ? UP[item.model] : undefined);
+    res = await implementNext({ fix_round: round + 1, ...previous }, up());
   }
-  // Breaker (R35).
-  const stop = await adjudicate(item, wt, open, `findings still open after fix round ${round}${stalled ? ', with no fewer open findings for 2 rounds' : ''}`, { files: previous.files, ledger: previous.ledger, ledger_file });
-  if (stop) {
+  // Breaker (R35): returns the rulings, or null when one stops the run.
+  const breaker = async (why) => {
+    const rs = await adjudicate(item, wt, open, why, { files: previous.files, ledger: previous.ledger, ledger_file });
+    if (!stops(rs)) return rs;
     stopped = { item: item.id };
     await cli('record', run, item.id, ...flags(res.status, '--rulings', 'rulings.json'));
-    return 'stopped';
+    return null;
+  };
+  const rulings = await breaker(`findings still open after fix round ${round}${stalled ? ', with no fewer open findings for 2 rounds' : ''}`);
+  if (!rulings) return 'stopped';
+  const mode = [];
+  // R12, D3: in goal mode a deviation ruling sends its finding toward its requirement to 2 extra fix rounds.
+  const toward = goal_mode ? rulings.filter((x) => x.deviation).map((x) => ({ finding: x.id, requirement: x.ref })) : [];
+  if (toward.length) {
+    const ruled = fileOf(item.id, 'rulings.json');
+    for (let extra = 0; extra < 2; extra++) {
+      res = await implementNext({ fix_round: round + 1, ...previous, rulings: ruled, toward }, up());
+      round++;
+      const end = await step();
+      if (end) return end;
+    }
+    // The extra rounds gave the findings new ids: the adjudicator rules again on the open ones.
+    if (!(await breaker(`findings still open after fix round ${round}, 2 extra rounds toward the requirements of deviation rulings`))) return 'stopped';
+    mode.push('--mode', 'goal');
   }
   // With rulings, a failed merge check records the item unmerged.
-  const m = await cli('merge', run, item.id, ...flags(res.status, '--rulings', 'rulings.json'));
+  const m = await cli('merge', run, item.id, ...flags(res.status, '--rulings', 'rulings.json', ...mode));
   if (m.exit) return 'failed';
   ledgerOf[item.id] = m.out.recorded.ledger;
   return 'merged';

@@ -25,7 +25,7 @@ Write exactly 1 output file with the Write tool at the path of the prompt field 
 
 Details of earlier rounds (findings, concerns, rulings, from_items) are not in your prompt: read them from the files and the ledger record id the prompt names.
 
-Your structured result holds only ids, statuses and counts and out, the path of the file you wrote, equal to the prompt field `out`, never text.
+Your structured result holds only the `id`, `action`, `deviation` and `ref` (when set) of each ruling, and out, the path of the file you wrote, equal to the prompt field `out`, never text.
 
 After writing your output file, run `harness validate <out>` on it (`<out>` is the prompt field `out`). Fix the file until it passes.
 
