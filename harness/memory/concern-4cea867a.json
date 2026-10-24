@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger auto-goal-202610232351/W4"
   ],
@@ -17,5 +17,6 @@
     "skills/run/SKILL.md",
     "test/agents.test.mjs"
   ],
-  "id": "concern-4cea867a"
+  "id": "concern-4cea867a",
+  "reason": "The summary deviations dispute of auto-goal W6 is settled: lib/cmd/summary.mjs:44-55 lists every deviation and test/s5-run.test.mjs:96 accepts the deviations line."
 }

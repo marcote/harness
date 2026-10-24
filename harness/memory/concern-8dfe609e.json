@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger record-outcome-transcription-202610120355/W1"
   ],
@@ -14,5 +14,6 @@
     "lib/git-run.mjs",
     "test/git-run.test.mjs"
   ],
-  "id": "concern-8dfe609e"
+  "id": "concern-8dfe609e",
+  "reason": "Describes how the code works now; nothing to act on."
 }

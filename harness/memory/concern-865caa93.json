@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger no-free-text-in-runner-202610121752/W1"
   ],
@@ -17,5 +17,6 @@
     "workflows/run.mjs",
     "test/s13-backlog.test.mjs"
   ],
-  "id": "concern-865caa93"
+  "id": "concern-865caa93",
+  "reason": "Describes how the code works now; nothing to act on."
 }

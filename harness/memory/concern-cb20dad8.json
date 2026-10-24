@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger auto-goal-202610232351/final"
   ],
@@ -36,5 +36,6 @@
     "skills/goal/SKILL.md",
     "test/goal-skill.test.mjs"
   ],
-  "id": "concern-cb20dad8"
+  "id": "concern-cb20dad8",
+  "reason": "The live check it asked for has happened: goal runs principle-amend-view-202610240113 and goal-polish-202610240254 ran end to end."
 }

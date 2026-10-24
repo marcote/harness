@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger auto-goal-202610232351/W6"
   ],
@@ -17,5 +17,6 @@
     "lib/render.mjs",
     "test/fence.test.mjs"
   ],
-  "id": "concern-1a8c4a29"
+  "id": "concern-1a8c4a29",
+  "reason": "The summary deviations dispute of auto-goal W6 is settled: lib/cmd/summary.mjs:44-55 lists every deviation and test/s5-run.test.mjs:96 accepts the deviations line."
 }

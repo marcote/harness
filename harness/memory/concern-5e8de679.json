@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger item-token-cap-202610181512/W4"
   ],
@@ -15,5 +15,6 @@
     "lib/cmd/tokens.mjs",
     "bin/harness.mjs"
   ],
-  "id": "concern-5e8de679"
+  "id": "concern-5e8de679",
+  "reason": "Describes how the code works now; nothing to act on."
 }

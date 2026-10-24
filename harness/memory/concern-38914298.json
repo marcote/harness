@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger wire-agent-files-202610122104/W3"
   ],
@@ -22,5 +22,6 @@
     "test/s7-stop.test.mjs",
     "test/agent-files.test.mjs"
   ],
-  "id": "concern-38914298"
+  "id": "concern-38914298",
+  "reason": "The live check it asked for has happened: goal runs principle-amend-view-202610240113 and goal-polish-202610240254 ran end to end."
 }

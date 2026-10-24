@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger no-free-text-in-runner-202610121752/W3"
   ],
@@ -18,5 +18,6 @@
     "test/s11-trunk-moved.test.mjs",
     "test/s12-retro.test.mjs"
   ],
-  "id": "concern-e0034952"
+  "id": "concern-e0034952",
+  "reason": "Cannot verify note about consumers outside the fence; a grep at bb32a77 finds none left."
 }

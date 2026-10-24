@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger record-outcome-transcription-202610120355/W4"
   ],
@@ -15,5 +15,6 @@
     "workflows/run.mjs",
     "test/support/wf-fixture.mjs"
   ],
-  "id": "concern-2ea6e0be"
+  "id": "concern-2ea6e0be",
+  "reason": "Describes how the code works now; nothing to act on."
 }

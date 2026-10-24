@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger record-outcome-transcription-202610120355/W4"
   ],
@@ -15,5 +15,6 @@
     "workflows/run.mjs",
     "test/support/wf-fixture.mjs"
   ],
-  "id": "concern-84f0be7b"
+  "id": "concern-84f0be7b",
+  "reason": "Status note from a past round (commit made or missing, test counts, what changed this round); the run was delivered and nothing is left to do."
 }

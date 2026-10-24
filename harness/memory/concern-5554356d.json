@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger record-outcome-transcription-202610120355/W2"
   ],
@@ -16,5 +16,6 @@
     "schemas/ledger-record.schema.json",
     "workflows/run.mjs"
   ],
-  "id": "concern-5554356d"
+  "id": "concern-5554356d",
+  "reason": "Status note from a past round (commit made or missing, test counts, what changed this round); the run was delivered and nothing is left to do."
 }

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger auto-goal-202610232351/final"
   ],
@@ -36,5 +36,6 @@
     "skills/goal/SKILL.md",
     "test/goal-skill.test.mjs"
   ],
-  "id": "concern-8520ce3e"
+  "id": "concern-8520ce3e",
+  "reason": "Status note from a past round (commit made or missing, test counts, what changed this round); the run was delivered and nothing is left to do."
 }

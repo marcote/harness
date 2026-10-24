@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger plan-slice-guard-202610122021/W1"
   ],
@@ -17,5 +17,6 @@
     "schemas/constitution.schema.json",
     "test/s4-plan.test.mjs"
   ],
-  "id": "concern-20bc902b"
+  "id": "concern-20bc902b",
+  "reason": "Cannot verify note that the current code answers (checked at bb32a77)."
 }

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger record-outcome-transcription-202610120355/W2"
   ],
@@ -16,5 +16,6 @@
     "schemas/ledger-record.schema.json",
     "workflows/run.mjs"
   ],
-  "id": "concern-be0220c1"
+  "id": "concern-be0220c1",
+  "reason": "Describes how the code works now; nothing to act on."
 }

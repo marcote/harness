@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger no-free-text-in-runner-202610121752/W4"
   ],
@@ -18,5 +18,6 @@
     "schemas/agents/refuter.schema.json",
     "schemas/ledger-record.schema.json"
   ],
-  "id": "concern-96c3080f"
+  "id": "concern-96c3080f",
+  "reason": "Cannot verify note that the current code answers (checked at bb32a77)."
 }

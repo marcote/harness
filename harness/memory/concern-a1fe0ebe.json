@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger runner-exit-in-body-202610130145/W1"
   ],
@@ -17,5 +17,6 @@
     "test/support/wf-fixture.mjs",
     "test/dispatcher.test.mjs"
   ],
-  "id": "concern-a1fe0ebe"
+  "id": "concern-a1fe0ebe",
+  "reason": "Describes how the code works now; nothing to act on."
 }

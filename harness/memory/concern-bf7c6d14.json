@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger wire-agent-files-202610122104/W2"
   ],
@@ -20,5 +20,6 @@
     "test/run-error.test.mjs",
     "test/summary.test.mjs"
   ],
-  "id": "concern-bf7c6d14"
+  "id": "concern-bf7c6d14",
+  "reason": "Cannot verify note about consumers outside the fence; a grep at bb32a77 finds none left."
 }

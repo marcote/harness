@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger agent-output-and-test-commits-202610181408/W3"
   ],
@@ -16,5 +16,6 @@
     "test/support/wf-fixture.mjs",
     "test/s5-run.test.mjs"
   ],
-  "id": "concern-6ce61c44"
+  "id": "concern-6ce61c44",
+  "reason": "Ruling or fence question of agent-output-and-test-commits W3, settled when that run was delivered."
 }

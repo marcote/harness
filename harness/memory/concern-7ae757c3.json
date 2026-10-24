@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger proposal-cleanup-202610181604/final"
   ],
@@ -36,5 +36,6 @@
     "workflows/run.mjs",
     "test/s5-run.test.mjs"
   ],
-  "id": "concern-7ae757c3"
+  "id": "concern-7ae757c3",
+  "reason": "Status note from a past round (commit made or missing, test counts, what changed this round); the run was delivered and nothing is left to do."
 }

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger fence-followups-202610182044/W1"
   ],
@@ -13,5 +13,6 @@
   "files": [
     "test/no-empty-catch.test.mjs"
   ],
-  "id": "concern-00fa2942"
+  "id": "concern-00fa2942",
+  "reason": "The no-empty-catch fence dispute of fence-followups W1 is settled: lib/cmd/onboard.mjs:28 and lib/cmd/tokens.mjs:81 carry ponytail: markers and test/no-empty-catch.test.mjs passes."
 }

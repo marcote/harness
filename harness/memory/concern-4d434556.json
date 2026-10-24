@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger wire-agent-files-202610122104/W3"
   ],
@@ -22,5 +22,6 @@
     "test/s7-stop.test.mjs",
     "test/agent-files.test.mjs"
   ],
-  "id": "concern-4d434556"
+  "id": "concern-4d434556",
+  "reason": "Cannot verify note that the current code answers (checked at bb32a77)."
 }
