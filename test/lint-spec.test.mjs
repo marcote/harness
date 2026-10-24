@@ -152,3 +152,16 @@ test('an active rule with no check fails; an ignore entry needs rule, pointer an
   assert.ok(r.ignored.some((x) => x.pointer === '/requirements/0/text'));
   assert.ok(r.failures.some((x) => x.pointer === '/ignore/1'));
 });
+
+test('S3: harness lint spec gives an L9 warning at /amendments/0/change for \'Without --fp P3 holds as written\' and none for a full rule', () => {
+  const run = (change) => {
+    const { root } = fixture((s) => { s.amendments = [{ id: 'A1', principle: 'P3', change }]; });
+    writeFileSync(join(root, 'harness', 'constitution.json'), JSON.stringify({ principles: [{ id: 'P3', rule: 'Old rule.' }] }));
+    const r = spawnSync('node', [BIN, 'lint', 'spec', 'harness/specs/demo'], { cwd: root, encoding: 'utf8' });
+    return JSON.parse(r.stdout).warnings.filter((w) => w.rule === 'L9');
+  };
+  const w = run('Without --fp P3 holds as written');
+  assert.equal(w.length, 1);
+  assert.equal(w[0].pointer, '/amendments/0/change');
+  assert.deepEqual(run('Each CLI command prints 1 JSON object on stdout and exits 0 or 1.'), []);
+});
