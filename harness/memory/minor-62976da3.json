@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger concerns-noise-202610240340/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "concerns-noise-202610240340",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:14 The header comment still says --fixed closes only open minor entries; it now also closes skipped and concern entries.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-62976da3"
+}

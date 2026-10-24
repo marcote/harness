@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "text": "Implementers use concerns as a status log (\"Committed as <sha>\", \"full suite passes\", \"fix round 2 was already committed\"), the reviewer leaves those concerns without a resolved or not_applicable verdict, and record turns each one into an open concern memory entry: run record-outcome-transcription-202610120355 left 19 open concerns, most of them status notes. Wanted: concerns hold only what a later item or the user must act on, status notes go elsewhere or nowhere, and the existing noise entries close.",
   "files": [
