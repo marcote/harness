@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger args-shrink-202610240201/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "args-shrink-202610240201",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/args-check.mjs:121 onDisk calls JSON.parse on each context file with no guard. If a context file is edited into invalid JSON, args-check throws a bare SyntaxError: it still exits 1 and fails the run, but errors.jsonl does not name context/<id>.json in data.differ as R6 asks. Fix: treat a file that does not parse as differing, for example by catching the parse error and returning a sentinel string, so the file is named.",
+  "files": [
+    "lib/cmd/args-check.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-388188f6"
+}

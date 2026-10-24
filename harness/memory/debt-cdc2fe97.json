@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-cdc2fe97",
+  "kind": "debt",
+  "text": "the filters live here and in the workflow until W4 drops the workflow copy; change both together.",
+  "files": [
+    "lib/cmd/args-check.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/args-check.mjs:54",
+    "W1 at 2f009d49d05c95d36cf1ecd433fe702207ab4022"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "args-shrink-202610240201",
+    "item": "W1"
+  },
+  "add_when": "the filters live here and in the workflow until W4 drops the workflow copy; change both together."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger args-shrink-202610240201/W4"
+  ],
+  "origin": {
+    "by": "W4 review",
+    "run": "args-shrink-202610240201",
+    "item": "W4"
+  },
+  "kind": "minor",
+  "text": "test/s5-run.test.mjs:349 The S4 test covers an edited context/W1.json and a missing item, but not a deleted context file. The missing-file branch of onDisk (lib/cmd/args-check.mjs:121, existsSync to null) has no test. Broader coverage.",
+  "files": [
+    "test/s5-run.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-ff496f8d"
+}

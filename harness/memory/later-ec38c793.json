@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "text": "Part 2 of this entry (per-item prompts carry only the decisions and outcomes their item names) was delivered by spec item-token-cap in 0.4.0. Still open, part 1: the Workflow args the run skill passes verbatim hold the whole plan (every item deliverable, facts, flags), the spec requirements, scenarios, decisions, principles and levels: 20-63 KB per launch, which the session model types out by hand on each start and resume, with args-check as the only guard against a bad copy. Wanted: the workflow args shrink to ids, dependencies, models and levels (for example the CLI writes a per-item context file the agent reads by path), without losing the args-check guarantee.",
   "files": [

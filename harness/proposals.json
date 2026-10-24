@@ -723,5 +723,17 @@
     "status": "rejected",
     "at": "2026-10-22T00:38:45.397Z",
     "reason": "Misdiagnosis: the backlog-open signal already counts only open minors. The retro of run minors-cleanup-202610200138 measured it while minor-0eee4a09 and minor-8b04ebcf were still open; spec minors-cleanup D1 closes them by hand after the run reaches the trunk, which happened after the retro. The final-review note on non-empty catches was rejected before (finding-P7): P7 stays a reviewer check.\n"
+  },
+  {
+    "target": "harness",
+    "change": "Let a requirement that the user agreed has no acceptance test say so in the spec itself. Add an optional field `no_scenario` (a string naming the answer id and the reason) to the requirement in the spec schema. Lint L3 (lib/lint-spec.mjs) then skips a requirement that has `no_scenario` and no scenarios. L3 still fails if a requirement has neither scenarios nor `no_scenario`. The spec-writing step sets `no_scenario` when the user answers that a requirement needs no test, instead of writing a lint-ignore.json entry for L3. The lint-ignore mechanism stays for other rules.",
+    "evidence": [
+      "lint harness/specs/proposal-cleanup/requirements/11/scenarios",
+      "lint harness/specs/args-shrink/requirements/6/scenarios"
+    ],
+    "expected_effect": "Stops each requirement the user chose to leave without a scenario from needing a separate L3 lint-ignore entry. The waiver and its reason live on the requirement, and L3 still catches a requirement with no scenario and no waiver.",
+    "id": "lint-ignore-L3.1",
+    "status": "pending",
+    "at": "2026-10-24T02:43:33.443Z"
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger args-shrink-202610240201/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "args-shrink-202610240201",
+    "item": "W1"
+  },
+  "kind": "minor",
+  "text": "test/args.test.mjs:85 The S2 test does not cover the edge cases the deliverable names: an item without covers, tests, scenarios or context, and a spec dir without spec.json, are not tested, and the missing-versus-empty context list is only partly exercised. Broader coverage only.",
+  "files": [
+    "test/args.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-cadf142d"
+}
