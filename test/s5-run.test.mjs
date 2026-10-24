@@ -103,7 +103,7 @@ test('each implementer concern gets a reviewer verdict and only unresolved conce
   const concerns = ['uses a constant', 'W2 must know the export name', 'name may collide', 'timing unverified'];
   let reviews = 0;
   const { calls, stub } = agents(dir, {
-    implement: (d) => { if (d.fix_round) return; writeItem(d); return { status: 'DONE_WITH_CONCERNS', concerns, skipped: [] }; },
+    implement: (d) => { if (d.fix_round) return { status: 'DONE', concerns: ['timing unverified'], skipped: [] }; writeItem(d); return { status: 'DONE_WITH_CONCERNS', concerns, skipped: [] }; },
     review: (d) => {
       const v = (concern, verdict) => ({ concern, verdict, why: `${verdict}: judged from the diff` });
       const round = reviews++;
