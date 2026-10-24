@@ -57,6 +57,26 @@ test('S5: each agent doc names out in its structured result, and no reviewer, re
   }
 });
 
+test('S7: the researcher and challenger agent files', () => {
+  const ch = readFileSync(join(AGENTS, 'challenger.md'), 'utf8');
+  const re = readFileSync(join(AGENTS, 'researcher.md'), 'utf8');
+  assert.match(ch, /^model: opus$/m);
+  assert.match(ch, /Read intent\.json, the code the idea names and `harness\/constitution\.json`/);
+  assert.match(ch, /never saw the conversation/);
+  assert.match(ch, /Run `harness memory match <files>`[^\n]*Leave out each clash it returns/);
+  assert.match(re, /^model: sonnet$/m);
+  assert.match(re, /Read only that 1 assumption from intent\.json/);
+  assert.match(re, /`file` and `lines`[^\n]*\n[^\n]*refuted/);
+  assert.match(re, /return it refuted: `refuted\.why` and `refuted\.evidence`/);
+  for (const [text, role] of [[ch, 'challenger'], [re, 'researcher']]) {
+    assert.match(text, /^tools: Read, Write, Bash, Glob, Grep$/m, role);
+    assert.match(text, /exactly 1 output file with the Write tool at the path of the prompt field `out`/, role);
+    assert.match(text, /the only file you write is your output file/, role);
+    assert.match(text, /After writing your output file, run `harness validate <out>`/, role);
+    assert.match(text, new RegExp(`schemas/agents/${role}\\.schema\\.json`), role);
+  }
+});
+
 const RUN = readFileSync(join(AGENTS, '..', 'workflows', 'run.mjs'), 'utf8');
 
 test('S4: implementer.md and the workflows/run.mjs implementer prompt both name fix_round, findings, files, ledger and explorer', () => {
