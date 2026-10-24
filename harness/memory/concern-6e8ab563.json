@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger idea-part2-202610242107/final"
   ],
@@ -14,5 +14,6 @@
     "skills/idea/SKILL.md",
     "test/idea-skill.test.mjs"
   ],
-  "id": "concern-6e8ab563"
+  "id": "concern-6e8ab563",
+  "reason": "Checked after finish: the 13 later entries of R3 to R15 (later-43121cbe to later-7c0fb184) exist in harness/memory, open, each with its add_when, committed in 3056623 (harness: approve idea-part2). O2 is met outside the branch diff, as the plan note said."
 }
