@@ -1,0 +1,429 @@
+{
+  "id": "goal-polish",
+  "profile": "code",
+  "level": "lite",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Polish goal mode and the backlog before release 0.5.0, from what the first goal-mode runs showed.",
+    "source": {
+      "quote": "Polish goal mode and the backlog before release 0.5.0, from what the first goal-mode runs showed."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Goal mode stops only for real decisions, the summary of a finished run reads clean, fixed skipped entries close on their own, and the open minors and skipped entries this list names are closed.",
+      "source": {
+        "quote": "goal mode stops only for real decisions, the summary of a finished run reads clean, fixed skipped entries close on their own, and the open minors and skipped entries this list names are closed"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "A plan flag kind is conflict or gap, and a conflict must cite a requirement.",
+      "file": "schemas/plan.schema.json",
+      "lines": [
+        379,
+        418
+      ],
+      "blob": "cadeb4ef9b12dbae3f48ea5664720b308859a51b"
+    },
+    {
+      "id": "F2",
+      "claim": "The planner files a gap the spec leaves open as a flag of kind gap, with no other kind for a note.",
+      "file": "agents/planner.md",
+      "lines": [
+        27,
+        28
+      ],
+      "blob": "ea3e2b9ac8925104f63070d6399920845fe5722d"
+    },
+    {
+      "id": "F3",
+      "claim": "harness summary appends the stop of the last ledger record with a stop whatever the status, so a finished goal run still prints its review stop.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        24,
+        49
+      ],
+      "blob": "d3d0c79d564be2d769f3454c37cc5d038df9924f"
+    },
+    {
+      "id": "F4",
+      "claim": "memory minors returns only open minor entries of the run.",
+      "file": "lib/cmd/memory.mjs",
+      "lines": [
+        14,
+        22
+      ],
+      "blob": "82668462d8c18fd45c3cdabd645f4dfed28ffe7e"
+    },
+    {
+      "id": "F5",
+      "claim": "record --fixed closes only open entries of kind minor of the run; nothing closes a skipped entry.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        176,
+        249
+      ],
+      "blob": "b894e21817d352de8abacf189c29960dffdb9c96"
+    },
+    {
+      "id": "F6",
+      "claim": "The final phase triages the run's minor ids, sends fixed ones to the fix wave and closes them with record --fixed.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        344,
+        391
+      ],
+      "blob": "881640e9a5f79cc9e14c2b7c6ac7f7519dde1bdd"
+    },
+    {
+      "id": "F7",
+      "claim": "Lint L3 fails every requirement without scenarios, later ones included.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        106,
+        117
+      ],
+      "blob": "8c7a7555036e628b8b08f2847c37ab94119d52bf"
+    },
+    {
+      "id": "F8",
+      "claim": "The spec requirement schema sets additionalProperties false, so a no_scenario field needs a schema property.",
+      "file": "schemas/spec.schema.json",
+      "lines": [
+        213,
+        295
+      ],
+      "blob": "f7b3ea65bd29cd182034a9c83d7151dff2db7e3c"
+    },
+    {
+      "id": "F9",
+      "claim": "args-check returns null for a missing context file, and no test deletes one.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        120,
+        124
+      ],
+      "blob": "34b44195467f1ece8f97db86a36578bc89f6e688"
+    },
+    {
+      "id": "F10",
+      "claim": "The goal-mode deviation test always rules with ref R1, so no test covers a deviation without ref.",
+      "file": "test/goal-deviation.test.mjs",
+      "lines": [
+        8,
+        40
+      ],
+      "blob": "6b59ece8cf38a809f81e76f3e9aab8c3d30d60c5"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "minor-cadf142d, minor-ff496f8d and skipped-b17719b8 are closed by hand once this spec is delivered, as record --fixed closes only entries of the run that filed them.",
+      "source": {
+        "quote": "the open minors and skipped entries this list names are closed"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness lint plan and render plan"
+    },
+    {
+      "id": "U2",
+      "name": "skills/plan/SKILL.md and skills/goal/SKILL.md"
+    },
+    {
+      "id": "U3",
+      "name": "harness summary"
+    },
+    {
+      "id": "U4",
+      "name": "run workflow final phase (workflows/run.mjs)"
+    },
+    {
+      "id": "U5",
+      "name": "harness lint spec"
+    },
+    {
+      "id": "U6",
+      "name": "harness args run"
+    },
+    {
+      "id": "U7",
+      "name": "harness args-check"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "plan",
+      "text": "A flag of kind gap is only for a decision the user must take; a note that needs no decision is not a gap flag and does not stop goal mode or ask at gate 2.",
+      "source": {
+        "quote": "A flag of kind gap is only for a decision the user must take; a note that needs no decision is not a gap flag and does not stop goal mode or ask at gate 2."
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "plan",
+      "text": "Q1 of R1.Q1: plan flags get the kind note, which agents/planner.md uses for a note that needs no decision; gate 2 lists notes without asking and goal mode does not stop on one.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "A run that finished shows no stop in harness summary.",
+      "source": {
+        "quote": "A run that finished shows no stop."
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "Q2 of R1.Q1: harness summary drops the stop text when delivered.json names the run.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "workflow",
+      "text": "Skipped entries of the run get the same treatment as its minor entries at the final phase.",
+      "source": {
+        "quote": "Skipped entries of the run get the same treatment as its minor entries at the final phase."
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "workflow",
+      "text": "Q3 of R1.Q1: memory minors returns the run's open skipped entries with its minor entries, the final reviewer triages them to fix or backlog, the fix wave gets the ones to fix, and record --fixed closes kind skipped as well as minor.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "spec",
+      "text": "A requirement the user agrees has no acceptance test says so in the spec instead of an L3 lint-ignore entry, and a later requirement needs no scenario either.",
+      "source": {
+        "quote": "a requirement the user agrees has no acceptance test says so in the spec instead of an L3 lint-ignore entry; a later requirement needs no scenario either"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "spec",
+      "text": "Q4 of R1.Q1: a requirement takes an optional string no_scenario naming the answer id and the reason, L3 skips a requirement with no_scenario or priority later, and the spec skill sets no_scenario instead of writing an L3 lint-ignore entry.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "test",
+      "text": "Tests cover minor-cadf142d (args run context files for an item without covers, tests, scenarios or context, and a spec dir without spec.json), minor-ff496f8d (args-check with a deleted context file) and skipped-b17719b8 (a goal-mode deviation ruling without ref gets no extra fix round).",
+      "source": {
+        "quote": "minor-cadf142d (args run context files for an item without covers, tests, scenarios or context, and a spec dir without spec.json), minor-ff496f8d (args-check with a deleted context file) and skipped-b17719b8 (a goal-mode deviation ruling without ref gets no extra fix round)"
+      },
+      "scenarios": [
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A note flag is valid and shown",
+      "surface": "U1",
+      "given": [
+        "a plan with a flag of kind note and no requirement"
+      ],
+      "when": "harness lint plan and harness render plan run",
+      "then": [
+        "lint passes",
+        "plan.html lists the note in its flags table"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Gate 2 and goal mode do not stop on a note",
+      "surface": "U2",
+      "given": [
+        "skills/plan/SKILL.md and skills/goal/SKILL.md"
+      ],
+      "when": "they are read",
+      "then": [
+        "plan step 6 lists a note without asking",
+        "the goal skill stops on a gap and not on a note"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A finished goal run reads done",
+      "surface": "U3",
+      "given": [
+        "a goal run whose last final record has a review stop and whose delivered.json names the run"
+      ],
+      "when": "harness summary runs",
+      "then": [
+        "the first summary line is 'run <run> (<level>): done' with no stop text"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The final wave closes a fixed skipped entry",
+      "surface": "U4",
+      "given": [
+        "a run with an open skipped entry filed by W1"
+      ],
+      "when": "the final reviewer triages it to fix and the fix wave passes",
+      "then": [
+        "the skipped entry has status done"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "L3 accepts no_scenario and later requirements",
+      "surface": "U5",
+      "given": [
+        "a spec with a must requirement with no_scenario, a later requirement and a must requirement, all three without scenarios"
+      ],
+      "when": "harness lint spec runs",
+      "then": [
+        "L3 fails only the third requirement"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Context files of a bare item",
+      "surface": "U6",
+      "given": [
+        "a plan item without covers, tests, scenarios or context, and a spec dir without spec.json"
+      ],
+      "when": "harness args run runs",
+      "then": [
+        "the item context file holds empty lists for requirements, scenarios and facts"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "args-check catches a deleted context file",
+      "surface": "U7",
+      "given": [
+        "the context files of a run with context/W1.json deleted"
+      ],
+      "when": "harness args-check runs",
+      "then": [
+        "it exits 1 and names context/W1.json"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "A deviation without ref gets no extra round",
+      "surface": "U4",
+      "given": [
+        "a goal run whose breaker rules a deviation without ref"
+      ],
+      "when": "the run workflow handles the ruling",
+      "then": [
+        "the item merges with no extra fix round"
+      ]
+    }
+  ],
+  "out_of_scope": [],
+  "approved": {
+    "at": "2026-10-24T02:51:33Z",
+    "sha256": "3ebb1ea4557b33cf1e762ba41bb1eab3681c4726d0ba6679351c723a5189f911",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "(1) The planner files informational notes as plan flags of kind gap, and a gap stops goal mode: in run principle-amend-view-202610240113 the flag 'D2: later-8e0b1ce1 is closed by hand' needed no decision and still stopped it.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "(2) harness summary of a goal run that finished still prints 'stop, stop class review at final' next to done, because the last ledger record of final keeps the review stop.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "(3) The final fix wave closes the minor entries it fixes, but not the skipped entries of the same run that it fixes: skipped-54194293 and skipped-de621a11 stayed open after the auto-goal final wave wrote their tests.",
+      "label": "noise"
+    }
+  ]
+}

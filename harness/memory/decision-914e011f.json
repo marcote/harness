@@ -1,0 +1,35 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "goal-polish",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "schemas/plan.schema.json",
+    "agents/planner.md",
+    "skills/plan/SKILL.md",
+    "skills/goal/SKILL.md",
+    "test/s4-plan.test.mjs",
+    "test/goal-skill.test.mjs",
+    "lib/cmd/summary.mjs",
+    "test/goal-summary.test.mjs",
+    "lib/cmd/memory.mjs",
+    "lib/cmd/record.mjs",
+    "workflows/run.mjs",
+    "agents/reviewer.md",
+    "test/final-backlog.test.mjs",
+    "schemas/spec.schema.json",
+    "lib/lint-spec.mjs",
+    "skills/spec/SKILL.md",
+    "test/lint-spec.test.mjs",
+    "test/args.test.mjs",
+    "test/goal-deviation.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "goal-polish"
+  },
+  "id": "decision-914e011f"
+}
