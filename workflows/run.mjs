@@ -286,7 +286,8 @@ async function runItem(item) {
   if (!rulings) return 'stopped';
   const mode = [];
   // R12, D3: in goal mode a deviation ruling sends its finding toward its requirement to 2 extra fix rounds.
-  const toward = goal_mode ? rulings.filter((x) => x.deviation).map((x) => ({ finding: x.id, requirement: x.ref })) : [];
+  // A deviation with no ref names no requirement to aim at, so it gets no extra round and merges as today.
+  const toward = goal_mode ? rulings.filter((x) => x.deviation && x.ref).map((x) => ({ finding: x.id, requirement: x.ref })) : [];
   if (toward.length) {
     const ruled = fileOf(item.id, 'rulings.json');
     for (let extra = 0; extra < 2; extra++) {
