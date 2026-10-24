@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.5.0 (2026-10-24)
+
+Goal mode: one command takes a dictation to a delivered spec with 1 human stop. Built with harness itself (specs
+auto-goal: 7 items, principle-amend-view: 2, args-shrink: 4, goal-polish: 5, concerns-noise: 4; two of them ran in goal
+mode). 240 tests.
+
+### Added
+
+- `/harness:goal <dictation> [lite|full|ultra]` follows the spec, plan and run skills in one session and takes the
+  recommended answer at each question and gate, marked `auto` in intent.json (`harness intent append --auto`). The run
+  stops with a `review` stop before `harness finish`, so the trunk moves only after the final gate approves; revert is
+  `harness abandon`. A fence stop amends itself up to 3 added files per item; permission, security, irreversible and
+  outside_worktree stops always wait for the user.
+- In goal mode a deviation ruling gets 2 extra fix rounds toward its requirement; one still open merges marked as an
+  auto amendment. `harness summary` and the report list the auto answers, auto fence amendments and deviations.
+- `harness memory close <ids> --reason-file <file>` closes memory entries with a reason.
+- A plan flag of kind `note` holds information that needs no decision: gate 2 lists it and goal mode does not stop.
+- A requirement can carry `no_scenario` (answer id and reason) instead of an L3 lint-ignore entry; later requirements
+  need no scenario.
+- The implementer result has a `notes` field for status, kept in the ledger and the report, never in memory.
+
+### Changed
+
+- The run Workflow args shrink to a skeleton (about 1.5 KB for a 7-item plan instead of 40 KB): `harness args run`
+  writes a context file per item under `.harness/runs/<run>/context/`, each agent reads its context by path, and
+  `harness args-check` also rebuilds and compares the context files.
+- Memory gets only the concerns of an item's last round and the cannot verify notes of its last review; the final
+  review closes the run's settled concerns, and a concern's origin names the reviewer or explorer it came from.
+- The final phase treats the run's skipped entries like its minor entries, and closes the fixed ones.
+- render spec shows each amended principle as old rule and new rule; `harness approve spec` keeps the replaced rule as
+  `old` in the changelog entry, and lint L9 warns on an amendment written as a delta ('as written', 'holds',
+  'unchanged').
+
+### Fixed
+
+- The runner runs its command with a 600 s Bash timeout in the foreground: a slow merge no longer returns empty stdout.
+- `harness summary` of a finished goal run no longer prints the review stop.
+- Plan skill step 5 records a P15 keep reply before it writes the lint-ignore entry with that answer id.
+- The backlog: 69 of 70 open concerns were triaged and closed with reasons, and the last one was fixed.
+
 ## 0.4.5 (2026-10-21)
 
 The minor backlog is empty. Built with harness itself (spec minors-cleanup: 3 items). 209 tests.
