@@ -7,7 +7,7 @@ argument-hint: "<idea | memory entry id | .dictation.json path | idea slug>"
 
 Discuss one idea until it is ready as the input of `/harness:spec`. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language; intent questions are in English, answers stay verbatim.
 
-This skill never implements anything: it edits no code, no test and no config, and it never writes `spec.json`. Its only writes are `harness intent init`, `harness intent append` and the files under `.harness/tmp/` they read.
+This skill never implements anything: it edits no code, no test and no config, and it never writes `spec.json`. Its only writes are `harness intent init`, `harness intent append`, the files under `.harness/tmp/` they read, and the researcher and challenger output files under `.harness/specs/<slug>/idea/`.
 
 Free text (the idea, a user reply, a question) never goes into a shell command: write it verbatim with the Write tool to a file under `.harness/tmp/` and pass that path with `--dictation-file`, `--q-file` or `--answer-file`.
 
@@ -55,3 +55,28 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    - `drop` it: the idea no longer relies on it.
 
    Append the reply with `harness intent append <dir> --phase idea --kind assumption --destination <investigate|accept|drop> --q-file <file> --answer-file <file>`. An `accept` answer states the risk and the retro signal that would prove the assumption wrong, so spec can cite that round. Ask every load-bearing assumption you find: none is left without a destination.
+
+## Research
+
+10. Research starts only on the user's yes: an assumption whose destination round says `investigate`. For each one, start the Agent tool with subagent_type `harness:researcher` and a prompt that names only these values:
+    - `intent` = `harness/specs/<slug>/intent.json`,
+    - `assumption` = the id of the assumption question (`R<n>.Q1`),
+    - `out` = `.harness/specs/<slug>/idea/research-<id>.json`.
+    The researcher reads nothing else from this conversation.
+11. Read `out`. Ask its result back as 1 confirmation question of kind `assumption`: its facts with file and lines (the assumption holds), or its `refuted.why` with its evidence (it is refuted). Recommend `holds` when it has facts and no refutation, else `refuted`. Append the user's reply with `harness intent append <dir> --phase idea --kind assumption --of <id> --outcome <holds|refuted> --research <out> --q-file <file> --answer-file <file>`. A refuted assumption is a new decision for the user (step 7): go on without it, or change the idea.
+
+## Card
+
+12. After each round run `harness intent card <dir>`. Name in chat each id in its `assumptions.ids` (open assumptions: ask its destination, or research the `investigate` ones by step 10) and in its `challenges.ids` (open challenges: step 14). No investigate assumption is left without its research round.
+
+## Challenge
+
+13. When the card says `ready: true`, and whenever the user asks, start the Agent tool with subagent_type `harness:challenger` and a prompt that names only these values:
+    - `intent` = `harness/specs/<slug>/intent.json`, constitution `harness/constitution.json`,
+    - `out` = `.harness/specs/<slug>/idea/challenge-<n>.json`, `n` being the card's `passes` plus 1.
+    The challenger reads nothing else from this conversation. Run `harness intent append <dir> --phase idea --kind challenge --pass-file <out>`. It prints `{ids}`, 1 id per challenge; an empty list means the pass found nothing.
+14. Ask each challenge 1 at a time, with its question, its evidence and its recommended answer, in the step 7 format. Append each reply verbatim with `harness intent append <dir> --phase idea --kind challenge --of <id> --q-file <file with the question> --answer-file <file with the reply>`. A reply that settles a choice or names a new assumption also leads to its step 8 or step 9 question.
+
+## Finish
+
+15. When the card says `ready: true` after a challenger pass (its challenges all answered, or a pass with no challenge), ask the user: another pass (step 13) or finish (recommended when the pass found nothing new). On finish, tell the user the idea is ready and the next step is `/harness:spec <slug>`. Do not start it: spec is the user's call.
