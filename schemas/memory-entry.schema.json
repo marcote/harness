@@ -110,6 +110,9 @@
     "add_when": {
       "type": "string",
       "minLength": 1
+    },
+    "auto_amendment": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,
