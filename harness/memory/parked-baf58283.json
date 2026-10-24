@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger spec-check-args-202610241735/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "spec-check-args-202610241735",
+    "item": "W1"
+  },
+  "kind": "parked",
+  "text": "test/spec-check-args.test.mjs:23 S4 then items 'labels are {from, sentence, label}' and 'unlabeled names the n of a sentence whose critic returned nothing' are not asserted. The stub returns sentence 'x' and nothing checks full.result.labels or unlabeled. The review focus (critic returns nothing for sentence 2 of 2 gives labels with only sentence 1 and unlabeled [2]) is untested; s3-spec only covers 1 of 1. Add a stub returning null for n=2 and assert labels and unlabeled [2]. (Merge W1 as it is and park the missing labels/unlabeled asserts in test/spec-check-args.test.mjs (critic returns null for sentence 2 of 2 gives labels with sentence 1 only and unlabeled [2]) in the backlog.)",
+  "files": [
+    "test/spec-check-args.test.mjs"
+  ],
+  "add_when": "the next item that touches workflows/spec-check.mjs or test/spec-check-args.test.mjs, or when the test-ratio allowance has room",
+  "id": "parked-baf58283"
+}
