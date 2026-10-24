@@ -18,7 +18,9 @@ test('S4: the coverage critics read check/coverage.json by path and n, labels ke
   const a = JSON.parse(spawnSync(process.execPath, [BIN, 'args', 'spec-check', 'demo'], { cwd: root, encoding: 'utf8' }).stdout);
   assert.deepEqual(JSON.parse(readFileSync(a.coverage, 'utf8')), { uncited: [{ from: 'dictation', sentence: 'Hola a todos.' }, { from: 'dictation', sentence: 'Y que guarde un historial.' }], requirements: [{ id: 'R1', text: 'Rejects bad input.', priority: 'must' }], out_of_scope: ['A GUI.'] });
   assert.deepEqual(a.uncited, [{ n: 1, from: 'dictation' }, { n: 2, from: 'dictation' }]);
-  const full = await runWorkflow(WF, a, { agent: async (prompt, o) => (o.agentType === 'harness:fidelity-judge' ? { id: 'R1', refuted: false, why: 'ok' } : { sentence: 'x', label: 'noise' }) });
+  const full = await runWorkflow(WF, a, { agent: async (prompt, o) => (o.agentType === 'harness:fidelity-judge' ? { id: 'R1', refuted: false, why: 'ok' } : JSON.parse(prompt.split('\n')[1]).n === 1 ? { sentence: 'Hola a todos.', label: 'noise' } : null) });
+  assert.deepEqual(full.result.labels, [{ from: 'dictation', sentence: 'Hola a todos.', label: 'noise' }]);
+  assert.deepEqual(full.result.unlabeled, [2]);
   const prompts = full.calls.filter((c) => c.fn === 'agent' && c.args[1].agentType === 'harness:coverage-critic').map((c) => c.args[0]);
   assert.deepEqual(JSON.parse(prompts[1].split('\n')[1]), { path: a.coverage, n: 2 });
   assert.ok(a.coverage.endsWith('/specs/demo/check/coverage.json') && prompts.length === 2 && prompts.every((pr) => pr.split('\n').length === 2 && !/Hola|historial/.test(pr)));
