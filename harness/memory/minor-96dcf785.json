@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger auto-goal-202610232351/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "auto-goal-202610232351",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "workflows/run.mjs:294 The second extra fix round passes the same toward list, built from the first breaker's finding ids, while previous.findings now holds the new ids from the first extra round's review. The implementer gets toward ids that match no open finding. It still has the rulings file, so it works, but the toward entries should be remapped or the prompt should say that the ids name the ruled findings in the rulings file.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-96dcf785"
+}

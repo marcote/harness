@@ -44,6 +44,17 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Fence W6: test/s5-run.test.mjs",
+          "answer": "Ampliar el fence (Recomendado)\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-12c4d52e",
+  "kind": "debt",
+  "text": "A1 caps the files an auto fence amendment adds per item at 3 (fixed, not configurable). Upgrade: a constitution setting if runs need more.",
+  "files": [
+    "lib/cmd/fence.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/fence.mjs:11",
+    "W6 at 977df031094a7575c566c90204a84a884fd2814b"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "auto-goal-202610232351",
+    "item": "W6"
+  },
+  "add_when": "a constitution setting if runs need more."
+}

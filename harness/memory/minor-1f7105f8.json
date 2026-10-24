@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger auto-goal-202610232351/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "auto-goal-202610232351",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/record.mjs:214 --mode goal marks every deviation of the record as auto_amendment, but workflows/run.mjs:290 only sends deviation rulings with a ref to the 2 extra rounds. When one record holds a ref'd deviation and a ref-less one, the ref-less deviation got no extra round yet is marked as an auto amendment at the final gate. Mark only deviations whose ref was sent toward a requirement (for example d.ref set), or document why all are marked.",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-1f7105f8"
+}

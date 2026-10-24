@@ -1,0 +1,40 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger auto-goal-202610232351/final"
+  ],
+  "origin": {
+    "by": "final implementer",
+    "run": "auto-goal-202610232351",
+    "item": "final"
+  },
+  "kind": "concern",
+  "text": "cannot verify: skills/goal/SKILL.md runs end to end in a live session (spec, plan and run chained with auto answers, a FENCE_CAP stop, then the final gate approve or revert). Only text assertions (test/goal-skill.test.mjs) cover it. The controller should check this on a first real /harness:goal run.",
+  "files": [
+    "test/goal-intent.test.mjs",
+    "schemas/intent.schema.json",
+    "lib/cmd/intent.mjs",
+    "test/goal-render.test.mjs",
+    "lib/render.mjs",
+    "lib/cmd/args.mjs",
+    "test/args.test.mjs",
+    "test/goal-review.test.mjs",
+    "workflows/run.mjs",
+    "lib/cmd/record.mjs",
+    "skills/run/SKILL.md",
+    "test/agents.test.mjs",
+    "test/goal-deviation.test.mjs",
+    "agents/adjudicator.md",
+    "agents/implementer.md",
+    "schemas/memory-entry.schema.json",
+    "test/support/wf-fixture.mjs",
+    "test/goal-summary.test.mjs",
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "test/fence.test.mjs",
+    "test/s5-run.test.mjs",
+    "skills/goal/SKILL.md",
+    "test/goal-skill.test.mjs"
+  ],
+  "id": "concern-cb20dad8"
+}
