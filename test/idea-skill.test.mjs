@@ -5,6 +5,16 @@ import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
 
+test('S1: the idea skill resumes a 0-round dir as a new idea', () => {
+  const skill = readFileSync(join(ROOT, 'skills/idea/SKILL.md'), 'utf8');
+  // 0: the resume path reads the rounds of intent.json, not the card count.
+  assert.match(skill, /branch on its `rounds` list yourself, not on the rounds count of `harness intent card`/);
+  // 1: an empty rounds list is a new idea, steps 4 to 9 on the dictation.
+  assert.match(skill, /`rounds` is empty: the idea is new\.[^\n]*`dictation` of `intent\.json`[^\n]*steps 4 to 9/);
+  // 2: spec-phase rounds only: point to /harness:spec, append nothing.
+  assert.match(skill, /only spec-phase questions[^\n]*`\/harness:spec <slug>`, append nothing and stop/);
+});
+
 test('S8: the idea skill text', () => {
   const skill = readFileSync(join(ROOT, 'skills/idea/SKILL.md'), 'utf8');
   // 0: 4 entry points, 3 kinds, 3 destinations with investigate recommended.
