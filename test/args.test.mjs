@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { validate } from '../lib/validate.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -15,7 +16,7 @@ function fixture() {
   const dir = join(root, 'harness/specs/s');
   mkdirSync(dir, { recursive: true });
   const w = (f, x) => writeFileSync(join(root, f), JSON.stringify(x));
-  w('harness/constitution.json', { level: 'lite', principles: [{ id: 'P1', rule: 'r', enforced_by: 'review' }], commands: { test: 'npm test' }, run: { max_parallel: 2 } });
+  w('harness/constitution.json', { level: 'lite', principles: [{ id: 'P1', rule: 'r', enforced_by: 'review' }], commands: { test: 'npm test', verify: 'npm test' }, run: { max_parallel: 2 } });
   w('harness/specs/s/intent.json', { dictation: 'Sort the Columns by name.', rounds: [{ n: 1, questions: [
     { id: 'R1.Q1', q: 'Case?', answer: 'Uppercase first, please.', phase: 'spec' },
     { id: 'R2.Q1', q: 'Stop W2: irreversible', answer: 'Allow the migration.', phase: 'plan' }] }] });
@@ -79,6 +80,42 @@ test('harness args run prints the slim run args, which pass args-check; a resume
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', 'fulll').code, 2);
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', 'full', 'x').code, 2);
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution').code, 2);
+});
+
+test('S2: harness args run writes a context file per item and final.json, and context/W2.json holds the failed W2 attempt', () => {
+  const f = fixture();
+  f.w('harness/specs/s/plan.json', { spec: { id: 's' }, facts: [{ id: 'F1', claim: 'c' }, { id: 'F9', claim: 'x' }], review_focus: [], final: { checks: ['node x'] }, items: [
+    { id: 'W1', covers: ['R1'], tests: [], files: { create: ['a.mjs'], modify: [] }, context: { facts: ['F1'], decisions: [], outcomes: ['O1'] } },
+    { id: 'W2', covers: ['R2', 'R4'], depends_on: ['W1'], scenarios: ['S1'], tests: [{ scenario: 'S1', path: 't.mjs' }], files: { create: [], modify: ['b.mjs'] } },
+  ] });
+  const run = 's-202610240000';
+  mkdirSync(join(f.root, '.harness/runs', run), { recursive: true });
+  writeFileSync(join(f.root, '.harness/runs', run, 'ledger.jsonl'), [
+    { id: 'x1', item: 'W1', status: 'DONE', commit: 'abc', findings: [], concerns: ['c'], rulings: [{ id: 'f1' }], at: 't', run: 'r', level: 'full' },
+    { id: 'x2', item: 'W2', status: 'BLOCKED', findings: [{ severity: 'Important', text: 'f' }, { severity: 'Minor', text: 'g', refuted: true }], concerns: ['w2c'], stop: { class: 'irreversible', why: 'drops a table' }, at: 't', run: 'r', level: 'full' },
+  ].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  const before = f.cli('args', 'run', 's', run, 'full', '--resolution', 'W2=R2.Q1').out;
+  const ctx = (n) => JSON.parse(readFileSync(join(f.root, '.harness/runs', run, 'context', `${n}.json`), 'utf8'));
+  const schema = JSON.parse(readFileSync(new URL('../schemas/context-file.schema.json', import.meta.url), 'utf8'));
+  for (const n of ['W1', 'W2', 'final']) assert.deepEqual(validate(schema, ctx(n)), [], n);
+  const w1 = ctx('W1'), w2 = ctx('W2'), fin = ctx('final');
+  assert.equal(w1.item.deliverable, undefined);
+  assert.deepEqual(w1.facts, [{ id: 'F1', claim: 'c' }]);
+  assert.deepEqual(w1.requirements, [{ id: 'R1', text: 'Sorts by name.' }]);
+  assert.deepEqual([w1.decisions, w1.outcomes, w1.scenarios], [[], [{ id: 'O1', text: 'o' }], []]);
+  assert.deepEqual(w1.principles, [{ id: 'P1', rule: 'r', enforced_by: 'review' }]);
+  assert.equal(w1.previous_attempt, undefined);
+  assert.deepEqual(w2.requirements.map((r) => r.id), ['R2', 'R4']);
+  assert.deepEqual(w2.decisions, [{ id: 'D1', text: 'Use sort().' }]);
+  assert.deepEqual(w2.scenarios.map((s) => s.id), ['S1']);
+  assert.deepEqual(w2.from_items, [{ id: 'W1', concerns: ['c'], rulings: [{ id: 'f1' }] }]);
+  assert.deepEqual(w2.previous_attempt, { findings: [{ severity: 'Important', text: 'f' }], rulings: [], concerns: ['w2c'], stop: { class: 'irreversible', why: 'drops a table' } });
+  assert.equal(fin.item.id, 'final');
+  assert.deepEqual(fin.item.files.modify, ['a.mjs', 'b.mjs', 't.mjs']);
+  assert.deepEqual(fin.item.checks, [{ kind: 'command', run: 'npm test' }, { kind: 'command', run: 'node x' }]);
+  assert.deepEqual(fin.requirements.map((r) => r.id), ['R1', 'R2', 'R3', 'R5']);
+  assert.equal(fin.scenarios.length, 1);
+  assert.equal(before.run, run); // the printed args stay
 });
 
 test('S4: the goal word puts the run in goal mode, a resume without it stays there, and another run is not', () => {

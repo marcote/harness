@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": ".harness/runs/<run>/context/<item>.json and final.json: the context one agent reads",
+  "type": "object",
+  "required": ["item", "goal", "decisions", "requirements", "outcomes", "principles", "out_of_scope", "review_focus", "scenarios", "commands"],
+  "properties": {
+    "item": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "minLength": 1 } } },
+    "goal": { "type": "string" },
+    "decisions": { "$ref": "#/$defs/texts" },
+    "requirements": { "$ref": "#/$defs/texts" },
+    "outcomes": { "$ref": "#/$defs/texts" },
+    "scenarios": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "minLength": 1 } } } },
+    "principles": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "rule", "enforced_by"], "properties": { "id": { "type": "string" }, "rule": { "type": "string" }, "enforced_by": { "type": "string", "minLength": 1 } } }
+    },
+    "out_of_scope": { "type": "array", "items": { "type": "object" } },
+    "review_focus": { "type": "array", "items": { "type": "object" } },
+    "commands": { "type": "object" },
+    "facts": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "minLength": 1 } } } },
+    "from_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "concerns": { "type": "array", "items": { "type": "string" } },
+          "rulings": { "type": "array", "items": { "type": "object" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "previous_attempt": {
+      "type": "object",
+      "required": ["findings", "rulings", "concerns"],
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": { "type": "object", "required": ["severity", "text"], "properties": { "severity": { "type": "string" }, "text": { "type": "string" } }, "additionalProperties": false }
+        },
+        "rulings": { "type": "array", "items": { "type": "object" } },
+        "concerns": { "type": "array", "items": { "type": "string" } },
+        "stop": { "type": "object" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "texts": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "text"], "properties": { "id": { "type": "string", "minLength": 1 }, "text": { "type": "string" } }, "additionalProperties": false }
+    }
+  }
+}
