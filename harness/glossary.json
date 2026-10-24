@@ -4,5 +4,8 @@
   { "term": "process exit code", "avoid": ["exit status", "return code", "real exit"] },
   { "term": "per-item agent", "avoid": ["worker"] },
   { "term": "goal mode", "avoid": ["auto mode", "auto approve", "autopilot"] },
-  { "term": "context file", "avoid": ["payload file", "item file", "prompt file"] }
+  { "term": "context file", "avoid": ["payload file", "item file", "prompt file"] },
+  { "term": "readiness card", "avoid": ["viability score"] },
+  { "term": "challenger pass", "avoid": ["challenge round"] },
+  { "term": "destination", "avoid": ["disposition"] }
 ]

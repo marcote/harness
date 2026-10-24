@@ -1,0 +1,40 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "idea-core",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "schemas/agents/researcher.schema.json",
+    "schemas/agents/challenger.schema.json",
+    "test/idea-validate.test.mjs",
+    "lib/cmd/record.mjs",
+    "agents/researcher.md",
+    "agents/challenger.md",
+    "test/agents.test.mjs",
+    "test/idea-intent.test.mjs",
+    "lib/cmd/intent.mjs",
+    "schemas/intent.schema.json",
+    "test/idea-append.test.mjs",
+    "test/idea-card.test.mjs",
+    "test/idea-discard.test.mjs",
+    "test/idea-lint.test.mjs",
+    "lib/coverage.mjs",
+    "lib/lint-spec.mjs",
+    "lib/cmd/args.mjs",
+    "schemas/spec.schema.json",
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs",
+    "test/idea-spec-skill.test.mjs",
+    "skills/spec/SKILL.md",
+    "skills/goal/SKILL.md",
+    "test/goal-skill.test.mjs"
+  ],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "idea-core"
+  },
+  "id": "decision-f3d3b203"
+}

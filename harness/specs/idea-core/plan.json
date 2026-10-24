@@ -1,0 +1,1608 @@
+{
+  "spec": {
+    "id": "idea-core",
+    "sha256": "4a75f35eda30c39fc88096f0f27c0028e2f6feeba0c78ff33b778b7e2db2595f"
+  },
+  "base": "1d06768d88991c79e5d3b56714245bb7673d8fcc",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness intent parses --auto, --dictation, --phase, --q and --answer (each text option also as --X-file under root), appends only for phase spec or plan with q and answer as 1 round with 1 question R<n>.Q1, and save validates intent.json against its schema before it writes.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        29,
+        55
+      ],
+      "blob": "66e8dc8cd1e7d09bf72868f209eb966a85366a43"
+    },
+    {
+      "id": "F2",
+      "claim": "autoAnswers is the only reader of intent.json questions in lib/cmd/intent.mjs; no code counts questions by kind, destination or round.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        16,
+        21
+      ],
+      "blob": "66e8dc8cd1e7d09bf72868f209eb966a85366a43"
+    },
+    {
+      "id": "F3",
+      "claim": "Each intent.json question requires id, q and answer, allows recommended, phase spec or plan and auto, and has additionalProperties false; each round needs at least 1 question.",
+      "file": "schemas/intent.schema.json",
+      "lines": [
+        26,
+        63
+      ],
+      "blob": "a8c08e77f2f41eba5ea617bf13d327ccd3693b9d"
+    },
+    {
+      "id": "F4",
+      "claim": "lib/validate.mjs supports type, required, properties, additionalProperties, enum, const, items, minItems, minLength, pattern, anyOf and a local $ref; it has no if/then, not or oneOf.",
+      "file": "lib/validate.mjs",
+      "lines": [
+        1,
+        2
+      ],
+      "blob": "b8f47be7690b70d5da1f10f10c1d8c09c91a341f"
+    },
+    {
+      "id": "F5",
+      "claim": "sourceSentences reads ?.answer ?? ''; uncited splits the answer of every question and counts as cited only the answer sources of the goal, decisions, requirements, out-of-scope items and outcomes plus cut_by and amended_by; specUncited drops plan-phase questions.",
+      "file": "lib/coverage.mjs",
+      "lines": [
+        11,
+        32
+      ],
+      "blob": "2fb51f9ad01d4d1eda7552895b4b11fcf40b8118"
+    },
+    {
+      "id": "F6",
+      "claim": "split calls text.split, so it throws on an undefined answer.",
+      "file": "lib/ste.mjs",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "5ca28256a2ecc1e7f2eb0aac5c75c25c7ec11b22"
+    },
+    {
+      "id": "F7",
+      "claim": "lint spec ctx reads intent.json when present and builds the answer id set from every question id.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        37,
+        43
+      ],
+      "blob": "7962f8569574885b4bfc9c5816b8873a7e678c11"
+    },
+    {
+      "id": "F8",
+      "claim": "L1 validates intent.json against schemas/intent.schema.json and checks that the answer sources of the goal, outcomes, decisions, requirements, out-of-scope items and amendments exist; it does not check spec.assumptions sources.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        47,
+        75
+      ],
+      "blob": "7962f8569574885b4bfc9c5816b8873a7e678c11"
+    },
+    {
+      "id": "F9",
+      "claim": "L2 builds its quote haystack by mapping every question answer through norm, which throws on undefined.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        94,
+        103
+      ],
+      "blob": "7962f8569574885b4bfc9c5816b8873a7e678c11"
+    },
+    {
+      "id": "F10",
+      "claim": "L12 reports each entry of specUncited(intent, spec) as an uncited sentence.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        200,
+        203
+      ],
+      "blob": "7962f8569574885b4bfc9c5816b8873a7e678c11"
+    },
+    {
+      "id": "F11",
+      "claim": "harness coverage uncited returns specUncited of the dir's intent.json and spec.json.",
+      "file": "lib/cmd/coverage.mjs",
+      "lines": [
+        14,
+        15
+      ],
+      "blob": "7be67ede0aa4390c694d16d02c02697db66275a7"
+    },
+    {
+      "id": "F12",
+      "claim": "args.mjs answers maps every question id to its answer, and runArgs uses that map to check and resolve each --resolution id.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        20,
+        35
+      ],
+      "blob": "983b6468ddcd30362e7dbfc5ce7eb37eaf0552bd"
+    },
+    {
+      "id": "F13",
+      "claim": "specCheckArgs finds the text of a quote source with norm over every answer of the answers map and writes specUncited to check/coverage.json.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        49,
+        69
+      ],
+      "blob": "983b6468ddcd30362e7dbfc5ce7eb37eaf0552bd"
+    },
+    {
+      "id": "F14",
+      "claim": "ROLE maps an agent file name prefix to its role and SCHEMA maps each role to its schema under schemas/.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        36,
+        37
+      ],
+      "blob": "3a541f19bac19c3df054c048b8960e61cafca90f"
+    },
+    {
+      "id": "F15",
+      "claim": "harness validate takes the role from the file name through ROLE, validates against SCHEMA of that role and exits 2 with the pointer and message of each error, or 2 when the name has no role.",
+      "file": "lib/cmd/validate.mjs",
+      "lines": [
+        10,
+        27
+      ],
+      "blob": "dd4256fb7faff523b746c74d1e13ee695e9bdbbd"
+    },
+    {
+      "id": "F16",
+      "claim": "The explorer schema writes facts as {claim, file, lines} with lines matching start-end, and closes each object with additionalProperties false.",
+      "file": "schemas/agents/explorer.schema.json",
+      "lines": [
+        1,
+        45
+      ],
+      "blob": "79bc53e4bfb909e01f5085f719e8212d36e92cb7"
+    },
+    {
+      "id": "F17",
+      "claim": "The explorer is started only by the run workflow and reads a run context file; its doc has frontmatter name, description, tools, model sonnet and effort, writes exactly 1 output file at out with the Write tool and runs harness validate <out>.",
+      "file": "agents/explorer.md",
+      "lines": [
+        1,
+        22
+      ],
+      "blob": "9b05b8137795c492886062922d866308f2462eb3"
+    },
+    {
+      "id": "F18",
+      "claim": "Precedent: the plan skill starts harness:planner with the Agent tool, subagent_type, model and effort, and a prompt that names only paths and values.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        22,
+        25
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F19",
+      "claim": "Spec step 2 reads the entry points (free text, a memory entry id through harness memory show, a .dictation.json path) and step 3 asks continue or new for a dir with intent.json and no spec.json.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        17,
+        22
+      ],
+      "blob": "1ceca36aee6dad8b57bb82be9637c6bc9732b866"
+    },
+    {
+      "id": "F20",
+      "claim": "Spec step 5 reads the code, step 6 opens round 1 with the open entries, active decisions and fresh facts of harness memory match, and step 7 appends each reply with harness intent append --phase spec.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        27,
+        29
+      ],
+      "blob": "1ceca36aee6dad8b57bb82be9637c6bc9732b866"
+    },
+    {
+      "id": "F21",
+      "claim": "Spec step 9 writes spec.json and gives each decision, requirement and out-of-scope item exactly 1 source.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        34,
+        39
+      ],
+      "blob": "1ceca36aee6dad8b57bb82be9637c6bc9732b866"
+    },
+    {
+      "id": "F22",
+      "claim": "The goal skill takes the rest of its arguments as the dictation and follows the spec skill with it verbatim.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        12,
+        13
+      ],
+      "blob": "02618201e471f322cf8fa7e09954c499f9cafa61"
+    },
+    {
+      "id": "F23",
+      "claim": "The goal skill overrides name the spec, plan and run step each applies to, and a question with no recommended answer stops goal mode.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        19,
+        32
+      ],
+      "blob": "02618201e471f322cf8fa7e09954c499f9cafa61"
+    },
+    {
+      "id": "F24",
+      "claim": "spec.assumptions items are {id, text, risk, signal} with additionalProperties false.",
+      "file": "schemas/spec.schema.json",
+      "lines": [
+        114,
+        142
+      ],
+      "blob": "9d0e695a6075f7ed5351ffd345f1f007620a2b44"
+    },
+    {
+      "id": "F25",
+      "claim": "memory match returns {open, decisions, facts}: the open entries, the active decisions and the fresh facts whose files meet the given files.",
+      "file": "lib/memory.mjs",
+      "lines": [
+        61,
+        69
+      ],
+      "blob": "79bc61eb7bd46a42feb9040e48b0f6cc5ef50613"
+    },
+    {
+      "id": "F26",
+      "claim": "test/agents.test.mjs reads each agent doc and asserts its frontmatter tools, its output file sentence and its schema path with regexes.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        10,
+        18
+      ],
+      "blob": "aa6c2438fc7498f63afc161ae62084a1d27ebd60"
+    },
+    {
+      "id": "F27",
+      "claim": "test/goal-skill.test.mjs reads skills/goal/SKILL.md and asserts its steps and overrides with regexes.",
+      "file": "test/goal-skill.test.mjs",
+      "lines": [
+        8,
+        36
+      ],
+      "blob": "d161defb1147f07d79dce5982e8238fc9126a81c"
+    },
+    {
+      "id": "F28",
+      "claim": "A test validates the repo's own specs/harness/intent.json against schemas/intent.schema.json, so a schema change must keep spec-phase and plan-phase questions valid.",
+      "file": "test/validate.test.mjs",
+      "lines": [
+        49,
+        59
+      ],
+      "blob": "c1639a19c4b3e9974c05a185ccdf5c4c770dcebf"
+    },
+    {
+      "id": "F29",
+      "claim": "Precedent: the S5 test runs harness validate as a child process on a valid file and on a copy missing a required field and asserts exit 0, exit 2 and the message.",
+      "file": "test/validate.test.mjs",
+      "lines": [
+        86,
+        103
+      ],
+      "blob": "c1639a19c4b3e9974c05a185ccdf5c4c770dcebf"
+    },
+    {
+      "id": "F30",
+      "claim": "Precedent: the goal-intent test runs harness intent init and append as child processes in a temp dir and validates the result against schemas/intent.schema.json.",
+      "file": "test/goal-intent.test.mjs",
+      "lines": [
+        13,
+        29
+      ],
+      "blob": "21193058d1c69a69804810d355d933d3a08becd2"
+    },
+    {
+      "id": "F31",
+      "claim": "Spec grilling asks the whole frontier in 1 round and pins testable requirements; it has no kinds, destinations or challenger passes.",
+      "file": "skills/spec/grilling.md",
+      "lines": [
+        5,
+        30
+      ],
+      "blob": "ef66c1d2d066ff57f56f1b1852d893dfd32bd942"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "schemas/agents/researcher.schema.json defines the researcher file as {assumption, facts: [{claim, file, lines}], refuted?: {why, evidence: [{file, lines}]}} with lines as start-end, as the explorer facts are, and every object closed (R22). schemas/agents/challenger.schema.json defines the challenger file as {challenges: [{kind, challenge, evidence: [{file, lines}], question, recommended}]}, evidence with at least 1 entry, every object closed (R22). kind is one of assumption (an assumption that does not hold), cheaper (a cheaper alternative, including not building it), principle (a clash with a constitution principle) and missing (something spec will need that the idea does not say) (R19). ROLE in lib/cmd/record.mjs adds the prefixes research and challenge, and SCHEMA maps them to agents/researcher and agents/challenger, so harness validate checks research-<id>.json and challenge-<n>.json (R22, assumption A1). harness record keeps its per-flag role lists, so it never reads these files. test/idea-validate.test.mjs runs harness validate on a valid file of each role and on a copy missing a required field, and on a challenger file with kind other.",
+      "covers": [
+        "R19",
+        "R22"
+      ],
+      "scenarios": [
+        "S6"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "schemas/agents/researcher.schema.json",
+          "schemas/agents/challenger.schema.json",
+          "test/idea-validate.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/record.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              34,
+              40
+            ]
+          },
+          {
+            "path": "lib/cmd/validate.mjs"
+          },
+          {
+            "path": "schemas/agents/explorer.schema.json"
+          },
+          {
+            "path": "test/validate.test.mjs",
+            "lines": [
+              1,
+              10
+            ]
+          },
+          {
+            "path": "test/validate.test.mjs",
+            "lines": [
+              86,
+              103
+            ]
+          }
+        ],
+        "facts": [
+          "F14",
+          "F15",
+          "F16",
+          "F29"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/agents/researcher.schema.json: {assumption, facts: [{claim, file, lines}], refuted?: {why, evidence: [{file, lines}]}}",
+          "schemas/agents/challenger.schema.json: {challenges: [{kind: assumption|cheaper|principle|missing, challenge, evidence: [{file, lines}], question, recommended}]}",
+          "harness validate roles research (research-<id>.json) and challenge (challenge-<n>.json)"
+        ],
+        "consumes": [
+          "lib/cmd/record.mjs ROLE and SCHEMA",
+          "lib/cmd/validate.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/idea-validate.test.mjs",
+          "name": "S6: harness validate checks researcher and challenger files",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-validate.test.mjs test/validate.test.mjs test/record-files.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W2",
+      "deliverable": "agents/researcher.md defines harness:researcher on model sonnet with tools Read, Write, Bash, Glob and Grep (assumption A2). Its prompt fields are intent (the path of intent.json), assumption (a question id) and out. It reads that 1 assumption from intent.json, reads the code with fresh context and no conversation, and writes the facts with file and lines that hold it, or the assumption refuted with its evidence (R17). It never guesses a fact, never changes the repository and never invokes skills, spawns subagents or asks the user. agents/challenger.md defines harness:challenger on model opus with the same tools (R18). Its prompt fields are intent and out; it never saw the conversation and reads the idea's intent.json, the code the idea names and harness/constitution.json (R18). It runs harness memory match on the files the idea names and leaves out each clash that command returns (R20). Each challenge has a kind from the 4 kinds, the challenge, evidence with file and lines it read, the question and a recommended answer (R18, R19). Each agent writes exactly 1 output file with the Write tool at the path of the prompt field out, following its schema under schemas/agents, then runs harness validate <out> and fixes the file until it passes (R17, R18). Its structured result holds only counts and out. test/agents.test.mjs adds 1 test that reads both docs and asserts each then item of S7.",
+      "covers": [
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "files": {
+        "create": [
+          "agents/researcher.md",
+          "agents/challenger.md"
+        ],
+        "modify": [
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/explorer.md"
+          },
+          {
+            "path": "agents/planner.md",
+            "lines": [
+              1,
+              8
+            ]
+          },
+          {
+            "path": "schemas/agents/researcher.schema.json"
+          },
+          {
+            "path": "schemas/agents/challenger.schema.json"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              58
+            ]
+          },
+          {
+            "path": "lib/memory.mjs",
+            "lines": [
+              61,
+              69
+            ]
+          }
+        ],
+        "facts": [
+          "F17",
+          "F25",
+          "F26"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/researcher.md: harness:researcher, prompt fields intent, assumption, out; writes research-<id>.json",
+          "agents/challenger.md: harness:challenger, prompt fields intent, out; writes challenge-<n>.json"
+        ],
+        "consumes": [
+          "schemas/agents/researcher.schema.json",
+          "schemas/agents/challenger.schema.json",
+          "harness memory match {open, decisions, facts}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/agents.test.mjs",
+          "name": "S7: the researcher and challenger agent files",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F17"
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "schemas/intent.schema.json adds phase idea and the optional question field kind, one of decision, assumption and challenge (R3, R8). A question with phase idea requires kind, through anyOf since lib/validate.mjs has no if/then (R8). Existing spec-phase and plan-phase questions stay valid, and answer stays required on every question in this item. harness intent append takes --phase idea only with --kind; a missing kind or a kind outside the 3 exits 2 and leaves intent.json unchanged (R8, R23). --kind with phase spec or plan exits 2. Each idea round is 1 round with 1 question R<n>.Q1, stores phase idea and kind, and prints {id} (R3). USAGE and the header comment name --phase idea and --kind. test/idea-intent.test.mjs runs harness intent as a child process and asserts each then item of S1.",
+      "covers": [
+        "R3",
+        "R8",
+        "R23"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "test/idea-intent.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/intent.mjs",
+          "schemas/intent.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/intent.mjs"
+          },
+          {
+            "path": "schemas/intent.schema.json"
+          },
+          {
+            "path": "lib/validate.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/goal-intent.test.mjs"
+          },
+          {
+            "path": "test/validate.test.mjs",
+            "lines": [
+              49,
+              59
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F3",
+          "F4",
+          "F28",
+          "F30"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/intent.schema.json: phase idea; question field kind decision|assumption|challenge, required on phase idea",
+          "harness intent append <dir> --phase idea --kind decision|assumption|challenge --q[-file] --answer[-file]: stdout {id}"
+        ],
+        "consumes": [
+          "schemas/intent.schema.json",
+          "lib/validate.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/idea-intent.test.mjs",
+          "name": "S1: an idea question carries phase idea and a kind",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-intent.test.mjs test/goal-intent.test.mjs test/validate.test.mjs test/s3-spec.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W4",
+      "deliverable": "schemas/intent.schema.json adds the optional question fields destination (investigate, accept, drop), of, outcome (holds, refuted) and research (R11). Existing spec-phase, plan-phase and W3 idea questions stay valid, and answer stays required on every question in this item. harness intent append adds --destination, --of, --outcome and --research; each of them with phase spec or plan exits 2. --destination goes only on kind assumption; --outcome goes only on kind assumption with --of and --research <researcher file path>, and the round stores research (R11). --of must name a question id of intent.json, else exit 1. Each of these rounds prints {id} (R3). USAGE and the header comment name the new options. test/idea-append.test.mjs runs harness intent as a child process on a destination round, an outcome round with and without --research and an --of to an unknown id.",
+      "covers": [
+        "R3",
+        "R11"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W3"
+      ],
+      "files": {
+        "create": [
+          "test/idea-append.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/intent.mjs",
+          "schemas/intent.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/intent.mjs"
+          },
+          {
+            "path": "schemas/intent.schema.json"
+          },
+          {
+            "path": "lib/validate.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/idea-intent.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F3",
+          "F4",
+          "F28",
+          "F30"
+        ],
+        "from_items": [
+          "W3"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/intent.schema.json: question fields destination, of, outcome, research",
+          "harness intent append <dir> --phase idea --kind decision|assumption|challenge [--destination investigate|accept|drop] [--of <id> [--outcome holds|refuted --research <path>]]: stdout {id}"
+        ],
+        "consumes": [
+          "harness intent append --phase idea --kind",
+          "schemas/intent.schema.json"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/idea-append.test.mjs",
+          "name": "idea append options: destination, outcome and --of"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-append.test.mjs test/idea-intent.test.mjs test/goal-intent.test.mjs test/validate.test.mjs test/s3-spec.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W5",
+      "deliverable": "schemas/intent.schema.json lets answer be absent only on a question of kind challenge, through anyOf as in W3 (R12). Existing spec-phase, plan-phase and idea questions with an answer stay valid. harness intent append adds --pass-file; with phase spec or plan it exits 2. --kind challenge --pass-file <file> validates the file against schemas/agents/challenger.schema.json and exits 1 with the errors and intent.json unchanged when it fails (R12). A valid pass appends 1 round with 1 question R<n>.Q<k> per challenge: q holds the challenge, its evidence as file:lines and the question, recommended holds the recommended answer, and there is no answer (R12). A pass file with 0 challenges appends no round. Without --pass-file, kind challenge needs --of, the challenge it replies to (R12). A pass prints {ids}; every other idea round still prints {id} (R3). USAGE and the header comment name --pass-file. test/idea-append.test.mjs adds 1 test that runs harness intent as a child process on a valid pass, an invalid pass, a pass with 0 challenges and a challenge reply without --of.",
+      "covers": [
+        "R3",
+        "R12"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W1",
+        "W4"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/intent.mjs",
+          "schemas/intent.schema.json",
+          "test/idea-append.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/intent.mjs"
+          },
+          {
+            "path": "schemas/intent.schema.json"
+          },
+          {
+            "path": "lib/validate.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "schemas/agents/challenger.schema.json"
+          },
+          {
+            "path": "test/idea-append.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F3",
+          "F4",
+          "F28",
+          "F30"
+        ],
+        "from_items": [
+          "W1",
+          "W4"
+        ],
+        "decisions": [
+          "D2"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/intent.schema.json: answer optional only on kind challenge",
+          "harness intent append <dir> --phase idea --kind challenge --pass-file <challenger file>: stdout {ids}"
+        ],
+        "consumes": [
+          "schemas/agents/challenger.schema.json",
+          "harness intent append --phase idea --kind --of"
+        ]
+      },
+      "tests": [
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/idea-append.test.mjs",
+          "name": "idea append challenger passes and replies"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-append.test.mjs test/idea-intent.test.mjs test/goal-intent.test.mjs test/validate.test.mjs test/s3-spec.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W6",
+      "deliverable": "harness intent card <dir> reads only the idea-phase questions of intent.json and prints {rounds, decisions, facts, assumptions: {destined, open, ids}, challenges: {answered, open, ids}, passes, ready}, with no score (R9, assumption A6). rounds counts the idea-phase rounds, so spec tells an idea from an interrupted spec without reading intent.json. decisions counts the kind decision questions (R9). An assumption is a kind assumption question with no of; its destination is its own, else that of the last kind assumption round --of it with a destination (R11). An assumption is destined when its destination is accept or drop, or investigate with an --of round that has an outcome; every other one is open and its id goes to assumptions.ids in file order (R10, R11). facts counts the outcome rounds with outcome holds (R11). A pass is a round whose questions are kind challenge with no answer, and passes counts them (R12). challenges answered and open count only the questions of the last pass with and without a kind challenge round --of them, and challenges.ids lists the open ones (R12). ready is true when assumptions open and challenges open are both 0 (R10). card exits 1 without intent.json. USAGE and the header comment name card. test/idea-card.test.mjs runs harness intent as a child process and has 1 test per scenario S2 to S4.",
+      "covers": [
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "scenarios": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "depends_on": [
+        "W5"
+      ],
+      "files": {
+        "create": [
+          "test/idea-card.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/intent.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/intent.mjs"
+          },
+          {
+            "path": "schemas/intent.schema.json"
+          },
+          {
+            "path": "schemas/agents/challenger.schema.json"
+          },
+          {
+            "path": "test/idea-append.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2"
+        ],
+        "from_items": [
+          "W5"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness intent card <dir>: stdout {rounds, decisions, facts, assumptions: {destined, open, ids}, challenges: {answered, open, ids}, passes, ready}"
+        ],
+        "consumes": [
+          "schemas/intent.schema.json idea question fields",
+          "harness intent append --phase idea"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/idea-card.test.mjs",
+          "name": "S2: the card counts assumptions by destination and research outcome",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/idea-card.test.mjs",
+          "name": "S3: a challenger pass is 1 round and its replies close its challenges",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/idea-card.test.mjs",
+          "name": "S4: ready needs every assumption settled and the last pass answered",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-card.test.mjs test/idea-append.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F2"
+      ]
+    },
+    {
+      "id": "W7",
+      "deliverable": "harness intent discard <dir> --reason[-file] <text|path> writes <dir>/discarded.json {reason, at} and keeps the dir and intent.json unchanged (R6, assumption A5). discard exits 1 and keeps the first reason when discarded.json exists, and exits 1 without intent.json (R6). USAGE and the header comment name discard. test/idea-discard.test.mjs runs harness intent as a child process and asserts each then item of S5.",
+      "covers": [
+        "R6"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W6"
+      ],
+      "files": {
+        "create": [
+          "test/idea-discard.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/intent.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/intent.mjs"
+          },
+          {
+            "path": "test/goal-intent.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F30"
+        ],
+        "from_items": [
+          "W6"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness intent discard <dir> --reason-file <file>: writes <dir>/discarded.json {reason, at}"
+        ],
+        "consumes": [
+          "lib/cmd/intent.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/idea-discard.test.mjs",
+          "name": "S5: discard keeps the dir and records the reason",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-discard.test.mjs test/idea-card.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W8",
+      "deliverable": "schemas/spec.schema.json lets each spec.assumptions item take an optional source {answer} (R15). lib/coverage.mjs uncited counts each assumption source.answer as cited, so L12 lists no sentence of that round (R15). uncited skips a question with no answer; sourceSentences already returns no sentence for one (R27). The fix lands in lib/coverage.mjs, which all 3 callers of specUncited share: L12, harness coverage uncited and harness args spec-check (R27). L1 checks that an assumption answer source names a question of intent.json, as it does for the other answer sources (R15). L2 builds its quote haystack from answered questions only (R27). The answers map of lib/cmd/args.mjs holds only answered questions, so spec-check never uses a pass question as a source and --resolution refuses its id (R27). test/idea-lint.test.mjs builds an intent.json with harness intent init, an accept round and a challenger pass round through --pass-file, writes a spec whose assumption has source answer of the accept round, and runs harness lint spec, harness coverage uncited and harness args spec-check on it (R27).",
+      "covers": [
+        "R15",
+        "R27"
+      ],
+      "scenarios": [
+        "S11"
+      ],
+      "depends_on": [
+        "W5"
+      ],
+      "files": {
+        "create": [
+          "test/idea-lint.test.mjs"
+        ],
+        "modify": [
+          "lib/coverage.mjs",
+          "lib/lint-spec.mjs",
+          "lib/cmd/args.mjs",
+          "schemas/spec.schema.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/coverage.mjs"
+          },
+          {
+            "path": "lib/ste.mjs",
+            "lines": [
+              21,
+              21
+            ]
+          },
+          {
+            "path": "lib/lint-spec.mjs",
+            "lines": [
+              37,
+              103
+            ]
+          },
+          {
+            "path": "lib/lint-spec.mjs",
+            "lines": [
+              200,
+              203
+            ]
+          },
+          {
+            "path": "lib/cmd/coverage.mjs",
+            "lines": [
+              14,
+              15
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              17,
+              90
+            ]
+          },
+          {
+            "path": "schemas/spec.schema.json",
+            "lines": [
+              114,
+              142
+            ]
+          },
+          {
+            "path": "test/spec-check-args.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12",
+          "F13",
+          "F24"
+        ],
+        "from_items": [
+          "W5"
+        ],
+        "decisions": [
+          "D4"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "schemas/spec.schema.json: spec.assumptions[].source {answer}, optional"
+        ],
+        "consumes": [
+          "schemas/intent.schema.json idea question fields",
+          "harness intent append --phase idea --kind challenge --pass-file"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S11",
+          "path": "test/idea-lint.test.mjs",
+          "name": "S11: lint and coverage read idea rounds",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-lint.test.mjs test/lint-spec.test.mjs test/args.test.mjs test/spec-check-args.test.mjs test/s3-spec.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line"
+    },
+    {
+      "id": "W9",
+      "deliverable": "skills/idea/SKILL.md adds /harness:idea with disable-model-invocation true; it never implements anything and never writes spec.json (R1). Its entry points are free text, a memory entry id, a .dictation.json path, each read as spec step 2 reads it, and the slug of an open idea (R7); W11 adds the resume step for the slug. It takes no lite, full or ultra word: such a word is part of the idea text (R25). A new idea picks a kebab-case slug and runs harness intent init harness/specs/<slug> --dictation-file <file> (R7). At the start it reads the files the idea names, runs harness memory match on them, and asks each clash with an active decision as a decision question whose q cites the memory entry id (R16). It challenges the premise, offers alternatives including not doing it and the smallest version worth doing, and names risks and clashes, one decision at a time, each with real alternatives and a recommendation (R2). It writes rounds only with harness intent append <dir> --phase idea --kind decision, assumption or challenge, each reply verbatim through --q-file and --answer-file (R1). Each load-bearing assumption, one whose wrong default costs more than 1 fix round, is a kind assumption question with the destinations investigate (recommended), accept the risk or drop it, appended with --destination (R13, assumption A3). An accept answer states the risk and the retro signal, so spec can cite that round. Free text never goes into a shell command, and JSON is read with the Read tool, as in the spec skill. The check reads the skill and asserts the frontmatter, the 4 entry points, the 3 kinds, the 3 destinations and harness memory match; the S8 acceptance test lands in W11 with the rest of the skill.",
+      "covers": [
+        "R1",
+        "R2",
+        "R7",
+        "R13",
+        "R16",
+        "R25"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W4"
+      ],
+      "files": {
+        "create": [
+          "skills/idea/SKILL.md"
+        ],
+        "modify": []
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              1,
+              31
+            ]
+          },
+          {
+            "path": "skills/spec/grilling.md"
+          },
+          {
+            "path": "lib/cmd/intent.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "lib/memory.mjs",
+            "lines": [
+              61,
+              69
+            ]
+          }
+        ],
+        "facts": [
+          "F19",
+          "F20",
+          "F25",
+          "F31"
+        ],
+        "from_items": [
+          "W4"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/idea/SKILL.md: /harness:idea <idea | memory entry id | .dictation.json path | idea slug>, entry points, grilling, kinds and destinations"
+        ],
+        "consumes": [
+          "harness intent init",
+          "harness intent append --phase idea --kind --destination",
+          "harness memory match {open, decisions, facts}"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node -e \"const t=require('fs').readFileSync('skills/idea/SKILL.md','utf8');for(const w of ['disable-model-invocation: true','harness memory match','--phase idea','--kind','decision','assumption','challenge','investigate','accept','drop','.dictation.json','slug'])if(!t.includes(w)){console.error('missing '+w);process.exit(1)}\""
+        }
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "F31",
+        "F21"
+      ]
+    },
+    {
+      "id": "W10",
+      "deliverable": "skills/idea/SKILL.md adds the research and challenger steps to the W9 skill (R1). Investigate is the user's yes: only then it starts the Agent tool with subagent_type harness:researcher and a prompt that names only intent, the assumption id and out .harness/specs/<slug>/idea/research-<id>.json (R13, R17). It asks the researcher's facts or refutation back as a confirmation question of kind assumption, appended with --of <id> --outcome holds or refuted --research <out> (R17). After each round it runs harness intent card <dir> and names its open ids, so no investigate assumption is forgotten (R13). When the card says ready, and whenever the user asks, it starts harness:challenger with a prompt that names only intent, harness/constitution.json and out .harness/specs/<slug>/idea/challenge-<n>.json, n being passes plus 1, and appends it with --kind challenge --pass-file <out> (R21). It asks each challenge one at a time with its recommended answer and appends each reply with --kind challenge --of <id> (R21). When the card is ready after the last pass, it tells the user the next step is /harness:spec <slug> (R1). The check reads the skill and asserts harness:researcher, harness:challenger, harness intent card, --pass-file and --outcome; the S8 acceptance test lands in W11.",
+      "covers": [
+        "R1",
+        "R13",
+        "R17",
+        "R21"
+      ],
+      "scenarios": [],
+      "depends_on": [
+        "W2",
+        "W6",
+        "W9"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/idea/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/idea/SKILL.md"
+          },
+          {
+            "path": "skills/plan/SKILL.md",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "path": "agents/researcher.md"
+          },
+          {
+            "path": "agents/challenger.md"
+          },
+          {
+            "path": "lib/cmd/intent.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          }
+        ],
+        "facts": [
+          "F18",
+          "F31"
+        ],
+        "from_items": [
+          "W2",
+          "W6",
+          "W9"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/idea/SKILL.md: research and challenger passes"
+        ],
+        "consumes": [
+          "agents/researcher.md prompt fields intent, assumption, out",
+          "agents/challenger.md prompt fields intent, out",
+          "harness intent card <dir> stdout",
+          "harness intent append --phase idea --of --outcome --research --pass-file"
+        ]
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node -e \"const t=require('fs').readFileSync('skills/idea/SKILL.md','utf8');for(const w of ['harness:researcher','harness:challenger','harness intent card','--pass-file','--outcome','--research','/harness:spec'])if(!t.includes(w)){console.error('missing '+w);process.exit(1)}\""
+        }
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "new code",
+      "rung_facts": [
+        "F31"
+      ]
+    },
+    {
+      "id": "W11",
+      "deliverable": "skills/idea/SKILL.md adds the resume and discard steps to the W10 skill (R5). A slug with intent.json, no spec.json and no discarded.json resumes in a later session from the open items of harness intent card; a discarded slug is refused with its reason (R5). When the user drops the idea, it writes the reason verbatim to a file and runs harness intent discard <dir> --reason-file <file> (R5). test/idea-skill.test.mjs reads the skill and asserts each then item of S8.",
+      "covers": [
+        "R5"
+      ],
+      "scenarios": [
+        "S8"
+      ],
+      "depends_on": [
+        "W7",
+        "W10"
+      ],
+      "files": {
+        "create": [
+          "test/idea-skill.test.mjs"
+        ],
+        "modify": [
+          "skills/idea/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/idea/SKILL.md"
+          },
+          {
+            "path": "lib/cmd/intent.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/goal-skill.test.mjs"
+          }
+        ],
+        "facts": [
+          "F19",
+          "F27"
+        ],
+        "from_items": [
+          "W6",
+          "W7",
+          "W9",
+          "W10"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/idea/SKILL.md: resume by slug and discard"
+        ],
+        "consumes": [
+          "harness intent card <dir> stdout",
+          "harness intent discard",
+          "<dir>/discarded.json {reason, at}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S8",
+          "path": "test/idea-skill.test.mjs",
+          "name": "S8: the idea skill text",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-skill.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F31"
+      ]
+    },
+    {
+      "id": "W12",
+      "deliverable": "Spec step 3 refuses a slug dir with discarded.json: it tells the user the reason and does not continue that idea; a new spec takes another slug (R5). For a dir with intent.json and no spec.json, step 3 runs harness intent card <dir>; with rounds 0 the dir is an interrupted spec and the continue or new question stays as it is (R4). With rounds above 0 and ready true it continues without a question: it keeps intent.json, skips intent init and goes on from step 5 (R4, R26). With ready false it shows the open ids of assumptions and challenges and asks back to /harness:idea <slug> (recommended) or continue (R26). Step 6 skips each memory entry whose id appears in the q text of an idea-phase question of intent.json (R16, assumption A4). Step 7 does not ask again what an idea-phase answer settled, and step 9 cites idea answers by id as answer sources (R4). Step 9 writes each assumption whose idea round has destination accept as a spec.assumptions entry {id, text, risk, signal, source: {answer: <that round id>}}, with the risk and signal from that answer, never as a must requirement (R14). The argument-hint names an idea slug. test/idea-spec-skill.test.mjs reads the skill and asserts each then item of S9.",
+      "covers": [
+        "R4",
+        "R5",
+        "R14",
+        "R16",
+        "R26"
+      ],
+      "scenarios": [
+        "S9"
+      ],
+      "depends_on": [
+        "W6",
+        "W7",
+        "W8"
+      ],
+      "files": {
+        "create": [
+          "test/idea-spec-skill.test.mjs"
+        ],
+        "modify": [
+          "skills/spec/SKILL.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md"
+          },
+          {
+            "path": "schemas/spec.schema.json",
+            "lines": [
+              114,
+              145
+            ]
+          },
+          {
+            "path": "test/goal-skill.test.mjs"
+          }
+        ],
+        "facts": [
+          "F19",
+          "F20",
+          "F21",
+          "F24",
+          "F27"
+        ],
+        "from_items": [
+          "W6",
+          "W7",
+          "W8"
+        ],
+        "decisions": [
+          "D3",
+          "D4"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/spec/SKILL.md step 3: discarded, ready and not-ready idea handling; step 6 idea skip; step 9 accepted-risk assumptions"
+        ],
+        "consumes": [
+          "harness intent card <dir> stdout",
+          "<dir>/discarded.json {reason, at}",
+          "schemas/spec.schema.json spec.assumptions[].source {answer}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S9",
+          "path": "test/idea-spec-skill.test.mjs",
+          "name": "S9: the spec skill continues an idea",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/idea-spec-skill.test.mjs test/s3-spec.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W13",
+      "deliverable": "Goal step 1 takes the rest as the dictation or the slug of a ready idea and passes it to spec step 2 as it is (R24). A new override for spec step 3 says goal mode never runs /harness:idea, which is always interactive, and the skill text never names the idea skill file (R24). In that override a not-ready idea stops goal mode: show the open items of its card and wait, with no auto answer (R26). The argument-hint names a ready idea slug. test/goal-skill.test.mjs adds 1 test that asserts each then item of S10.",
+      "covers": [
+        "R24",
+        "R26"
+      ],
+      "scenarios": [
+        "S10"
+      ],
+      "depends_on": [
+        "W12"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/goal/SKILL.md",
+          "test/goal-skill.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/goal/SKILL.md"
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              14,
+              24
+            ]
+          },
+          {
+            "path": "test/goal-skill.test.mjs"
+          }
+        ],
+        "facts": [
+          "F22",
+          "F23",
+          "F27"
+        ],
+        "from_items": [
+          "W12"
+        ],
+        "decisions": [
+          "D3"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/goal/SKILL.md: idea override for spec step 3"
+        ],
+        "consumes": [
+          "skills/spec/SKILL.md step 3 idea handling"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S10",
+          "path": "test/goal-skill.test.mjs",
+          "name": "S10: goal mode never runs idea",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-skill.test.mjs"
+        }
+      ],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "reuse"
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "assumption R1.Q1 with --destination investigate, then a round --of R1.Q1 --outcome refuted --research <file>",
+      "expect": "card has assumptions open 0 and destined 1, facts 0, and ready true with no pass",
+      "test_in": "W6"
+    },
+    {
+      "input": "a first pass with 2 challenges both answered, then a second pass with 2 challenges and no reply",
+      "expect": "card has passes 2, challenges answered 0 and open 2 with the 2 ids of the second pass, and ready false",
+      "test_in": "W6"
+    },
+    {
+      "input": "harness lint spec on a dir whose intent.json has a pass round with questions that have no answer",
+      "expect": "lint prints JSON and exits 0 or 1, with no crash in L2 or L12 and no L1 failure on the pass questions",
+      "test_in": "W8"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "The card adds a rounds field (the count of idea-phase rounds) to the shape of assumption A6, so spec step 3 tells an idea from an interrupted spec without reading intent.json by hand, the retro signal of A6."
+    },
+    {
+      "kind": "note",
+      "text": "An assumption round without --destination gets its destination from a later kind assumption round --of its id with --destination; the spec leaves open how an undestined assumption (R3.Q1 of S2) gets one."
+    },
+    {
+      "kind": "note",
+      "text": "A challenger file with 0 challenges appends no round, since intent.json rounds need at least 1 question; the last pass stays the previous one, so the card does not change."
+    },
+    {
+      "kind": "note",
+      "text": "The 4 challenge kinds are named assumption, cheaper, principle and missing in schemas/agents/challenger.schema.json. An outcome round needs --research with the researcher file path, so each outcome names its research."
+    },
+    {
+      "kind": "note",
+      "text": "Gate 2 splits (R4.Q1, R5.Q1): the first W3 is W3 (phase idea and --kind), W4 (--destination, --of, --outcome, --research) and W5 (--pass-file, answer optional on kind challenge); the first W4 is W6 (card) and W7 (discard); the first W6 is W9 (entry points and grilling), W10 (research and challenger) and W11 (resume and discard) on skills/idea/SKILL.md; the first W5, W7 and W8 are now W8, W12 and W13."
+    },
+    {
+      "kind": "note",
+      "text": "S3 then items 0 and 3 are append behavior, but S3 also asserts the card, so its 1 acceptance test lives in W6; W4 and W5 have non_trivial_logic tests of the append options instead."
+    },
+    {
+      "kind": "note",
+      "text": "S8 has 1 acceptance test, so it lives in W11, which completes the skill; W9 and W10 have command checks that read the skill text for their own part."
+    },
+    {
+      "kind": "note",
+      "text": "W4 to W7 all modify lib/cmd/intent.mjs and W9 to W11 all modify skills/idea/SKILL.md, so each set forms a chain to avoid parallel edits of 1 file; W8 runs in parallel with W6 and W7, and W9 in parallel with W5 to W8."
+    }
+  ],
+  "final": {
+    "checks": [
+      "npm test"
+    ]
+  },
+  "approved": {
+    "at": "2026-10-24T19:32:12Z",
+    "sha256": "0ddec639d86fc2ed8fc06f08c8abf5224ced41f63a5731751332df7e20ca3c41",
+    "by": [
+      "R6.Q1",
+      "R4.Q1",
+      "R5.Q1"
+    ]
+  }
+}

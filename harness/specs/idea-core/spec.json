@@ -1,0 +1,851 @@
+{
+  "id": "idea-core",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Add /harness:idea, a divergent step before /harness:spec that leaves an idea ready as the input of a spec and never implements anything nor writes spec.json.",
+    "source": {
+      "quote": "Add /harness:idea, a divergent step before /harness:spec: the user discusses an idea, iterates on it and leaves it ready as the input of a spec, with grilling and challenges, and it never implements anything nor writes spec.json; that is the job of the rest of the harness."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An idea reaches /harness:spec ready: its decisions, assumptions and challenges are settled in intent.json.",
+      "source": {
+        "quote": "leaves it ready as the input of a spec"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The user's verbatim idea answers stay in the source chain that spec cites by id.",
+      "source": {
+        "quote": "so the user's verbatim answers stay in the source chain"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The question phase enum of intent.json is spec or plan.",
+      "file": "schemas/intent.schema.json",
+      "lines": [
+        51,
+        56
+      ],
+      "blob": "a8c08e77f2f41eba5ea617bf13d327ccd3693b9d"
+    },
+    {
+      "id": "F2",
+      "claim": "Each intent.json question requires id, q and answer.",
+      "file": "schemas/intent.schema.json",
+      "lines": [
+        30,
+        34
+      ],
+      "blob": "a8c08e77f2f41eba5ea617bf13d327ccd3693b9d"
+    },
+    {
+      "id": "F3",
+      "claim": "harness intent append accepts phase spec or plan, requires q and answer, and appends 1 round with 1 question R<n>.Q1.",
+      "file": "lib/cmd/intent.mjs",
+      "lines": [
+        44,
+        52
+      ],
+      "blob": "66e8dc8cd1e7d09bf72868f209eb966a85366a43"
+    },
+    {
+      "id": "F4",
+      "claim": "lib/coverage.mjs reads the answer of every intent.json question to split it into sentences.",
+      "file": "lib/coverage.mjs",
+      "lines": [
+        11,
+        18
+      ],
+      "blob": "2fb51f9ad01d4d1eda7552895b4b11fcf40b8118"
+    },
+    {
+      "id": "F5",
+      "claim": "L12 counts as cited the answer sources of the goal, decisions, requirements, out-of-scope items and outcomes, not of spec.assumptions.",
+      "file": "lib/coverage.mjs",
+      "lines": [
+        14,
+        16
+      ],
+      "blob": "2fb51f9ad01d4d1eda7552895b4b11fcf40b8118"
+    },
+    {
+      "id": "F6",
+      "claim": "spec.assumptions items are {id, text, risk, signal} with no source.",
+      "file": "schemas/spec.schema.json",
+      "lines": [
+        114,
+        140
+      ],
+      "blob": "9d0e695a6075f7ed5351ffd345f1f007620a2b44"
+    },
+    {
+      "id": "F7",
+      "claim": "Spec step 3 asks continue or new for a spec dir with intent.json and no spec.json.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        20,
+        20
+      ],
+      "blob": "1ceca36aee6dad8b57bb82be9637c6bc9732b866"
+    },
+    {
+      "id": "F8",
+      "claim": "Spec step 6 opens round 1 with the open entries, active decisions and fresh facts of harness memory match.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        28,
+        28
+      ],
+      "blob": "1ceca36aee6dad8b57bb82be9637c6bc9732b866"
+    },
+    {
+      "id": "F9",
+      "claim": "harness validate finds the schema of an agent file by the role its file name gives, from ROLE and SCHEMA in lib/cmd/record.mjs.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        36,
+        37
+      ],
+      "blob": "3a541f19bac19c3df054c048b8960e61cafca90f"
+    },
+    {
+      "id": "F10",
+      "claim": "Precedent: the plan skill starts the harness:planner agent with the Agent tool and a prompt that names only paths and values.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        22,
+        25
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F11",
+      "claim": "The goal skill follows the spec skill with its argument verbatim.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        12,
+        13
+      ],
+      "blob": "02618201e471f322cf8fa7e09954c499f9cafa61"
+    },
+    {
+      "id": "F12",
+      "claim": "The explorer agent is started only by the run workflow and reads a run context file, so idea cannot reuse it.",
+      "file": "agents/explorer.md",
+      "lines": [
+        3,
+        9
+      ],
+      "blob": "9b05b8137795c492886062922d866308f2462eb3"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Q1 of R1.Q1: the destination round of an assumption carries --destination investigate|accept|drop, and its research comes back in a new round with --of <id> --outcome holds|refuted.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "Q2 of R1.Q1: a challenger pass is 1 round in intent.json whose challenge questions have no answer, and each user reply to a challenge is a round with --of <id>.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "Q3 of R1.Q1: spec shows the card of an idea that is not ready and asks back to idea or continue; a ready idea continues without a question.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "Q4 of R1.Q1: a spec.assumptions item takes an optional answer source that L12 counts as a citation.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The idea skill starts the researcher and the challenger with the Agent tool, as the plan skill starts the planner (F10); their files go to .harness/specs/<slug>/idea/ as research-<id>.json and challenge-<n>.json, and harness validate takes the roles research and challenge from those names.",
+      "risk": "A file name with no role makes harness validate exit 2, or the files land where spec does not look.",
+      "signal": "harness validate exits 2 on a researcher or challenger file, or an idea file is found outside .harness/specs/<slug>/idea/."
+    },
+    {
+      "id": "A2",
+      "text": "The researcher runs on sonnet, as the explorer does; the challenger runs on opus.",
+      "risk": "A sonnet researcher returns facts that do not hold.",
+      "signal": "A user confirmation round refutes a researcher fact, or spec lint L4 fails on a fact from research."
+    },
+    {
+      "id": "A3",
+      "text": "Each question of kind assumption is load-bearing: idea asks only the assumptions whose wrong default costs more than 1 fix round.",
+      "risk": "The card blocks ready on an assumption that does not matter.",
+      "signal": "The user drops more than half of the assumptions of an idea."
+    },
+    {
+      "id": "A4",
+      "text": "Spec step 6 knows a memory entry was answered by idea when its id appears in the q text of an idea-phase question.",
+      "risk": "Spec asks again a clash idea settled, or skips one idea did not ask.",
+      "signal": "A spec round asks about a memory entry id that an idea-phase question names."
+    },
+    {
+      "id": "A5",
+      "text": "The discarded marker is <dir>/discarded.json with {reason, at}; harness intent discard exits 1 when it exists.",
+      "risk": "A second discard overwrites the first reason.",
+      "signal": "A discarded.json reason differs from the reason file of the first discard."
+    },
+    {
+      "id": "A6",
+      "text": "harness intent card prints {decisions, facts, assumptions: {destined, open, ids}, challenges: {answered, open, ids}, passes, ready}, where ids lists the open question ids.",
+      "risk": "The skill or spec needs a field the card lacks.",
+      "signal": "A skill reads intent.json by hand to find what is open."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness intent (lib/cmd/intent.mjs): init, append, card, discard"
+    },
+    {
+      "id": "U2",
+      "name": "/harness:idea skill (skills/idea/SKILL.md)",
+      "new": true
+    },
+    {
+      "id": "U3",
+      "name": "harness:researcher agent (agents/researcher.md, schemas/agents/researcher.schema.json)",
+      "new": true
+    },
+    {
+      "id": "U4",
+      "name": "harness:challenger agent (agents/challenger.md, schemas/agents/challenger.schema.json)",
+      "new": true
+    },
+    {
+      "id": "U5",
+      "name": "harness validate"
+    },
+    {
+      "id": "U6",
+      "name": "/harness:spec skill (skills/spec/SKILL.md)"
+    },
+    {
+      "id": "U7",
+      "name": "/harness:goal skill (skills/goal/SKILL.md)"
+    },
+    {
+      "id": "U8",
+      "name": "harness lint spec and harness coverage (lib/lint-spec.mjs, lib/coverage.mjs)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "skill",
+      "text": "skills/idea/SKILL.md adds /harness:idea: the user discusses an idea and iterates on it with grilling and challenges, and the skill never implements anything nor writes spec.json.",
+      "source": {
+        "quote": "Add /harness:idea, a divergent step before /harness:spec: the user discusses an idea, iterates on it and leaves it ready as the input of a spec, with grilling and challenges, and it never implements anything nor writes spec.json"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "skill",
+      "text": "Idea asks whether to do it and which version: it challenges the premise, offers alternatives including not doing it and the smallest version worth doing, names risks and clashes, one decision at a time, each with real alternatives and a recommendation.",
+      "source": {
+        "quote": "idea asks whether to do it and which version: it challenges the premise, offers alternatives including not doing it and the smallest version worth doing, names risks and clashes with existing decisions, one decision at a time, each with real alternatives and a recommendation"
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "The idea lives in harness/specs/<slug>/intent.json as rounds with phase idea, and schemas/intent.schema.json accepts phase idea.",
+      "source": {
+        "quote": "The idea lives in harness/specs/<slug>/intent.json as rounds with phase idea"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "skill",
+      "text": "/harness:spec <slug> continues the intent.json of an idea as it continues an interrupted spec today, cites idea answers by id and does not ask again what idea settled.",
+      "source": {
+        "quote": "/harness:spec <slug> continues that file as it continues an interrupted spec today, cites idea answers by id and does not ask again what idea settled"
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "skill",
+      "text": "/harness:idea <slug> resumes an open idea in a later session, and spec respects the discarded marker of a discarded idea: it does not continue it.",
+      "source": {
+        "quote": "An idea can be resumed in a later session by its slug, and discarded with a reason: a discarded idea keeps its dir with a discarded marker that spec respects."
+      },
+      "scenarios": [
+        "S8",
+        "S9"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "cli",
+      "text": "harness intent discard <dir> --reason-file <file> marks the idea discarded with the reason and keeps its dir and its intent.json.",
+      "source": {
+        "quote": "and a discard through harness intent discard <dir> --reason-file <file>"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "skill",
+      "text": "The entry points of /harness:idea are those of spec (free text, a memory entry id, a .dictation.json path) plus the slug of an open idea.",
+      "source": {
+        "quote": "Entry points are those of spec (free text, a memory entry id, a .dictation.json path) plus the slug of an open idea."
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "cli",
+      "text": "Each idea question carries a kind: decision, assumption or challenge.",
+      "source": {
+        "quote": "Each idea question carries a kind: decision, assumption or challenge."
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "cli",
+      "text": "harness intent card <dir> computes a readiness card from the rounds alone: decisions, facts, assumptions with and without a destination, challenges answered and open, and it prints no score.",
+      "source": {
+        "quote": "There is no viability score; harness intent card <dir> computes a readiness card from the rounds alone: decisions, facts, assumptions with and without a destination, challenges answered and open."
+      },
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "cli",
+      "text": "The card says ready when every load-bearing assumption has a destination and every challenge of the last challenger pass has an answer.",
+      "source": {
+        "quote": "The idea is ready when every load-bearing assumption has a destination and every challenge of the last challenger pass has an answer."
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "cli",
+      "text": "Q1 of R1.Q1: append takes --destination investigate|accept|drop on an assumption round and --of <id> --outcome holds|refuted on its research round, which names the researcher file; an investigate assumption stays open until its outcome round, and facts counts the outcomes holds.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2",
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "cli",
+      "text": "Q2 of R1.Q1: harness intent append --phase idea --kind challenge --pass-file <challenger file> appends 1 round with each challenge as a question with its recommended answer and no answer, each reply is a round with --of <id>, and open counts the last pass's challenges with no --of round.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R13",
+      "area": "skill",
+      "text": "Every load-bearing assumption gets a destination from the user: investigate (the recommended default), accept the risk, or drop it; the user cannot forget to research one, and nothing is researched without the user's yes.",
+      "source": {
+        "quote": "Every load-bearing assumption gets a destination from the user: investigate (the recommended default), accept the risk, or drop it; the user cannot forget to research one, and nothing is researched without the user's yes."
+      },
+      "scenarios": [
+        "S4",
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R14",
+      "area": "skill",
+      "text": "An accepted-risk assumption reaches the spec as an entry of spec.assumptions with its risk and retro signal, not as a must requirement.",
+      "source": {
+        "quote": "An accepted-risk assumption reaches the spec as an entry of spec.assumptions with its risk and retro signal, not as a must requirement."
+      },
+      "scenarios": [
+        "S9"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R15",
+      "area": "lint",
+      "text": "Q4 of R1.Q1: a spec.assumptions item takes an optional source {answer}, and L12 counts it as a citation of that answer, so the accept round that holds the risk and the retro signal is cited.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S11"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R16",
+      "area": "skill",
+      "text": "At the start idea reads the files the idea names and runs harness memory match, and asks each clash with an active decision citing the memory entry id; spec step 6 then skips the entries an idea round already answered.",
+      "source": {
+        "quote": "At the start idea reads the files the idea names and runs harness memory match, and asks each clash with an active decision citing the memory entry id; spec step 6 then skips the entries an idea round already answered."
+      },
+      "scenarios": [
+        "S8",
+        "S9"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R17",
+      "area": "agents",
+      "text": "Research runs per assumption on the user's yes, in a new harness:researcher agent with fresh context that reads the code and returns facts with file and lines, or the assumption refuted with its evidence; idea asks its result as a confirmation question of kind assumption.",
+      "source": {
+        "quote": "Research runs per assumption on the user's yes, in a new harness:researcher agent with fresh context that reads the code and returns facts with file and lines, or the assumption refuted with its evidence; its result comes back to the user as a confirmation question of kind assumption."
+      },
+      "scenarios": [
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R18",
+      "area": "agents",
+      "text": "A new harness:challenger agent on opus, which never saw the conversation, reads the idea's intent.json, the code it names and the constitution, and returns grounded challenges, each with kind, the challenge, evidence with file and lines, the question and a recommended answer.",
+      "source": {
+        "quote": "A new harness:challenger agent on opus, which never saw the conversation, reads the idea's intent.json, the code it names and the constitution, and returns grounded challenges, each with kind, the challenge, evidence with file and lines, the question and a recommended answer"
+      },
+      "scenarios": [
+        "S6",
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R19",
+      "area": "agents",
+      "text": "A challenge kind is one of: an assumption that does not hold, a cheaper alternative including not building it, a clash with a constitution principle, something spec will need that the idea does not say.",
+      "source": {
+        "quote": "an assumption that does not hold, a cheaper alternative including not building it, a clash with a constitution principle, something spec will need that the idea does not say"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R20",
+      "area": "agents",
+      "text": "The challenger leaves out the clashes memory match already finds.",
+      "source": {
+        "quote": "It leaves out the clashes memory match already finds."
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R21",
+      "area": "skill",
+      "text": "The challenger runs when the card says ready and whenever the user asks, and each challenge becomes a question of kind challenge.",
+      "source": {
+        "quote": "It runs when the card says ready and whenever the user asks, and each challenge becomes a question of kind challenge."
+      },
+      "scenarios": [
+        "S3",
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R22",
+      "area": "agents",
+      "text": "Both agents write a file with its own JSON Schema under schemas/agents, checked with harness validate.",
+      "source": {
+        "quote": "Both agents write a file with its own JSON Schema under schemas/agents, checked with harness validate."
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R23",
+      "area": "cli",
+      "text": "Idea rounds are written only through harness intent init and harness intent append with --phase idea and --kind, all in lib/cmd/intent.mjs.",
+      "source": {
+        "quote": "Idea rounds are written only through harness intent init and harness intent append with --phase idea and --kind"
+      },
+      "scenarios": [
+        "S1",
+        "S8"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R24",
+      "area": "skill",
+      "text": "Idea is always interactive: goal mode never runs it, and /harness:goal can start from a ready idea.",
+      "source": {
+        "quote": "Idea is always interactive: goal mode never runs it, and /harness:goal can start from a ready idea."
+      },
+      "scenarios": [
+        "S10"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R25",
+      "area": "skill",
+      "text": "Idea has no levels: /harness:idea takes no lite, full or ultra word.",
+      "source": {
+        "quote": "Idea has no levels."
+      },
+      "scenarios": [
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R26",
+      "area": "skill",
+      "text": "Q3 of R1.Q1: spec on an idea that is not ready shows the open items of the card and asks back to /harness:idea <slug> (recommended) or continue; a ready idea continues without asking; in goal mode a not-ready idea stops goal mode.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S9",
+        "S10"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R27",
+      "area": "lint",
+      "text": "Q1 of R2.Q1: L12 and harness coverage uncited skip a question with no answer, harness args spec-check does not use it as a source, and a test runs the 3 commands on an intent.json with a pass round.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S11"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "An idea question carries phase idea and a kind",
+      "surface": "U1",
+      "given": [
+        "a dir after harness intent init"
+      ],
+      "when": "harness intent append --phase idea --kind decision runs with a q file and an answer file",
+      "then": [
+        "intent.json holds the question with phase idea and kind decision and passes schemas/intent.schema.json",
+        "append --phase idea without --kind exits 2 and intent.json is unchanged",
+        "append --phase idea --kind other exits 2"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "The card counts assumptions by destination and research outcome",
+      "surface": "U1",
+      "given": [
+        "assumption R1.Q1 with --destination accept, assumption R2.Q1 with --destination investigate, assumption R3.Q1 with no destination, decision R4.Q1"
+      ],
+      "when": "harness intent card <dir> runs, then a round --of R2.Q1 --outcome holds is appended and card runs again",
+      "then": [
+        "the first card has decisions 1, facts 0, assumptions destined 1 and open 2 with ids R2.Q1 and R3.Q1",
+        "the second card has facts 1 and assumptions open 1 with id R3.Q1"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A challenger pass is 1 round and its replies close its challenges",
+      "surface": "U1",
+      "given": [
+        "a valid challenger file with 2 challenges"
+      ],
+      "when": "append --phase idea --kind challenge --pass-file <file> runs, then 1 reply --of the first challenge",
+      "then": [
+        "intent.json has 1 new round with 2 kind challenge questions, each with recommended and no answer",
+        "card has challenges answered 1 and open 1 with the id of the second challenge",
+        "after a second pass, card counts open only on the challenges of that pass",
+        "a pass file that fails its schema exits 1 and intent.json is unchanged"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Ready needs every assumption settled and the last pass answered",
+      "surface": "U1",
+      "given": [
+        "an idea with 1 assumption --destination investigate and no outcome round"
+      ],
+      "when": "harness intent card runs before and after its --outcome refuted round",
+      "then": [
+        "ready is false while the investigate assumption has no outcome round",
+        "ready is true after the outcome round when the last pass has 0 open challenges",
+        "ready is false when the last pass has 1 open challenge"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Discard keeps the dir and records the reason",
+      "surface": "U1",
+      "given": [
+        "an idea dir with intent.json"
+      ],
+      "when": "harness intent discard <dir> --reason-file <file> runs",
+      "then": [
+        "the dir holds the discarded marker with the reason text and intent.json is unchanged",
+        "a second discard exits 1 and the first reason stays"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "harness validate checks researcher and challenger files",
+      "surface": "U5",
+      "given": [
+        "a researcher file with facts {claim, file, lines} or a refutation with evidence, and a challenger file whose challenges have kind, challenge, evidence, question and recommended"
+      ],
+      "when": "harness validate runs on each file and on a copy missing a required field",
+      "then": [
+        "each valid file passes with exit 0",
+        "each invalid copy exits 2 and names the failing pointer",
+        "the challenger schema accepts only the 4 challenge kinds"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "The researcher and challenger agent files",
+      "surface": "U4",
+      "given": [
+        "agents/researcher.md and agents/challenger.md"
+      ],
+      "when": "test/agents.test.mjs reads them",
+      "then": [
+        "the challenger has model opus and reads intent.json, the code it names and harness/constitution.json, and no conversation",
+        "the challenger leaves out the clashes harness memory match finds",
+        "the researcher reads the code for 1 assumption and returns facts with file and lines or the refutation",
+        "each writes only its output file and runs harness validate on it"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "The idea skill text",
+      "surface": "U2",
+      "given": [
+        "skills/idea/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "it names the 4 entry points, the 3 kinds and the 3 destinations with investigate recommended",
+        "it runs harness memory match at the start and cites the entry id of each clash",
+        "it starts harness:researcher only after the user's yes and harness:challenger when the card says ready or the user asks",
+        "it writes rounds only with harness intent append --phase idea --kind and never writes spec.json",
+        "it takes no lite, full or ultra word and resumes an open idea by its slug"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "The spec skill continues an idea",
+      "surface": "U6",
+      "given": [
+        "skills/spec/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "step 3 refuses a dir with the discarded marker, continues a ready idea without asking, and shows the card of a not-ready idea and asks back to idea or continue",
+        "step 6 skips the memory entries an idea-phase question names",
+        "step 9 writes each accepted-risk assumption to spec.assumptions with its risk, signal and answer source"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Goal mode never runs idea",
+      "surface": "U7",
+      "given": [
+        "skills/goal/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "it never reads skills/idea/SKILL.md",
+        "a not-ready idea stops goal mode with the open items of its card"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Lint and coverage read idea rounds",
+      "surface": "U8",
+      "given": [
+        "an intent.json with a challenger pass round and an accept round, and a spec whose assumption has source answer of the accept round"
+      ],
+      "when": "harness lint spec, harness coverage uncited and harness args spec-check run",
+      "then": [
+        "none crashes on the pass round questions without an answer",
+        "L12 lists no sentence of the accept round"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Part 2 and part 3 of the idea work, a panel of challengers, and a .dictation.json export.",
+      "source": {
+        "quote": "Out of scope for part 1: a web research agent, a size estimate against the history of delivered runs, a recommended spec level, splitting a big idea into sub-ideas (part 2), checking in the retro whether the card counts predict downstream work (part 3), a panel of several challengers, and a .dictation.json export to take an idea to another repo."
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T19:13:37Z",
+    "sha256": "4a75f35eda30c39fc88096f0f27c0028e2f6feeba0c78ff33b778b7e2db2595f",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "This is part 1 of 3, the core."
+    }
+  ]
+}
