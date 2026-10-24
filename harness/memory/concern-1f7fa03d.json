@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger plan-slice-guard-202610122021/W4"
   ],
@@ -16,5 +16,6 @@
     "skills/plan/SKILL.md",
     "test/agents.test.mjs"
   ],
-  "id": "concern-1f7fa03d"
+  "id": "concern-1f7fa03d",
+  "reason": "Fixed in skills/plan/SKILL.md step 5: when the user keeps a P15 item, the skill first appends the reply with harness intent append, then writes the lint-ignore entry with the answer id it printed."
 }
