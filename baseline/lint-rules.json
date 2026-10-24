@@ -50,7 +50,7 @@
   {
     "id": "L9",
     "scope": "spec",
-    "rule": "Each amendment names an existing principle id of harness/constitution.json. Each requirement with amendment points to an existing amendment (R23).",
+    "rule": "Each amendment names an existing principle id of harness/constitution.json. Each requirement with amendment points to an existing amendment (R23). Warning: an amendment change with 'as written', 'holds' or 'unchanged' as whole words reads as a delta; it must state the full rule.",
     "status": "active"
   },
   {
