@@ -35,3 +35,16 @@ test('a goal run resumed with a resolution on its review stop skips the final re
   assert.equal(second.calls.some((c) => c.label === 'final:review'), false);
   assert.notEqual(git(fx.dir, 'rev-parse', 'main'), before);
 });
+
+test('record --stop and --mode exit 2 on a bad value or the wrong item', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const bin = new URL('../bin/harness.mjs', import.meta.url).pathname;
+  const dir = mkdtempSync(join(tmpdir(), 'harness usage '));
+  for (const extra of [['W1', '--stop', 'review'], ['final', '--stop', 'other'], ['final', '--mode', 'other']]) {
+    const r = spawnSync(process.execPath, [bin, 'record', 'r1', extra[0], '--status', 'DONE', ...extra.slice(1)], { cwd: dir, encoding: 'utf8' });
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+  }
+});
