@@ -23,6 +23,13 @@
         "minLength": 1
       }
     },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "skipped": {
       "type": "array",
       "items": {

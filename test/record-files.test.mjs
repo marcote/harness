@@ -94,6 +94,15 @@ test('an adjudicator stop ruling with files puts those files in the ledger stop'
   assert.deepEqual(ledger(dir)[0].stop, { class: 'broken_plan', why: 'W1-r0-1: amend the fence', files: ['test/x.test.mjs'] });
 });
 
+test('S1: an impl file with a status note and no concerns gives a ledger record that keeps the note and no concern entry', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record notes '));
+  put(dir, { 'impl-0-1.json': { status: 'DONE', concerns: [], skipped: [], notes: ['Committed as abc1234, full suite passes'] } });
+  const { code, out } = cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--impl', 'impl-0-1.json');
+  assert.equal(code, 0, JSON.stringify(out));
+  assert.deepEqual(ledger(dir)[0].notes, ['Committed as abc1234, full suite passes']);
+  assert.deepEqual(out.memory, []);
+});
+
 test('S10: lib/cmd/record.mjs exports no isOpen', async () => {
   const m = await import('../lib/cmd/record.mjs');
   assert.equal('isOpen' in m, false);
