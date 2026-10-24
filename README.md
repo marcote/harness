@@ -52,6 +52,9 @@ claude-h          # start Claude Code with the plugin, in auto permission mode
 /harness:run stats
 ```
 
+Not sure the idea is worth building yet? Start with `/harness:idea <idea>`: it challenges the premise, offers smaller
+versions and settles each assumption with you, then `/harness:spec <slug>` continues from it.
+
 Run sessions in **auto** permission mode: the run spawns many agents, and a permission prompt stalls one you cannot see.
 harness coexists with other plugins and never changes your user settings.
 
@@ -157,8 +160,8 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 | path | what |
 |---|---|
-| `skills/` | the 4 slash commands |
-| `agents/` | planner, implementer, reviewer, refuter, adjudicator, explorer, fidelity judge, coverage critic, proposer, runner |
+| `skills/` | the 6 slash commands: onboard, idea, spec, plan, run, goal |
+| `agents/` | planner, implementer, reviewer, refuter, adjudicator, explorer, fidelity judge, coverage critic, researcher, challenger, proposer, runner |
 | `workflows/` | `run.mjs` and `spec-check.mjs` (no file system: they call the CLI through runner agents) |
 | `bin/`, `lib/` | the `harness` CLI: `lib/cmd/<command>.mjs` per command, stdlib only |
 | `schemas/`, `baseline/` | JSON Schemas, lint rules, levels, retro patterns, baseline constitution |
@@ -167,7 +170,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.5.1. Validated by 28 live runs and 4 review rounds, with 246 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.2. Validated by 29 live runs and 4 review rounds, with 259 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Known limits:
 

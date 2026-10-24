@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.2 (2026-10-24)
+
+`/harness:idea`, part 1 of 3 (the core), built with harness itself (spec idea-core: 13 items). 259 tests.
+
+### Added
+
+- `/harness:idea <idea | memory id | .dictation.json | open idea slug>` is a divergent step before `/harness:spec`: it
+  asks whether to build the idea and which version, one decision at a time with real alternatives, and never writes
+  `spec.json`. Rounds go to `harness/specs/<slug>/intent.json` with phase `idea` and a kind (`decision`, `assumption`,
+  `challenge`), so `/harness:spec <slug>` continues the idea and cites its answers by id.
+- Each assumption gets a destination from the user (`investigate`, `accept` the risk, `drop` it). An investigate
+  assumption goes to a new `harness:researcher` agent on the user's yes and comes back as a confirmation round
+  (`--of <id> --outcome holds|refuted`). An accepted risk reaches `spec.assumptions` with an answer source that L12
+  counts.
+- A new `harness:challenger` agent (opus, no conversation) returns grounded challenges when the idea is ready or the user
+  asks; each pass is 1 round (`harness intent append --pass-file`) and each reply closes its challenge.
+- `harness intent card <dir>` prints the readiness card from the rounds alone (no score), and `harness intent discard
+  <dir> --reason-file <file>` keeps the dir with `discarded.json`, which spec refuses to continue. Goal mode never runs
+  idea, and a not-ready idea stops it.
+
 ## 0.5.1 (2026-10-24)
 
 Small spec-check args, built with harness itself in goal mode (spec spec-check-args: 3 items). 246 tests.
