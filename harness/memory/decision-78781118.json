@@ -1,0 +1,24 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "spec-check-args",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "test/spec-check-args.test.mjs",
+    "lib/cmd/args.mjs",
+    "workflows/spec-check.mjs",
+    "agents/coverage-critic.md",
+    "test/args.test.mjs",
+    "test/s3-spec.test.mjs",
+    "agents/fidelity-judge.md",
+    "skills/spec/SKILL.md"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "spec-check-args"
+  },
+  "id": "decision-78781118"
+}

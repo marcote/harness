@@ -1,0 +1,53 @@
+{
+  "dictation": "Shrink the args of the spec-check Workflow, which today repeat the dictation once per requirement, with the same pattern spec args-shrink used for the run: context files. Today harness args spec-check gives every quote-sourced requirement the whole dictation as its source text, so the sources dominate the args: spec item-token-cap has 33.8 KB of spec-check args, 26.6 KB of them sources for 12 requirements. The next spec, idea-core, has a 4.5 KB dictation and about 25 requirements, and the coming /harness:idea adds idea rounds to intent.json, so the args would pass 100 KB. harness args spec-check <slug> writes one context file per requirement to judge under .harness/specs/<slug>/check/<requirement id>.json, holding the requirement text, its source and the full source text the judge reads today, and the args carry only each requirement's id, the path of its file and its key. The fidelity judge reads its own file. The CLI computes the key that tells a requirement that passed unchanged before, not the workflow, so the FNV hash leaves workflows/spec-check.mjs, and requirements that passed unchanged are not sent at all. What a judge reads and how it decides does not change, and the result of the workflow and what /harness:spec does with it stay as they are. The uncited sentences and the requirement list the coverage critics read go to a context file too, so the args do not grow with the dictation, the rounds or the requirement texts. Done when the spec-check args of item-token-cap are 5 KB or less, a test pins that the args size does not grow with the dictation length, and the existing spec-check tests pass. This closes later-49189f5a.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "1. New spec or amendment? Every spec dir in harness/specs has a delivered.json, so none can be amended: a new spec spec-check-args (recommended).\n2. How do the coverage critics get their input? One context file .harness/specs/<slug>/check/coverage.json holds the uncited sentences [{from, sentence}], the requirement list [{id, text, priority}] and the out-of-scope texts; the args carry its path and uncited as [{n, from}]; each critic gets the path and its n, reads its sentence there and copies it verbatim into its result as today, so labels keep the shape {from, sentence, label}; a drifted copy leaves the real sentence uncited, so lint L12 sends it to the next pass; unlabeled names the n of each sentence no critic answered (recommended). Or the uncited sentences stay inline in the args and only the requirement list and out-of-scope texts move to the file?\n3. How does the CLI compute the key? With fnv, already exported by lib/cmd/args-check.mjs, over the same string the workflow hashes today (text, source and source text), so fidelity.json rows written before this spec still match and no requirement is judged again (recommended); or sha256 through node:crypto, which judges every earlier requirement once more?\n4. The existing spec-check tests (test/s3-spec.test.mjs, test/args.test.mjs) feed the old args shape. Their inputs move to the new shape (context files and paths) and every behavior they assert stays asserted (recommended); or new tests replace them?\n5. How is \"the spec-check args of item-token-cap are 5 KB or less\" checked? A test copies harness/specs/item-token-cap/spec.json and intent.json into a temp project with no fidelity.json, so every requirement is judged (the worst case), and asserts harness args spec-check prints 5120 bytes or less (recommended); or a one-time measurement at final review only?\n",
+          "answer": "1. A new spec spec-check-args.\n2. One context file check/coverage.json with the uncited sentences, the requirement list and the out-of-scope texts; the args carry its path and uncited as [{n, from}]; each critic reads its sentence there and copies it verbatim; labels keep their shape; unlabeled names the n of each unanswered sentence.\n3. fnv from lib/cmd/args-check.mjs over the same string, so earlier fidelity.json keys still match.\n4. The existing tests move their inputs to the new shape and keep every behavior they assert.\n5. A test copies item-token-cap's spec.json and intent.json into a temp project with no fidelity.json and asserts the args are 5120 bytes or less.\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "Approve (goal mode, recommended).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "Split W1 into smaller buildable slices (goal mode, recommended): its token estimate 1166573 is over the threshold (mean 425895.6).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "Approve (goal mode, recommended).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}

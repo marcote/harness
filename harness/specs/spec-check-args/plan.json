@@ -1,0 +1,649 @@
+{
+  "spec": {
+    "id": "spec-check-args",
+    "sha256": "56f8b2a372f8dfee7a37efc9515210c68dab96dc3ea1f59535c47797e6fad130"
+  },
+  "base": "4ccbb74114038f3a3b9b2e53b4234708ba0029b1",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The source text of a quote-sourced requirement is the whole dictation or the whole answer that holds the quote.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        54,
+        57
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F2",
+      "claim": "specCheckArgs prints requirements, sources, out_of_scope, uncited, previous, level and levels; sources join the text of each source kind and an amended_by answer with its question.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        46,
+        67
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F3",
+      "claim": "The spec-check workflow computes an FNV-1a key over `${r.text}\\0${JSON.stringify(r.source)}\\0${sources[r.id] ?? ''}` as unpadded hex and skips a requirement whose id and key match a previous row that is not refuted.",
+      "file": "workflows/spec-check.mjs",
+      "lines": [
+        12,
+        20
+      ],
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F4",
+      "claim": "Each coverage critic gets its sentence, its from, the requirement list (id, text, priority) and the out-of-scope texts in its prompt; labels take from and sentence from the input, unlabeled lists sentences, passed carries key(r).",
+      "file": "workflows/spec-check.mjs",
+      "lines": [
+        38,
+        54
+      ],
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F5",
+      "claim": "Precedent: harness args run writes one context file per item under .harness/runs/<run>/context/ with writeJson, and the run workflow passes each agent only its absolute path.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        37,
+        37
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F6",
+      "claim": "lib/cmd/args-check.mjs exports fnv(s), the same FNV-1a loop as the workflow key, returning unpadded hex.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        23,
+        24
+      ],
+      "blob": "34b44195467f1ece8f97db86a36578bc89f6e688"
+    },
+    {
+      "id": "F7",
+      "claim": "The fidelity judge has the Read tool.",
+      "file": "agents/fidelity-judge.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "68d5460ce979c901cdb94f47c2913342e7c9d90e"
+    },
+    {
+      "id": "F8",
+      "claim": "The coverage critic has the Read tool.",
+      "file": "agents/coverage-critic.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "80405a4f3d34539d6d51d7b65736850c5e54c6dd"
+    },
+    {
+      "id": "F9",
+      "claim": "Spec skill step 11 says the spec-check args hold each requirement's source text, the earlier fidelity verdicts and the uncited sentences.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        47,
+        47
+      ],
+      "blob": "6e4931349ee36ce54d740a0b79b6d1096cfbc5bd"
+    },
+    {
+      "id": "F10",
+      "claim": "Spec skill step 12 appends refuted and passed to fidelity.json, writes labels to coverage.json through harness coverage set, and sends unjudged and unlabeled to the next pass.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        48,
+        53
+      ],
+      "blob": "6e4931349ee36ce54d740a0b79b6d1096cfbc5bd"
+    },
+    {
+      "id": "F11",
+      "claim": "The spec-check workflow has no fs (PF4) and destructures requirements, sources, out_of_scope, uncited, level, levels and previous from args.",
+      "file": "workflows/spec-check.mjs",
+      "lines": [
+        7,
+        10
+      ],
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F12",
+      "claim": "Each fidelity-judge prompt is one instruction line, a newline, then the JSON {id, text, source, source_text}.",
+      "file": "workflows/spec-check.mjs",
+      "lines": [
+        31,
+        36
+      ],
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F13",
+      "claim": "test/s3-spec.test.mjs calls runWorkflow on the spec-check workflow 4 times with literal args (requirements, sources, uncited, previous, out_of_scope); its stub agent parses the JSON after the first newline of the prompt; it asserts refuted R2, passed R1, the 2 labels, unjudged R2 then R1 and R2, and unlabeled as a sentence.",
+      "file": "test/s3-spec.test.mjs",
+      "lines": [
+        79,
+        110
+      ],
+      "blob": "0fe1162f4c64e0e5de8bc6e498ac1e27cd5bdab1"
+    },
+    {
+      "id": "F14",
+      "claim": "The args.test.mjs spec-check test asserts the 5 source texts of its fixture by requirement id, out_of_scope, previous, level lite and a lite-only levels slice, and exit 2 for level fulll.",
+      "file": "test/args.test.mjs",
+      "lines": [
+        157,
+        178
+      ],
+      "blob": "f58a5c97a13d6c53726ad82e5187ec8043ea51e9"
+    },
+    {
+      "id": "F15",
+      "claim": "runWorkflow(path, args, stub) runs a workflow script in a vm and records each global call as {fn, args}.",
+      "file": "test/support/wf-stub.mjs",
+      "lines": [
+        8,
+        25
+      ],
+      "blob": "96cd6a12ff0ca97627c4879f32df68ac05ca55e4"
+    },
+    {
+      "id": "F16",
+      "claim": "writeJson creates parent dirs; paths(root).dot is <root>/.harness and paths(root).specs is <root>/harness/specs.",
+      "file": "lib/io.mjs",
+      "lines": [
+        12,
+        48
+      ],
+      "blob": "c81a0626a1a9f052a073b2fff879701594db6a65"
+    },
+    {
+      "id": "F17",
+      "claim": "specUncited(intent, spec) returns the uncited sentences as [{from, sentence}], leaving out plan-phase answers.",
+      "file": "lib/coverage.mjs",
+      "lines": [
+        29,
+        29
+      ],
+      "blob": "be18ec8602f4080095885775b3067c647df3ecf1"
+    },
+    {
+      "id": "F18",
+      "claim": "harness args reads the level from harness/constitution.json only when no level word is given; the root is the cwd.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        83,
+        83
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F19",
+      "claim": "harness coverage set validates label shape and lost_intent refs, but does not check that a label sentence is an uncited sentence.",
+      "file": "lib/cmd/coverage.mjs",
+      "lines": [
+        21,
+        31
+      ],
+      "blob": "5178f8622349ce725f0287a8c1d21d4035c092a7"
+    },
+    {
+      "id": "F20",
+      "claim": "item-token-cap spec.json holds 12 requirements and its intent.json the dictation and answers they cite.",
+      "file": "harness/specs/item-token-cap/spec.json",
+      "lines": [
+        1,
+        1
+      ],
+      "blob": "51603491f2b6a9f11e257525278f215f385bddd1"
+    },
+    {
+      "id": "F21",
+      "claim": "Measured 2026-10-24: harness args spec-check item-token-cap at level full prints 33762 bytes: sources 26647, requirements 3085, previous 2929, levels 970, out_of_scope 322, uncited 136 (2 sentences)."
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "harness args spec-check <slug> removes .harness/specs/<slug>/check/ and writes check/coverage.json on each call (assumption A1). The file holds uncited as [{from, sentence}] from specUncited, every requirement as {id, text, priority} and the out-of-scope texts (R5, R6). The args drop out_of_scope, gain coverage, the absolute path of that file, and carry uncited as [{n, from}], n counting from 1 (R6, assumption A2). requirements, sources and previous stay in the args as they are until W2. Each coverage-critic prompt is one instruction line, a newline, then the JSON {path, n}, with no sentence text (R6). labels are {from, sentence, label} with from from the args and sentence from the critic result, and unlabeled lists the n of each sentence whose critic returned nothing (R6). refuted, passed and unjudged do not change (R4). agents/coverage-critic.md tells the critic to read the file at path, take entry n of uncited and copy its sentence verbatim, and keeps every labeling rule (R6, R4). test/s3-spec.test.mjs builds each workflow input with harness args spec-check demo and writes the passed rows to fidelity.json between passes, as /harness:spec does (R8, fact F10). Its stub critic reads its sentence from the coverage file, and the test keeps every refuted, passed, unjudged and labels result it asserts; only unlabeled changes from a sentence to its n (R6, R8). The args.test.mjs spec-check test asserts the out-of-scope texts in check/coverage.json, not in the args (R8). The header comments of workflows/spec-check.mjs and lib/cmd/args.mjs describe the coverage file.",
+      "covers": [
+        "R4",
+        "R5",
+        "R6",
+        "R8"
+      ],
+      "scenarios": [
+        "S4",
+        "S5"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/spec-check-args.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "workflows/spec-check.mjs",
+          "agents/coverage-critic.md",
+          "test/args.test.mjs",
+          "test/s3-spec.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "workflows/spec-check.mjs"
+          },
+          {
+            "path": "agents/coverage-critic.md"
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              47,
+              53
+            ]
+          },
+          {
+            "path": "lib/coverage.mjs"
+          },
+          {
+            "path": "lib/io.mjs"
+          },
+          {
+            "path": "lib/cmd/coverage.mjs",
+            "lines": [
+              21,
+              31
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              157,
+              178
+            ]
+          },
+          {
+            "path": "test/s3-spec.test.mjs",
+            "lines": [
+              1,
+              115
+            ]
+          },
+          {
+            "path": "test/support/wf-stub.mjs"
+          }
+        ],
+        "facts": [
+          "F2",
+          "F4",
+          "F5",
+          "F8",
+          "F10",
+          "F11",
+          "F13",
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F19"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "context file .harness/specs/<slug>/check/coverage.json: {uncited: [{from, sentence}], requirements: [{id, text, priority}], out_of_scope: [<text>]}",
+          "harness args spec-check stdout after W1: {requirements, sources, coverage, uncited: [{n, from}], previous, level, levels}",
+          "spec-check workflow result: {refuted: [{id, why}], passed: [{id, refuted, key}], unjudged: [id], labels: [{from, sentence, label}], unlabeled: [n]}",
+          "test/spec-check-args.test.mjs with a helper that writes a temp project and runs the CLI and the workflow"
+        ],
+        "consumes": [
+          "specUncited(intent, spec) of lib/coverage.mjs",
+          "runWorkflow(path, args, stub) of test/support/wf-stub.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/spec-check-args.test.mjs",
+          "name": "S4: the coverage critics read check/coverage.json by path and n, labels keep {from, sentence, label} and unlabeled names n",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/s3-spec.test.mjs",
+          "name": "dictation becomes an approved spec through lint, judges, render and approve",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs test/s3-spec.test.mjs test/spec-check-args.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "harness args spec-check builds each requirement's source text as today and its key with fnv from lib/cmd/args-check.mjs over the string the workflow hashes today, so older fidelity.json rows still match (R7, facts F1, F3, F6). The CLI leaves out a requirement with an unrefuted fidelity.json row of the same id and key, and writes it no context file (R3). Each other requirement gets check/<id>.json holding {id, text, source, source_text} (R1). The args requirements become [{id, path, key}] with absolute paths, and the args drop sources and previous (R1, assumption A2). workflows/spec-check.mjs loses its key function and FNV code and judges each requirement in its args (R3). Each fidelity-judge prompt is one instruction line, a newline, then the JSON {id, path}, with no requirement or source text (R2). passed carries the key from the args (R3). agents/fidelity-judge.md tells the judge to read the file at path, which holds the requirement, its source and its source text, and keeps every judging rule (R2). Spec skill step 11 says the args hold the paths of the context files, each requirement's key and the uncited sentence numbers, and that requirements that passed unchanged are not sent (decision D3). The args.test.mjs spec-check test becomes the S1 test and asserts the same 5 source texts, now in the check files (R8). test/s3-spec.test.mjs stays as W1 left it: it builds its inputs with the CLI, so it passes on the new shape.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R7",
+        "R8"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "workflows/spec-check.mjs",
+          "agents/fidelity-judge.md",
+          "skills/spec/SKILL.md",
+          "test/args.test.mjs",
+          "test/spec-check-args.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "workflows/spec-check.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              16,
+              24
+            ]
+          },
+          {
+            "path": "agents/fidelity-judge.md"
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              44,
+              54
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              157,
+              178
+            ]
+          },
+          {
+            "path": "test/spec-check-args.test.mjs"
+          },
+          {
+            "path": "test/s3-spec.test.mjs",
+            "lines": [
+              79,
+              110
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F6",
+          "F7",
+          "F9",
+          "F10",
+          "F12",
+          "F13",
+          "F14",
+          "F16"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D3"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "context file .harness/specs/<slug>/check/<requirement id>.json: {id, text, source, source_text}",
+          "harness args spec-check <slug> [lite|full|ultra] stdout: {requirements: [{id, path, key}], coverage, uncited: [{n, from}], level, levels}"
+        ],
+        "consumes": [
+          "fnv(s) of lib/cmd/args-check.mjs",
+          "fidelity.json rows {id, refuted, key?} under .harness/specs/<slug>/",
+          "check/coverage.json and the workflow result of W1",
+          "test/spec-check-args.test.mjs helper of W1"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/args.test.mjs",
+          "name": "S1: harness args spec-check writes check/<id>.json per requirement with its source text, and the args carry only id, path and key",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/spec-check-args.test.mjs",
+          "name": "S2: each fidelity-judge prompt carries the requirement id and its context file path and no source text, and fidelity-judge.md tells the judge to read it",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/spec-check-args.test.mjs",
+          "name": "S3: a requirement whose older fidelity key matches is not sent and loses its context file, a refuted one is sent, and passed carries the args key",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs test/s3-spec.test.mjs test/spec-check-args.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "test/spec-check-args.test.mjs gets the S6 test: it copies harness/specs/item-token-cap/spec.json and intent.json into a temp project with no fidelity.json, runs harness args spec-check item-token-cap full and asserts stdout is 5120 bytes or less (R9, R10). The level word full means the temp project needs no constitution (fact F18). It gets the S7 test: 2 temp projects whose specs differ only in a dictation whose sentences are 10 times longer, with the same sentence count, and it asserts both stdouts have the same byte count (R5, R9, assumption A3). Both temp dirs come from mkdtemp with the same prefix, so the absolute paths in the args have the same length (assumption A2). The S7 fixture keeps each requirement quote inside its sentence and keeps the uncited sentences uncited, so both args list the same requirements and uncited entries. Keys are unpadded hex (fact F6): when a key of one project starts with a zero nibble, change the fixture text, not the key.",
+      "covers": [
+        "R5",
+        "R9",
+        "R10"
+      ],
+      "scenarios": [
+        "S6",
+        "S7"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "test/spec-check-args.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "test/spec-check-args.test.mjs"
+          },
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "harness/specs/item-token-cap/spec.json"
+          },
+          {
+            "path": "harness/specs/item-token-cap/intent.json"
+          }
+        ],
+        "facts": [
+          "F6",
+          "F18",
+          "F20",
+          "F21"
+        ],
+        "from_items": [
+          "W1",
+          "W2"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness args spec-check stdout of W2 (byte count only)",
+          "test/spec-check-args.test.mjs helper of W1",
+          "harness/specs/item-token-cap/spec.json and intent.json"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/spec-check-args.test.mjs",
+          "name": "S6: harness args spec-check item-token-cap prints 5120 bytes or less",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/spec-check-args.test.mjs",
+          "name": "S7: the spec-check args have the same byte count when the dictation sentences are 10 times longer",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/spec-check-args.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "fidelity.json with a passed row whose key the old workflow computed for a requirement that did not change",
+      "expect": "harness args spec-check leaves the requirement out and deletes its check file from an earlier call",
+      "test_in": "W2"
+    },
+    {
+      "input": "a coverage critic that returns nothing for sentence 2 of 2",
+      "expect": "labels holds only sentence 1 as {from, sentence, label} and unlabeled is [2]",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "Gate 2 split (R3.Q1): W1 moves the coverage critics to check/coverage.json, W2 moves the fidelity judges to check/<id>.json and the key to the CLI, W3 adds the size tests. Between W1 and W2 the args still carry requirements, sources and previous, and the workflow still computes the key; npm test passes at each step."
+    },
+    {
+      "kind": "note",
+      "text": "Labels now take the sentence from the critic copy (decision D1). harness coverage set does not check that a label sentence is an uncited sentence (fact F19), so a sloppy copy writes a label that covers nothing; lint L12 still names the sentence and the next pass labels it again."
+    },
+    {
+      "kind": "note",
+      "text": "Keys stay unpadded hex so older fidelity.json rows still match (R7). A key with a leading zero nibble is 1 byte shorter, so the S7 test is deterministic for its fixed fixture but depends on its text; W3 tells the implementer to change the text, not the key."
+    },
+    {
+      "kind": "note",
+      "text": "Decision D2 (close later-49189f5a by hand) happens after delivery and has no plan item."
+    },
+    {
+      "kind": "note",
+      "text": "Estimate for item-token-cap at level full: 12 entries of about 150 bytes plus levels 970 bytes plus the coverage path and 2 uncited entries, about 3 KB, under the 5120-byte limit of R10 (fact F21)."
+    }
+  ],
+  "approved": {
+    "at": "2026-10-24T17:35:44Z",
+    "sha256": "6d0df461db2a07ba541d04acbeaa3a5afa9983df33019cf4e6000b19f14c8d80",
+    "by": [
+      "R4.Q1",
+      "R3.Q1"
+    ]
+  }
+}

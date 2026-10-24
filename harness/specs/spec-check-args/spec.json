@@ -1,0 +1,437 @@
+{
+  "id": "spec-check-args",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Shrink the args of the spec-check Workflow with context files, the pattern spec args-shrink used for the run.",
+    "source": {
+      "quote": "Shrink the args of the spec-check Workflow, which today repeat the dictation once per requirement, with the same pattern spec args-shrink used for the run: context files."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The spec-check args do not grow with the dictation, the rounds or the requirement texts.",
+      "source": {
+        "quote": "so the args do not grow with the dictation, the rounds or the requirement texts"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The source text of a quote-sourced requirement is the whole dictation or the whole answer that holds the quote.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        55,
+        55
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F2",
+      "claim": "specCheckArgs prints requirements, sources, out_of_scope, uncited, previous, level and levels.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        46,
+        67
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F3",
+      "claim": "The spec-check workflow computes an FNV-1a key over text, source and source text and skips a requirement whose id and key passed before.",
+      "file": "workflows/spec-check.mjs",
+      "lines": [
+        12,
+        20
+      ],
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F4",
+      "claim": "Each coverage critic gets its sentence, its from, the requirement list (id, text, priority) and the out-of-scope texts in its prompt; the labels take from and sentence from the input, not the critic.",
+      "file": "workflows/spec-check.mjs",
+      "lines": [
+        38,
+        53
+      ],
+      "blob": "5277506131af4bf7145a408a31948086adb2d9ff"
+    },
+    {
+      "id": "F5",
+      "claim": "Precedent: harness args run writes one context file per item under .harness/runs/<run>/context/, and the run workflow passes each agent only its absolute path.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        37,
+        37
+      ],
+      "blob": "84838fd663fc47632e9a898a27da003b37b22f53"
+    },
+    {
+      "id": "F6",
+      "claim": "lib/cmd/args-check.mjs exports fnv, the same FNV-1a function the workflow uses for its key.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        23,
+        23
+      ],
+      "blob": "34b44195467f1ece8f97db86a36578bc89f6e688"
+    },
+    {
+      "id": "F7",
+      "claim": "The fidelity judge and the coverage critic both have the Read tool.",
+      "file": "agents/fidelity-judge.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "68d5460ce979c901cdb94f47c2913342e7c9d90e"
+    },
+    {
+      "id": "F8",
+      "claim": "Measured 2026-10-24: harness args spec-check item-token-cap prints 33762 bytes; sources 26624 bytes for 12 requirements, previous 2834 bytes, requirements 2904 bytes."
+    },
+    {
+      "id": "F9",
+      "claim": "Spec skill step 11 says the spec-check args hold each requirement's source text, the earlier fidelity verdicts and the uncited sentences.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        47,
+        47
+      ],
+      "blob": "6e4931349ee36ce54d740a0b79b6d1096cfbc5bd"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Q2 of R1.Q1: the coverage critics read one context file .harness/specs/<slug>/check/coverage.json with the uncited sentences, the requirement list and the out-of-scope texts; the args carry its path and uncited as [{n, from}].",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "later-49189f5a is closed by hand once this spec is delivered.",
+      "source": {
+        "quote": "This closes later-49189f5a."
+      }
+    },
+    {
+      "id": "D3",
+      "text": "Spec skill step 11 says what the args hold after this spec: the paths of the context files, each requirement's key and the uncited sentence numbers.",
+      "source": {
+        "fact": "F9"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "harness args spec-check removes .harness/specs/<slug>/check/ and writes it again on each call, so a requirement that was removed or passed unchanged has no file there.",
+      "risk": "A stale context file of an earlier pass is read as current.",
+      "signal": "A judge reads a file of a requirement that is not in its args."
+    },
+    {
+      "id": "A2",
+      "text": "The paths in the args are absolute, as the run workflow passes them.",
+      "risk": "An agent cannot open a relative path from its working directory.",
+      "signal": "A judge or critic returns that it cannot read its context file."
+    },
+    {
+      "id": "A3",
+      "text": "The args-size test lengthens the dictation's sentences and keeps their number, and asserts both args have the same byte count; uncited [{n, from}] grows only with the number of uncited sentences.",
+      "risk": "Many uncited sentences still grow the args.",
+      "signal": "A spec-check launch copies more than 5 KB of args."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness args spec-check"
+    },
+    {
+      "id": "U2",
+      "name": "spec-check workflow (workflows/spec-check.mjs)"
+    },
+    {
+      "id": "U3",
+      "name": "fidelity judge and coverage critic prompts (agents/fidelity-judge.md, agents/coverage-critic.md)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "harness args spec-check <slug> writes one context file per requirement to judge under .harness/specs/<slug>/check/<requirement id>.json, holding the requirement text, its source and the full source text the judge reads today, and the args carry only each requirement's id, the path of its file and its key.",
+      "source": {
+        "quote": "harness args spec-check <slug> writes one context file per requirement to judge under .harness/specs/<slug>/check/<requirement id>.json, holding the requirement text, its source and the full source text the judge reads today, and the args carry only each requirement's id, the path of its file and its key."
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "agents",
+      "text": "The fidelity judge reads its own context file.",
+      "source": {
+        "quote": "The fidelity judge reads its own file."
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "The CLI computes the key that tells a requirement that passed unchanged before, not the workflow, so the FNV function leaves workflows/spec-check.mjs, and requirements that passed unchanged are not sent at all.",
+      "source": {
+        "quote": "The CLI computes the key that tells a requirement that passed unchanged before, not the workflow, so the FNV hash leaves workflows/spec-check.mjs, and requirements that passed unchanged are not sent at all."
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "workflow",
+      "text": "What a judge reads and how it decides does not change, and the result of the workflow and what /harness:spec does with it stay as they are.",
+      "source": {
+        "quote": "What a judge reads and how it decides does not change, and the result of the workflow and what /harness:spec does with it stay as they are."
+      },
+      "scenarios": [
+        "S2",
+        "S4",
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "cli",
+      "text": "The uncited sentences and the requirement list the coverage critics read go to a context file too, so the args do not grow with the dictation, the rounds or the requirement texts.",
+      "source": {
+        "quote": "The uncited sentences and the requirement list the coverage critics read go to a context file too, so the args do not grow with the dictation, the rounds or the requirement texts."
+      },
+      "scenarios": [
+        "S4",
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "workflow",
+      "text": "Q2 of R1.Q1: check/coverage.json holds the uncited sentences [{from, sentence}], the requirement list [{id, text, priority}] and the out-of-scope texts; the args carry its path and uncited as [{n, from}]; each critic gets the path and its n, reads its sentence there and copies it verbatim into its result, so labels keep the shape {from, sentence, label}; unlabeled names the n of each sentence no critic answered.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "cli",
+      "text": "Q3 of R1.Q1: the CLI computes the key with fnv from lib/cmd/args-check.mjs over the same string the workflow hashes today, so fidelity.json rows written before this spec still match.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "tests",
+      "text": "Q4 of R1.Q1: the existing spec-check tests move their inputs to the new args shape and keep every behavior they assert.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "tests",
+      "text": "Done when the spec-check args of item-token-cap are 5 KB or less, a test pins that the args size does not grow with the dictation length, and the existing spec-check tests pass.",
+      "source": {
+        "quote": "Done when the spec-check args of item-token-cap are 5 KB or less, a test pins that the args size does not grow with the dictation length, and the existing spec-check tests pass."
+      },
+      "scenarios": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "tests",
+      "text": "Q5 of R1.Q1: a test copies item-token-cap's spec.json and intent.json into a temp project with no fidelity.json and asserts harness args spec-check prints 5120 bytes or less.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "The args name one context file per requirement to judge",
+      "surface": "U1",
+      "given": [
+        "a spec with quote-, answer- and fact-sourced requirements and no fidelity.json"
+      ],
+      "when": "harness args spec-check <slug> runs",
+      "then": [
+        "check/<id>.json of each requirement holds its id, text, source and the same source text the args held before this spec",
+        "each entry of the args requirements has only id, path and key",
+        "the args hold no sources, previous or out_of_scope"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "The judge reads its own file",
+      "surface": "U2",
+      "given": [
+        "the args of S1"
+      ],
+      "when": "the spec-check workflow runs with a stub agent",
+      "then": [
+        "each fidelity-judge prompt carries the requirement id and the path of its context file, and no source text",
+        "agents/fidelity-judge.md tells the judge to read the file at that path"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A requirement that passed unchanged is not sent",
+      "surface": "U1",
+      "given": [
+        "fidelity.json with a passed row whose key matches the requirement as it is now, and a refuted row"
+      ],
+      "when": "harness args spec-check <slug> runs and the workflow runs on its args",
+      "then": [
+        "the passed requirement is not in the args and has no context file",
+        "the refuted requirement is in the args with its key",
+        "each passed result of the workflow carries the key from the args",
+        "workflows/spec-check.mjs computes no key"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The coverage critics read check/coverage.json",
+      "surface": "U2",
+      "given": [
+        "a spec with 2 uncited sentences"
+      ],
+      "when": "harness args spec-check <slug> runs and the workflow runs on its args",
+      "then": [
+        "check/coverage.json holds the 2 sentences with their from, the requirement list and the out-of-scope texts",
+        "the args carry the path of check/coverage.json and uncited as [{n, from}]",
+        "each critic prompt carries the path and its n and no sentence text",
+        "labels are {from, sentence, label} as before this spec",
+        "unlabeled names the n of a sentence whose critic returned nothing"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "The existing spec-check tests pass",
+      "surface": "U2",
+      "given": [
+        "test/s3-spec.test.mjs and test/args.test.mjs with their inputs in the new args shape"
+      ],
+      "when": "npm test runs",
+      "then": [
+        "they pass and assert the same refuted, passed, unjudged and labels results as before this spec"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "The item-token-cap args are 5 KB or less",
+      "surface": "U1",
+      "given": [
+        "a temp project with item-token-cap's spec.json and intent.json and no fidelity.json"
+      ],
+      "when": "harness args spec-check item-token-cap runs",
+      "then": [
+        "its stdout is 5120 bytes or less"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "The args size does not grow with the dictation length",
+      "surface": "U1",
+      "given": [
+        "2 projects whose specs differ only in a dictation whose sentences are 10 times longer"
+      ],
+      "when": "harness args spec-check runs in each",
+      "then": [
+        "both stdouts have the same byte count"
+      ]
+    }
+  ],
+  "out_of_scope": [],
+  "approved": {
+    "at": "2026-10-24T17:28:07Z",
+    "sha256": "56f8b2a372f8dfee7a37efc9515210c68dab96dc3ea1f59535c47797e6fad130",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "sentence": "Today harness args spec-check gives every quote-sourced requirement the whole dictation as its source text, so the sources dominate the args: spec item-token-cap has 33.8 KB of spec-check args, 26.6 KB of them sources for 12 requirements.",
+      "label": "noise"
+    },
+    {
+      "from": "dictation",
+      "sentence": "The next spec, idea-core, has a 4.5 KB dictation and about 25 requirements, and the coming /harness:idea adds idea rounds to intent.json, so the args would pass 100 KB.",
+      "label": "noise"
+    }
+  ]
+}
