@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runWorkflow } from './support/wf-stub.mjs';
-import { WF, git, fixture as baseFixture, agents, args, ledger, memory } from './support/wf-fixture.mjs';
+import { WF, git, fixture as baseFixture, agents, writeItem, args, ledger, memory } from './support/wf-fixture.mjs';
 
 test('S8: a resumed final phase does not triage the backlog or final-origin minors again', async () => {
   const fx = baseFixture([['W1']], 'final-backlog');
@@ -61,5 +61,21 @@ test('S1: a final review Minor is fixed in a minor-tier final fix wave and its m
   const entry = memory(fx.dir).find((e) => e.kind === 'minor' && e.origin.item === 'final');
   assert.deepEqual(call.d.minor.map((m) => m.id), [entry.id]);
   // then 1: that entry is done.
+  assert.equal(entry.status, 'done');
+});
+
+test('S4: the final wave closes a skipped entry filed by W1 that the final reviewer triages to fix', async () => {
+  const fx = baseFixture([['W1']], 'final-skipped-fix');
+  const a = agents(fx.dir, {
+    implement: (d) => {
+      if (d.item.id !== 'W1') return;
+      writeItem(d);
+      return { status: 'DONE', concerns: [], skipped: [{ what: 'left out X', add_when: 'X is needed' }] };
+    },
+    final: (d) => ({ issues: [], minor: d.minor.map(({ id }) => ({ id, to: 'fix' })) }),
+  });
+  assert.equal((await runWorkflow(WF, args(fx), a.stub)).result.status, 'done');
+  const entry = memory(fx.dir).find((e) => e.kind === 'skipped');
+  assert.deepEqual(a.calls.find((c) => c.label === 'final:fix').d.minor.map((m) => m.id), [entry.id]);
   assert.equal(entry.status, 'done');
 });
