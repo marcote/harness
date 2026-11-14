@@ -270,6 +270,10 @@ test('verify signals compare with earlier runs only and verify-skipped goes thro
   put('harness/proposals.json', [{ id: 'tokens-growth.1', status: 'accepted', target: 'harness', change: 'c', evidence: ['phase items'], expected_effect: 'e' }]);
   const g = cli('tokens', 'r1', '--transcripts', join(dir, 'tx')).out.signals.find((s) => s.signal === 'tokens-growth');
   assert.deepEqual([g.value, g.proposed], [0, true]);
+  // A rejected tokens-growth proposal citing the grown phase answers it too, as the retro's done() does.
+  put('harness/proposals.json', [{ id: 'tokens-growth.1', status: 'rejected', target: 'harness', change: 'c', evidence: ['phase items'], expected_effect: 'e', reason: 'r' }]);
+  const rj = cli('tokens', 'r1', '--transcripts', join(dir, 'tx')).out.signals.find((s) => s.signal === 'tokens-growth');
+  assert.deepEqual([rj.threshold, rj.proposed], [100, true]);
 });
 
 test('a run input with the wrong shape names its file (bad usage, exit 2)', () => {

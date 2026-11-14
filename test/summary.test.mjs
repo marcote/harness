@@ -37,6 +37,17 @@ test('harness summary reads the items from the plan of git.json, so final is no 
   assert.equal(JSON.parse(r.stdout).summary.split('\n')[1], 'merged: W1, W2; not run: W3');
 });
 
+test('harness summary without the plan in the checkout falls back to the ledger items, not the record ids', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness summary '));
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/git.json'), JSON.stringify({ spec: 'harness/s', slug: 's', base: 'a'.repeat(40), plan: 'b'.repeat(64) }));
+  const rec = (item, extra) => JSON.stringify({ id: `r1-${item}-0f0f0f0f`, at: '2026-01-01T00:00:00Z', run: 'r1', item, level: 'full', status: 'DONE', ...extra });
+  writeFileSync(join(dir, '.harness/runs/r1/ledger.jsonl'), [rec('W1', { commit: 'abc1234' }), rec('W2', { commit: 'def5678' }), rec('final')].join('\n') + '\n');
+  const r = spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout);
+  assert.equal(JSON.parse(r.stdout).summary.split('\n')[1], 'merged: W1, W2');
+});
+
 test('harness summary after a run that failed at begin reads failed: begin ERROR: <error> on line 1', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness summary ')), r = join(dir, '.harness/runs/r1');
   mkdirSync(r, { recursive: true });
