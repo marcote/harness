@@ -830,7 +830,20 @@
     ],
     "expected_effect": "P7 findings stop arriving for unused imports and dead code left behind by an item (lib/cmd/fence.mjs:5 and lib/cmd/retro.mjs:55). The implementer removes them before the review, so they no longer reach the final wave.",
     "id": "finding-P7.8",
-    "status": "pending",
-    "at": "2026-11-14T13:12:25.624Z"
+    "status": "accepted",
+    "at": "2026-11-14T13:18:30.429Z"
+  },
+  {
+    "target": "harness",
+    "change": "The retro treats a crossed signal as already handled when every evidence id it carries is cited by an accepted or a rejected proposal of that pattern, not only by an accepted one (lib/cmd/retro.mjs:205). A rejected pattern then returns to the proposer only with evidence no decided proposal cited, and still at twice its threshold (retro.mjs:63).",
+    "evidence": [
+      "lib/cmd/retro.mjs:205 done() checks pending proposals and the evidence of accepted proposals only",
+      "lib/cmd/retro.mjs:63 a rejected pattern needs 2x its threshold once, however many times it was rejected",
+      "plan-fence-paths-202611141300 retro: finding-P7 crossed 9/6 with the same 9 evidence ids as finding-P7.7, rejected the same day, and the proposer ran again (finding-P7.8)"
+    ],
+    "expected_effect": "A pattern whose evidence was all decided stops reopening the proposer on every run; the proposer runs again for it only when a new finding adds evidence.",
+    "id": "retro-rejected-evidence.1",
+    "status": "accepted",
+    "at": "2026-11-14T13:18:30.531Z"
   }
 ]
