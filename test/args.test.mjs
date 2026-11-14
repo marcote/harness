@@ -194,3 +194,17 @@ test('args-check --hashes and retro --tokens refuse a pair without =, with an em
   for (const h of ['a', '=ab', 'a=xyz', 'a=']) assert.equal(f.cli('args-check', 'r1', 's', 'lite', '--hashes', h).code, 2, h);
   for (const t of ['a', '=1', 'a=x', 'a=', 'a=Infinity']) assert.equal(f.cli('retro', 'r1', '--tokens', t).code, 2, t);
 });
+
+test('a resumed run takes its base from git.json, where begin recorded the fork, not from plan.base', () => {
+  // Run investing-datalake-202611140434: a resume with every item merged ran no begin, so the final check diffed from
+  // the stale plan.base and counted the trunk commits before the fork as outside the fence.
+  const f = fixture();
+  f.w('harness/specs/s/plan.json', { spec: { id: 's' }, base: 'b0', review_focus: [], items: [{ id: 'W1' }], approved: { sha256: '1' } });
+  mkdirSync(join(f.root, '.harness/runs/s-202610111955'), { recursive: true });
+  f.w('.harness/runs/s-202610111955/git.json', { spec: 'harness/s', slug: 's', base: 'fork1', plan: '1' });
+  const r = f.cli('args', 'run', 's', 's-202610111955');
+  assert.equal(r.code, 0, JSON.stringify(r.out));
+  assert.equal(r.out.base, 'fork1');
+  const c = f.cli('args-check', 's-202610111955', 's', 'lite', '--hashes', Object.entries(fingerprint(r.out, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
+  assert.equal(c.code, 0, JSON.stringify(c.out));
+});

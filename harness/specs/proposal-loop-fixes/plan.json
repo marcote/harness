@@ -1,0 +1,299 @@
+{
+  "spec": {
+    "id": "proposal-loop-fixes",
+    "sha256": "a52b25fb0bb0cad075ff3db80e87092e388901970a06526d680910e08b432839"
+  },
+  "base": "a13a4415c2ab88d737a905e3a5a4b0cec517716e",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "done() marks a crossed signal as handled only when a pending proposal exists or every evidence id is in accepted(key), the evidence set of the accepted proposals of that pattern; rejected proposals never count. done() feeds both needs_proposer and the proposed flag that keeps a signal off stdout.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        204,
+        206
+      ],
+      "blob": "259e916ac6ad0a02631c447049efb68250d3bbe6"
+    },
+    {
+      "id": "F2",
+      "claim": "A pattern with any rejected proposal gets twice its threshold in add(); accepted(key) at line 60 is the only evidence set done() reads.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        57,
+        65
+      ],
+      "blob": "259e916ac6ad0a02631c447049efb68250d3bbe6"
+    },
+    {
+      "id": "F3",
+      "claim": "retro.json keeps every signal with its evidence; a crossed signal gets proposed: true when done(s) and rejected (change and reason of each rejected proposal of its pattern) whatever done(s) says; stdout lists only crossed signals without proposed.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        207,
+        226
+      ],
+      "blob": "259e916ac6ad0a02631c447049efb68250d3bbe6"
+    },
+    {
+      "id": "F4",
+      "claim": "The retro test file builds a temp dir per test with cli and put helpers and reads retro.json with full(dir, run); the D15 test has a rejected finding-P3.1 with evidence [] over 6 items and asserts threshold 6, crossed and rejected, so it stays green when rejected proposals count as decided (empty evidence cites no id).",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        135,
+        151
+      ],
+      "blob": "e4678a3eececffb5558b94f0438d17102be7fbe5"
+    },
+    {
+      "id": "F5",
+      "claim": "The run skill sends to the proposer the crossed signals of the retro output and reads their evidence and rejected from retro.json, so a signal with proposed: true never reaches the proposer.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        41,
+        43
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F6",
+      "claim": "harness tokens computes proposed for tokens-growth on its own (pending, or an accepted proposal citing the grown phase) and does not call retro done().",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        97,
+        105
+      ],
+      "blob": "0c7802cc91210e7f75ede5c46e2e37c47c8d9221"
+    },
+    {
+      "id": "F7",
+      "claim": "The implementer Finish section has a self-review sentence followed by 'Commit in the worktree', then the catch grep; nothing checks for unused imports or dead code.",
+      "file": "agents/implementer.md",
+      "lines": [
+        53,
+        53
+      ],
+      "blob": "1998157846a10188393511f0602feace6ceca382"
+    },
+    {
+      "id": "F8",
+      "claim": "test/agents.test.mjs reads agents/implementer.md from AGENTS and asserts the catch-grep wording by substring.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        107,
+        110
+      ],
+      "blob": "a3cd5a20aebf2bb567e8bb58c5decba13087f115"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/cmd/retro.mjs, the evidence set that done() reads (accepted(key) at line 60, fact F2) becomes decided(key): the evidence of every proposal of the pattern with status accepted or rejected (D1). done() uses decided(key), so a crossed signal whose evidence ids are all cited gets proposed: true in retro.json and stays off stdout signals and needs_proposer (R1). One uncited evidence id keeps done() false, so the signal reaches stdout and needs_proposer is true (R2, D1). The threshold rule in add() stays as is (D2, fact F2), and retro.json keeps the full evidence and rejected of the signal (D3, fact F3). The comment above done() says accepted or rejected. The run skill needs no change (fact F5). test/s12-retro.test.mjs gains the S1 and S2 tests on its usual temp-dir helpers (fact F4): S1 writes a r1 ledger of 6 items, each with a P3 finding, and a rejected finding-P3.1 in harness/proposals.json citing the 6 record ids; S2 adds a 7th item whose id no proposal cites.",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "test/s12-retro.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              55,
+              76
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              195,
+              227
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              14
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              135,
+              151
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness retro <run>: a crossed signal whose evidence accepted or rejected proposals of its pattern all cite has proposed: true in retro.json and is absent from stdout signals and needs_proposer (shape of retro.json and stdout unchanged)"
+        ],
+        "consumes": [
+          "harness/proposals.json entries {id: '<pattern>.<n>', status, change, reason, evidence}"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S1: a crossed pattern whose evidence a rejected proposal cited does not reopen the proposer",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S2: one new finding reopens a rejected pattern at twice its threshold",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In agents/implementer.md Finish, right after the self-review sentence and before 'Commit in the worktree' (fact F7), insert the finding-P7.8 line verbatim (R3, D4): \"Before committing, check the diff for leftovers. Every import you added or kept must be used in that file. Delete any function, variable or branch that your change made unreachable or unused, and remove its imports.\" test/agents.test.mjs gains the S3 test next to the catch-grep test (fact F8): it takes the text after '## Finish' in agents/implementer.md, asserts it includes the line verbatim, and asserts the line index is lower than the index of 'Commit in the worktree'.",
+      "covers": [
+        "R3"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/implementer.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              51,
+              55
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              8
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              107,
+              110
+            ]
+          }
+        ],
+        "facts": [
+          "F7",
+          "F8"
+        ],
+        "decisions": [
+          "D4"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/implementer.md Finish: the finding-P7.8 leftovers line before the first commit instruction"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/agents.test.mjs",
+          "name": "S3: implementer.md asks for a leftovers check before the first commit of its finish section",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "6 evidence ids for finding-P3, an accepted proposal citing 3 of them and a rejected proposal citing the other 3",
+      "expect": "finding-P3 has proposed: true and needs_proposer is false: the cited ids of all decided proposals count together (R1, D1)",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "harness tokens keeps its own accepted-only check for tokens-growth (fact F6); the spec scopes the change to harness retro (U1), so a rejected tokens-growth proposal still reopens the proposer while its phase keeps growing."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-14T13:25:04Z",
+    "sha256": "6b30b5264f8ca0830b55ef51e355209335ace47ce3510b301dd88a9a17452e39",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger proposal-loop-fixes-202611141325/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "proposal-loop-fixes-202611141325",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "test/s12-retro.test.mjs:153 The review_focus case (6 evidence ids for finding-P3, an accepted proposal citing 3 and a rejected proposal citing the other 3, expect proposed: true and needs_proposer false) has no test. The code handles it (decided() in lib/cmd/retro.mjs:60 unions the evidence of accepted and rejected proposals), but S1 and S2 only use a single rejected proposal, so a regression to per-proposal or per-status coverage would pass. Add one test with the split accepted/rejected proposals.",
+  "files": [
+    "test/s12-retro.test.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-deccf036"
+}
