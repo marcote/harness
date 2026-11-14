@@ -109,6 +109,14 @@ test('S1: implementer.md tells the implementer to grep its own diff for catch an
   for (const s of ['grep your own diff for catch', 'rethrow', 'record', '`ponytail:`']) assert.ok(doc.includes(s), s);
 });
 
+test('S3: implementer.md asks for a leftovers check before the first commit of its finish section', () => {
+  const doc = readFileSync(join(AGENTS, 'implementer.md'), 'utf8');
+  const finish = doc.slice(doc.indexOf('## Finish'));
+  const line = 'Before committing, check the diff for leftovers. Every import you added or kept must be used in that file. Delete any function, variable or branch that your change made unreachable or unused, and remove its imports.';
+  assert.ok(finish.includes(line));
+  assert.ok(finish.indexOf(line) < finish.indexOf('Commit in the worktree'));
+});
+
 test('S7: the run skill says the retro output holds only the crossed, not-proposed signals and retro.json the full signal list', () => {
   const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
   for (const s of ['the retro output holds only the crossed, not-proposed signals', 'the full signal list']) assert.ok(skill.includes(s), s);
