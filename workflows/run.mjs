@@ -128,7 +128,7 @@ for (const r of prior) {
   previousOf[r.item] = { ...(r.stop && { stop: r.stop }), ...(r.resolution && { resolution: r.resolution }) };
 }
 let stopped;
-// Where the spec branch left trunk (begin). ponytail: a resume with every item merged runs no begin and falls back to the base arg.
+// Where the spec branch left trunk (begin). A resume with every item merged runs no begin and falls back to the base arg, which args run takes from the run's git.json.
 let fork;
 // R3: the CLI wrote each agent's context file at args run; the agent reads it by path.
 const contextOf = (id) => `${root}/.harness/runs/${run}/context/${id}.json`;
