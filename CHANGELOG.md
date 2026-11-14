@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.4 (2026-11-14)
+
+Bug found in real use: gate 2 on a spec written by the idea plugin. 261 tests.
+
+### Fixed
+
+- `harness intent append` accepts an `intent.json` written by the idea plugin: `schemas/intent.schema.json` is now the
+  idea plugin's, a superset that adds `at`, `evidence`, `facts`, `rubric` and `state` and lets a spec-phase challenge
+  wait for its answer in a later round. Before, gate 2 and stop resolutions refused such a file as invalid.
+
 ## 0.5.3 (2026-10-24)
 
 `/harness:idea`, part 2 of 3, cut to a patch by the first real idea session (spec idea-part2: 1 item). 260 tests.

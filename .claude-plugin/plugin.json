@@ -1,5 +1,5 @@
 {
   "name": "harness",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Spec, plan and run workflow with a CLI that does every file, git and command operation."
 }
