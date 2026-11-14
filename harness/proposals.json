@@ -735,5 +735,29 @@
     "id": "lint-ignore-L3.1",
     "status": "accepted",
     "at": "2026-10-24T02:45:43.490Z"
+  },
+  {
+    "target": "harness",
+    "change": "The planner puts each shared test fixture in the files.modify of every item that changes what the fixture must serve. A shared test fixture is a file under the test dir that is not itself a test file (tests/stub.py) or a test file that an earlier item owns and later items extend (tests/test_sync.py). Example: when an item makes sync fetch a new source table, the stub that serves the sources and the fixture rows it serves are in that item's fence. Back it with a plan lint rule: when an item's deliverable names a new source, table or endpoint that an earlier item's stub or fixture must answer, that stub or fixture is in the item's files.modify, or the lint fails with the item and the file. Planner prompt rule first; the lint as the check that fails when the planner forgets.",
+    "evidence": [
+      "investing-datalake-202611140434-W4-6fcf422a: W4 stopped broken_plan, needed tests/test_sync.py (TICKERS fixture rows for stocks and funds) outside its fence; reverting broke 2 W3 tests",
+      "investing-datalake-202611140434-W7-4bdd0904: W7 stopped broken_plan, needed tests/stub.py (empty delivery for sources with no rows) outside its fence; reverting broke 12 existing tests"
+    ],
+    "expected_effect": "A plan whose items each add a source to a shared sync no longer stops on a fence at every such item: 0 fence stops caused by shared test fixtures, instead of 2 in 7 items in this run.",
+    "id": "fence-shared-fixture.1",
+    "status": "accepted",
+    "at": "2026-11-14T11:19:55.979Z"
+  },
+  {
+    "target": "harness",
+    "change": "The retro's broken-plan signal carries the stop itself as evidence: the ledger record id, the stop why and the stop files. Today it carries the slice counts of the item (covers, depends_on, files, sentences), so the proposer reads a fence stop as an over-size slice and proposes the wrong fix. Keep the slice counts only as a secondary field, after the stop why.",
+    "evidence": [
+      "investing-datalake-202611140434 retro: broken-plan evidence was 'W4: covers 7, depends_on 1, files 4, sentences 11' while the W4 stop why was a fence miss on tests/test_sync.py",
+      "broken-plan.1: the proposer proposed a slice-size check, which would not have prevented the W4 or W7 fence stops"
+    ],
+    "expected_effect": "Proposals for broken-plan stops target the actual cause named in the stop (fence, missing dependency, wrong file) instead of slice size.",
+    "id": "retro-broken-plan-evidence.1",
+    "status": "accepted",
+    "at": "2026-11-14T11:20:14.672Z"
   }
 ]
