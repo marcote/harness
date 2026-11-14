@@ -42,6 +42,11 @@ test('S2: planner.md states the shared test fixture rule and its definition', ()
   assert.match(planner, /file under the test dir that is not itself a test file[^\n]*test file that an earlier item owns and later items extend/);
 });
 
+test('S2: planner.md says each files.create and files.modify entry is a file path, never a directory or a glob, listed one by one', () => {
+  const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
+  assert.match(planner, /Each `files\.create` and `files\.modify` entry is a file path, never a directory or a glob[^\n]*lists the files one by one/);
+});
+
 test('S6: each agent doc names harness validate on its output file and the retry', () => {
   for (const role of ['reviewer', 'refuter', 'adjudicator', 'explorer', 'implementer']) {
     const text = readFileSync(join(AGENTS, `${role}.md`), 'utf8');
