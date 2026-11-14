@@ -1,0 +1,317 @@
+{
+  "spec": {
+    "id": "broken-plan-fixes",
+    "sha256": "e6de29758591538aae0e214624772cb507b2b02e57f916361b46796ec14e01d0"
+  },
+  "base": "d8bf1e84e7609d84cd07a9f923c1bc3e95e31adb",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The retro's broken-plan signal maps the last record per item (curItems) whose stop has class broken_plan to '<run> <item>: covers N, depends_on N, files N, sentences N', with the counts from measures() of the plan item, and passes the list to add('broken-plan', ...); it never reads stop.why or stop.files.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        127,
+        134
+      ],
+      "blob": "ae0ba02361ca137bcd2d81281357f7eb13320c69"
+    },
+    {
+      "id": "F2",
+      "claim": "cur holds every ledger record of this run in ledger order; curItems = lastPerItem(cur) keeps only the last record per item.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        23,
+        24
+      ],
+      "blob": "ae0ba02361ca137bcd2d81281357f7eb13320c69"
+    },
+    {
+      "id": "F3",
+      "claim": "add(key, id, value, evidence) sets threshold from baseline/retro-patterns.json (broken-plan threshold 1, doubled after a rejected proposal), crossed = value >= threshold, and writes evidence only when it is non-empty.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        63,
+        66
+      ],
+      "blob": "ae0ba02361ca137bcd2d81281357f7eb13320c69"
+    },
+    {
+      "id": "F4",
+      "claim": "Test S5 of s12-retro builds plan item W2 (covers 4, depends_on 2, files 5, sentences 7) and one ledger record a1-W2-1 that stops broken_plan, and asserts value 1 and evidence ['a1 W2: covers 4, depends_on 2, files 5, sentences 7'].",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        309,
+        321
+      ],
+      "blob": "e701068ce402d128dde1e2e5ec69b7ee00524837"
+    },
+    {
+      "id": "F5",
+      "claim": "A ledger record stop requires class and a non-empty why; files is an optional array of non-empty strings.",
+      "file": "schemas/ledger-record.schema.json",
+      "lines": [
+        195,
+        217
+      ],
+      "blob": "8fb8b788e965c9b9b68db0e490f1c09b89402284"
+    },
+    {
+      "id": "F6",
+      "claim": "harness record writes an adjudicated stop as {class, why: '<ruling id>: <ruling>', files} with files copied from the fence finding; otherwise it keeps the implementer stop.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        140,
+        140
+      ],
+      "blob": "51ed2438bace6619a82ccc7877093cca9bad1f4a"
+    },
+    {
+      "id": "F7",
+      "claim": "A lesson signal's evidence is an array of non-empty strings.",
+      "file": "schemas/lesson.schema.json",
+      "lines": [
+        50,
+        56
+      ],
+      "blob": "7adcb4d9f1696aee1572ddebbabf9a077436e506"
+    },
+    {
+      "id": "F8",
+      "claim": "The run skill passes each crossed signal's evidence from retro.json to the proposer unchanged as {key, value, threshold, evidence, rejected}; the proposer and harness proposal add treat evidence as opaque non-empty strings, so a longer evidence string needs no consumer change.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        41,
+        44
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F9",
+      "claim": "The planner prompt states the slice rule and the contract-consumer rule for item fences and says nothing about shared test fixtures.",
+      "file": "agents/planner.md",
+      "lines": [
+        20,
+        21
+      ],
+      "blob": "4adfa88289f3e61b3bc4e5e0fe9b639edac63aa1"
+    },
+    {
+      "id": "F10",
+      "claim": "test/agents.test.mjs checks planner.md rules with regex asserts (S6 of plan-slice-guard, S8).",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        20,
+        38
+      ],
+      "blob": "ec494d2daadde04d3aa2ab5d4ffe30bd448305db"
+    },
+    {
+      "id": "F11",
+      "claim": "baseline/retro-patterns.json describes broken-plan with threshold_text '1 item', threshold 1 and proposal 'Tighten the plan.slice limits in the constitution'; code reads only threshold (fact F3).",
+      "file": "baseline/retro-patterns.json",
+      "lines": [
+        110,
+        115
+      ],
+      "blob": "90d6f55b77c7675dda0142c32e99896e7e64b3b6"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/cmd/retro.mjs, the broken-plan signal reads every ledger record of the run (cur, fact F2) instead of the last record per item, and keeps each record whose stop has class broken_plan, in ledger order, including a record of an item that later finishes DONE (R1, D2). The signal value is the number of those records (R1). Each evidence entry is one string: '<record id>: <stop why>', then ' [files: <f1>, <f2>]' when the stop has a non-empty files list, then '; covers N, depends_on N, files N, sentences N' from measures() when the plan has the item (R2, R3, D1). The comment above the block names the new rule. The test S5 in test/s12-retro.test.mjs, which asserts the old slice-only string (fact F4, superseded plan-slice-guard:D5), becomes the S1 test: plan item W2 as today, ledger records a1-W2-1 (stop broken_plan, why 'fence miss', files ['test/x.test.mjs']), a1-W2-2 (W2, status DONE) and a1-W9-1 (W9, not in the plan, stop broken_plan, why 'needs W8', no files); it runs harness retro a1 and asserts value 2, crossed true and the exact evidence list of S1. In baseline/retro-patterns.json the broken-plan entry (fact F11) keeps threshold 1, its threshold_text becomes '1 broken_plan stop' since the value counts stop records (R1), and its proposal becomes 'Name the cause given in the stop (fence, missing dependency, wrong file) and propose the plan or planner change that removes it' instead of tightening the plan.slice limits (O1).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "test/s12-retro.test.mjs",
+          "baseline/retro-patterns.json"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              20,
+              66
+            ]
+          },
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              127,
+              134
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              14
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              309,
+              321
+            ]
+          },
+          {
+            "path": "baseline/retro-patterns.json",
+            "lines": [
+              108,
+              116
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F11"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "signal broken-plan in .harness/runs/<run>/retro.json and harness/lessons.jsonl (schemas/lesson.schema.json): value = number of broken_plan stop records of the run, evidence = ['<record id>: <why>[ [files: a, b]][; covers N, depends_on N, files N, sentences N]']"
+        ],
+        "consumes": [
+          "ledger records (schemas/ledger-record.schema.json) with stop {class, why, files?}",
+          "harness/specs/<slug>/plan.json items, measured by measures() of lib/lint-plan.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S1: broken-plan evidence names each stop with its why and files, slice counts after",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "agents/planner.md gains one bullet in its Items list, after the slice rule (fact F9): it defines a shared test fixture as a file under the test dir that is not itself a test file (tests/stub.py), or a test file that an earlier item owns and later items extend (tests/test_sync.py), and tells the planner to put each shared test fixture in the `files.modify` of every item that changes what the fixture must serve (R4). test/agents.test.mjs gains the S2 test, which reads planner.md and asserts with regex that it says a shared test fixture goes in the `files.modify` of every item that changes what the fixture must serve, and that it gives both parts of the definition (fact F10).",
+      "covers": [
+        "R4"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/planner.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/planner.md"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              38
+            ]
+          }
+        ],
+        "facts": [
+          "F9",
+          "F10"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/planner.md Items rule for shared test fixtures"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/agents.test.mjs",
+          "name": "S2: planner.md states the shared test fixture rule and its definition",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "a run where item W2 stops broken_plan with files, then reruns DONE after harness fence",
+      "expect": "the broken-plan signal still counts the stop record and its evidence starts with the record id, the why and the files, slice counts last",
+      "test_in": "W1"
+    },
+    {
+      "input": "a broken_plan stop of an item not in plan.json, with no files",
+      "expect": "the evidence entry is '<record id>: <why>' with no files part and no slice counts",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [],
+  "approved": {
+    "at": "2026-11-14T11:47:25Z",
+    "sha256": "c73337fb151b68a3b9b86996c5925d8167022bb35d52d5414dd009ed3856810c",
+    "by": [
+      "R4.Q1",
+      "R3.Q1"
+    ]
+  }
+}
