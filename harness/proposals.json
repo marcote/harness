@@ -776,7 +776,8 @@
     ],
     "expected_effect": "The 9 P7 findings (silent catches) come from the code being written wrong and caught afterwards by the reviewer. A self-check at the writer removes them at the source. This avoids the first rejection (a mechanical catch test with about 30 of 49 false positives) because the worker judges each catch itself. It avoids the second rejection (a required reviewer catch list costing 5-10k tokens per run) because the reviewer is unchanged and the worker adds one line to its prompt with no new output field. Fewer P7 findings reach wave and final review, so fewer fix rounds are needed.",
     "id": "finding-P7.7",
-    "status": "pending",
-    "at": "2026-11-14T11:57:07.282Z"
+    "status": "rejected",
+    "at": "2026-11-14T12:02:08.508Z",
+    "reason": "The self-check already exists: agents/implementer.md:53 has the implementer grep its own diff for catch and give each hit a rethrow, a record or a ponytail: comment (added in 1286ec5, 2026-10-18 18:25 UTC). The catch findings in the evidence all predate it; the 2 P7 findings after it are not catches: an unused import (fence-stop-amend final, lib/cmd/fence.mjs:5) and dead code (broken-plan-fixes final, lib/cmd/retro.mjs:55)."
   }
 ]
