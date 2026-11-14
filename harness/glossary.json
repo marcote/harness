@@ -7,5 +7,6 @@
   { "term": "context file", "avoid": ["payload file", "item file", "prompt file"] },
   { "term": "readiness card", "avoid": ["viability score"] },
   { "term": "challenger pass", "avoid": ["challenge round"] },
-  { "term": "destination", "avoid": ["disposition"] }
+  { "term": "destination", "avoid": ["disposition"] },
+  { "term": "decided proposal", "avoid": ["handled proposal", "closed proposal"] }
 ]

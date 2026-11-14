@@ -1,0 +1,38 @@
+{
+  "dictation": "Two fixes to the proposal loop, both seen in real use. First, the retro treats a crossed signal as already handled when every evidence id it carries is cited by an accepted or a rejected proposal of that pattern, not only by an accepted one. A rejected pattern then returns to the proposer only with evidence that no decided proposal cited, and still at twice its threshold. Today finding-P7 crosses 9/6 on every run with the same 9 evidence ids that finding-P7.7 cited when it was rejected, so the proposer runs again for nothing. Second, the implementer prompt extends its pre-commit self-check: every import it added or kept is used in that file, and it deletes any function, variable or branch that its own change made unreachable or unused, with its imports. The reviewer prompt, its schema and the tests of the reviewer stay as they are. Expected effect: a pattern whose evidence was all decided stops reopening the proposer, and P7 findings for unused imports and dead code left by an item stop reaching the final wave.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - What reopens a rejected pattern: P7 is at 9/6 with all 9 ids decided, and one new P7 finding arrives (10/6).\nA: any id no proposal cited reopens the proposer; the 2x threshold applies to the total count as today; the proposer gets the full evidence plus the rejection reasons (D15) as today. Code: done() counts accepted and rejected evidence.\nB: same trigger as A, but retro.json sends the proposer only the uncited ids.\nC: once a pattern has a decided proposal, only uncited ids count toward its value, so a rejected pattern needs 6 new findings to return.\nRecommended: A.\nDefaults stated with Q1: the implementer line is the P7.8 text verbatim, placed in the pre-commit self-review; one assertion in test/agents.test.mjs; one retro test for a rejected proposal covering a signal's evidence; reviewer prompt, schema and tests out of scope; glossary term \"decided proposal\" = accepted or rejected (avoid \"handled proposal\", \"closed proposal\").",
+          "answer": "a",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "approve",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "approve",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

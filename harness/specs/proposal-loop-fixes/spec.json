@@ -1,0 +1,226 @@
+{
+  "id": "proposal-loop-fixes",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "The retro stops reopening the proposer for fully decided evidence, and the implementer removes its own leftovers before it commits.",
+    "source": {
+      "quote": "Two fixes to the proposal loop, both seen in real use."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A pattern whose evidence was all decided stops reopening the proposer.",
+      "source": {
+        "quote": "a pattern whose evidence was all decided stops reopening the proposer"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "P7 findings for unused imports and dead code left by an item stop reaching the final wave.",
+      "source": {
+        "quote": "P7 findings for unused imports and dead code left by an item stop reaching the final wave"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "done() marks a crossed signal as handled only when a pending proposal exists or every evidence id is cited by an accepted proposal of that pattern; rejected proposals never count.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        204,
+        206
+      ],
+      "blob": "259e916ac6ad0a02631c447049efb68250d3bbe6"
+    },
+    {
+      "id": "F2",
+      "claim": "A pattern with any rejected proposal gets twice its threshold, however many times it was rejected.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        57,
+        65
+      ],
+      "blob": "259e916ac6ad0a02631c447049efb68250d3bbe6"
+    },
+    {
+      "id": "F3",
+      "claim": "The implementer Finish section has a self-review before the commit and a catch grep after it; nothing checks for unused imports or dead code.",
+      "file": "agents/implementer.md",
+      "lines": [
+        53,
+        53
+      ],
+      "blob": "1998157846a10188393511f0602feace6ceca382"
+    },
+    {
+      "id": "F4",
+      "claim": "test/agents.test.mjs already asserts the catch-grep wording of implementer.md by substring.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        107,
+        110
+      ],
+      "blob": "a3cd5a20aebf2bb567e8bb58c5decba13087f115"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "A crossed signal counts as proposed when accepted or rejected proposals of its pattern cite every evidence id it carries; one uncited id reopens it.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The threshold rule stays: a pattern with a rejected proposal needs twice its threshold, counted over all its evidence.",
+      "source": {
+        "quote": "and still at twice its threshold"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "A reopened signal reaches the proposer as today: retro.json keeps its full evidence and the change and reason of its rejected proposals.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The implementer line is the finding-P7.8 proposal text, verbatim, placed in the finish self-review before the first commit.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness retro <run> (lib/cmd/retro.mjs): stdout and <runDir>/retro.json"
+    },
+    {
+      "id": "U2",
+      "name": "implementer agent prompt (agents/implementer.md)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "retro",
+      "text": "When decided proposals of its pattern cite every evidence id, a crossed signal gets proposed: true and stays off stdout and needs_proposer (D1).",
+      "source": {
+        "quote": "the retro treats a crossed signal as already handled when every evidence id it carries is cited by an accepted or a rejected proposal of that pattern, not only by an accepted one"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "retro",
+      "text": "A rejected pattern with an uncited evidence id and at least twice its threshold reaches stdout, needs_proposer and the proposer with all its evidence (D1, D2, D3).",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "implementer",
+      "text": "The pre-commit self-check of agents/implementer.md tells the implementer to keep only imports it uses and to delete code its own change left unused.",
+      "source": {
+        "quote": "every import it added or kept is used in that file, and it deletes any function, variable or branch that its own change made unreachable or unused, with its imports"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A crossed pattern whose evidence a rejected proposal cited does not reopen the proposer",
+      "surface": "U1",
+      "given": [
+        "a run r1 whose ledger has 6 items, each with a P3 finding, so finding-P3 has 6 evidence ids",
+        "harness/proposals.json holds finding-P3.1, rejected, citing all 6 evidence ids",
+        "no other crossed signal and no open correction"
+      ],
+      "when": "harness retro r1 --tokens '' runs",
+      "then": [
+        "retro.json has finding-P3 with value 6, threshold 6, crossed true and proposed true",
+        "the stdout signals have no finding-P3 entry",
+        "needs_proposer is false"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "One new finding reopens a rejected pattern at twice its threshold",
+      "surface": "U1",
+      "given": [
+        "the state of S1, plus a 7th item with a P3 finding whose evidence id no proposal cites"
+      ],
+      "when": "harness retro r1 --tokens '' runs",
+      "then": [
+        "retro.json has finding-P3 with value 7, threshold 6, crossed true and no proposed",
+        "retro.json finding-P3 evidence holds all 7 ids and rejected holds the change and reason of finding-P3.1",
+        "the stdout signals include finding-P3",
+        "needs_proposer is true"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "The implementer prompt asks for a leftovers check before the commit",
+      "surface": "U2",
+      "given": [
+        "agents/implementer.md"
+      ],
+      "when": "the test reads its finish section",
+      "then": [
+        "it holds the finding-P7.8 line verbatim: \"Before committing, check the diff for leftovers. Every import you added or kept must be used in that file. Delete any function, variable or branch that your change made unreachable or unused, and remove its imports.\"",
+        "that line comes before the first instruction to commit"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "The reviewer prompt, its schema and the tests of the reviewer stay as they are.",
+      "source": {
+        "quote": "The reviewer prompt, its schema and the tests of the reviewer stay as they are."
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-14T13:22:57Z",
+    "sha256": "a52b25fb0bb0cad075ff3db80e87092e388901970a06526d680910e08b432839",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Today finding-P7 crosses 9/6 on every run with the same 9 evidence ids that finding-P7.7 cited when it was rejected, so the proposer runs again for nothing."
+    }
+  ]
+}

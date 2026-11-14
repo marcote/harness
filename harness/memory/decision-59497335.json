@@ -1,0 +1,20 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "proposal-loop-fixes",
+    "ref": "D4"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "test/s12-retro.test.mjs",
+    "agents/implementer.md",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "proposal-loop-fixes"
+  },
+  "id": "decision-59497335"
+}
