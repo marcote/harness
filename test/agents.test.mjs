@@ -36,6 +36,12 @@ test('S8: plan SKILL.md gate 2 runs harness tokens estimate and asks split or ke
   assert.match(planner, /Fill `context\.decisions` and `context\.outcomes` of each item with the ids/);
 });
 
+test('S2: planner.md states the shared test fixture rule and its definition', () => {
+  const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
+  assert.match(planner, /shared test fixture in the `files\.modify` of every item that changes what the fixture must serve/);
+  assert.match(planner, /file under the test dir that is not itself a test file[^\n]*test file that an earlier item owns and later items extend/);
+});
+
 test('S6: each agent doc names harness validate on its output file and the retry', () => {
   for (const role of ['reviewer', 'refuter', 'adjudicator', 'explorer', 'implementer']) {
     const text = readFileSync(join(AGENTS, `${role}.md`), 'utf8');
