@@ -37,7 +37,7 @@ Requirements: [Claude Code](https://claude.com/claude-code), Node 22+, git.
 Install once:
 
 ```sh
-claude plugin marketplace add marcote/idea      # marketplace marcote-tools, shared with idea
+claude plugin marketplace add marcote/plugins   # marketplace marcote-tools, shared with idea
 claude plugin install harness@marcote-tools
 ```
 
