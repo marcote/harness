@@ -1,0 +1,233 @@
+{
+  "id": "broken-plan-fixes",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Two fixes for broken_plan stops: the retro's broken-plan evidence names each stop with its why and files, and the planner puts shared test fixtures in the fence of every item that changes what they serve.",
+    "source": {
+      "quote": "Two fixes for broken_plan stops, both seen in real use."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Proposals for broken-plan stops target the cause named in the stop (fence, missing dependency, wrong file) instead of slice size.",
+      "source": {
+        "quote": "proposals for broken-plan stops target the cause named in the stop (fence, missing dependency, wrong file) instead of slice size"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "A plan whose items each add a source to a shared sync no longer stops on a fence at every such item.",
+      "source": {
+        "quote": "a plan whose items each add a source to a shared sync no longer stops on a fence at every such item"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The retro's broken-plan signal counts the run items whose last ledger record stops with class broken_plan, and each evidence entry is '<run> <item>: covers N, depends_on N, files N, sentences N'; it never reads stop.why or stop.files.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        127,
+        134
+      ],
+      "blob": "ae0ba02361ca137bcd2d81281357f7eb13320c69"
+    },
+    {
+      "id": "F2",
+      "claim": "Test S5 of s12-retro asserts the slice-count evidence string 'a1 W2: covers 4, depends_on 2, files 5, sentences 7' for a last record that stops broken_plan.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        309,
+        321
+      ],
+      "blob": "e701068ce402d128dde1e2e5ec69b7ee00524837"
+    },
+    {
+      "id": "F3",
+      "claim": "A lesson signal's evidence is an array of non-empty strings, so the stop and the slice counts share one string per entry.",
+      "file": "schemas/lesson.schema.json",
+      "lines": [
+        50,
+        56
+      ],
+      "blob": "7adcb4d9f1696aee1572ddebbabf9a077436e506"
+    },
+    {
+      "id": "F4",
+      "claim": "The planner prompt states the slice rule and the contract-consumer rule for item fences and says nothing about shared test fixtures.",
+      "file": "agents/planner.md",
+      "lines": [
+        20,
+        21
+      ],
+      "blob": "4adfa88289f3e61b3bc4e5e0fe9b639edac63aa1"
+    },
+    {
+      "id": "F5",
+      "claim": "test/agents.test.mjs checks planner.md rules with regex asserts (S6 of plan-slice-guard).",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        20,
+        24
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Each broken-plan evidence entry is one string: '<record id>: <stop why>', then ' [files: <f1>, <f2>]' when the stop has files, then '; covers N, depends_on N, files N, sentences N' when the plan has the item.",
+      "source": {
+        "fact": "F3"
+      },
+      "supersedes": [
+        "plan-slice-guard:D5"
+      ]
+    },
+    {
+      "id": "D2",
+      "text": "The broken-plan signal counts every ledger record of the run whose stop has class broken_plan, including stops later resolved, for example with harness fence; its value is the number of those records.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness retro <run> (lib/cmd/retro.mjs), the broken-plan signal in .harness/runs/<run>/retro.json"
+    },
+    {
+      "id": "U2",
+      "name": "planner agent prompt (agents/planner.md)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "retro",
+      "text": "The broken-plan signal counts every ledger record of the run whose stop has class broken_plan, including a record of an item that later finishes DONE; its value is the number of those records.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "retro",
+      "text": "Each broken-plan evidence entry names the stop: the ledger record id, the stop why and, when the stop has files, the stop files, in that order (D1).",
+      "source": {
+        "quote": "the retro's broken-plan signal carries the stop itself as evidence: the ledger record id, the stop why and the stop files"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "retro",
+      "text": "The item's slice counts (covers, depends_on, files, sentences) stay in the evidence entry only after the stop why and files, and only when the plan has the item (D1).",
+      "source": {
+        "quote": "The slice counts stay only as a secondary field, after the stop why."
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "planner",
+      "text": "The planner prompt tells the planner to put each shared test fixture in the files.modify of every item that changes what the fixture must serve, and defines a shared test fixture as a file under the test dir that is not itself a test file (tests/stub.py), or a test file that an earlier item owns and later items extend (tests/test_sync.py).",
+      "source": {
+        "quote": "the planner puts each shared test fixture in the files.modify of every item that changes what the fixture must serve"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "broken-plan evidence names each stop with its why and files, slice counts after",
+      "surface": "U1",
+      "given": [
+        "plan.json item W2 with covers 4, depends_on 2, files 5 and deliverable sentences 7",
+        "ledger record a1-W2-1 of item W2 with stop {class broken_plan, why 'fence miss', files ['test/x.test.mjs']}, then record a1-W2-2 of item W2 with status DONE",
+        "ledger record a1-W9-1 of item W9, not in the plan, with stop {class broken_plan, why 'needs W8'} and no files"
+      ],
+      "when": "harness retro a1 runs",
+      "then": [
+        "the broken-plan signal has value 2 and crossed true",
+        "its evidence is ['a1-W2-1: fence miss [files: test/x.test.mjs]; covers 4, depends_on 2, files 5, sentences 7', 'a1-W9-1: needs W8']"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "planner prompt states the shared test fixture rule",
+      "surface": "U2",
+      "given": [
+        "agents/planner.md"
+      ],
+      "when": "the test reads the planner prompt",
+      "then": [
+        "it says a shared test fixture goes in the files.modify of every item that changes what the fixture must serve",
+        "it defines a shared test fixture as a non-test file under the test dir, or a test file an earlier item owns and later items extend"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A plan lint rule that checks shared test fixtures are in the fence: a missed fixture is caught by the fence stop and resolved with harness fence.",
+      "source": {
+        "quote": "This is a planner prompt rule only, with no plan lint"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-14T11:25:46Z",
+    "sha256": "e6de29758591538aae0e214624772cb507b2b02e57f916361b46796ec14e01d0",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Today it carries only the slice counts of the item (covers, depends_on, files, sentences), so the proposer reads a fence stop as an over-size slice and proposes a slice-size check that would not have prevented the stop."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "A shared test fixture is a file under the test dir that is not itself a test file (tests/stub.py), or a test file that an earlier item owns and later items extend (tests/test_sync.py)."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Example: when an item makes sync fetch a new source table, the stub that serves the sources and the fixture rows it serves are in that item's fence."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "dictation": "Two fixes for broken_plan stops, both seen in real use. First, the retro's broken-plan signal carries the stop itself as evidence: the ledger record id, the stop why and the stop files. Today it carries only the slice counts of the item (covers, depends_on, files, sentences), so the proposer reads a fence stop as an over-size slice and proposes a slice-size check that would not have prevented the stop. The slice counts stay only as a secondary field, after the stop why. Second, the planner puts each shared test fixture in the files.modify of every item that changes what the fixture must serve. A shared test fixture is a file under the test dir that is not itself a test file (tests/stub.py), or a test file that an earlier item owns and later items extend (tests/test_sync.py). Example: when an item makes sync fetch a new source table, the stub that serves the sources and the fixture rows it serves are in that item's fence. This is a planner prompt rule only, with no plan lint: the lint cannot be checked mechanically, and a missed fixture is already caught by the fence stop and resolved with harness fence. Expected effect: proposals for broken-plan stops target the cause named in the stop (fence, missing dependency, wrong file) instead of slice size, and a plan whose items each add a source to a shared sync no longer stops on a fence at every such item (2 fence stops in 7 items in investing-datalake).",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Which stops the signal counts: (a) every ledger record of the run whose stop has class broken_plan, including stops later resolved (for example with harness fence); or (b) only the last record per item, as today (plan-slice-guard R10). Recommended: (a).\n",
+          "answer": "a",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}
