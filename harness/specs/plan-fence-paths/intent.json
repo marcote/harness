@@ -22,6 +22,39 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Amend",
+          "answer": "esta tenemos que incorporar test-one-import-path.1\n\nChosen option: Amend plan-fence-paths (Recommended): Accept it, rewrite its dictation (the item check runs each acceptance test with testOne at the item head; a failure there is a broken test command, caught at W1 instead of finish), and amend the plan-fence-paths spec so both go in one plan, one run and one release (0.5.6). Separately, fix commands.test in find-great-value (PYTHONPATH=tests).\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Q1 - When a scenario test does not run at the item head: (a) an Important finding that goes through the fix loop (the worker can make the test runnable on its own inside its fence; if commands.test is the problem, the breaker escalates it); (b) a new stop class. Recommended: (a).\nQ2 - Which tests run at head: (a) every scenario test path of the item, added or modified; (b) only the added ones, the same set red-at-base checks today. Recommended: (a).\nQ3 - Red-at-base: (a) runs only for the tests that passed at head; a test that does not run at head already has its Q1 finding and gets no misleading 'fails at base'; (b) unchanged. Recommended: (a).\n",
+          "answer": "vamos con las recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 1",
+          "answer": "apruebp",
+          "phase": "spec"
+        }
+      ]
     }
   ]
 }

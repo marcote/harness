@@ -1,0 +1,15 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "plan-fence-paths",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [],
+  "origin": {
+    "by": "R5.Q1",
+    "spec": "plan-fence-paths"
+  },
+  "id": "decision-406fc213"
+}

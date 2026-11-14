@@ -16,6 +16,13 @@
       "source": {
         "quote": "plans stop reaching gate 2 with a fence that names a directory"
       }
+    },
+    {
+      "id": "O2",
+      "text": "A commands.test that cannot run a scenario test on its own shows at the first item check that runs that test, not at the finish audit.",
+      "source": {
+        "answer": "R3.Q1"
+      }
     }
   ],
   "facts": [
@@ -58,6 +65,46 @@
         22
       ],
       "blob": "83b13b41ca27a236ab17426989c288888bed97b6"
+    },
+    {
+      "id": "F5",
+      "claim": "testOne runs a single test as `${commands.test} <path>`; the finish audit (audit.mjs:48-52) and red-at-base both call it.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F6",
+      "claim": "The item check runs the item checks commands, then red-at-base for the scenario tests the item added; it never runs a scenario test with testOne at the item head.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        74,
+        80
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F7",
+      "claim": "Red-at-base counts any non-zero testOne exit at base as failed, so a test the command cannot run (an import error) passes the check.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        147,
+        151
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F8",
+      "claim": "The finish audit runs every scenario test of the plan with testOne and fails the run on any non-zero exit.",
+      "file": "lib/cmd/audit.mjs",
+      "lines": [
+        48,
+        52
+      ],
+      "blob": "3686488ba10f9f4192ab2fe0bf955c2ddc1cb4ba"
     }
   ],
   "decisions": [
@@ -74,6 +121,27 @@
       "source": {
         "answer": "R1.Q1"
       }
+    },
+    {
+      "id": "D3",
+      "text": "A scenario test that does not run at the item head is an Important finding that goes through the fix loop and the breaker, with no new stop class.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The item check runs every scenario test path of the item at head, added or modified.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "Red-at-base runs only for the added scenario tests that passed at head.",
+      "source": {
+        "answer": "R4.Q1"
+      }
     }
   ],
   "assumptions": [],
@@ -85,6 +153,10 @@
     {
       "id": "U2",
       "name": "planner agent prompt (agents/planner.md)"
+    },
+    {
+      "id": "U3",
+      "name": "harness check <run> <item> (lib/cmd/check.mjs), its findings and <item>.check.json evidence"
     }
   ],
   "requirements": [
@@ -147,6 +219,53 @@
         "O1"
       ],
       "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "check",
+      "text": "The item check runs each scenario test path of the item, added or modified, with testOne at the item head (D4).",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "check",
+      "text": "A scenario test that does not run at the item head is an Important finding that goes through the fix loop (D3).",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "check",
+      "text": "Red-at-base runs only for the added scenario tests that passed at the item head, so a test that failed there gets no red_at_base entry (D5).",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
     }
   ],
   "scenarios": [
@@ -174,6 +293,33 @@
       "then": [
         "it says each files.create and files.modify entry is a file path, never a directory or a glob, listed one by one"
       ]
+    },
+    {
+      "id": "S3",
+      "title": "a scenario test the test command cannot run fails the item check at head",
+      "surface": "U3",
+      "given": [
+        "an item that adds the scenario test test/a.test.mjs",
+        "commands.test exits non-zero on test/a.test.mjs at the item head"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "an Important finding names test/a.test.mjs",
+        "red_at_base in <item>.check.json has no entry for test/a.test.mjs"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "a scenario test that runs at head keeps red-at-base",
+      "surface": "U3",
+      "given": [
+        "an item that adds the scenario test test/b.test.mjs, which passes at the item head and fails at base"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "no finding names test/b.test.mjs",
+        "red_at_base is [{test: test/b.test.mjs, failed: true}]"
+      ]
     }
   ],
   "out_of_scope": [
@@ -185,10 +331,10 @@
     }
   ],
   "approved": {
-    "at": "2026-11-14T12:32:25Z",
-    "sha256": "97efee34b06deffef8f82b1b2ffb67c978503f81911ae1856d305b9e5389723e",
+    "at": "2026-11-14T12:47:43Z",
+    "sha256": "3c16bb6c029440a3030f40520093b12d81682d5c0fb49af81bb54e32a1859531",
     "by": [
-      "R2.Q1"
+      "R5.Q1"
     ]
   },
   "coverage": [
@@ -196,6 +342,11 @@
       "from": "dictation",
       "label": "noise",
       "sentence": "Each entry must be a file path."
+    },
+    {
+      "from": "R2.Q1",
+      "label": "noise",
+      "sentence": "apruebp"
     }
   ]
 }
