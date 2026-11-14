@@ -34,15 +34,19 @@ differently, or grade their own homework. harness puts the decisions where you c
 
 Requirements: [Claude Code](https://claude.com/claude-code), Node 22+, git.
 
+Install once:
+
 ```sh
-git clone https://github.com/marcote/harness ~/Code/harness
-alias claude-h='claude --plugin-dir ~/Code/harness'   # add to your shell profile
+claude plugin marketplace add marcote/harness
+claude plugin install harness@marcote-harness
 ```
+
+To update later: `claude plugin marketplace update marcote-harness && claude plugin update harness@marcote-harness`.
 
 Then, in the repo you want to work on, with its test command green on the trunk:
 
 ```sh
-claude-h          # start Claude Code with the plugin, in auto permission mode
+claude            # start Claude Code in auto permission mode
 ```
 
 ```
@@ -206,11 +210,10 @@ to `harness/memory/` as `later` entries with their "add when" condition.
 
 Known limits:
 
-- Not in a marketplace yet: load it with `--plugin-dir`.
 - Use auto mode. In default mode an agent that writes files through the shell stops for a prompt, and in headless
   `claude -p` nobody answers it: the command is denied and the run stops with class `permission`.
-- To run harness on its own repo, load the plugin from a separate clone, so a run's merges never change the plugin it
-  is running.
+- To run harness on its own repo, use the marketplace install (a cached copy), so a run's merges never change the
+  plugin it is running.
 - The 5th live run, on harness itself, covered a parallel wave, fix rounds, adjudicator rulings, and stop and resume.
   A trunk conflict at finish is covered only by workflow tests with stub agents.
 

@@ -1,0 +1,11 @@
+{
+  "name": "marcote-harness",
+  "owner": { "name": "Marcos Torres" },
+  "plugins": [
+    {
+      "name": "harness",
+      "source": "./",
+      "description": "Spec, plan and run workflow with a CLI that does every file, git and command operation."
+    }
+  ]
+}
