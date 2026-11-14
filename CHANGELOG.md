@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.8 (2026-11-14)
+
+Bugs found in real use: a run summary printed "merged: none" for a run that merged, and tokens-growth kept the old
+accepted-only check that 0.5.7 removed from the retro. 273 tests.
+
+### Fixed
+
+- `harness summary` without the spec's `plan.json` in the checkout (another branch checked out) falls back to the
+  ledger's item ids. Before, it listed the ledger record ids as items, so every item read "not run".
+- `harness tokens` counts a rejected `tokens-growth` proposal that cites the grown phase as an answer, as the retro does
+  since 0.5.7, so the proposer does not reopen for it on every run.
+
 ## 0.5.7 (2026-11-14)
 
 Bugs found in real use: a resumed run failed its final check on a fence it never crossed (investing-datalake,
