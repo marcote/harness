@@ -1,0 +1,17 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "broken-plan-fixes",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "schemas/lesson.schema.json"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "broken-plan-fixes"
+  },
+  "id": "decision-d446ff4b"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "broken-plan-fixes",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/retro.mjs",
+    "test/s12-retro.test.mjs",
+    "baseline/retro-patterns.json",
+    "agents/planner.md",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "broken-plan-fixes"
+  },
+  "id": "decision-21a6bada"
+}

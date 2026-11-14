@@ -108,10 +108,10 @@
   },
   {
    "id": "broken-plan",
-   "signal": "Item stopped with class broken_plan",
-   "threshold_text": "1 item",
+   "signal": "Ledger record stopped with class broken_plan",
+   "threshold_text": "1 broken_plan stop",
    "threshold": 1,
-   "proposal": "Tighten the plan.slice limits in the constitution"
+   "proposal": "Name the cause given in the stop (fence, missing dependency, wrong file) and propose the plan or planner change that removes it"
   }
  ]
 }

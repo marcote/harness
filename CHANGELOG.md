@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.5 (2026-11-14)
+
+Bugs found in real use: two fence stops in the investing-datalake run (find-great-value), built with harness itself
+(spec broken-plan-fixes: 2 items). 262 tests.
+
+### Fixed
+
+- The retro's `broken-plan` signal counts every ledger record that stops with class `broken_plan`, including a stop
+  later resolved with `harness fence`, and each evidence entry names the stop: `<record id>: <why> [files: ...]`, with
+  the slice counts only after it. Before, it counted only each item's last record and carried only the slice counts, so
+  the proposer read a fence miss as an oversized slice and proposed tighter `plan.slice` limits (twice).
+- The planner puts each shared test fixture (a non-test file under the test dir, or a test file an earlier item owns
+  and later items extend) in the `files.modify` of every item that changes what it must serve.
+- `baseline/retro-patterns.json` describes `broken-plan` as stop records and points its proposal at the cause named
+  in the stop instead of the `plan.slice` limits.
+
 ## 0.5.4 (2026-11-14)
 
 Bug found in real use: gate 2 on a spec written by the idea plugin. 261 tests.

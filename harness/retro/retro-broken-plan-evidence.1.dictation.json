@@ -1,0 +1,8 @@
+{
+  "id": "retro-broken-plan-evidence.1",
+  "dictation": "The retro's broken-plan signal carries the stop itself as evidence: the ledger record id, the stop why and the stop files. Today it carries the slice counts of the item (covers, depends_on, files, sentences), so the proposer reads a fence stop as an over-size slice and proposes the wrong fix. Keep the slice counts only as a secondary field, after the stop why. Expected effect: Proposals for broken-plan stops target the actual cause named in the stop (fence, missing dependency, wrong file) instead of slice size.",
+  "evidence": [
+    "investing-datalake-202611140434 retro: broken-plan evidence was 'W4: covers 7, depends_on 1, files 4, sentences 11' while the W4 stop why was a fence miss on tests/test_sync.py",
+    "broken-plan.1: the proposer proposed a slice-size check, which would not have prevented the W4 or W7 fence stops"
+  ]
+}
