@@ -150,6 +150,34 @@ test('a correction of an earlier run stays open, and a crossed signal carries th
   assert.deepEqual([p3.threshold, p3.crossed, p3.rejected], [6, true, [{ change: 'set level = "lite"', reason: 'lite skips the refuter' }]]);
 });
 
+const decidedState = (items) => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
+  const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
+  const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
+  put('harness/constitution.json', readFileSync(BASE, 'utf8'));
+  const finding = { severity: 'Important', text: 'P3 output not one object', principle: 'P3' };
+  put('.harness/runs/r1/ledger.jsonl', items.map((item) => JSON.stringify({ id: `r1-${item}`, at: '2026-01-02T00:00:00Z', run: 'r1', item, level: 'full', status: 'DONE', findings: [finding] })).join('\n') + '\n');
+  put('harness/proposals.json', [{ id: 'finding-P3.1', status: 'rejected', target: 'project', change: 'set level = "lite"', reason: 'lite skips the refuter', evidence: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'].map((i) => `r1-${i}`), expected_effect: 'e' }]);
+  const out = cli('retro', 'r1', '--tokens', '').out;
+  return { out, p3: full(dir, 'r1').signals.find((s) => s.signal === 'finding-P3') };
+};
+
+test('S1: a crossed pattern whose evidence a rejected proposal cited does not reopen the proposer', () => {
+  const { out, p3 } = decidedState(['W1', 'W2', 'W3', 'W4', 'W5', 'W6']);
+  assert.deepEqual([p3.value, p3.threshold, p3.crossed, p3.proposed], [6, 6, true, true]);
+  assert.equal(out.signals.find((s) => s.signal === 'finding-P3'), undefined);
+  assert.equal(out.needs_proposer, false);
+});
+
+test('S2: one new finding reopens a rejected pattern at twice its threshold', () => {
+  const { out, p3 } = decidedState(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7']);
+  assert.deepEqual([p3.value, p3.threshold, p3.crossed, p3.proposed], [7, 6, true, undefined]);
+  assert.deepEqual(p3.evidence, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'].map((i) => `r1-${i}`));
+  assert.deepEqual(p3.rejected, [{ change: 'set level = "lite"', reason: 'lite skips the refuter' }]);
+  assert.ok(out.signals.find((s) => s.signal === 'finding-P3'));
+  assert.equal(out.needs_proposer, true);
+});
+
 test('harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only (R174, T10)', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
   const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
