@@ -820,5 +820,17 @@
     "id": "test-one-import-path.1",
     "status": "accepted",
     "at": "2026-11-14T12:36:31.838Z"
+  },
+  {
+    "target": "harness",
+    "change": "Extend the existing self-check in agents/implementer.md (around line 53, the catch-block grep before commit). The catch half of P7 is already covered, and the P7 findings since 1286ec5 are not catches. They are leftovers from the implementer's own edit. Add one line: \"Before committing, check the diff for leftovers. Every import you added or kept must be used in that file. Delete any function, variable or branch that your change made unreachable or unused, and remove its imports.\" Do not change the reviewer prompt, its schema or the tests.",
+    "evidence": [
+      "fence-stop-amend-202610181859-final-38fbbd54",
+      "broken-plan-fixes-202611141147-final-d17b83e1"
+    ],
+    "expected_effect": "P7 findings stop arriving for unused imports and dead code left behind by an item (lib/cmd/fence.mjs:5 and lib/cmd/retro.mjs:55). The implementer removes them before the review, so they no longer reach the final wave.",
+    "id": "finding-P7.8",
+    "status": "pending",
+    "at": "2026-11-14T13:12:25.624Z"
   }
 ]
