@@ -37,11 +37,11 @@ Requirements: [Claude Code](https://claude.com/claude-code), Node 22+, git.
 Install once:
 
 ```sh
-claude plugin marketplace add marcote/harness
-claude plugin install harness@marcote-harness
+claude plugin marketplace add marcote/idea      # marketplace marcote-tools, shared with idea
+claude plugin install harness@marcote-tools
 ```
 
-To update later: `claude plugin marketplace update marcote-harness && claude plugin update harness@marcote-harness`.
+To update later: `claude plugin marketplace update marcote-tools && claude plugin update harness@marcote-tools`.
 
 Then, in the repo you want to work on, with its test command green on the trunk:
 
