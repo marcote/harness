@@ -792,5 +792,45 @@
     "id": "gate-trainer-report-202610121310-1.1",
     "status": "accepted",
     "at": "2026-11-14T12:09:34.334Z"
+  },
+  {
+    "target": "harness",
+    "change": "Make the finish audit and the merge verify step use the same test invocation. The audit must run scenario tests through the constitution's commands.verify (`uv run python -m unittest discover -s tests`), or with tests/ on sys.path, and never by bare file path. Also make the merge step record a reason whenever it skips verify. Treat a verify skip on a merge that touches tests/ as a blocker, not a silent pass. The audit would then catch a test that only imports under discover, at merge time and not at finish.",
+    "evidence": [
+      "merge-investing-datalake-202611140434-W11",
+      "merge-investing-datalake-202611140434-W12",
+      "find-great-value E-addac2f1: finish AUDIT_FAILED, 11 scenario tests run by file path failed with ModuleNotFoundError (stub, test_prices) while verify (discover -s tests) passed"
+    ],
+    "expected_effect": "A run no longer reaches finish with AUDIT_FAILED because tests that import sibling modules from tests/ (stub, test_prices) fail with ModuleNotFoundError when run by file path. Skipped-verify merges are visible and cannot hide an import-path mismatch.",
+    "id": "verify-skipped-merges.3",
+    "status": "rejected",
+    "at": "2026-11-14T12:32:24.161Z",
+    "reason": "Superseded by test-one-import-path.1, which names the real cause (testOne runs a test by path without the test dir on sys.path) and the code to fix."
+  },
+  {
+    "target": "harness",
+    "change": "Bug: testOne (lib/cmd/check.mjs:21) runs a single test as `${commands.test} <path>`, e.g. `uv run python -m unittest tests/test_sync.py`. Run that way, the test dir is not on sys.path, so a test that imports a sibling module (`from stub import Stub`, `import test_prices`) dies with ModuleNotFoundError before any test runs. The item checks run the plan's own commands (`uv run python -m unittest discover -s tests -p 'test_x.py'`), which put tests/ on sys.path, so items pass and the same tests then fail in finish. Two callers are affected: (1) lib/cmd/audit.mjs:49, the finish audit of each scenario test, which fails a run whose suite is green; (2) lib/cmd/check.mjs:150, the red-at-base check, where an import error counts as 'fails at base', so the check passes for the wrong reason and proves nothing. Fix: run one test the way the run already runs it. Preferred: run the item's own test command for that test path from plan.json (items[].tests[].run) when it exists. Fallback: run commands.test with the test file's directory on the import path (for Python, PYTHONPATH=<dir of the test file> prepended). In both callers, an exit caused by an import or collection error (unittest 'Failed to import test module', zero tests ran) is reported as a broken test command, not as a failing or a red-at-base test. Add a regression test: a fixture project whose test file imports a sibling helper from tests/; audit passes on it and red-at-base does not count the import error as red.",
+    "evidence": [
+      "find-great-value run investing-datalake-202611140434, E-addac2f1: finish AUDIT_FAILED, all 11 scenario tests failed with ModuleNotFoundError (stub, test_prices, test_actions)",
+      "same branch harness/investing-datalake at 8f6da19: `uv run python -m unittest discover -s tests` ran 51 tests OK",
+      "same branch: `uv run python -m unittest tests/test_sync.py` FAILED (errors=1); `PYTHONPATH=tests uv run python -m unittest tests/test_sync.py` OK",
+      "lib/cmd/check.mjs:21 testOne; callers lib/cmd/audit.mjs:49 and lib/cmd/check.mjs:150"
+    ],
+    "expected_effect": "A run whose suite passes under its own test commands also passes the finish audit, and the red-at-base check fails only on real assertion failures, not on import errors.",
+    "id": "test-one-import-path.1",
+    "status": "accepted",
+    "at": "2026-11-14T12:36:31.838Z"
+  },
+  {
+    "target": "harness",
+    "change": "Extend the existing self-check in agents/implementer.md (around line 53, the catch-block grep before commit). The catch half of P7 is already covered, and the P7 findings since 1286ec5 are not catches. They are leftovers from the implementer's own edit. Add one line: \"Before committing, check the diff for leftovers. Every import you added or kept must be used in that file. Delete any function, variable or branch that your change made unreachable or unused, and remove its imports.\" Do not change the reviewer prompt, its schema or the tests.",
+    "evidence": [
+      "fence-stop-amend-202610181859-final-38fbbd54",
+      "broken-plan-fixes-202611141147-final-d17b83e1"
+    ],
+    "expected_effect": "P7 findings stop arriving for unused imports and dead code left behind by an item (lib/cmd/fence.mjs:5 and lib/cmd/retro.mjs:55). The implementer removes them before the review, so they no longer reach the final wave.",
+    "id": "finding-P7.8",
+    "status": "pending",
+    "at": "2026-11-14T13:12:25.624Z"
   }
 ]

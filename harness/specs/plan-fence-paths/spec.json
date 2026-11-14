@@ -1,0 +1,352 @@
+{
+  "id": "plan-fence-paths",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Plan lint rejects a files.create or files.modify entry that is a directory or a glob, and the planner prompt says to list files one by one.",
+    "source": {
+      "quote": "Add a plan lint rule that rejects any files.create or files.modify entry that is a directory, ends in '/' or holds a glob."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Plans stop reaching gate 2 with a fence that names a directory.",
+      "source": {
+        "quote": "plans stop reaching gate 2 with a fence that names a directory"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "A commands.test that cannot run a scenario test on its own shows at the first item check that runs that test, not at the finish audit.",
+      "source": {
+        "answer": "R3.Q1"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Plan lint P4 checks only that each files.modify and context.read path exists with existsSync, so an existing directory passes and files.create is not checked.",
+      "file": "lib/lint-plan.mjs",
+      "lines": [
+        106,
+        111
+      ],
+      "blob": "ef100b87c41fea7674e764161f134810b4fb0079"
+    },
+    {
+      "id": "F2",
+      "claim": "The fence is an exact set of the files.create, files.modify and test paths of the items, so a directory entry leaves every file inside it out of the fence.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        19,
+        19
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F3",
+      "claim": "baseline/lint-rules.json states P4 as 'Each modify and read path exists. No referenced fact is stale.'",
+      "file": "baseline/lint-rules.json",
+      "lines": [
+        98,
+        103
+      ],
+      "blob": "a655be9488a9975b290bb7297cbf35924de6a6b9"
+    },
+    {
+      "id": "F4",
+      "claim": "The planner prompt lists the item fields and the fence rules (slice, shared test fixtures, contract consumers) and says nothing about directory or glob entries.",
+      "file": "agents/planner.md",
+      "lines": [
+        13,
+        22
+      ],
+      "blob": "83b13b41ca27a236ab17426989c288888bed97b6"
+    },
+    {
+      "id": "F5",
+      "claim": "testOne runs a single test as `${commands.test} <path>`; the finish audit (audit.mjs:48-52) and red-at-base both call it.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F6",
+      "claim": "The item check runs the item checks commands, then red-at-base for the scenario tests the item added; it never runs a scenario test with testOne at the item head.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        74,
+        80
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F7",
+      "claim": "Red-at-base counts any non-zero testOne exit at base as failed, so a test the command cannot run (an import error) passes the check.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        147,
+        151
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F8",
+      "claim": "The finish audit runs every scenario test of the plan with testOne and fails the run on any non-zero exit.",
+      "file": "lib/cmd/audit.mjs",
+      "lines": [
+        48,
+        52
+      ],
+      "blob": "3686488ba10f9f4192ab2fe0bf955c2ddc1cb4ba"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The check extends plan lint P4, which already checks the files paths, and the P4 rule text in baseline/lint-rules.json names it; there is no new rule id.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "An entry is a directory or a glob when it ends in '/', holds '*' or '?', or exists on disk as a directory; brackets and braces stay legal because they occur in real paths such as app/[id]/page.tsx.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "A scenario test that does not run at the item head is an Important finding that goes through the fix loop and the breaker, with no new stop class.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The item check runs every scenario test path of the item at head, added or modified.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "Red-at-base runs only for the added scenario tests that passed at head.",
+      "source": {
+        "answer": "R4.Q1"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness lint plan <plan.json> (lib/lint-plan.mjs rule P4)"
+    },
+    {
+      "id": "U2",
+      "name": "planner agent prompt (agents/planner.md)"
+    },
+    {
+      "id": "U3",
+      "name": "harness check <run> <item> (lib/cmd/check.mjs), its findings and <item>.check.json evidence"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "lint",
+      "text": "Plan lint P4 fails each files.create or files.modify entry that ends in '/', holds '*' or '?', or exists on disk as a directory, at the pointer of that entry (D1, D2).",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "lint",
+      "text": "The P4 failure message names the item and the entry and says to list the files one by one.",
+      "source": {
+        "quote": "The lint error names the item and the entry and says to list the files one by one"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "lint",
+      "text": "A files entry with brackets that names a file, such as app/[id]/page.tsx, gets no P4 failure for its shape (D2).",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "planner",
+      "text": "The planner prompt says each files.create and files.modify entry is a file path, never a directory or a glob, and that the planner lists the files one by one.",
+      "source": {
+        "quote": "Add the same rule to the planner prompt."
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "check",
+      "text": "The item check runs each scenario test path of the item, added or modified, with testOne at the item head (D4).",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "check",
+      "text": "A scenario test that does not run at the item head is an Important finding that goes through the fix loop (D3).",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "check",
+      "text": "Red-at-base runs only for the added scenario tests that passed at the item head, so a test that failed there gets no red_at_base entry (D5).",
+      "source": {
+        "answer": "R4.Q1"
+      },
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "plan lint fails directory and glob entries in files and spares a bracket path",
+      "surface": "U1",
+      "given": [
+        "a plan whose item W1 has files.create ['assets/fonts/', 'test/*.test.mjs', 'app/[id]/page.tsx'] and files.modify ['lib'], where lib is an existing directory"
+      ],
+      "when": "harness lint plan runs on it",
+      "then": [
+        "P4 fails at /items/0/files/create/0, /items/0/files/create/1 and /items/0/files/modify/0, each message naming W1 and the entry and saying to list the files one by one",
+        "P4 has no failure at /items/0/files/create/2"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "planner prompt states the file-path rule for files",
+      "surface": "U2",
+      "given": [
+        "agents/planner.md"
+      ],
+      "when": "the test reads the planner prompt",
+      "then": [
+        "it says each files.create and files.modify entry is a file path, never a directory or a glob, listed one by one"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "a scenario test the test command cannot run fails the item check at head",
+      "surface": "U3",
+      "given": [
+        "an item that adds the scenario test test/a.test.mjs",
+        "commands.test exits non-zero on test/a.test.mjs at the item head"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "an Important finding names test/a.test.mjs",
+        "red_at_base in <item>.check.json has no entry for test/a.test.mjs"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "a scenario test that runs at head keeps red-at-base",
+      "surface": "U3",
+      "given": [
+        "an item that adds the scenario test test/b.test.mjs, which passes at the item head and fails at base"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "no finding names test/b.test.mjs",
+        "red_at_base is [{test: test/b.test.mjs, failed: true}]"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A spec lint rule or a spec-writer prompt change: files lives in plan.json, which the planner writes.",
+      "source": {
+        "quote": "files lives in plan.json, which the planner writes"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-14T12:47:43Z",
+    "sha256": "3c16bb6c029440a3030f40520093b12d81682d5c0fb49af81bb54e32a1859531",
+    "by": [
+      "R5.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Each entry must be a file path."
+    },
+    {
+      "from": "R2.Q1",
+      "label": "noise",
+      "sentence": "apruebp"
+    }
+  ]
+}

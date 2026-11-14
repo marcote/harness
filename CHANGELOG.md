@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.6 (2026-11-14)
+
+Bugs found in real use: a fence that named a directory (health-data) and a finish audit that failed on a green suite
+(find-great-value). Built with harness itself (spec plan-fence-paths: 3 items). 267 tests.
+
+### Fixed
+
+- Plan lint P4 fails a `files.create` or `files.modify` entry that ends in `/`, holds `*` or `?`, or is an existing
+  directory, naming the item and the entry and asking to list the files one by one. Brackets stay legal
+  (`app/[id]/page.tsx`). The planner prompt states the same rule. Before, a directory entry passed P4 and left every
+  file inside it out of the fence.
+- The item check runs each scenario test of the item, added or modified, with `commands.test <path>` at the item
+  head; a test that does not run there is an Important finding. Before, the item checks ran only the plan's own
+  check commands, so a `commands.test` that could not run a test on its own (a Python test importing a sibling from
+  `tests/`) passed every item and failed only at the finish audit.
+- Red-at-base runs only for the added scenario tests that passed at head, so a test the command cannot run no longer
+  counts as failing at base.
+
 ## 0.5.5 (2026-11-14)
 
 Bugs found in real use: two fence stops in the investing-datalake run (find-great-value), built with harness itself

@@ -98,7 +98,7 @@
   {
     "id": "P4",
     "scope": "plan",
-    "rule": "Each modify and read path exists. No referenced fact is stale.",
+    "rule": "Each modify and read path exists. No create or modify entry is a directory or a glob. No referenced fact is stale.",
     "status": "active"
   },
   {

@@ -1,0 +1,10 @@
+{
+  "id": "test-one-import-path.1",
+  "dictation": "Bug: testOne (lib/cmd/check.mjs:21) runs a single test as `${commands.test} <path>`. When that command cannot run a test file on its own (in find-great-value, `uv run python -m unittest tests/test_sync.py` leaves tests/ off sys.path, so a test that imports a sibling module dies with ModuleNotFoundError), the item checks still pass, because they run the plan's own check commands, and the run only fails at the finish audit (lib/cmd/audit.mjs:49), after every item merged. The red-at-base check (lib/cmd/check.mjs:150) also counts such an import error as failing at base, so it passes for the wrong reason. Fix, language-agnostic: the item check runs each scenario test of the item with testOne at the item head, and each must pass there; a failure is a finding that names the test and the command, so a broken commands.test shows at the first item instead of at finish. The red-at-base check then only proves something for a test that runs at head. The proposal's own fix is dropped: items[].tests[].run does not exist in the plan schema, and PYTHONPATH is Python-only. The find-great-value constitution gets its commands.test fixed separately. Expected effect: a run whose suite passes under its own test commands also passes the finish audit, and red-at-base fails only on real failures, not on a test the command cannot run.",
+  "evidence": [
+    "find-great-value run investing-datalake-202611140434, E-addac2f1: finish AUDIT_FAILED, all 11 scenario tests failed with ModuleNotFoundError (stub, test_prices, test_actions)",
+    "same branch harness/investing-datalake at 8f6da19: `uv run python -m unittest discover -s tests` ran 51 tests OK",
+    "same branch: `uv run python -m unittest tests/test_sync.py` FAILED (errors=1); `PYTHONPATH=tests uv run python -m unittest tests/test_sync.py` OK",
+    "lib/cmd/check.mjs:21 testOne; callers lib/cmd/audit.mjs:49 and lib/cmd/check.mjs:150"
+  ]
+}

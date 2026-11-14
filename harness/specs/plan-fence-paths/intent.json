@@ -1,0 +1,71 @@
+{
+  "dictation": "Add a plan lint rule that rejects any files.create or files.modify entry that is a directory, ends in '/' or holds a glob. Each entry must be a file path. The lint error names the item and the entry and says to list the files one by one, for example each font file and OFL.txt. Add the same rule to the planner prompt. The proposal named a spec lint and the spec-writer prompt, but files lives in plan.json, which the planner writes. Expected effect: plans stop reaching gate 2 with a fence that names a directory, so no item finds every file of that directory outside its fence after implementing.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Where the check lives: (a) extend plan lint P4, which already checks files paths: each files entry is a file path, not a directory or glob; (b) a new rule P16. Recommended: (a).\nQ2 - What counts as a directory or glob: (a) an entry that ends in '/', holds '*' or '?', or exists on disk as a directory; (b) the same plus '[', ']', '{' or '}'. Recommended: (a), because brackets occur in real paths such as app/[id]/page.tsx.\n",
+          "answer": "a",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebp",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Amend",
+          "answer": "esta tenemos que incorporar test-one-import-path.1\n\nChosen option: Amend plan-fence-paths (Recommended): Accept it, rewrite its dictation (the item check runs each acceptance test with testOne at the item head; a failure there is a broken test command, caught at W1 instead of finish), and amend the plan-fence-paths spec so both go in one plan, one run and one release (0.5.6). Separately, fix commands.test in find-great-value (PYTHONPATH=tests).\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Q1 - When a scenario test does not run at the item head: (a) an Important finding that goes through the fix loop (the worker can make the test runnable on its own inside its fence; if commands.test is the problem, the breaker escalates it); (b) a new stop class. Recommended: (a).\nQ2 - Which tests run at head: (a) every scenario test path of the item, added or modified; (b) only the added ones, the same set red-at-base checks today. Recommended: (a).\nQ3 - Red-at-base: (a) runs only for the tests that passed at head; a test that does not run at head already has its Q1 finding and gets no misleading 'fails at base'; (b) unchanged. Recommended: (a).\n",
+          "answer": "vamos con las recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 1",
+          "answer": "apruebp",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}
