@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.7 (2026-11-14)
+
+Bugs found in real use: a resumed run failed its final check on a fence it never crossed (investing-datalake,
+find-great-value), and the retro reopened the proposer for a pattern whose evidence a rejected proposal already cited
+(finding-P7). 272 tests.
+
+### Fixed
+
+- `harness args run` and `args-check` take the run's `base` from its `git.json`, where `begin` records the fork, and fall
+  back to `plan.base` only for a new run. Before, a resume with every item merged ran no `begin`, so the final check
+  diffed from `plan.base` and counted the trunk commits between it and the fork (the approve and amend commits) as
+  files outside the final fence.
+- The retro counts a crossed signal as proposed when accepted or rejected proposals of its pattern cite all its
+  evidence; before, only accepted ones did. A rejected pattern reopens the proposer only with uncited evidence, still
+  at twice its threshold (proposal-loop-fixes).
+
+### Changed
+
+- The implementer's pre-commit self-review checks its diff for leftovers: every import it added or kept is used, and
+  code its change made unreachable or unused is deleted with its imports (proposal-loop-fixes).
+
 ## 0.5.6 (2026-11-14)
 
 Bugs found in real use: a fence that named a directory (health-data) and a finish audit that failed on a green suite
