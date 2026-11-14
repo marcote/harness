@@ -1,0 +1,27 @@
+{
+  "dictation": "Add a plan lint rule that rejects any files.create or files.modify entry that is a directory, ends in '/' or holds a glob. Each entry must be a file path. The lint error names the item and the entry and says to list the files one by one, for example each font file and OFL.txt. Add the same rule to the planner prompt. The proposal named a spec lint and the spec-writer prompt, but files lives in plan.json, which the planner writes. Expected effect: plans stop reaching gate 2 with a fence that names a directory, so no item finds every file of that directory outside its fence after implementing.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Where the check lives: (a) extend plan lint P4, which already checks files paths: each files entry is a file path, not a directory or glob; (b) a new rule P16. Recommended: (a).\nQ2 - What counts as a directory or glob: (a) an entry that ends in '/', holds '*' or '?', or exists on disk as a directory; (b) the same plus '[', ']', '{' or '}'. Recommended: (a), because brackets occur in real paths such as app/[id]/page.tsx.\n",
+          "answer": "a",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebp",
+          "phase": "spec"
+        }
+      ]
+    }
+  ]
+}
