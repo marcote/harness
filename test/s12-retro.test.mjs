@@ -306,18 +306,22 @@ test('retro prints no free text and keeps its full result in retro.json (R13, S7
   assert.equal(cli('retro', 'r1', '--tokens', '', '--status', 'bogus').code, 2);
 });
 
-test('S5: a run whose W2 last ledger record stops with class broken_plan gives signal broken-plan with value 1, crossed true, and evidence naming W2 with covers 4, depends_on 2, files 5 and sentences 7 from the plan', () => {
+test('S1: broken-plan evidence names each stop with its why and files, slice counts after', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
   const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
   const deliverable = 'One. Two. Three. Four. Five. Six. Seven.';
   put('harness/specs/a/plan.json', { items: [{ id: 'W2', deliverable, covers: ['R1', 'R2', 'R3', 'R4'], depends_on: ['W0', 'W1'], files: { create: ['a', 'b'], modify: ['c', 'd', 'e'] } }] });
   put('.harness/runs/a1/git.json', { spec: 'harness/a', slug: 'a', base: 'x' });
-  const rec = { id: 'a1-W2-1', at: '2026-01-01T00:00:00Z', run: 'a1', item: 'W2', level: 'full', status: 'BLOCKED', findings: [], stop: { class: 'broken_plan', why: 'too large' } };
-  put('.harness/runs/a1/ledger.jsonl', JSON.stringify(rec) + '\n');
+  const rec = (id, at, item, status, stop) => JSON.stringify({ id, at, run: 'a1', item, level: 'full', status, findings: [], ...(stop && { stop }) });
+  put('.harness/runs/a1/ledger.jsonl', [
+    rec('a1-W2-1', '2026-01-01T00:00:00Z', 'W2', 'BLOCKED', { class: 'broken_plan', why: 'fence miss', files: ['test/x.test.mjs'] }),
+    rec('a1-W2-2', '2026-01-01T00:01:00Z', 'W2', 'DONE'),
+    rec('a1-W9-1', '2026-01-01T00:02:00Z', 'W9', 'BLOCKED', { class: 'broken_plan', why: 'needs W8' }),
+  ].join('\n') + '\n');
   spawnSync(process.execPath, [BIN, 'retro', 'a1', '--tokens', ''], { cwd: dir, encoding: 'utf8' });
   const s = full(dir, 'a1').signals.find((x) => x.signal === 'broken-plan');
-  assert.deepEqual([s.value, s.crossed], [1, true]);
-  assert.deepEqual(s.evidence, ['a1 W2: covers 4, depends_on 2, files 5, sentences 7']);
+  assert.deepEqual([s.value, s.crossed], [2, true]);
+  assert.deepEqual(s.evidence, ['a1-W2-1: fence miss [files: test/x.test.mjs]; covers 4, depends_on 2, files 5, sentences 7', 'a1-W9-1: needs W8']);
 });
 
 test('S6: retro prints only the crossed, not-proposed signals and retro.json holds every signal', () => {
