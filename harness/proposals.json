@@ -759,5 +759,24 @@
     "id": "retro-broken-plan-evidence.1",
     "status": "accepted",
     "at": "2026-11-14T11:20:14.672Z"
+  },
+  {
+    "target": "harness",
+    "change": "Change the worker (implementer) prompt only, not the reviewer prompt, its schema or the tests. Add one line before the worker's commit step: \"Before committing, list each catch block you added or touched, tests and agent-file code included. Each one must rethrow, record the failure, or carry a ponytail: comment naming what is lost. Fix any that do none of these.\" The worker does not return the list. It only fixes the catches.",
+    "evidence": [
+      "no-free-text-in-runner-202610121752-W8-7ba0ac4a",
+      "no-free-text-in-runner-202610121752-W9-070ac21c",
+      "wire-agent-files-202610122104-W3-6dda373e",
+      "agent-file-retry-202610122340-W1-41ed94ae",
+      "item-token-cap-202610181512-final-8c5a27dc",
+      "proposal-cleanup-202610181604-W3-bf5aa7cd",
+      "proposal-cleanup-2-202610181711-final-7b2d4a4f",
+      "fence-stop-amend-202610181859-final-38fbbd54",
+      "broken-plan-fixes-202611141147-final-d17b83e1"
+    ],
+    "expected_effect": "The 9 P7 findings (silent catches) come from the code being written wrong and caught afterwards by the reviewer. A self-check at the writer removes them at the source. This avoids the first rejection (a mechanical catch test with about 30 of 49 false positives) because the worker judges each catch itself. It avoids the second rejection (a required reviewer catch list costing 5-10k tokens per run) because the reviewer is unchanged and the worker adds one line to its prompt with no new output field. Fewer P7 findings reach wave and final review, so fewer fix rounds are needed.",
+    "id": "finding-P7.7",
+    "status": "pending",
+    "at": "2026-11-14T11:57:07.282Z"
   }
 ]
