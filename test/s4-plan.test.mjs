@@ -56,6 +56,19 @@ test('S7: a plan whose item context holds decisions ["D1"] and outcomes ["O1"] p
   assert.equal(r.out.ok, true);
 });
 
+test('S1: plan lint fails directory and glob entries in files and spares a bracket path', () => {
+  const f = fixture();
+  mkdirSync(join(f.root, 'lib'));
+  f.mutate((p) => { p.items[0].files = { create: ['assets/fonts/', 'test/*.test.mjs', 'app/[id]/page.tsx'], modify: ['lib'] }; });
+  const got = f.hit('P4').map((x) => [x.pointer, x.message]);
+  const msg = (kind, e) => `W1 files.${kind} entry ${e} is a directory or a glob: list the files one by one`;
+  assert.deepEqual(got, [
+    ['/items/0/files/create/0', msg('create', 'assets/fonts/')],
+    ['/items/0/files/create/1', msg('create', 'test/*.test.mjs')],
+    ['/items/0/files/modify/0', msg('modify', 'lib')],
+  ]);
+});
+
 test('an approved spec yields a plan that passes lint and shows waves', () => {
   const f = fixture();
 
