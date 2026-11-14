@@ -55,6 +55,17 @@
           "phase": "spec"
         }
       ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }

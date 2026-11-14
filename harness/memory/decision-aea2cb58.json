@@ -6,7 +6,15 @@
     "ref": "D4"
   },
   "evidence": [],
-  "files": [],
+  "files": [
+    "lib/lint-plan.mjs",
+    "baseline/lint-rules.json",
+    "test/s4-plan.test.mjs",
+    "agents/planner.md",
+    "test/agents.test.mjs",
+    "test/check-head.test.mjs",
+    "lib/cmd/check.mjs"
+  ],
   "origin": {
     "by": "R5.Q1",
     "spec": "plan-fence-paths"

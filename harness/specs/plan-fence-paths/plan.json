@@ -1,0 +1,445 @@
+{
+  "spec": {
+    "id": "plan-fence-paths",
+    "sha256": "3c16bb6c029440a3030f40520093b12d81682d5c0fb49af81bb54e32a1859531"
+  },
+  "base": "6c15f329fd456a7ab8b8af12f90b3106a9b17dd9",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Plan lint P4 checks only that each files.modify and context.read path exists with existsSync, so an existing directory passes and files.create is not checked.",
+      "file": "lib/lint-plan.mjs",
+      "lines": [
+        106,
+        111
+      ],
+      "blob": "ef100b87c41fea7674e764161f134810b4fb0079"
+    },
+    {
+      "id": "F2",
+      "claim": "The fence is an exact set of the files.create, files.modify and test paths of the items, so a directory entry leaves every file inside it out of the fence.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        19,
+        19
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F3",
+      "claim": "baseline/lint-rules.json states P4 as 'Each modify and read path exists. No referenced fact is stale.' The only other copy of that text is the historical specs/harness/spec.json, which no code reads.",
+      "file": "baseline/lint-rules.json",
+      "lines": [
+        98,
+        103
+      ],
+      "blob": "a655be9488a9975b290bb7297cbf35924de6a6b9"
+    },
+    {
+      "id": "F4",
+      "claim": "The planner prompt lists the item fields and the fence rules (slice, shared test fixtures, contract consumers) and says nothing about directory or glob entries.",
+      "file": "agents/planner.md",
+      "lines": [
+        13,
+        22
+      ],
+      "blob": "83b13b41ca27a236ab17426989c288888bed97b6"
+    },
+    {
+      "id": "F5",
+      "claim": "testOne runs a single test as `${commands.test} <path>`; the finish audit (audit.mjs:48-52) and red-at-base both call it.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F6",
+      "claim": "The item check runs the item checks commands, then red-at-base for the scenario tests the item added; it never runs a scenario test with testOne at the item head.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        74,
+        80
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F7",
+      "claim": "Red-at-base counts any non-zero testOne exit at base as failed, so a test the command cannot run (an import error) passes the check.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        147,
+        151
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F8",
+      "claim": "The finish audit runs every scenario test of the plan with testOne and fails the run on any non-zero exit; it reads red_at_base from the evidence and matches check findings by text only for 'check `...` exited', 'files outside the <item> fence' and 'acceptance test ... passes on base', so a new check finding text needs no audit change.",
+      "file": "lib/cmd/audit.mjs",
+      "lines": [
+        30,
+        52
+      ],
+      "blob": "3686488ba10f9f4192ab2fe0bf955c2ddc1cb4ba"
+    },
+    {
+      "id": "F9",
+      "claim": "The check findings list is built from failed checks, fence_outside, the test ratio and red_at_base entries that did not fail; each finding is Important and the evidence is written to <item>.check.json before the findings.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        96,
+        112
+      ],
+      "blob": "88115cd859e618f57a180893783bd1fe6c5d5e1b"
+    },
+    {
+      "id": "F10",
+      "claim": "The check-evidence schema has red_at_base as an array of {test, failed}; R7 leaves that shape as is, so the schema and its consumers do not change.",
+      "file": "schemas/check-evidence.schema.json",
+      "lines": [
+        41,
+        60
+      ],
+      "blob": "12fd16f280e9c1e3646537a2c87f904228725601"
+    },
+    {
+      "id": "F11",
+      "claim": "The existing check test in s13-backlog builds a temp repo with commands.test 'node' and an item that adds t/sum.test.mjs, which passes at head; it asserts red_at_base [{test: t, failed: true}].",
+      "file": "test/s13-backlog.test.mjs",
+      "lines": [
+        53,
+        118
+      ],
+      "blob": "198b06e48c9c509428637bbb061486ea02aed18d"
+    },
+    {
+      "id": "F12",
+      "claim": "The plan lint test fixture builds a temp git repo with an approved spec and a 3-item plan, and has lint, hit(rule) and mutate helpers.",
+      "file": "test/s4-plan.test.mjs",
+      "lines": [
+        11,
+        49
+      ],
+      "blob": "6eaaf7a1164730fbe2ad040ba7a86903b38ebb44"
+    },
+    {
+      "id": "F13",
+      "claim": "The planner prompt tests read agents/planner.md and assert its rules with regex.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        20,
+        43
+      ],
+      "blob": "97a024788023002bd1fd4b5bdf560a97f1c659d8"
+    },
+    {
+      "id": "F14",
+      "claim": "The workflow fixture uses commands.test 'node --test' and strips NODE_TEST_CONTEXT for the runner; writeItem adds a scenario test that passes at head. A prototype of the head run in check.mjs at base 6c15f32 kept all 262 tests of npm test green, so no workflow test changes.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        22,
+        52
+      ],
+      "blob": "3aec2ab3d78f02d65faca9127868c6f5e8761de6"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/lint-plan.mjs rule P4, each files.create and files.modify entry fails when it ends in '/', holds '*' or '?', or exists on disk as a directory under the repo root, at the pointer /items/<k>/files/create/<j> or /items/<k>/files/modify/<j> of that entry (R1, D2). Brackets and braces stay legal, so app/[id]/page.tsx gets no shape failure (R3, D2). The message names the item id and the entry and says to list the files one by one, for example 'W1 files.create entry assets/fonts/ is a directory or a glob: list the files one by one' (R2). The existing modify path not found and read path checks stay as they are (fact F1). The P4 rule text in baseline/lint-rules.json also names the new check, with no new rule id (D1, fact F3). test/s4-plan.test.mjs gains the S1 test on the existing fixture (fact F12): it creates the lib directory in the temp repo, sets W1 files to the S1 entries and asserts the P4 pointers and messages of both then items.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/lint-plan.mjs",
+          "baseline/lint-rules.json",
+          "test/s4-plan.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              1,
+              30
+            ]
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              104,
+              130
+            ]
+          },
+          {
+            "path": "baseline/lint-rules.json",
+            "lines": [
+              95,
+              105
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F12"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness lint plan P4 failure {rule: 'P4', pointer: '/items/<k>/files/create|modify/<j>', message} for a directory or glob entry"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/s4-plan.test.mjs",
+          "name": "S1: plan lint fails directory and glob entries in files and spares a bracket path",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s4-plan.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "agents/planner.md, in the Items list, gains 1 rule: each files.create and files.modify entry is a file path, never a directory or a glob, and the planner lists the files one by one (R4). The rule names plan lint P4 as its check. test/agents.test.mjs gains the S2 test, which reads agents/planner.md and asserts that sentence with a regex (fact F13).",
+      "covers": [
+        "R4"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/planner.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/planner.md",
+            "lines": [
+              11,
+              30
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              45
+            ]
+          }
+        ],
+        "facts": [
+          "F4",
+          "F13"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/planner.md Items rule: files entries are file paths, never a directory or a glob, listed one by one"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/agents.test.mjs",
+          "name": "S2: planner.md says each files.create and files.modify entry is a file path, never a directory or a glob, listed one by one",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In lib/cmd/check.mjs, the item check (not --final) runs each distinct scenario test path of the item, added or modified, with testOne in the item worktree at head (R5, D4, fact F5). Each run that exits non-zero is an Important finding whose text names the test path, the exit code and the output, with the test path in its files (R6, D3). Red-at-base then runs only for the added scenario tests that exited 0 at head, so a test that failed at head gets no red_at_base entry (R7, D5). The evidence shape and the check-evidence schema do not change (fact F10). The finish audit needs no change (fact F8). The prototype of this change kept npm test green (fact F14). The new test/check-head.test.mjs holds the S3 and S4 tests in 1 file: they build a temp repo like the s13 check test (fact F11) with commands.test 'node', run harness check through the CLI, and read the finding text from .harness/runs/<run>/<item>/check.json and red_at_base from <item>.check.json. S3 adds test/a.test.mjs that imports a missing module. S4 adds test/b.test.mjs that imports a helper the item adds, so it passes at head and fails at base. Both tests sit in 1 file so that red-at-base of this item sees the file fail at base through S3.",
+      "covers": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/check-head.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/check.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs"
+          },
+          {
+            "path": "lib/cmd/audit.mjs",
+            "lines": [
+              20,
+              60
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              1,
+              15
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              53,
+              120
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F14"
+        ],
+        "decisions": [
+          "D3",
+          "D4",
+          "D5"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness check Important finding 'scenario test <path> exited <n> at head <sha>: <output>' with files [<path>] in .harness/runs/<run>/<item>/check.json",
+          "<item>.check.json red_at_base: entries only for added scenario tests that exited 0 at head (schemas/check-evidence.schema.json unchanged)"
+        ],
+        "consumes": [
+          "testOne(c, path, cwd) of lib/cmd/check.mjs"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/check-head.test.mjs",
+          "name": "S3: a scenario test the test command cannot run fails the item check at head",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/check-head.test.mjs",
+          "name": "S4: a scenario test that runs at head keeps red-at-base",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/check-head.test.mjs test/s13-backlog.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "a plan item with files.create ['app/[id]/page.tsx', 'src/{a,b}.ts'] and files.modify ['lib/x.mjs']",
+      "expect": "no P4 shape failure for any of the 3 entries (R3, D2)",
+      "test_in": "W1"
+    },
+    {
+      "input": "an item that modifies an existing scenario test which fails at head",
+      "expect": "an Important finding names the test and red_at_base has no entry for it (R5, R6)",
+      "test_in": "W3"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "W3 runs each scenario test once more at head even when an item check command already runs it; the cost is 1 extra testOne per scenario test path of the item."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-14T13:00:07Z",
+    "sha256": "b70357f1261fe2fcb77cc330e4713f16ad8b0f73c03771f2585d217671b31e70",
+    "by": [
+      "R6.Q1"
+    ]
+  }
+}
