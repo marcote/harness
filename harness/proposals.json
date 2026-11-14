@@ -779,5 +779,18 @@
     "status": "rejected",
     "at": "2026-11-14T12:02:08.508Z",
     "reason": "The self-check already exists: agents/implementer.md:53 has the implementer grep its own diff for catch and give each hit a rethrow, a record or a ponytail: comment (added in 1286ec5, 2026-10-18 18:25 UTC). The catch findings in the evidence all predate it; the 2 P7 findings after it are not catches: an unused import (fence-stop-amend final, lib/cmd/fence.mjs:5) and dead code (broken-plan-fixes final, lib/cmd/retro.mjs:55)."
+  },
+  {
+    "target": "harness",
+    "change": "Add a spec lint, run before the gate, that rejects any files.create or files.modify entry that is a directory or ends in '/' or a glob. Each entry must be a file path. The lint error says to list the files one by one, for example each font file and OFL.txt. Add the same rule to the spec-writer prompt.",
+    "evidence": [
+      "health-data trainer-report-202610121310 gate correction 1: W2 files.create named the directory src/health/report/assets/fonts/ instead of each vendored font file and OFL.txt; the reviewer checks the fence file by file",
+      "lib/cmd/check.mjs:19 the fence is an exact set of paths, so a directory entry leaves every file inside it out of the fence",
+      "schemas/plan.schema.json files.create and files.modify take any non-empty string; lib/lint-plan.mjs has no rule against a directory or glob entry"
+    ],
+    "expected_effect": "Specs stop reaching the gate with a fence that names a directory. The reviewer no longer has to send it back so the fence can be checked file by file.",
+    "id": "gate-trainer-report-202610121310-1.1",
+    "status": "accepted",
+    "at": "2026-11-14T12:09:34.334Z"
   }
 ]

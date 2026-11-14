@@ -1,0 +1,9 @@
+{
+  "id": "gate-trainer-report-202610121310-1.1",
+  "dictation": "Add a plan lint rule that rejects any files.create or files.modify entry that is a directory, ends in '/' or holds a glob. Each entry must be a file path. The lint error names the item and the entry and says to list the files one by one, for example each font file and OFL.txt. Add the same rule to the planner prompt. The proposal named a spec lint and the spec-writer prompt, but files lives in plan.json, which the planner writes. Expected effect: plans stop reaching gate 2 with a fence that names a directory, so no item finds every file of that directory outside its fence after implementing.",
+  "evidence": [
+    "health-data trainer-report-202610121310 gate correction 1: W2 files.create named the directory src/health/report/assets/fonts/ instead of each vendored font file and OFL.txt; the reviewer checks the fence file by file",
+    "lib/cmd/check.mjs:19 the fence is an exact set of paths, so a directory entry leaves every file inside it out of the fence",
+    "schemas/plan.schema.json files.create and files.modify take any non-empty string; lib/lint-plan.mjs has no rule against a directory or glob entry"
+  ]
+}
