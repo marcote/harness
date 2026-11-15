@@ -11,8 +11,8 @@ test('S1: the idea skill resumes a 0-round dir as a new idea', () => {
   assert.match(skill, /branch on its `rounds` list yourself, not on the rounds count of `harness intent card`/);
   // 1: an empty rounds list is a new idea, steps 4 to 9 on the dictation.
   assert.match(skill, /`rounds` is empty: the idea is new\.[^\n]*`dictation` of `intent\.json`[^\n]*steps 4 to 9/);
-  // 2: spec-phase rounds only: point to /harness:spec, append nothing.
-  assert.match(skill, /only spec-phase questions[^\n]*`\/harness:spec <slug>`, append nothing and stop/);
+  // 2: spec-phase rounds only: hand off to spec, append nothing.
+  assert.match(skill, /only spec-phase questions[^\n]*append nothing, then read `\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/spec\/SKILL\.md` and follow it with arguments `<slug>`/);
 });
 
 test('S8: the idea skill text', () => {

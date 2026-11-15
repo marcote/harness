@@ -25,3 +25,14 @@ test('S2: plan hands off to run after gate 2', () => {
   assert.match(lastStep(plan, 8), /read `\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/run\/SKILL\.md` and follow it with arguments `<slug>`, plus the level word of this call/);
   assert.match(lastStep(plan, 8), /says to stop there[^\n]*`\/harness:run <slug>` and stop/);
 });
+
+test('S3: idea hands off to spec', () => {
+  const idea = read('idea');
+  const spec = 'read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<slug>`';
+  // 0: on finish.
+  assert.ok(lastStep(idea, 15).includes(`the idea is ready, then ${spec}`));
+  // 1: an interrupted spec dir.
+  assert.ok(idea.split('\n').find((l) => l.includes('only spec-phase questions')).includes(spec));
+  // 2: no line says spec is the user's call.
+  assert.doesNotMatch(idea, /user's call/);
+});
