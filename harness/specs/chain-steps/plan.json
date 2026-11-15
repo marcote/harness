@@ -1,0 +1,647 @@
+{
+  "spec": {
+    "id": "chain-steps",
+    "sha256": "a22ba98c29293852fc816b8369a02ce61cf52a4463bd552a5d28040fc1e6ba04"
+  },
+  "base": "ae02a0535902dd0b21a7bd7095b9ea84b78f979c",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Spec step 1 stops and points the user to /harness:onboard when harness/constitution.json is missing.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        16,
+        16
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F2",
+      "claim": "Spec step 3 asks, for a not-ready idea, go back to `/harness:idea <slug>` (recommended) or continue.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        24,
+        24
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F3",
+      "claim": "Spec step 14 appends each gate 1 message and runs harness approve spec only on a message that approves; step 15 tells the user the next step is /harness:plan <slug>.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        66,
+        69
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F4",
+      "claim": "Plan step 7 appends each gate 2 message, tells the user to run /harness:spec amend mode then /harness:plan for a spec-only correction, and runs harness approve plan only on a message that approves; step 8 tells the user the next step is /harness:run <slug>.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        31,
+        35
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F5",
+      "claim": "Goal step 1 parses the level word, step 2 reads the spec skill with `<dictation> <level>`, steps 3 and 4 read the plan and run skills by path, and line 17 says to follow those skills with only the overrides.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        12,
+        17
+      ],
+      "blob": "41c5462fbf40ef3ad193c25db27d62e8e58ef061"
+    },
+    {
+      "id": "F6",
+      "claim": "test/goal-skill.test.mjs S3 asserts the goal skill names the spec, plan and run SKILL.md paths in that order (assert 0) plus the recommended-answer, level, fence and stop-class asserts; S10 asserts goal never names skills/idea/SKILL.md.",
+      "file": "test/goal-skill.test.mjs",
+      "lines": [
+        8,
+        35
+      ],
+      "blob": "e131abb40d27c4f5fc76ea1fee6fbf7d86171b88"
+    },
+    {
+      "id": "F7",
+      "claim": "Spec step 2: a last word lite, full or ultra is the level of this call; else the level is the constitution level.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        17,
+        17
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F8",
+      "claim": "Plan step 1: the first word that is not lite, full or ultra is the slug; a level word is the level of this call, else the constitution level.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        16,
+        16
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F9",
+      "claim": "Run step 1: the first word that is not lite, full or ultra is the slug; a level word is the level of this call, else the constitution level.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        16,
+        16
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F10",
+      "claim": "Plan step 2: on harness gate check spec exit 1 it tells the user to run /harness:spec <slug> to finish gate 1 (with the change, when there is one) and stops; a delivered spec is told to be a new /harness:spec.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        17,
+        17
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F11",
+      "claim": "Plan step 5: on a spec gap it tells the user to run /harness:spec <slug> <gap> (amend mode) and then /harness:plan <slug>, and stops.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        26,
+        26
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F12",
+      "claim": "Run step 2: on gate check exit 1 it shows the error and stops, naming /harness:spec <slug> for UNAPPROVED or CHANGED on the spec and /harness:plan <slug> on the plan or SPEC_CHANGED.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        17,
+        17
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F13",
+      "claim": "Run step 4: fence-stop abandon and change-the-plan run harness abandon <run> and tell the user to run /harness:plan <slug> (or /harness:spec <slug> <change> first).",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        24,
+        26
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F14",
+      "claim": "Idea step 1 stops and points the user to /harness:onboard when harness/constitution.json is missing.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        18,
+        18
+      ],
+      "blob": "dd7b0a6bc9a1cc4785a9726856ed38b3432e9ced"
+    },
+    {
+      "id": "F15",
+      "claim": "Idea step 2: a dir whose rounds hold only spec-phase questions is an interrupted spec; the skill points to /harness:spec <slug>, appends nothing and stops. Idea has no levels.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        19,
+        26
+      ],
+      "blob": "dd7b0a6bc9a1cc4785a9726856ed38b3432e9ced"
+    },
+    {
+      "id": "F16",
+      "claim": "Idea step 15: on finish it tells the user the next step is /harness:spec <slug> and says: Do not start it: spec is the user's call.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        86,
+        86
+      ],
+      "blob": "dd7b0a6bc9a1cc4785a9726856ed38b3432e9ced"
+    },
+    {
+      "id": "F17",
+      "claim": "test/idea-skill.test.mjs S1 assert 2 matches /only spec-phase questions[^\\n]*`\\/harness:spec <slug>`, append nothing and stop/.",
+      "file": "test/idea-skill.test.mjs",
+      "lines": [
+        8,
+        16
+      ],
+      "blob": "6e9d36444a804c90283050cf2d8feb828354ffd8"
+    },
+    {
+      "id": "F18",
+      "claim": "test/idea-spec-skill.test.mjs S9 matches /`ready` false[^\\n]*`\\/harness:idea <slug>` \\(recommended\\) or continue/ on spec step 3.",
+      "file": "test/idea-spec-skill.test.mjs",
+      "lines": [
+        8,
+        22
+      ],
+      "blob": "31854cb21c05ad14d307c589f6db8fc7a945c371"
+    },
+    {
+      "id": "F19",
+      "claim": "test/s1-install.test.mjs asserts disable-model-invocation: true in the frontmatter of every skills/*/SKILL.md.",
+      "file": "test/s1-install.test.mjs",
+      "lines": [
+        29,
+        32
+      ],
+      "blob": "a7150fa1bf933df1c2fca554872da4058e49a013"
+    },
+    {
+      "id": "F20",
+      "claim": "test/agents.test.mjs matches run step 4 lines: Class `broken_plan` with files ... name those files and ask fence amendment or abandon; the review bullet with --resolution final and harness abandon <run>.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        130,
+        144
+      ],
+      "blob": "7143f94d739c04bd02a07c9f83d6e64a76076e92"
+    },
+    {
+      "id": "F21",
+      "claim": "Onboard takes a word lite, full or ultra in its arguments as the user's answer for the default level.",
+      "file": "skills/onboard/SKILL.md",
+      "lines": [
+        10,
+        10
+      ],
+      "blob": "b4a30c68bb4dcbd5d7343a498131e69562593278"
+    },
+    {
+      "id": "F22",
+      "claim": "Spec step 3 amend mode: the first word is the slug of a spec dir with no delivered.json and the words after it are the amendment.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        18,
+        19
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F23",
+      "claim": "Goal overrides name gate 1 (spec step 14), plan lint (plan step 5, a spec gap stops goal mode), gate 2 (plan steps 6 and 7), the run call, stops and the final gate.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        19,
+        33
+      ],
+      "blob": "41c5462fbf40ef3ad193c25db27d62e8e58ef061"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In skills/spec/SKILL.md, step 15 becomes the handoff to the plan skill (R1). It runs only after harness approve spec exits 0 on a user message at gate 1, and the step says a handoff never approves a gate (R9, fact F3). With no extra question it reads ${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md and follows it with arguments `<slug>`, plus the level word of this call when step 2 found one; with none, the plan skill takes the constitution level (R5, R6, fact F7). When the approval message also says to stop there, the skill approves, tells the user the next step is `/harness:plan <slug>` and stops (R5). In skills/plan/SKILL.md, step 8 does the same after harness approve plan exits 0 at gate 2: it reads ${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md and follows it with `<slug>` plus the level word of this call when it had one, or names `/harness:run <slug>` and stops when the approval message says to stop (R2, R5, R6, R9, facts F4, F8). Gate 1 and gate 2 keep approving only on a user message (R9). In skills/goal/SKILL.md, steps 3 and 4 that read the plan and run skill files go; step 2 still reads ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md with `<dictation> <level>`, and the text after the steps says the spec skill reaches the plan and run skills through its handoffs and the overrides below apply to them too (R7, D3, fact F5). The Overrides section stays word for word (R7, fact F23). The new test/handoff-skill.test.mjs reads the skill files and asserts the S1 and S2 then items with regex. test/goal-skill.test.mjs gains the S5 test; its S3 test drops assert 0 (the 3 paths in order) and keeps its other asserts (fact F6).",
+      "covers": [
+        "R1",
+        "R2",
+        "R5",
+        "R6",
+        "R7",
+        "R9"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/handoff-skill.test.mjs"
+        ],
+        "modify": [
+          "skills/spec/SKILL.md",
+          "skills/plan/SKILL.md",
+          "skills/goal/SKILL.md",
+          "test/goal-skill.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              14,
+              69
+            ]
+          },
+          {
+            "path": "skills/plan/SKILL.md",
+            "lines": [
+              14,
+              35
+            ]
+          },
+          {
+            "path": "skills/goal/SKILL.md"
+          },
+          {
+            "path": "test/goal-skill.test.mjs"
+          },
+          {
+            "path": "test/idea-spec-skill.test.mjs"
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F23"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/spec/SKILL.md step 15: after gate 1 approves, read ${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md and follow it with `<slug>` [level word]; a stop-there approval names /harness:plan <slug> and stops",
+          "skills/plan/SKILL.md step 8: after gate 2 approves, read ${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md and follow it with `<slug>` [level word]; a stop-there approval names /harness:run <slug> and stops",
+          "skills/goal/SKILL.md steps that read only ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md",
+          "test/handoff-skill.test.mjs with the S1 and S2 tests; W2 and W3 add tests to it"
+        ],
+        "consumes": [
+          "the level-word parsing of spec step 2 and plan step 1 and run step 1"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/handoff-skill.test.mjs",
+          "name": "S1: spec hands off to plan after gate 1",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/handoff-skill.test.mjs",
+          "name": "S2: plan hands off to run after gate 2",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/goal-skill.test.mjs",
+          "name": "S5: goal mode follows the spec skill only and keeps its overrides",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/handoff-skill.test.mjs test/goal-skill.test.mjs test/idea-spec-skill.test.mjs test/agents.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In skills/idea/SKILL.md, step 15 on finish tells the user the idea is ready, then reads ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md and follows it with arguments `<slug>` (R3, fact F16). The sentence that spec is the user's call goes, and no line says it (R3). In step 2, a dir whose rounds hold only spec-phase questions is an interrupted spec: the skill tells the user, appends nothing, then reads ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md and follows it with `<slug>` (R3, fact F15). In step 1, a missing harness/constitution.json reads ${CLAUDE_PLUGIN_ROOT}/skills/onboard/SKILL.md and follows it, instead of pointing the user to /harness:onboard (R4, fact F14). Idea has no levels, so each idea handoff passes the slug only (fact F15). test/handoff-skill.test.mjs gains the S3 test. test/idea-skill.test.mjs S1 assert 2 changes its regex to the new interrupted-spec text and still asserts that nothing is appended (fact F17).",
+      "covers": [
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/idea/SKILL.md",
+          "test/idea-skill.test.mjs",
+          "test/handoff-skill.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/idea/SKILL.md"
+          },
+          {
+            "path": "test/idea-skill.test.mjs"
+          },
+          {
+            "path": "test/handoff-skill.test.mjs"
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              16,
+              26
+            ]
+          }
+        ],
+        "facts": [
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F22"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "skills/idea/SKILL.md steps 1, 2 and 15 hand off to the onboard and spec skills by ${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md",
+          "test/handoff-skill.test.mjs with the S3 test added"
+        ],
+        "consumes": [
+          "test/handoff-skill.test.mjs from W1",
+          "spec skill step 3: a dir with intent.json and no spec.json resumes by `harness intent card`"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/handoff-skill.test.mjs",
+          "name": "S3: idea hands off to spec",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/handoff-skill.test.mjs test/idea-skill.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "Each redirect in the spec, plan and run skills that tells the user to type a /harness command becomes a handoff: it reads ${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md and follows it with the arguments below, plus the level word of this call when it had one (R4, R6, facts F7, F8, F9). Spec step 1: a missing harness/constitution.json hands off to the onboard skill (R4, fact F1). Spec step 3: a not-ready idea keeps its question, go back to the idea skill (recommended) or continue, and go back hands off to the idea skill with `<slug>` (R4, fact F2). Plan step 2: a spec gate check exit 1 shows the error and hands off to the spec skill with `<slug>`, plus the change to make when there is one (R4, fact F10). Plan step 5 on a spec gap and plan step 7 on a spec-only gate correction hand off to the spec skill in amend mode with `<slug> <the gap or change in one line>` (R4, facts F11, F4, F22). The spec gate 1 handoff then reaches the plan skill, so these steps no longer tell the user to run /harness:plan (R4). Run step 2: on gate check exit 1 it shows the error and hands off by its code: UNAPPROVED or CHANGED on the spec to the spec skill, the plan or SPEC_CHANGED to the plan skill, each with `<slug>` (R4, fact F12). Run step 4: after harness abandon for a fence stop or a plan change it hands off to the plan skill with `<slug>`, or to the spec skill in amend mode with `<slug> <change>` when the change needs the spec (R4, fact F13). The run step 4 lines test/agents.test.mjs matches keep their matched text (fact F20). The delivered-spec notes and the proposal dictation notes do not change: they are out of scope. Every SKILL.md keeps disable-model-invocation: true and test/s1-install.test.mjs stays as it is (R8, fact F19). test/handoff-skill.test.mjs gains the S4 test; test/idea-spec-skill.test.mjs S9 changes its not-ready-idea regex to the new handoff text (fact F18).",
+      "covers": [
+        "R4",
+        "R6",
+        "R8"
+      ],
+      "scenarios": [
+        "S4",
+        "S6"
+      ],
+      "depends_on": [
+        "W1",
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/spec/SKILL.md",
+          "skills/plan/SKILL.md",
+          "skills/run/SKILL.md",
+          "test/handoff-skill.test.mjs",
+          "test/idea-spec-skill.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              14,
+              26
+            ]
+          },
+          {
+            "path": "skills/plan/SKILL.md",
+            "lines": [
+              14,
+              35
+            ]
+          },
+          {
+            "path": "skills/run/SKILL.md",
+            "lines": [
+              14,
+              32
+            ]
+          },
+          {
+            "path": "skills/onboard/SKILL.md",
+            "lines": [
+              1,
+              12
+            ]
+          },
+          {
+            "path": "test/handoff-skill.test.mjs"
+          },
+          {
+            "path": "test/idea-spec-skill.test.mjs"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              20,
+              36
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              130,
+              144
+            ]
+          },
+          {
+            "path": "test/s1-install.test.mjs",
+            "lines": [
+              29,
+              32
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F4",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12",
+          "F13",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "F22"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "spec, plan and run SKILL.md redirects as handoffs to ${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md",
+          "test/handoff-skill.test.mjs with the S4 test added"
+        ],
+        "consumes": [
+          "test/handoff-skill.test.mjs from W1 and W2",
+          "skills/spec/SKILL.md step 15 gate 1 handoff to the plan skill from W1"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/handoff-skill.test.mjs",
+          "name": "S4: redirects hand off instead of naming a command",
+          "asserts": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/s1-install.test.mjs",
+          "name": "the plugin installs beside the current stack with no hooks, no settings and no Skill tool",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/handoff-skill.test.mjs test/idea-spec-skill.test.mjs test/agents.test.mjs test/s1-install.test.mjs test/goal-skill.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "a gate 1 message that approves and says to stop there",
+      "expect": "spec runs harness approve spec, names /harness:plan <slug> and stops without reading the plan skill",
+      "test_in": "W1"
+    },
+    {
+      "input": "a goal-mode call with a dictation",
+      "expect": "the plan and run skills are followed once, through the spec and plan handoffs, never again by goal steps",
+      "test_in": "W1"
+    },
+    {
+      "input": "a plan spec gap",
+      "expect": "plan hands off to the spec skill in amend mode and the plan skill is reached through the spec gate 1 handoff, with no command left for the user to type",
+      "test_in": "W3"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "gap",
+      "text": "Goal mode on a project with no harness/constitution.json: today spec step 1 stops there; after R4 it hands off to the onboard skill, and the goal override (each question takes its recommended answer) would then write the constitution with the recommended values and no user answer. The plan keeps the goal overrides unchanged as R7 says, so onboarding would run with auto answers. Options: keep that (no change), or let goal mode stop at a missing constitution, which needs a spec amendment of R7. Recommended: keep, since onboard step 3 already offers each recommended value."
+    },
+    {
+      "kind": "note",
+      "text": "R6 applies to the spec to onboard handoff too: a level word on the /harness:spec call reaches onboard, which takes it as the answer for the default constitution level (onboard argument rule). The idea skill has no level words, so its handoffs pass the slug only."
+    },
+    {
+      "kind": "note",
+      "text": "After a handoff to onboard, the flow does not return to the spec or idea skill: the spec names no return, so the user starts the spec again after onboarding."
+    },
+    {
+      "kind": "note",
+      "text": "The goal override for plan lint still says a spec gap stops goal mode and tells the user as plan step 5 says; after W3 plan step 5 hands off instead, and the override keeps winning in goal mode, so goal mode still stops on a spec gap (R7 keeps the overrides unchanged)."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-15T14:25:26Z",
+    "sha256": "02c2599d49e35b3fe09590d938404c4b1cf0f47e309096ad30b8a6427d67cbef",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}

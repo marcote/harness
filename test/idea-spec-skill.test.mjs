@@ -11,7 +11,7 @@ test('S9: the spec skill continues an idea', () => {
   assert.match(skill, /`discarded\.json`[^\n]*do not continue it/);
   assert.match(skill, /harness intent card <dir>/);
   assert.match(skill, /`ready` true[^\n]*Continue it without a question/);
-  assert.match(skill, /`ready` false[^\n]*`\/harness:idea <slug>` \(recommended\) or continue/);
+  assert.match(skill, /`ready` false[^\n]*go back to the idea skill \(recommended\) or continue/);
   assert.match(skill, /argument-hint: "[^"\n]*idea slug/);
   // 1: step 6 skips the memory entries an idea-phase question names; step 7 does not re-ask.
   assert.match(skill, /except each entry whose id appears in the `q` text of an idea-phase question/);

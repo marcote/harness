@@ -11,10 +11,8 @@ Goal mode: one dictation goes through spec, plan and run in this session, with 1
 
 1. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level` of `harness/constitution.json`. The rest is the dictation, or the slug of a ready idea; it goes to spec step 2 as it is.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<dictation> <level>`.
-3. Read `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md` and follow it with arguments `<slug> <level>`, where `<slug>` is the slug step 2 approved.
-4. Read `${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md` and follow it with arguments `<slug> <level>`.
 
-Follow those skills as written, with only the overrides below. Their steps are not copied here: on any conflict their text holds, except where an override names the step.
+The spec skill reaches the plan and run skills through its handoffs, so the overrides below apply to them too. Follow them as written, with only the overrides below. Their steps are not copied here: on any conflict their text holds, except where an override names the step.
 
 ## Overrides
 
@@ -22,7 +20,7 @@ Follow those skills as written, with only the overrides below. Their steps are n
 - Idea (spec step 3): goal mode never runs `/harness:idea`, which is always interactive, and never reads its skill file. A ready idea (`rounds` above 0 and `ready` true) continues with no question. A not-ready idea stops goal mode: show the open items of its card (the ids in `assumptions.ids` and `challenges.ids`) and wait, with no auto answer.
 - Grilling (spec step 4 and step 7): build rounds until the frontier is empty, whatever `grilling[<level>].rounds` says. Each question of a round takes its recommended answer, appended with `--auto`.
 - Gate 1 (spec step 14): the auto message approves. Run `harness approve spec <dir> --by <round id of that auto message>`.
-- Plan lint (plan step 5): a P15 failure takes split. After 3 failed passes, each question takes its recommended answer. A spec gap stops goal mode: tell the user as plan step 5 says and wait.
+- Plan lint (plan step 5): a P15 failure takes split. After 3 failed passes, each question takes its recommended answer. A spec gap stops goal mode: show the failures and wait.
 - Gate 2 (plan step 6 and step 7): each flagged token estimate takes split, a gate correction. A plan flag of kind `conflict` takes the answer that follows its requirement: rerun the planner with that answer. A plan flag of kind `gap` stops goal mode: ask the user and wait. Then the auto message approves: run `harness approve plan <dir> --by <ids>` with the auto approval round id plus each plan-phase round id.
 - Pending proposals (gate 1, gate 2, run step 8): list them and leave them pending. Goal mode never accepts or rejects one.
 - Uncommitted files (run step 3): files outside `harness/` stop goal mode: ask the user to commit or stash them and wait.

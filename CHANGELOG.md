@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.9 (2026-11-15)
+
+Friction found in real use: after every gate you had to type the next `/harness:` command yourself. 278 tests.
+
+### Changed
+
+- Approving gate 1 continues into the plan, and approving gate 2 into the run, in the same session. The skill reads the
+  next skill's `SKILL.md` by path and follows it with the slug and the call's level word. An approval that says to stop
+  there stops after approving and names the next command.
+- Finishing an idea continues into the spec. The redirects also continue on their own: a missing constitution goes to
+  onboard, an unapproved spec goes to spec, a plan spec gap goes to spec amend mode and then plan, and a run abandon goes
+  to plan.
+- Goal mode follows only the spec skill and reaches plan and run through the same handoffs. Its overrides are unchanged.
+- Every skill keeps `disable-model-invocation: true`: no harness skill description reaches the model, and a chain always
+  starts from a command or a gate approval you typed.
+
 ## 0.5.8 (2026-11-14)
 
 Bugs found in real use: a run summary printed "merged: none" for a run that merged, and tokens-growth kept the old
