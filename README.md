@@ -52,9 +52,10 @@ claude            # start Claude Code in auto permission mode
 ```
 /harness:onboard
 /harness:spec add a stats command that prints min, max and mean of each numeric CSV column as JSON
-/harness:plan stats
-/harness:run stats
 ```
+
+Approve gate 1 and the plan starts; approve gate 2 and the run starts, in the same session. Approve and say you will
+continue later, and it stops there: `/harness:plan stats` or `/harness:run stats` picks up from that point.
 
 Not sure the idea is worth building yet? Start with `/harness:idea <idea>`. It asks whether to build it and which
 version, one decision at a time, and gives each load-bearing assumption a destination: research it, accept the risk, or
@@ -86,13 +87,13 @@ becomes a citable source.
 `spec.html` (the image above). The map shows each outcome you asked for, the scenarios that prove it and the
 requirements behind them. An outcome no scenario reaches is highlighted. You approve, or say what to change.
 
-**4. Gate 2.** `/harness:plan` starts a planner with fresh context. It writes `plan.json`: work items with file fences,
+**4. Gate 2.** Right after gate 1 (or `/harness:plan`), harness starts a planner with fresh context. It writes `plan.json`: work items with file fences,
 interfaces, acceptance tests per scenario, checks, model and tier. Wherever the plan departs from a requirement or the
 spec leaves a gap, it says so in `flags`, and `plan.html` shows those first, above the waves:
 
 <p align="center"><img src="docs/img/plan-waves.png" width="760" alt="Gate 2: the plan waves, with the critical path highlighted"></p>
 
-**5. Run.** `/harness:run` builds it. You get `report.html` with every item, ruling, deviation, deferred idea, retro
+**5. Run.** Right after gate 2 (or `/harness:run`), harness builds it. You get `report.html` with every item, ruling, deviation, deferred idea, retro
 signal and token count, and the trunk fast-forwards to the reviewed result.
 
 ## What a run does
@@ -198,12 +199,12 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 | `bin/`, `lib/` | the `harness` CLI: `lib/cmd/<command>.mjs` per command, stdlib only |
 | `schemas/`, `baseline/` | JSON Schemas, lint rules, levels, retro patterns, baseline constitution |
 | `specs/harness/` | the bootstrap intent, spec and plan of harness (October 2026) |
-| `harness/specs/` | every later change to harness, each built with harness itself: 23 delivered specs, 1 discarded idea |
+| `harness/specs/` | every later change to harness, each built with harness itself: 28 delivered specs, 2 discarded ideas |
 | `test/` | `npm test` (node:test, no dependencies) |
 
 ## Status
 
-Version 0.5.8. Validated by 34 live runs and 4 review rounds, with 273 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.9. Validated by 35 live runs and 4 review rounds, with 278 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Feature freeze since 0.5.3: the next releases fix bugs found in real use, each with a failing test first. New ideas go
 to `harness/memory/` as `later` entries with their "add when" condition.
