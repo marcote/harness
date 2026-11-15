@@ -1,0 +1,409 @@
+{
+  "id": "chain-steps",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Claude moves to the next harness skill itself, so the user never types /harness:spec, /harness:plan or /harness:run to continue.",
+    "source": {
+      "quote": "me obliga a yo tipear \"harnes:spec o harness:run \" cuando es algo que claude podria hacerlo pero no puedo"
+    }
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "A handoff reads the next skill file by path and follows it in the same session, as goal mode does. Every harness skill keeps disable-model-invocation: true.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "After a gate approves, the skill hands off with no extra question. An approval message that says to stop there approves, names the next command and stops.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "Goal mode reads and follows only skills/spec/SKILL.md. It reaches plan and run through the handoffs, and its overrides stay as they are.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "supersedes": [
+        "auto-goal:D2"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Spec, plan and run handed off in 1 session fit its context, as goal mode already does.",
+      "risk": "The session compacts mid-flow and loses gate or run state.",
+      "signal": "A session that chains spec, plan and run compacts before the run summary."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Every harness skill has disable-model-invocation: true, so Claude cannot start one with the Skill tool.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        4,
+        4
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F2",
+      "claim": "The install test asserts disable-model-invocation: true on every skill so no harness skill description reaches the model.",
+      "file": "test/s1-install.test.mjs",
+      "lines": [
+        29,
+        32
+      ],
+      "blob": "a7150fa1bf933df1c2fca554872da4058e49a013"
+    },
+    {
+      "id": "F3",
+      "claim": "The spec skill ends by telling the user the next step is /harness:plan <slug>.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        69,
+        69
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    },
+    {
+      "id": "F4",
+      "claim": "The plan skill ends by telling the user the next step is /harness:run <slug>.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        35,
+        35
+      ],
+      "blob": "408722dd3634f45f17ffa98ab38704e2a1bb809f"
+    },
+    {
+      "id": "F5",
+      "claim": "The idea skill, on finish, tells the user the next step is /harness:spec <slug> and does not start it.",
+      "file": "skills/idea/SKILL.md",
+      "lines": [
+        86,
+        86
+      ],
+      "blob": "dd7b0a6bc9a1cc4785a9726856ed38b3432e9ced"
+    },
+    {
+      "id": "F6",
+      "claim": "Goal mode reads skills/spec, skills/plan and skills/run SKILL.md by path and follows them in order.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        13,
+        15
+      ],
+      "blob": "41c5462fbf40ef3ad193c25db27d62e8e58ef061"
+    },
+    {
+      "id": "F7",
+      "claim": "On a delivered spec, plan and run tell the user that a change is a new /harness:spec, which needs a dictation the user has not given.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        17,
+        17
+      ],
+      "blob": "923304bd23cdd41c485c85c3471d5691236455d4"
+    },
+    {
+      "id": "F8",
+      "claim": "An accepted proposal prints a dictation for /harness:spec in the harness repo, which is another repo than the session's.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        64,
+        64
+      ],
+      "blob": "bc094e516749338f719d27d1b71869d2001a40dd"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness skill files (skills/*/SKILL.md)"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Spec hands off to plan after gate 1",
+      "surface": "U1",
+      "given": [
+        "skills/spec/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "gate 1 still approves only on a user message",
+        "after approve, the last step reads ${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md and follows it with the slug and the level word of this call when it had one",
+        "an approval message that says to stop names /harness:plan <slug> and stops"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Plan hands off to run after gate 2",
+      "surface": "U1",
+      "given": [
+        "skills/plan/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "gate 2 still approves only on a user message",
+        "after approve, the last step reads ${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md and follows it with the slug and the level word of this call when it had one",
+        "an approval message that says to stop names /harness:run <slug> and stops"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Idea hands off to spec",
+      "surface": "U1",
+      "given": [
+        "skills/idea/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "on finish, the skill reads ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md and follows it with the slug",
+        "an interrupted spec dir hands off to the spec skill with its slug",
+        "no line says spec is the user's call"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Redirects hand off instead of naming a command",
+      "surface": "U1",
+      "given": [
+        "skills/spec/SKILL.md",
+        "skills/idea/SKILL.md",
+        "skills/plan/SKILL.md",
+        "skills/run/SKILL.md"
+      ],
+      "when": "a test reads them",
+      "then": [
+        "a missing constitution hands off to the onboard skill",
+        "a not-ready idea the user sends back hands off to the idea skill",
+        "plan with an unapproved or changed spec hands off to the spec skill",
+        "a plan spec gap or a spec-only gate correction hands off to the spec skill in amend mode, then to the plan skill",
+        "a run gate-check failure hands off to the spec or plan skill its code names",
+        "after harness abandon for a plan change or a fence stop, run hands off to the plan skill"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Goal mode follows spec only",
+      "surface": "U1",
+      "given": [
+        "skills/goal/SKILL.md"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "its steps read skills/spec/SKILL.md and do not read skills/plan or skills/run SKILL.md",
+        "its overrides still name gate 1, gate 2 and the final gate"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "No skill becomes model-invocable",
+      "surface": "U1",
+      "given": [
+        "skills/*/SKILL.md"
+      ],
+      "when": "test/s1-install.test.mjs runs",
+      "then": [
+        "every skill still has disable-model-invocation: true"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "skill",
+      "text": "After gate 1 approves, the spec skill reads ${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md and follows it with the slug, instead of telling the user to type /harness:plan.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R2",
+      "area": "skill",
+      "text": "After gate 2 approves, the plan skill reads ${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md and follows it with the slug, instead of telling the user to type /harness:run.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R3",
+      "area": "skill",
+      "text": "When the user finishes an idea, and when the idea skill finds an interrupted spec, it reads ${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md and follows it with the slug.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R4",
+      "area": "skill",
+      "text": "Each redirect that tells the user to type a /harness command hands off to that skill instead. The redirects: missing constitution to onboard; a not-ready idea sent back to idea; an unapproved or changed spec to spec. Also: a plan spec gap or spec-only gate correction to spec amend mode, then plan; a run gate-check failure to spec or plan by its code; run abandon for a plan change or fence stop to plan.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R5",
+      "area": "skill",
+      "text": "A handoff after a gate starts with no extra question. When the approval message says to stop there, the skill approves, names the next command and stops.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R6",
+      "area": "skill",
+      "text": "A handoff passes the level word of the current call to the next skill when the call had one. With none, the next skill takes the constitution level.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R7",
+      "area": "skill",
+      "text": "Goal mode reads and follows only skills/spec/SKILL.md and drops its steps that read the plan and run skills; its overrides stay unchanged.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "priority": "must",
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R8",
+      "area": "skill",
+      "text": "Every harness skill keeps disable-model-invocation: true, and test/s1-install.test.mjs keeps asserting it.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "priority": "must",
+      "guard": true,
+      "serves": [
+        "O1"
+      ]
+    },
+    {
+      "id": "R9",
+      "area": "skill",
+      "text": "Gate 1 and gate 2 still approve only on a user message; a handoff never approves a gate.",
+      "source": {
+        "quote": "los gates de revison tienen sentido"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "priority": "must",
+      "guard": true,
+      "serves": [
+        "O2"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A handoff from a delivered spec to a new spec: the change needs a dictation the user has not given.",
+      "source": {
+        "fact": "F7"
+      }
+    },
+    {
+      "text": "A handoff for a proposal dictation meant for /harness:spec in the harness repo.",
+      "source": {
+        "fact": "F8"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-15T14:19:52Z",
+    "sha256": "a22ba98c29293852fc816b8369a02ce61cf52a4463bd552a5d28040fc1e6ba04",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The user never types a /harness command to continue the flow.",
+      "source": {
+        "quote": "pero esto son pasos completamente evitables."
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The review gates still wait for the user.",
+      "source": {
+        "quote": "los gates de revison tienen sentido"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "podemos revisar eso."
+    }
+  ]
+}

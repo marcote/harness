@@ -1,0 +1,26 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "chain-steps",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [
+    "test/handoff-skill.test.mjs",
+    "skills/spec/SKILL.md",
+    "skills/plan/SKILL.md",
+    "skills/goal/SKILL.md",
+    "test/goal-skill.test.mjs",
+    "skills/idea/SKILL.md",
+    "test/idea-skill.test.mjs",
+    "skills/run/SKILL.md",
+    "test/idea-spec-skill.test.mjs",
+    "test/s1-install.test.mjs"
+  ],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "chain-steps"
+  },
+  "id": "decision-6ea93ae2"
+}
