@@ -11,10 +11,8 @@ Goal mode: one dictation goes through spec, plan and run in this session, with 1
 
 1. Arguments: `$ARGUMENTS`. A last word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level` of `harness/constitution.json`. The rest is the dictation, or the slug of a ready idea; it goes to spec step 2 as it is.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<dictation> <level>`.
-3. Read `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md` and follow it with arguments `<slug> <level>`, where `<slug>` is the slug step 2 approved.
-4. Read `${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md` and follow it with arguments `<slug> <level>`.
 
-Follow those skills as written, with only the overrides below. Their steps are not copied here: on any conflict their text holds, except where an override names the step.
+The spec skill reaches the plan and run skills through its handoffs, so the overrides below apply to them too. Follow them as written, with only the overrides below. Their steps are not copied here: on any conflict their text holds, except where an override names the step.
 
 ## Overrides
 

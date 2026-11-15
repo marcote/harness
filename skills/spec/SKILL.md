@@ -66,4 +66,4 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 14. Append each user message at the gate verbatim with `harness intent append <dir> --phase spec --q "Gate 1" --answer-file <file with the message>`.
     - A message that asks for any change to the spec is a gate correction: append its text to the array in `.harness/specs/<slug>/corrections.json`, apply the change and go back to step 10.
     - A message that approves: run `harness approve spec <dir> --by <round id of that message>`. Show its result. On exit 1, show the error and data and fix the spec with the user.
-15. Tell the user the next step is `/harness:plan <slug>`.
+15. Hand off to the plan skill. Only the approve in step 14, run on a user message at gate 1, leads here; a handoff never approves a gate. With no extra question, read `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md` and follow it with arguments `<slug>`, plus the level word of this call when step 2 found one (with none, the plan skill takes the constitution level). When the approval message also says to stop there, tell the user the next step is `/harness:plan <slug>` and stop.

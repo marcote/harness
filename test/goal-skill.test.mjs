@@ -5,12 +5,8 @@ import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
 
-test('S3: the goal skill follows the spec, plan and run skills in order with its overrides', () => {
+test('S3: the goal skill follows its overrides', () => {
   const skill = readFileSync(join(ROOT, 'skills/goal/SKILL.md'), 'utf8');
-  // 0: the 3 skills by path, in order.
-  const at = ['skills/spec/SKILL.md', 'skills/plan/SKILL.md', 'skills/run/SKILL.md'].map((p) => skill.indexOf(`\${CLAUDE_PLUGIN_ROOT}/${p}`));
-  assert.ok(at.every((i) => i >= 0), 'names the 3 skill paths');
-  assert.ok(at[0] < at[1] && at[1] < at[2], 'in order spec, plan, run');
   // 1: the recommended answer, recorded with --auto.
   assert.match(skill, /recommended answer/);
   assert.match(skill, /harness intent append [^\n]*--auto/);
@@ -40,4 +36,15 @@ test('S2: plan step 6 lists a note without asking and the goal skill stops on a 
   assert.match(plan, /a `note` needs none, so list it without asking/);
   assert.match(goal, /kind `gap` stops goal mode/);
   assert.match(goal, /kind `note` does not stop goal mode/);
+});
+
+test('S5: goal mode follows the spec skill only and keeps its overrides', () => {
+  const goal = readFileSync(join(ROOT, 'skills/goal/SKILL.md'), 'utf8');
+  // 0: reads the spec skill, not the plan or run skill.
+  assert.match(goal, /\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/spec\/SKILL\.md/);
+  assert.doesNotMatch(goal, /skills\/(plan|run)\/SKILL\.md/);
+  // 1: overrides still name gate 1, gate 2 and the final gate.
+  assert.match(goal, /- Gate 1 \(spec step 14\)/);
+  assert.match(goal, /- Gate 2 \(plan step 6 and step 7\)/);
+  assert.match(goal, /- Final gate \(run step 4/);
 });
