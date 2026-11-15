@@ -15,7 +15,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 
 ## Setup
 
-1. Stop and point the user to `/harness:onboard` when `harness/constitution.json` is missing.
+1. When `harness/constitution.json` is missing, read `${CLAUDE_PLUGIN_ROOT}/skills/onboard/SKILL.md` and follow it.
 2. Arguments: `$ARGUMENTS`. Idea has no levels: a word `lite`, `full` or `ultra` is part of the idea text, like any other word. Read the arguments as 1 of 4 entry points:
    - Free text: the idea is the text. When it is empty, ask the user for the idea.
    - A memory entry id: run `harness memory show <id>` and use its `dictation` as the idea, its `evidence` as starting facts, and its `files` (when present) as the files to read first.
@@ -23,7 +23,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    - The slug of an open idea: the first word is the slug of a dir `harness/specs/<slug>` with an `intent.json`, no `spec.json` and no `discarded.json`. That dir is the idea dir: skip `intent init`. Read its `intent.json` with the Read tool and branch on its `rounds` list yourself, not on the rounds count of `harness intent card`:
      - `rounds` is empty: the idea is new. Use the `dictation` of `intent.json` as the idea and run steps 4 to 9 on it.
      - Some question has `phase` idea: Resume it: run `harness intent card <dir>` and go on from its open items (`assumptions.ids`, `challenges.ids`, `ready`) by steps 12 to 15, with no new dictation.
-     - Rounds hold only spec-phase questions: the dir is an interrupted spec. Tell the user, point to `/harness:spec <slug>`, append nothing and stop.
+     - Rounds hold only spec-phase questions: the dir is an interrupted spec. Tell the user, append nothing, then read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<slug>`.
    - A discarded slug: the dir has a `discarded.json`. Refuse it: read the file, tell the user the idea was discarded with its `reason` and `at`, and stop. Do not continue it and do not run `harness intent init` over it.
 3. A new idea: pick a short kebab-case slug. The idea dir is `harness/specs/<slug>`. Run `harness intent init harness/specs/<slug> --dictation-file <file>` with the idea verbatim in that file.
 
@@ -83,7 +83,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 
 ## Finish
 
-15. When the card says `ready: true` after a challenger pass (its challenges all answered, or a pass with no challenge), ask the user: another pass (step 13) or finish (recommended when the pass found nothing new). On finish, tell the user the idea is ready and the next step is `/harness:spec <slug>`. Do not start it: spec is the user's call.
+15. When the card says `ready: true` after a challenger pass (its challenges all answered, or a pass with no challenge), ask the user: another pass (step 13) or finish (recommended when the pass found nothing new). On finish, tell the user the idea is ready, then read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<slug>`.
 
 ## Discard
 
