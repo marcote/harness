@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger chain-steps-202611151425/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "chain-steps-202611151425",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "skills/goal/SKILL.md:23 The plan lint override still says a spec gap stops goal mode and to 'tell the user as plan step 5 says'. Plan step 5 now hands off to spec amend mode and no longer tells the user anything. The override wins because it names step 5, but the text it points to is gone. Reword it to 'show the failures and wait'.",
+  "files": [
+    "skills/goal/SKILL.md"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-a4ec1884"
+}

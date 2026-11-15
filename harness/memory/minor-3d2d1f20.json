@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger chain-steps-202611151425/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "chain-steps-202611151425",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "skills/spec/SKILL.md:24 The not-ready-idea handoff passes the spec call's level word to the idea skill. The idea skill has no levels and treats lite, full or ultra as idea text (skills/idea/SKILL.md step 2). The slug entry ignores the rest today, but the word should not go to idea. Drop 'plus the level word of this call when it had one' here.",
+  "files": [
+    "skills/spec/SKILL.md"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-3d2d1f20"
+}
