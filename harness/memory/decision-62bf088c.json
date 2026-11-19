@@ -1,0 +1,25 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "merge-verify-always",
+    "ref": "D4"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/merge.mjs",
+    "test/merge-verify.test.mjs",
+    "lib/cmd/retro.mjs",
+    "baseline/retro-patterns.json",
+    "test/s12-retro.test.mjs",
+    "test/verify-budget-docs.test.mjs",
+    "agents/proposer.md",
+    "agents/implementer.md",
+    "README.md"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "merge-verify-always"
+  },
+  "id": "decision-62bf088c"
+}

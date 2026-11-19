@@ -1,0 +1,537 @@
+{
+  "spec": {
+    "id": "merge-verify-always",
+    "sha256": "c3215ccc1a297d476196e35131dcf66e9a030b3ecc17eb56e2d0c77987935d52"
+  },
+  "base": "4ef20f680292ec52605e176ee1a5ff4e2a931cfe",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness merge leaves out commands.verify when the last verify-seconds lesson of this run is over merge.verify_max_seconds, and a merge without verify takes no new measure, so one slow measure covers the rest of the run.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        59,
+        79
+      ],
+      "blob": "6a4a156f41690ce2fc7e29bbf1a200b7bed4c7a1"
+    },
+    {
+      "id": "F2",
+      "claim": "A verify that runs writes a verify-seconds lesson with crossed false and threshold equal to merge.verify_max_seconds, whatever its seconds.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        64,
+        79
+      ],
+      "blob": "6a4a156f41690ce2fc7e29bbf1a200b7bed4c7a1"
+    },
+    {
+      "id": "F3",
+      "claim": "The retro adds signal verify-skipped-merges for each run with verify-skipped lessons and verify-seconds for a +50% jump over the last 5 earlier runs above floor_seconds.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        104,
+        124
+      ],
+      "blob": "a198ff70dd1e1ee7281e191ce494ee8780224e75"
+    },
+    {
+      "id": "F4",
+      "claim": "The verify-seconds and verify-skipped patterns both offer raising merge.verify_max_seconds in their proposal text.",
+      "file": "baseline/retro-patterns.json",
+      "lines": [
+        94,
+        108
+      ],
+      "blob": "374d9af0c62686506fd3f400539fbc9a8c6381ba"
+    },
+    {
+      "id": "F5",
+      "claim": "The README merge paragraph says a verify slower than merge.verify_max_seconds waits for the end.",
+      "file": "README.md",
+      "lines": [
+        126,
+        128
+      ],
+      "blob": "4f28268c8534b9fb3bf0e6c197b16ea8965d6d07"
+    },
+    {
+      "id": "F6",
+      "claim": "test/merge-verify.test.mjs S2 asserts that the second merge of a run leaves verify out after a measure over the maximum.",
+      "file": "test/merge-verify.test.mjs",
+      "lines": [
+        34,
+        40
+      ],
+      "blob": "df9cb6457cf6e37f9c9ad615937d8f8079d95d1e"
+    },
+    {
+      "id": "F7",
+      "claim": "The proposer prompt gives `set merge.verify_max_seconds = 90` as its example of a project change.",
+      "file": "agents/proposer.md",
+      "lines": [
+        15,
+        15
+      ],
+      "blob": "85af648273ccee15d042df5cefd887ca294354f7"
+    },
+    {
+      "id": "F8",
+      "claim": "The implementer prompt has a tests section that asks for one acceptance test per scenario through the real surface and red before green.",
+      "file": "agents/implementer.md",
+      "lines": [
+        45,
+        47
+      ],
+      "blob": "78479d03367fde328c34a456a8f16fa13f2f17a6"
+    },
+    {
+      "id": "F9",
+      "claim": "The retro reads its patterns from the plugin's baseline/retro-patterns.json, so an onboarded repo gets a pattern change with the plugin release.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        17,
+        17
+      ],
+      "blob": "a198ff70dd1e1ee7281e191ce494ee8780224e75"
+    },
+    {
+      "id": "F10",
+      "claim": "sh() runs a command with spawnSync and no timeout option, so a check or verify runs to its end at any duration.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        66,
+        71
+      ],
+      "blob": "6ef39e12fac886eb8407fea1a60988700bc8930d"
+    },
+    {
+      "id": "F11",
+      "claim": "In harness merge, revert() resets the spec branch to the head before the merge and returns failed() with merged false, and a failed item check or verify returns through it; the CLI exits 1 on that result.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        49,
+        58
+      ],
+      "blob": "6a4a156f41690ce2fc7e29bbf1a200b7bed4c7a1"
+    },
+    {
+      "id": "F12",
+      "claim": "retro add(key, id, value, evidence) takes the threshold from the pattern id in baseline/retro-patterns.json (doubled after a rejected proposal for the key), sets crossed to value >= threshold and adds evidence only when it is non-empty.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        63,
+        67
+      ],
+      "blob": "a198ff70dd1e1ee7281e191ce494ee8780224e75"
+    },
+    {
+      "id": "F13",
+      "claim": "test/s12-retro.test.mjs 'retro flags a verify-seconds jump ...' seeds a merge-d-W1 verify-skipped lesson and asserts a crossed verify-skipped-merges signal for run d.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        99,
+        114
+      ],
+      "blob": "c7cbb92325a73d6ddbf05be34d0498407082fb0f"
+    },
+    {
+      "id": "F14",
+      "claim": "test/s12-retro.test.mjs 'verify signals compare with earlier runs only and verify-skipped goes through the pattern' seeds merge-c-W2 verify-skipped and asserts verify-skipped-merges value 1, threshold 1, crossed true, evidence merge-c-W2.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        248,
+        258
+      ],
+      "blob": "c7cbb92325a73d6ddbf05be34d0498407082fb0f"
+    },
+    {
+      "id": "F15",
+      "claim": "test/merge-verify.test.mjs builds a temp git repo with a constitution of commands.verify and merge.verify_max_seconds, a plan with items W1 and W2 begun from harness/s, and runs harness merge r1 <item> through bin/harness.mjs; its cli helper asserts exit 0.",
+      "file": "test/merge-verify.test.mjs",
+      "lines": [
+        8,
+        27
+      ],
+      "blob": "df9cb6457cf6e37f9c9ad615937d8f8079d95d1e"
+    },
+    {
+      "id": "F16",
+      "claim": "test/agents.test.mjs reads agents/implementer.md by path and asserts prompt lines with includes and regex.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        107,
+        116
+      ],
+      "blob": "7143f94d739c04bd02a07c9f83d6e64a76076e92"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/cmd/merge.mjs, every merge runs commands.verify on the spec branch after the item checks when the constitution names it (R1, D1, fact F1). The lessons.jsonl read goes: the parse helper, the lessons read, the mine filter, the last measure and the verify-skipped branch with its ponytail comments go, and readFileSync leaves the import when nothing else uses it (R2, R6). The budget stays read from merge.verify_max_seconds with default 60 (R13, D3). A verify that passes writes its verify-seconds lesson with value the seconds, max and threshold the budget, and crossed true when the seconds are over the budget, else false (R3, fact F2). The merge output keeps verify {seconds, max} and never has a skipped field (R6). A failed verify still returns through revert(), which resets the spec branch to its head before the merge and exits 1 with merged false (R4, fact F11). Verify keeps running through sh(), which has no timeout, and nothing returns BLOCKED for duration (R5, D2, fact F10). The comment above the verify block says every merge runs verify and the budget only marks the lesson crossed for the retro. test/merge-verify.test.mjs replaces its S1 and S2 tests with the S1, S2 and S3 tests of this spec on the existing fixture; the fixture gets a way to run a merge that exits 1 for S3 and reads the spec branch head before and after (fact F15).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R13"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "test/merge-verify.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "test/merge-verify.test.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              60,
+              72
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F6",
+          "F10",
+          "F11",
+          "F15"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness merge output verify {seconds, max} on every merge with commands.verify, never skipped (schemas/lesson.schema.json for the lesson line)",
+          "lessons.jsonl line {run: merge-<run>-<item>, at, signals: [{signal: verify-seconds, value: seconds, max, threshold: max, crossed: seconds > max}]}"
+        ],
+        "consumes": [
+          "sh() of lib/git-run.mjs",
+          "constitution merge.verify_max_seconds"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/merge-verify.test.mjs",
+          "name": "S1: every merge runs verify after a measure over the verify budget",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/merge-verify.test.mjs",
+          "name": "S2: a passing verify over the verify budget merges with a crossed lesson",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/merge-verify.test.mjs",
+          "name": "S3: a failed verify resets the spec branch",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/merge-verify.test.mjs test/s10-merge-fail.test.mjs test/no-empty-catch.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In baseline/retro-patterns.json, a verify-slow pattern replaces the verify-skipped pattern, with signal text 'Merges whose verify took longer than the verify budget', threshold_text '1 merge over the verify budget in a run' and threshold 1 (R7, fact F9). Its proposal asks to make the suite fast by running the verify command in parallel, removing real sleeps and network calls from tests, or splitting slow tests, and names neither merge.verify_max_seconds nor the word raise (R8, R14, D4). The verify-seconds pattern keeps threshold 50 and floor_seconds 10; its threshold_text drops the 'or verify-skipped once' part and its proposal drops raising merge.verify_max_seconds and names no 'raise' (R9, fact F4). In lib/cmd/retro.mjs, the verify-skipped-merges block goes: retro adds signal verify-slow through add('verify-slow', 'verify-slow', n, ids), where ids are the runs of this run's merge lessons (run merge-<run>-<item>) that hold a verify-seconds signal with crossed true, and only when n is at least 1, as the old block did (R7, facts F3, F12). Old verify-skipped lessons give no signal and lessons.jsonl lines are never rewritten (R6). The comment above the block says verify-slow counts merges over the budget. In test/s12-retro.test.mjs the two existing tests drop their verify-skipped seeds and asserts and keep their verify-seconds asserts (facts F13, F14); the file gains the S4 and S5 tests.",
+      "covers": [
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R14"
+      ],
+      "scenarios": [
+        "S4",
+        "S5"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/retro.mjs",
+          "baseline/retro-patterns.json",
+          "test/s12-retro.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/retro.mjs",
+            "lines": [
+              1,
+              125
+            ]
+          },
+          {
+            "path": "baseline/retro-patterns.json"
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              95,
+              115
+            ]
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              245,
+              262
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F9",
+          "F12",
+          "F13",
+          "F14"
+        ],
+        "decisions": [
+          "D1",
+          "D4"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "retro signal {signal: verify-slow, value, threshold, crossed, evidence: [merge-<run>-<item>]} in retro.json",
+          "baseline/retro-patterns.json pattern verify-slow"
+        ],
+        "consumes": [
+          "lessons.jsonl verify-seconds lesson with crossed true when over the budget (written by harness merge after W1; tests seed it)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S4",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S4: the retro flags a merge over the verify budget as verify-slow",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S5",
+          "path": "test/s12-retro.test.mjs",
+          "name": "S5: the verify patterns ask for a faster suite, never a larger budget",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s12-retro.test.mjs test/tokens-item.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "agents/proposer.md gets 1 line: never propose raising merge.verify_max_seconds for the verify-slow pattern; propose a faster suite instead (R10, D4, fact F7). agents/implementer.md gets 1 bullet in its Tests section: a test never sleeps real time or reaches the network; it patches the clock, the sleep or the client instead (R11, D5, fact F8). In README.md the merge bullet says every merge runs the item's checks and `commands.verify` on the spec branch, and `merge.verify_max_seconds` is the verify budget, a speed signal for the retro: a merge over it still merges and the retro proposes a faster suite; the text 'waits for the end' goes, and the finish sentence stays (R12, D3, fact F5). The new test/verify-budget-docs.test.mjs reads the files: S6 asserts implementer.md names real sleeps, the network and patching the clock, the sleep or the client, and proposer.md says never to propose raising merge.verify_max_seconds for verify-slow; S7 takes the README bullet that starts with '**A failed check undoes the merge.**' up to the next bullet and asserts it contains 'every merge runs' and 'verify budget' and not 'waits for the end'.",
+      "covers": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "scenarios": [
+        "S6",
+        "S7"
+      ],
+      "depends_on": [],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [
+          "test/verify-budget-docs.test.mjs"
+        ],
+        "modify": [
+          "agents/proposer.md",
+          "agents/implementer.md",
+          "README.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/proposer.md"
+          },
+          {
+            "path": "agents/implementer.md",
+            "lines": [
+              43,
+              50
+            ]
+          },
+          {
+            "path": "README.md",
+            "lines": [
+              120,
+              130
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              12
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F7",
+          "F8",
+          "F16"
+        ],
+        "decisions": [
+          "D3",
+          "D4",
+          "D5"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/proposer.md verify-slow line",
+          "agents/implementer.md Tests bullet on sleeps and network",
+          "README.md merge bullet naming the verify budget"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S6",
+          "path": "test/verify-budget-docs.test.mjs",
+          "name": "S6: the prompts keep tests from sleeping and the proposer from raising the verify budget",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S7",
+          "path": "test/verify-budget-docs.test.mjs",
+          "name": "S7: the README says every merge runs verify",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/verify-budget-docs.test.mjs test/agents.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "a run whose first merge measures verify over merge.verify_max_seconds",
+      "expect": "the next merge of the run still runs verify and writes a verify-seconds lesson; no verify-skipped lesson is written",
+      "test_in": "W1"
+    },
+    {
+      "input": "lessons.jsonl with an old verify-skipped lesson of this run and no crossed verify-seconds lesson",
+      "expect": "retro gives no verify-skipped-merges and no verify-slow signal, and the old line stays",
+      "test_in": "W2"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "agents/proposer.md line 15 keeps its example `set merge.verify_max_seconds = 90` (fact F7): R10 and D4 limit the proposer change to 1 added line, which forbids that change for verify-slow."
+    },
+    {
+      "kind": "note",
+      "text": "Retro adds the verify-slow signal only when at least 1 merge of the run is over the budget, as the verify-skipped-merges block did (fact F3); a run with none has no verify-slow signal instead of one with value 0."
+    },
+    {
+      "kind": "note",
+      "text": "W1 covers 7 requirements, 1 over the covers limit of 6; it is one function in lib/cmd/merge.mjs plus its test, so a split would leave a trunk where merge reads lessons in one item and writes crossed lessons in another."
+    },
+    {
+      "kind": "note",
+      "text": "Pending or rejected proposals keyed verify-skipped-merges in onboarded repos stay as they are; the new signal key is verify-slow, so the 2x rule of a rejected verify-skipped-merges proposal does not carry over."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-19T03:23:06Z",
+    "sha256": "e9e94c9ec56d9e4b796ac9a697f005449daaecfe9426dea8479a3ca0e3506407",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}
