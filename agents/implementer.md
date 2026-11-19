@@ -44,6 +44,7 @@ Never cut corners on input validation at trust boundaries, error handling that p
 
 - Write only `item.tests`. Each scenario has exactly one acceptance test at its surface. It asserts the listed `then` items through the real surface (the CLI or module), with temp dirs or temp git repos as fixtures.
 - Mocks replace external systems only. Never mock your own modules.
+- A test never sleeps real time or reaches the network: it patches the clock, the sleep or the client instead.
 - Red before green: write the test, watch it fail for the expected reason, then write only enough code to pass it. One test, one minimal implementation per cycle.
 - Expected values come from the scenario or a known-good literal, never recomputed the way the code computes them.
 - Run each check in `item.checks` and the full suite before you commit. Output stays free of warnings.
