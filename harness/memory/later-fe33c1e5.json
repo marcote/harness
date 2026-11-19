@@ -1,0 +1,22 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "Seeded crash/resume simulation test, after Deterministic Simulation Testing (Unmesh Joshi, martinfowler.com, 2026-11-17), reduced to what fits the harness: no tick loop, no logical clock, no lib changes. One test file over test/support/wf-fixture.mjs: a seed picks the runner command N at which the run is cut (the stub throws there), the workflow resumes from the ledger, and a generic invariant checker reads the run state: each merged item has exactly 1 commit record in ledger.jsonl, no open minor or skipped entry that the final wave fixed, no orphan worktree under .harness/wt, the run ends done or with a stop of a valid class. Optionally the seed also picks agent outcomes (DONE, NEEDS_CONTEXT, BLOCKED, missing out file, malformed JSON). For replay the stub resolves parallel agent promises in a seeded order, since workflows/run.mjs Promise.all/race over real subprocesses lets completion order vary. Cost about 3 s per seed (real git and node), so npm test runs a few fixed seeds and a separate script runs many; a failing seed is printed and becomes a fixed regression seed. Limit: the simulation boundary is the agent result, so runtime-level bugs like 2cfe440 (Bash timeout, empty stdout) stay outside it. Not a feature: test infrastructure, so it waits for the freeze exception below.",
+  "files": [
+    "test/support/wf-fixture.mjs",
+    "test/support/wf-stub.mjs",
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "resume bugs fixed one hand-written scenario at a time: e580adb, 2b23fb1, 2bf2a19, 61743be, s7-stop 0.2.3 ledger resume",
+    "test/support/wf-fixture.mjs agents(): agents are already the simulated external system with fault hooks (implement, review, adjudicate, runner, reply)",
+    "workflows/run.mjs:156,181,313 Promise.all and Promise.race over agent calls: completion order not seeded",
+    "test/s7-stop.test.mjs: 5 workflow runs in 14 s",
+    "analysis session 2026-11-18: full DST (single-threaded tick loop, 6 coding rules, logical clock) rejected as not fitting an orchestrator whose nondeterminism is the LLM"
+  ],
+  "origin": {
+    "by": "user decision"
+  },
+  "add_when": "The next resume or crash-recovery bug found in real use: its fix brings this seeded test instead of another hand-written scenario.",
+  "id": "later-fe33c1e5"
+}
