@@ -123,9 +123,9 @@ flowchart LR
 - **Stops.** An agent stops the run only for an irreversible change, a security issue, work outside its worktree, a
   broken plan or a denied command. You answer 1 question per stopped item, and `/harness:run <slug>` resumes from the
   ledger: merged items do not run again. A finding outside an item's file fence stops nothing: it goes to the backlog.
-- **A failed check undoes the merge.** Each merge runs the item's checks and `commands.verify` on the spec branch (a
-  verify slower than `merge.verify_max_seconds` waits for the end), and `finish` runs verify again after merging the
-  trunk back in.
+- **A failed check undoes the merge.** Verify is not optional: every merge runs the item's checks and `commands.verify`
+  on the spec branch. `merge.verify_max_seconds` is the verify budget, a speed signal for the retro: a merge over it
+  still merges, and the retro proposes a faster suite. `finish` runs verify again after merging the trunk back in.
 
 ### Why parallel agents work here
 
