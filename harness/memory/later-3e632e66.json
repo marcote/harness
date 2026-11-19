@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "spec": {
     "id": "idea-part2",
@@ -15,5 +15,6 @@
     "by": "R20.Q1",
     "spec": "idea-part2"
   },
-  "id": "later-3e632e66"
+  "id": "later-3e632e66",
+  "reason": "Moved 2026-11-19 to the idea plugin repo as later-4cecc6fe (recommended spec level): /harness:idea is frozen and the idea plugin is the front end now."
 }

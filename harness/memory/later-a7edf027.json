@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "spec": {
     "id": "idea-part2",
@@ -15,5 +15,6 @@
     "by": "R20.Q1",
     "spec": "idea-part2"
   },
-  "id": "later-a7edf027"
+  "id": "later-a7edf027",
+  "reason": "Moved 2026-11-19 to the idea plugin repo (~/Code/projects/dev-tools/idea) as later-f3b6a868 (piece size warning, merging R5-R8 of idea-part2): /harness:idea is frozen and the idea plugin is the front end now."
 }
