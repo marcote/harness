@@ -845,5 +845,18 @@
     "id": "retro-rejected-evidence.1",
     "status": "accepted",
     "at": "2026-11-14T13:18:30.531Z"
+  },
+  {
+    "target": "harness",
+    "change": "In the spec-drafting prompt (the agent that writes requirements from the dictation and the answers), add one rule. A requirement may state only what its source quote or answer says. Each added specific must be copied from that source or have its own source: a signal id, what a value counts, what evidence lists, a default number, an example edit in another file, or a pattern the source does not name. If the draft needs such a specific and no source gives it, the drafter must do one of two things. It raises it as an open question for the user, or it leaves it out. A final self-check before the draft is returned compares each requirement text to its quote or answer and drops any token that is not in it. Merge these specifics into the fidelity run too: its refutation 'why' is passed back to the drafter on the next round.",
+    "evidence": [
+      "R7",
+      "R10",
+      "R13"
+    ],
+    "expected_effect": "Spec requirements stop carrying specifics that no source states (verify-slow-merges signal id and counting rule in R7, a second proposer.md example edit in R10, a default of 60 in R13). Fidelity then stops refuting them and needing a redraft round.",
+    "id": "fidelity-merge-verify-always.1",
+    "status": "pending",
+    "at": "2026-11-19T03:33:31.829Z"
   }
 ]

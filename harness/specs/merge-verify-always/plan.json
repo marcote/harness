@@ -194,7 +194,8 @@
         "create": [],
         "modify": [
           "lib/cmd/merge.mjs",
-          "test/merge-verify.test.mjs"
+          "test/merge-verify.test.mjs",
+          "test/no-empty-catch.test.mjs"
         ]
       },
       "context": {
@@ -528,10 +529,11 @@
     }
   ],
   "approved": {
-    "at": "2026-11-19T03:23:06Z",
-    "sha256": "e9e94c9ec56d9e4b796ac9a697f005449daaecfe9426dea8479a3ca0e3506407",
+    "at": "2026-11-19T03:33:56Z",
+    "sha256": "78042a422ae05e42c908f2a14842594cc4a02fd408bf5b3bda1542a945d9237d",
     "by": [
-      "R3.Q1"
+      "R3.Q1",
+      "R4.Q1"
     ]
   }
 }

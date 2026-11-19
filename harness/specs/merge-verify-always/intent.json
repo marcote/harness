@@ -33,6 +33,17 @@
           "phase": "plan"
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Fence W1: test/no-empty-catch.test.mjs",
+          "answer": "sí, enmienda el fence de W1",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
