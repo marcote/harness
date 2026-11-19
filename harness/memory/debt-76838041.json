@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-76838041",
   "kind": "debt",
   "text": "a malformed lessons line is skipped, so its measure is lost; a missing file means no measure yet. Ceiling: one lost measure per bad line, upgrade: count skipped lines into the merge record.",
@@ -15,5 +15,6 @@
     "run": "minors-cleanup-202610200138",
     "item": "W1"
   },
-  "add_when": "count skipped lines into the merge record."
+  "add_when": "count skipped lines into the merge record.",
+  "reason": "The verify skip code this ponytail comment described was removed by spec merge-verify-always (run merge-verify-always-202611190323, commit 7b29fdb): every merge runs verify and merge no longer reads lessons.jsonl."
 }

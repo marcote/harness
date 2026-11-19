@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.10 (2026-11-19)
+
+Found in real use (find-great-value): one slow verify measure made every later merge of the run skip the full verify,
+and the verify-skipped pattern reopened the proposer on every run. 283 tests.
+
+### Changed
+
+- Every merge runs `commands.verify` on the spec branch. Merge no longer reads `lessons.jsonl` to decide, and it never
+  ends verify early or blocks a merge for time.
+- `merge.verify_max_seconds` keeps its name and is now the verify budget, a speed signal: a passing verify over it still
+  merges, and its `verify-seconds` lesson records `crossed: true`.
+- The retro pattern `verify-slow` replaces `verify-skipped`: 1 merge over the budget in a run crosses, and its proposal
+  asks for a faster suite (parallel verify, no real sleeps or network in tests, split slow tests), never a larger
+  budget. The `verify-seconds` growth pattern drops "raise the budget" too.
+- The implementer prompt says a test never sleeps real time or reaches the network; the proposer prompt says never to
+  propose raising `merge.verify_max_seconds` for `verify-slow`.
+
+### Fixed
+
+- `harness begin` refuses a run whose `git.json` exists but cannot be read, instead of skipping the plan-changed check;
+  `loadState` names the file in the error.
+
 ## 0.5.9 (2026-11-15)
 
 Friction found in real use: after every gate you had to type the next `/harness:` command yourself. 278 tests.

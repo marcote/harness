@@ -845,5 +845,32 @@
     "id": "retro-rejected-evidence.1",
     "status": "accepted",
     "at": "2026-11-14T13:18:30.531Z"
+  },
+  {
+    "target": "harness",
+    "change": "In the spec-drafting prompt (the agent that writes requirements from the dictation and the answers), add one rule. A requirement may state only what its source quote or answer says. Each added specific must be copied from that source or have its own source: a signal id, what a value counts, what evidence lists, a default number, an example edit in another file, or a pattern the source does not name. If the draft needs such a specific and no source gives it, the drafter must do one of two things. It raises it as an open question for the user, or it leaves it out. A final self-check before the draft is returned compares each requirement text to its quote or answer and drops any token that is not in it. Merge these specifics into the fidelity run too: its refutation 'why' is passed back to the drafter on the next round.",
+    "evidence": [
+      "R7",
+      "R10",
+      "R13"
+    ],
+    "expected_effect": "Spec requirements stop carrying specifics that no source states (verify-slow-merges signal id and counting rule in R7, a second proposer.md example edit in R10, a default of 60 in R13). Fidelity then stops refuting them and needing a redraft round.",
+    "id": "fidelity-merge-verify-always.1",
+    "status": "rejected",
+    "at": "2026-11-19T03:46:37.195Z",
+    "reason": "The spec fidelity check is the designed safety net for unsupported specifics and it caught all 3 (R7, R10, R13) with 1 cheap recheck round; a drafter self-check would duplicate it. User 2026-11-19: close what does not go."
+  },
+  {
+    "target": "harness",
+    "change": "The skips on W1 and W2 of run merge-verify-always-202611190323 came from the old merge code. Plugin 0.5.9 lib/cmd/merge.mjs lines 61-75 still skips verify when the last measured verify-seconds is above merge.verify_max_seconds. Commit 7b29fdb (spec merge-verify-always) removes that skip, but only the repo has it. 0.5.9 does not, so this run was merged by the old code. Do two things. (1) Release 7b29fdb so the installed plugin has it; the verify-skipped signal then cannot be produced. (2) After that release, delete the verify-skipped-merges block in lib/cmd/retro.mjs (the skippedRuns computation and its add call, lines 113-115) and the two tests that assert it (test/s12-retro.test.mjs lines 108 and 258). Do not add a skip_reason or a new skip rule. Every merge runs verify, and merge.verify_max_seconds stays only as the verify time budget that the verify-seconds pattern watches.",
+    "evidence": [
+      "merge-merge-verify-always-202611190323-W1",
+      "merge-merge-verify-always-202611190323-W2"
+    ],
+    "expected_effect": "Merges stop skipping verify. The retro stops reporting a verify-skipped-merges signal that can no longer happen, so needs_proposer stays false for it. This also avoids repeating the three earlier rejected proposals: it does not force verify against the old design, it adds no skip_reason, and it does not touch the audit's test invocation.",
+    "id": "verify-skipped-merges.4",
+    "status": "rejected",
+    "at": "2026-11-19T03:46:37.251Z",
+    "reason": "Produced by the installed 0.5.9 binary, which still had the old skip during run merge-verify-always-202611190323. Part 2 is already delivered by merge-verify-always (7b29fdb removed the verify-skipped block and its tests); part 1 is the next release. User 2026-11-19: close what does not go."
   }
 ]

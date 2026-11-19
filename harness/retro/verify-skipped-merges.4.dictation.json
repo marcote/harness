@@ -1,0 +1,8 @@
+{
+  "id": "verify-skipped-merges.4",
+  "dictation": "In the merge step, treat a verify run that exceeds merge.verify_max_seconds as a failed verify. Mark the merge BLOCKED with reason \"verify-timeout\" and record the measured seconds. Do not skip verify, and do not continue as unverified. The harness skips verify only when the plan names an explicit reason. This covers only the timeout path and is separate from the earlier proposals about the skip record and the W11/W12 merge path. Do not change the cap, which is already 90 in the project constitution. Expected effect: A merge no longer slips through unverified because the suite ran long. While the suite is still slow, the timeout shows up as a BLOCKED merge with the seconds measured. After datalake-sync-test-speed brings the suite under 60 s, the timeout path stops firing.",
+  "evidence": [
+    "merge-datalake-sync-test-speed-202611151420-W2",
+    "merge-datalake-sync-test-speed-202611151420-W3"
+  ]
+}

@@ -123,9 +123,9 @@ flowchart LR
 - **Stops.** An agent stops the run only for an irreversible change, a security issue, work outside its worktree, a
   broken plan or a denied command. You answer 1 question per stopped item, and `/harness:run <slug>` resumes from the
   ledger: merged items do not run again. A finding outside an item's file fence stops nothing: it goes to the backlog.
-- **A failed check undoes the merge.** Each merge runs the item's checks and `commands.verify` on the spec branch (a
-  verify slower than `merge.verify_max_seconds` waits for the end), and `finish` runs verify again after merging the
-  trunk back in.
+- **A failed check undoes the merge.** Verify is not optional: every merge runs the item's checks and `commands.verify`
+  on the spec branch. `merge.verify_max_seconds` is the verify budget, a speed signal for the retro: a merge over it
+  still merges, and the retro proposes a faster suite. `finish` runs verify again after merging the trunk back in.
 
 ### Why parallel agents work here
 
@@ -199,12 +199,12 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 | `bin/`, `lib/` | the `harness` CLI: `lib/cmd/<command>.mjs` per command, stdlib only |
 | `schemas/`, `baseline/` | JSON Schemas, lint rules, levels, retro patterns, baseline constitution |
 | `specs/harness/` | the bootstrap intent, spec and plan of harness (October 2026) |
-| `harness/specs/` | every later change to harness, each built with harness itself: 28 delivered specs, 2 discarded ideas |
+| `harness/specs/` | every later change to harness, each built with harness itself: 29 delivered specs, 2 discarded ideas |
 | `test/` | `npm test` (node:test, no dependencies) |
 
 ## Status
 
-Version 0.5.9. Validated by 35 live runs and 4 review rounds, with 278 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.10. Validated by 36 live runs and 4 review rounds, with 283 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Feature freeze since 0.5.3: the next releases fix bugs found in real use, each with a failing test first. New ideas go
 to `harness/memory/` as `later` entries with their "add when" condition.

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-359a913e",
   "kind": "debt",
   "text": "no state file means a fresh run, so there is no plan to compare; a state file that fails to load also skips the plan check and a changed plan goes unnoticed. Ceiling: an unreadable state file; upgrade to throwing unless the error is ENOENT.",
@@ -15,5 +15,6 @@
     "run": "proposal-cleanup-202610181604",
     "item": "W8"
   },
-  "add_when": "."
+  "add_when": ".",
+  "reason": "Fixed in the commit after checkpoint/pre-begin-state-2026-11-19: begin checks only that git.json exists, and loadState throws naming the file when it cannot be read; regression test in test/git-run.test.mjs."
 }

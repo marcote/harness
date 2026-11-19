@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger merge-verify-always-202611190323/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "merge-verify-always-202611190323",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "test/no-empty-catch.test.mjs S4 asserts the removed `const parse = ` line of lib/cmd/merge.mjs carries a ponytail comment (findIndex -1 fails). The item check runs that file, and the file is outside the item fence, so the check cannot pass. Needs that S4 test removed or changed (W2 or a fence amend).",
+  "files": [
+    "lib/cmd/merge.mjs",
+    "test/merge-verify.test.mjs"
+  ],
+  "id": "concern-38db7825"
+}

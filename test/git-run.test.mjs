@@ -164,6 +164,16 @@ test('begin refuses a run started with another plan, and abandon drops it so a n
   assert.equal(cli('begin', 'r2', 'W1', '--from', 'harness/s').code, 0);
 });
 
+// Regression (debt-359a913e): an unreadable git.json used to skip the J3 plan check, so a resume ran on another plan.
+test('begin refuses a run whose git.json exists but cannot be read, instead of skipping the plan check', () => {
+  const { dir, cli } = fixture();
+  assert.equal(cli('begin', 'r1', 'W1', '--from', 'harness/s').code, 0);
+  writeFileSync(join(dir, '.harness/runs/r1/git.json'), '{not json');
+  const again = cli('begin', 'r1', 'W1', '--from', 'harness/s');
+  assert.equal(again.code, 1);
+  assert.match(lastError(dir, 'r1').error, /git\.json/);
+});
+
 test('a failed worktree.setup removes the item worktree and branch, so the next begin fails the same clean way', () => {
   const { dir, g, cli } = fixture();
   const cf = join(dir, 'harness/constitution.json');

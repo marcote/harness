@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-4f9f56c6",
   "kind": "debt",
   "text": "not a repo or detached keeps main; upgrade: record it */ }",
@@ -15,5 +15,6 @@
     "run": "fence-followups-202610182044",
     "item": "W1"
   },
-  "add_when": "record it */ }"
+  "add_when": "record it */ }",
+  "reason": "Review 2026-11-19: the ponytail comment this entry recorded is no longer in the code (fixed or rewritten; a rewritten comment is tracked by its own live debt entry, e.g. a98fa723, 88b0af6b)."
 }

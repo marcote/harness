@@ -1,0 +1,537 @@
+{
+  "id": "merge-verify-always",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Every harness merge runs the full verify, and merge.verify_max_seconds becomes the verify budget, a speed signal instead of a reason to leave verify out.",
+    "source": {
+      "quote": "Replace R48's verify skip with a verify on every merge, seen in real use in find-great-value."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Each merged item is verified on the spec branch, so a regression is caught at the merge of the item that caused it.",
+      "source": {
+        "quote": "every merged item is verified on the spec branch, so a regression is caught at the merge of the item that caused it"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "A slow suite becomes a recurring proposal to speed it up, never a merge without verify.",
+      "source": {
+        "quote": "a slow suite becomes a recurring proposal to speed it up instead of a skipped verify"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness merge leaves out commands.verify when the last verify-seconds lesson of this run is over merge.verify_max_seconds, and a merge without verify takes no new measure, so one slow measure covers the rest of the run.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        59,
+        79
+      ],
+      "blob": "6a4a156f41690ce2fc7e29bbf1a200b7bed4c7a1"
+    },
+    {
+      "id": "F2",
+      "claim": "A verify that runs writes a verify-seconds lesson with crossed false and threshold equal to merge.verify_max_seconds, whatever its seconds.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        64,
+        79
+      ],
+      "blob": "6a4a156f41690ce2fc7e29bbf1a200b7bed4c7a1"
+    },
+    {
+      "id": "F3",
+      "claim": "The retro adds signal verify-skipped-merges for each run with verify-skipped lessons and verify-seconds for a +50% jump over the last 5 earlier runs above floor_seconds.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        104,
+        124
+      ],
+      "blob": "a198ff70dd1e1ee7281e191ce494ee8780224e75"
+    },
+    {
+      "id": "F4",
+      "claim": "The verify-seconds and verify-skipped patterns both offer raising merge.verify_max_seconds in their proposal text.",
+      "file": "baseline/retro-patterns.json",
+      "lines": [
+        94,
+        108
+      ],
+      "blob": "374d9af0c62686506fd3f400539fbc9a8c6381ba"
+    },
+    {
+      "id": "F5",
+      "claim": "The README merge paragraph says a verify slower than merge.verify_max_seconds waits for the end.",
+      "file": "README.md",
+      "lines": [
+        126,
+        128
+      ],
+      "blob": "4f28268c8534b9fb3bf0e6c197b16ea8965d6d07"
+    },
+    {
+      "id": "F6",
+      "claim": "test/merge-verify.test.mjs S2 asserts that the second merge of a run leaves verify out after a measure over the maximum.",
+      "file": "test/merge-verify.test.mjs",
+      "lines": [
+        34,
+        40
+      ],
+      "blob": "df9cb6457cf6e37f9c9ad615937d8f8079d95d1e"
+    },
+    {
+      "id": "F7",
+      "claim": "The proposer prompt gives `set merge.verify_max_seconds = 90` as its example of a project change.",
+      "file": "agents/proposer.md",
+      "lines": [
+        15,
+        15
+      ],
+      "blob": "85af648273ccee15d042df5cefd887ca294354f7"
+    },
+    {
+      "id": "F8",
+      "claim": "The implementer prompt has a tests section that asks for one acceptance test per scenario through the real surface and red before green.",
+      "file": "agents/implementer.md",
+      "lines": [
+        45,
+        47
+      ],
+      "blob": "78479d03367fde328c34a456a8f16fa13f2f17a6"
+    },
+    {
+      "id": "F9",
+      "claim": "The retro reads its patterns from the plugin's baseline/retro-patterns.json, so an onboarded repo gets a pattern change with the plugin release.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        17,
+        17
+      ],
+      "blob": "a198ff70dd1e1ee7281e191ce494ee8780224e75"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Every merge runs commands.verify, and merge.verify_max_seconds is only the verify budget that the retro measures against.",
+      "source": {
+        "quote": "merge.verify_max_seconds stops skipping anything: it becomes the suite's speed budget"
+      },
+      "supersedes": [
+        "proposal-cleanup:D2",
+        "proposal-cleanup-2:D1"
+      ]
+    },
+    {
+      "id": "D2",
+      "text": "A verify over the budget never ends early and never blocks the merge; the find-great-value proposal verify-skipped-merges.4 is rejected on that point.",
+      "source": {
+        "quote": "That is the rejected part of the accepted find-great-value proposal verify-skipped-merges.4: it would have stopped 4 of 5 runs where no code was wrong."
+      }
+    },
+    {
+      "id": "D3",
+      "text": "The constitution key stays merge.verify_max_seconds with default 60, and docs and patterns call it the verify budget.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "No proposal to raise the budget is enforced by the pattern proposal text and 1 proposer prompt line only; the user still decides each proposal at the gate.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "Test speed is also kept at write time: the implementer prompt forbids real sleeps and network calls in tests.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "A full verify on every merge adds about 80 s per merge in find-great-value, small next to the agent time of each item.",
+      "risk": "Merges run under the merge lock one at a time, so parallel items wait longer and a run takes visibly longer.",
+      "signal": "verify-seconds lessons per merge and the verify-slow signal of each run"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness merge CLI"
+    },
+    {
+      "id": "U2",
+      "name": "harness retro CLI"
+    },
+    {
+      "id": "U3",
+      "name": "baseline/retro-patterns.json"
+    },
+    {
+      "id": "U4",
+      "name": "agent prompts agents/implementer.md and agents/proposer.md"
+    },
+    {
+      "id": "U5",
+      "name": "README.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "merge",
+      "text": "When the constitution names commands.verify, harness merge runs it on the spec branch after the item checks on every merge.",
+      "source": {
+        "quote": "harness merge always runs commands.verify on the spec branch after the item checks when the constitution names a verify command"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "merge",
+      "text": "harness merge no longer reads lessons.jsonl to decide whether verify runs.",
+      "source": {
+        "quote": "it no longer reads lessons.jsonl for the last measured seconds of the run"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "merge",
+      "text": "A passing verify that takes longer than merge.verify_max_seconds still merges, and its verify-seconds lesson records crossed true with the seconds and the verify budget.",
+      "source": {
+        "quote": "A merge whose verify takes longer than the budget still merges when verify passes, and its verify-seconds lesson records crossed true with the seconds and the budget"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "merge",
+      "text": "A failed verify resets the spec branch to its head before the merge and exits 1 with merged false.",
+      "source": {
+        "quote": "A failed verify still resets the spec branch, as today"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "guard": true
+    },
+    {
+      "id": "R5",
+      "area": "merge",
+      "text": "harness merge lets verify run to its end at any duration and never returns BLOCKED for verify duration.",
+      "source": {
+        "quote": "The merge never times verify out and never marks the merge BLOCKED for time"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "merge",
+      "text": "harness merge writes no verify-skipped lesson, and the verify-skipped lessons already in lessons.jsonl stay unchanged.",
+      "source": {
+        "quote": "Old verify-skipped lessons stay in lessons.jsonl and no new ones are written"
+      },
+      "scenarios": [
+        "S1",
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "retro",
+      "text": "harness retro replaces the verify-skipped pattern with a verify-slow pattern that crosses when 1 merge of the run is over the verify budget.",
+      "source": {
+        "quote": "The retro replaces the verify-skipped pattern with a verify-slow pattern: 1 merge over the budget in a run crosses"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "retro",
+      "text": "The verify-slow pattern proposal asks to run the verify command in parallel, remove real sleeps and network calls from tests, or split slow tests.",
+      "source": {
+        "quote": "its proposal asks to make the suite fast, by running the verify command in parallel, removing real sleeps and network calls from tests, or splitting slow tests"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "retro",
+      "text": "The verify-seconds growth pattern keeps its +50% threshold over the last 5 runs, and its proposal text no longer names raising merge.verify_max_seconds.",
+      "source": {
+        "quote": "The verify-seconds growth pattern (+50% versus the last 5 runs) stays, and its proposal text also drops raising the budget"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "prompts",
+      "text": "The proposer prompt gets 1 line that says never to propose raising merge.verify_max_seconds for the verify-slow pattern.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "prompts",
+      "text": "The implementer prompt says a test never sleeps real time or reaches the network, and patches the clock, the sleep or the client instead.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "docs",
+      "text": "The README merge paragraph says every merge runs verify and that merge.verify_max_seconds is the verify budget, a speed signal for the retro.",
+      "source": {
+        "quote": "The README merge paragraph says that every merge runs verify and that the budget is a speed signal"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R13",
+      "area": "merge",
+      "text": "The verify budget is read from merge.verify_max_seconds, and the key keeps its name.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R14",
+      "area": "retro",
+      "text": "The verify-slow pattern proposal never names raising merge.verify_max_seconds.",
+      "source": {
+        "quote": "It never proposes raising merge.verify_max_seconds"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Every merge runs verify after a measure over the verify budget",
+      "surface": "U1",
+      "given": [
+        "a run r1 with items W1 and W2 begun from the spec branch",
+        "commands.verify is `sleep 0.3` and merge.verify_max_seconds is 0.2"
+      ],
+      "when": "harness merge r1 W1 runs, then harness merge r1 W2",
+      "then": [
+        "the W2 merge output has verify.seconds as a number and no verify.skipped field",
+        "lessons.jsonl holds 2 verify-seconds lessons for r1 and 0 verify-skipped lessons"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "A passing verify over the verify budget merges with a crossed lesson",
+      "surface": "U1",
+      "given": [
+        "commands.verify is `sleep 0.3` and merge.verify_max_seconds is 0.2"
+      ],
+      "when": "harness merge r1 W1 runs",
+      "then": [
+        "the merge exits 0 with merged true",
+        "the merge-r1-W1 lesson has signal verify-seconds, crossed true, max 0.2 and a value of at least 0.3"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A failed verify resets the spec branch",
+      "surface": "U1",
+      "given": [
+        "commands.verify is `false`"
+      ],
+      "when": "harness merge r1 W1 runs",
+      "then": [
+        "the merge exits 1 with merged false",
+        "the spec branch head equals its head before the merge"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The retro flags a merge over the verify budget as verify-slow",
+      "surface": "U2",
+      "given": [
+        "lessons.jsonl holds merge-r2-W1 with verify-seconds crossed true, merge-r2-W2 with verify-seconds crossed false, and an older merge-r0-W1 verify-skipped lesson"
+      ],
+      "when": "harness retro computes the signals of run r2",
+      "then": [
+        "a verify-slow signal has value 1, threshold 1 and crossed true, and its evidence names merge-r2-W1",
+        "no signal is named verify-skipped-merges",
+        "the merge-r0-W1 verify-skipped line of lessons.jsonl stays unchanged"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "The verify patterns ask for a faster suite, never a larger budget",
+      "surface": "U3",
+      "given": [
+        "baseline/retro-patterns.json after the change"
+      ],
+      "when": "a test reads the patterns verify-slow and verify-seconds",
+      "then": [
+        "verify-slow has threshold 1 and its proposal names parallel, sleeps, network and split",
+        "verify-seconds has threshold 50 and floor_seconds 10",
+        "neither proposal contains verify_max_seconds or the word raise",
+        "no pattern has id verify-skipped"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "The prompts keep tests from sleeping and the proposer from raising the verify budget",
+      "surface": "U4",
+      "given": [
+        "agents/implementer.md and agents/proposer.md after the change"
+      ],
+      "when": "a test reads both files",
+      "then": [
+        "implementer.md names real sleeps, the network and patching the clock, the sleep or the client",
+        "proposer.md says never to propose raising merge.verify_max_seconds for verify-slow"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "The README says every merge runs verify",
+      "surface": "U5",
+      "given": [
+        "README.md after the change"
+      ],
+      "when": "a test reads the merge paragraph",
+      "then": [
+        "the paragraph contains every merge runs and verify budget",
+        "the paragraph no longer contains waits for the end"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Closing debt-da720390 and debt-76838041, the ponytail comments of the removed verify logic, is done by hand after delivery.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Renaming merge.verify_max_seconds or migrating onboarded repos.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "A harness proposal add refusal of a project change that raises merge.verify_max_seconds.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "A hard limit on verify duration inside harness merge.",
+      "source": {
+        "quote": "The merge never times verify out and never marks the merge BLOCKED for time"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-19T03:18:42Z",
+    "sha256": "c3215ccc1a297d476196e35131dcf66e9a030b3ecc17eb56e2d0c77987935d52",
+    "by": [
+      "R2.Q1"
+    ]
+  }
+}
