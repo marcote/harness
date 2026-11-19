@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger merge-verify-always-202611190323/W1"
   ],
