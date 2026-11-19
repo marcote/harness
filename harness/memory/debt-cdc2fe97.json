@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-cdc2fe97",
   "kind": "debt",
   "text": "the filters live here and in the workflow until W4 drops the workflow copy; change both together.",
@@ -15,5 +15,6 @@
     "run": "args-shrink-202610240201",
     "item": "W1"
   },
-  "add_when": "the filters live here and in the workflow until W4 drops the workflow copy; change both together."
+  "add_when": "the filters live here and in the workflow until W4 drops the workflow copy; change both together.",
+  "reason": "Review 2026-11-19: the ponytail comment this entry recorded is no longer in the code (fixed or rewritten; a rewritten comment is tracked by its own live debt entry, e.g. a98fa723, 88b0af6b)."
 }

@@ -856,8 +856,9 @@
     ],
     "expected_effect": "Spec requirements stop carrying specifics that no source states (verify-slow-merges signal id and counting rule in R7, a second proposer.md example edit in R10, a default of 60 in R13). Fidelity then stops refuting them and needing a redraft round.",
     "id": "fidelity-merge-verify-always.1",
-    "status": "pending",
-    "at": "2026-11-19T03:33:31.829Z"
+    "status": "rejected",
+    "at": "2026-11-19T03:46:37.195Z",
+    "reason": "The spec fidelity check is the designed safety net for unsupported specifics and it caught all 3 (R7, R10, R13) with 1 cheap recheck round; a drafter self-check would duplicate it. User 2026-11-19: close what does not go."
   },
   {
     "target": "harness",
@@ -868,7 +869,8 @@
     ],
     "expected_effect": "Merges stop skipping verify. The retro stops reporting a verify-skipped-merges signal that can no longer happen, so needs_proposer stays false for it. This also avoids repeating the three earlier rejected proposals: it does not force verify against the old design, it adds no skip_reason, and it does not touch the audit's test invocation.",
     "id": "verify-skipped-merges.4",
-    "status": "pending",
-    "at": "2026-11-19T03:43:01.888Z"
+    "status": "rejected",
+    "at": "2026-11-19T03:46:37.251Z",
+    "reason": "Produced by the installed 0.5.9 binary, which still had the old skip during run merge-verify-always-202611190323. Part 2 is already delivered by merge-verify-always (7b29fdb removed the verify-skipped block and its tests); part 1 is the next release. User 2026-11-19: close what does not go."
   }
 ]

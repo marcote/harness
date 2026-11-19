@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-ca80f08e",
   "kind": "debt",
   "text": "A1 caps the files an auto fence amendment adds per item in a run at 3; a constant, move to the constitution if a project needs another cap.",
@@ -15,5 +15,6 @@
     "run": "auto-goal-202610232351",
     "item": "W6"
   },
-  "add_when": "A1 caps the files an auto fence amendment adds per item in a run at 3; a constant, move to the constitution if a project needs another cap."
+  "add_when": "A1 caps the files an auto fence amendment adds per item in a run at 3; a constant, move to the constitution if a project needs another cap.",
+  "reason": "Review 2026-11-19: duplicate of debt-12c4d52e, the same fence auto-amendment cap of 3 in lib/cmd/fence.mjs."
 }
