@@ -94,17 +94,17 @@
   {
    "id": "verify-seconds",
    "signal": "Verify seconds per merge",
-   "threshold_text": "+50% versus the mean of the last 5 runs, once this run's verify takes at least floor_seconds, or verify-skipped once",
+   "threshold_text": "+50% versus the mean of the last 5 runs, once this run's verify takes at least floor_seconds",
    "threshold": 50,
    "floor_seconds": 10,
-   "proposal": "Parallelize or split slow tests, or raise merge.verify_max_seconds"
+   "proposal": "Parallelize or split slow tests"
   },
   {
-   "id": "verify-skipped",
-   "signal": "Merges whose full verify was skipped for time",
-   "threshold_text": "1 skipped merge in a run",
+   "id": "verify-slow",
+   "signal": "Merges whose verify took longer than the verify budget",
+   "threshold_text": "1 merge over the verify budget in a run",
    "threshold": 1,
-   "proposal": "Speed up the verify or raise merge.verify_max_seconds"
+   "proposal": "Make the suite fast: run the verify command in parallel, remove real sleeps and network calls from tests, or split slow tests"
   },
   {
    "id": "broken-plan",
