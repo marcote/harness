@@ -390,7 +390,7 @@ test('S4: the retro flags a merge over the verify budget as verify-slow', () => 
   const v = sigs.find((s) => s.signal === 'verify-slow');
   assert.deepEqual([v.value, v.threshold, v.crossed, v.evidence], [1, 1, true, ['merge-r2-W1']]);
   assert.equal(sigs.some((s) => s.signal === 'verify-skipped-merges'), false);
-  assert.equal(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8'), lines.join('\n') + '\n');
+  assert.ok(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8').startsWith(lines.join('\n') + '\n')); // retro appends its own lesson; the seeded lines stay as they were
 });
 
 test('S5: the verify patterns ask for a faster suite, never a larger budget', () => {
