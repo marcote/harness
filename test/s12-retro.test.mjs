@@ -96,16 +96,15 @@ test('a repeated principle finding becomes a pending proposal with evidence', ()
   assert.deepEqual([sig.find((x) => x.signal === 'lite-failures').value], [1]);
 });
 
-test('retro flags a verify-seconds jump of 50% over the last runs and any verify-skipped', () => {
+test('retro flags a verify-seconds jump of 50% over the last runs', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s12v '));
   const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
   mkdirSync(join(dir, 'harness'), { recursive: true });
   const les = (run, signal, value) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed: false }] });
-  writeFileSync(join(dir, 'harness/lessons.jsonl'), [les('merge-a-W1', 'verify-seconds', 10), les('merge-b-W1', 'verify-seconds', 10), les('merge-c-W1', 'verify-seconds', 20), les('merge-c-W2', 'verify-seconds', 20), les('merge-d-W1', 'verify-skipped', 99)].join('\n') + '\n');
+  writeFileSync(join(dir, 'harness/lessons.jsonl'), [les('merge-a-W1', 'verify-seconds', 10), les('merge-b-W1', 'verify-seconds', 10), les('merge-c-W1', 'verify-seconds', 20), les('merge-c-W2', 'verify-seconds', 20)].join('\n') + '\n');
   const sig = (r) => cli('retro', r, '--tokens', '').out.signals;
   const v = sig('c').find((s) => s.signal === 'verify-seconds');
   assert.deepEqual([v.value, v.threshold, v.crossed], [100, 50, true]); // 20 vs mean(10, 10)
-  assert.equal(sig('d').find((s) => s.signal === 'verify-skipped-merges').crossed, true);
   assert.equal(sig('zz').find((s) => s.signal === 'verify-seconds'), undefined); // no merges in this run
   // Below the 10 s floor a jump is noise: 0.4 s to 0.6 s is +50% but gives no signal (smoke 2).
   writeFileSync(join(dir, 'harness/lessons.jsonl'), [les('merge-e-W1', 'verify-seconds', 0.4), les('merge-f-W1', 'verify-seconds', 0.6)].join('\n') + '\n');
@@ -245,18 +244,16 @@ test('proposal add ignores caller id and reason; a gate correction closes once; 
   assert.deepEqual([twice.code, /already closed/.test(twice.out.error)], [1, true]);
 });
 
-test('verify signals compare with earlier runs only and verify-skipped goes through the pattern; tokens history counts each run once', () => {
+test('verify signals compare with earlier runs only; tokens history counts each run once', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
   const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
   const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
   const les = (run, signal, value) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed: false }] });
-  // Run a merged at 20 s, then run b at 40 s and run c at 10 s with 1 skipped verify.
-  put('harness/lessons.jsonl', [les('merge-a-W1', 'verify-seconds', 20), les('merge-b-W1', 'verify-seconds', 40), les('merge-c-W1', 'verify-seconds', 10), les('merge-c-W2', 'verify-skipped', 99)].join('\n') + '\n');
+  // Run a merged at 20 s, then run b at 40 s and run c at 10 s.
+  put('harness/lessons.jsonl', [les('merge-a-W1', 'verify-seconds', 20), les('merge-b-W1', 'verify-seconds', 40), les('merge-c-W1', 'verify-seconds', 10)].join('\n') + '\n');
   const sig = (r) => cli('retro', r, '--tokens', '').out.signals;
   // Retro of b compares with a only (+100%), not with c that came later.
   assert.equal(sig('b').find((s) => s.signal === 'verify-seconds').value, 100);
-  const sk = (sig('c'), full(dir, 'c').signals).find((s) => s.signal === 'verify-skipped-merges');
-  assert.deepEqual([sk.value, sk.threshold, sk.crossed, sk.evidence], [1, 1, true, ['merge-c-W2']]);
 
   // Tokens: run r0 has 2 tokens lessons (1000 then 3000); only its last counts, so r1 at 3000 is +0%, not +50%.
   put('harness/lessons.jsonl', [
@@ -380,4 +377,28 @@ test('S3: evidence split between an accepted and a rejected proposal together co
   const { out, p3 } = decidedState(['W1', 'W2', 'W3', 'W4', 'W5', 'W6'], true);
   assert.deepEqual([p3.value, p3.crossed, p3.proposed], [6, true, true]);
   assert.equal(out.needs_proposer, false);
+});
+
+test('S4: the retro flags a merge over the verify budget as verify-slow', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness s12s4 '));
+  mkdirSync(join(dir, 'harness'), { recursive: true });
+  const les = (run, signal, value, crossed) => JSON.stringify({ run, at: 'x', signals: [{ signal, value, max: 60, threshold: 60, crossed }] });
+  const lines = [les('merge-r0-W1', 'verify-skipped', 99, true), les('merge-r2-W1', 'verify-seconds', 90, true), les('merge-r2-W2', 'verify-seconds', 5, false)];
+  writeFileSync(join(dir, 'harness/lessons.jsonl'), lines.join('\n') + '\n');
+  spawnSync(process.execPath, [BIN, 'retro', 'r2', '--tokens', ''], { cwd: dir, encoding: 'utf8' });
+  const sigs = full(dir, 'r2').signals;
+  const v = sigs.find((s) => s.signal === 'verify-slow');
+  assert.deepEqual([v.value, v.threshold, v.crossed, v.evidence], [1, 1, true, ['merge-r2-W1']]);
+  assert.equal(sigs.some((s) => s.signal === 'verify-skipped-merges'), false);
+  assert.equal(readFileSync(join(dir, 'harness/lessons.jsonl'), 'utf8'), lines.join('\n') + '\n');
+});
+
+test('S5: the verify patterns ask for a faster suite, never a larger budget', () => {
+  const pats = JSON.parse(readFileSync(fileURLToPath(new URL('../baseline/retro-patterns.json', import.meta.url)), 'utf8')).patterns;
+  const slow = pats.find((x) => x.id === 'verify-slow'), secs = pats.find((x) => x.id === 'verify-seconds');
+  assert.equal(slow.threshold, 1);
+  for (const w of ['parallel', 'sleeps', 'network', 'split']) assert.match(slow.proposal, new RegExp(w));
+  assert.deepEqual([secs.threshold, secs.floor_seconds], [50, 10]);
+  for (const x of [slow, secs]) assert.doesNotMatch(x.proposal, /verify_max_seconds|raise/i);
+  assert.equal(pats.some((x) => x.id === 'verify-skipped'), false);
 });
