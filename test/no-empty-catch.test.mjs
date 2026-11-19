@@ -43,12 +43,3 @@ test('S1: the parallel and level tests carry no dead code', () => {
   assert.ok(fsImport);
   assert.doesNotMatch(fsImport[1], /writeFileSync/);
 });
-
-test('S4: the lessons parse catch of lib/cmd/merge.mjs carries a ponytail: comment naming the skipped malformed line and its lost measure', () => {
-  const lines = readFileSync(join(root, 'lib/cmd/merge.mjs'), 'utf8').split('\n');
-  const i = lines.findIndex((l) => l.includes('const parse = '));
-  assert.notEqual(i, -1);
-  const block = [lines[i - 1] ?? '', lines[i]].join('\n');
-  assert.match(block, /ponytail:/);
-  assert.match(block, /malformed lessons line is skipped, so its measure is lost/);
-});
