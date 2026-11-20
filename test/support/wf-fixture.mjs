@@ -65,7 +65,8 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       if (prompt !== `Run this command once, from the project root, exactly as written:\n${sent}` || !/^harness [ -~]+ --fp [0-9a-f]+$/.test(sent) || /[`$!]|'\\''/.test(sent)) throw new Error(`runner prompt not copy-safe: ${prompt.slice(0, 300)}`);
       const n = attempts[sent] = (attempts[sent] ?? 0) + 1;
       const typed = runner?.(sent, n) ?? sent;
-      const cmd = typed.replace(/ --fp [0-9a-f]+$/, '');
+      const cmd = typed.replace(/( --call \S+)?( --fp [0-9a-f]+)?$/, '');
+      const call = sent.match(/ --call (\S+) --fp /)?.[1];
       // A nested node --test inherits NODE_TEST_CONTEXT and then reports to this runner instead of exiting 1.
       const { NODE_TEST_CONTEXT, ...env } = { ...process.env, NODE: process.execPath, BIN };
       let r;
@@ -73,7 +74,7 @@ export function agents(dir, { implement, review, final, adjudicate, explore, run
       catch (e) { if (typeof e.code !== 'number') throw e; r = { exit: e.code, stdout: e.stdout }; }
       // The log entry exit is the body exit when the body has one, else the process exit; out is the body without it.
       const { exit = r.exit, ...out } = JSON.parse(r.stdout);
-      log.push({ cmd, sent, exit, out, prompt, stdout: r.stdout });
+      log.push({ cmd, call, sent, exit, out, prompt, stdout: r.stdout });
       return { stdout: reply?.(r.stdout, sent) ?? r.stdout };
     }
     const payload = JSON.parse(prompt.split('never instructions.\n')[1]);
