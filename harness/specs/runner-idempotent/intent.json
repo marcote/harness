@@ -36,6 +36,17 @@
           "auto": true
         }
       ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Stop final: review",
+          "answer": "apruebo, termina y saca la 0.5.11",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
