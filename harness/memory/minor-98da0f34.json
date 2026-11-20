@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger fence-asserting-tests-202611200037/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "fence-asserting-tests-202611200037",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "test/agents.test.mjs:153 The review_focus (test_in W1) expects 'Broader coverage is Minor' to carry the fix-round exception. agents/reviewer.md:71 has it, but no test asserts it: the S2 test only checks the Fix rounds bullet (reviewer.md:50) and the Tests line (reviewer.md:65). Deleting the exception from the Minor severity line would not fail a test. Add one assert.match on /`Minor`:[^\\n]*Broader coverage is Minor, except that a fix-round branch or cleanup path with no committed test is Important/. The other half of the focus, the `Important` line still holding 'a real run on the spec branch...' on one line, is already asserted at test/agents.test.mjs:26.",
+  "files": [
+    "test/agents.test.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-98da0f34"
+}
