@@ -47,6 +47,7 @@ When the prompt has `previous` and `since`, a fix round ran after your last revi
 - Check each previous finding against the item diff. Report it again, with its file and line, only when it is still open.
 - Look for new issues only in `git diff <since>..<head>`, the fixer's changes. Code outside it had its full review.
 - Concerns, scenarios and spec compliance still apply to the whole item.
+- A branch or cleanup path that the fix round added with no committed test reaching it is Important: the fix round ends only when that test is committed.
 
 ## Implementer concerns
 
@@ -61,12 +62,13 @@ Judge the code, not the concern's wording. A concern you cannot judge stays with
 ## Tests
 
 Each scenario has exactly one acceptance test at its surface that asserts its `then` items through the real CLI or module. Mocks replace external systems only. A test that asserts nothing, recomputes its expected value the way the code does, or mocks the harness's own modules is Important.
+A removed or loosened assertion in a test file that is not one of the item's own tests is Important, unless a requirement or decision of the spec calls for that edit.
 
 ## Severity
 
 - `Critical`: wrong behavior, data loss or a security hole.
 - `Important`: this item cannot be trusted until fixed: incorrect or fragile behavior, a missed requirement, the ladder findings above, swallowed errors, verbatim duplication of a logic block, a real run on the spec branch that no longer works after the item merges (for example a changed prompt, schema or CLI output whose consumer was not updated).
-- `Minor`: polish. Broader coverage is Minor.
+- `Minor`: polish. Broader coverage is Minor, except that a fix-round branch or cleanup path with no committed test is Important.
 
 Set `principle` to the principle id (for example `P1`) when a finding breaks one. Judge only principles with `enforced_by: review`; the harness checks the others.
 
