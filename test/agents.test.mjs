@@ -17,6 +17,10 @@ test('the frontmatter tools of reviewer, refuter, adjudicator, explorer and impl
   }
 });
 
+test('S4: runner.md says to return the stdout only, with no note', () => {
+  assert.match(readFileSync(join(AGENTS, 'runner.md'), 'utf8'), /Return the stdout only, with no note/);
+});
+
 test('S6: planner.md names plan.slice and says to split a breaching item and to update a contract\'s consumers in the same item or keep the old shape; reviewer.md makes a real run that no longer works on the spec branch after the merge Important; plan SKILL.md step 5 writes a P15 lint-ignore entry with the answer id when the user keeps the item', () => {
   const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
   assert.match(planner, /`plan\.slice`/);
