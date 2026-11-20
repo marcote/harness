@@ -154,4 +154,5 @@ test('S2: reviewer.md makes untested fix-round paths and unsourced edits to outs
   const reviewer = readFileSync(join(AGENTS, 'reviewer.md'), 'utf8');
   assert.match(reviewer, /A branch or cleanup path that the fix round added with no committed test reaching it is Important/);
   assert.match(reviewer, /A removed or loosened assertion in a test file that is not one of the item's own tests is Important, unless a requirement or decision of the spec calls for that edit/);
+  assert.match(reviewer, /`Minor`:[^\n]*Broader coverage is Minor, except that a fix-round branch or cleanup path with no committed test is Important/);
 });
