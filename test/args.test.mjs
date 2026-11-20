@@ -49,7 +49,7 @@ test('S1: harness args run prints only the small run args, with no deliverable, 
   const a = r.out;
   const { levels, root, ...rest } = a;
   assert.deepEqual(rest, {
-    run: 's-202610111955', level: 'lite', goal_mode: false, max_parallel: 2, spec: 's', base: 'b0', done: [], prior: [],
+    run: 's-202610111955', level: 'lite', goal_mode: false, session: 1, max_parallel: 2, spec: 's', base: 'b0', done: [], prior: [],
     items: ids.map((id, n) => ({ id, depends_on: n ? [ids[n - 1]] : [], model: 'sonnet', tier: 'design' })),
   });
   assert.ok(root);
@@ -80,6 +80,17 @@ test('S1: harness args run prints only the small run args, with no deliverable, 
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', 'fulll').code, 2);
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', 'full', 'x').code, 2);
   assert.equal(f.cli('args', 'run', 's', 's-202610111955', '--resolution').code, 2);
+});
+
+test('S2: harness args run twice for the same run prints session 1 then session 2, and args-check accepts each output', () => {
+  const f = fixture();
+  for (const session of [1, 2]) {
+    const r = f.cli('args', 'run', 's', 's-202611200114');
+    assert.equal(r.code, 0, JSON.stringify(r.out));
+    assert.equal(r.out.session, session);
+    const c = f.cli('args-check', 's-202611200114', 's', 'lite', '--hashes', Object.entries(fingerprint(r.out, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
+    assert.equal(c.code, 0, JSON.stringify(c.out));
+  }
 });
 
 test('S2: harness args run writes a context file per item and final.json, and context/W2.json holds the failed W2 attempt', () => {
