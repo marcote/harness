@@ -31,8 +31,8 @@ if (at >= 0) {
 }
 // R3: the call id becomes a file name, so it must be <run>.<n>.<n> with the run part a NAME (F15).
 if (call !== undefined && !/^[A-Za-z0-9_-]+\.\d+\.\d+$/.test(call)) {
-  out({ error: 'bad --call id: expected <run>.<n>.<n>' });
-  process.exit(2);
+  out(fp === undefined ? { error: 'bad --call id: expected <run>.<n>.<n>' } : { error: 'bad --call id: expected <run>.<n>.<n>', fp, exit: 2 });
+  process.exit(fp === undefined ? 2 : 0);
 }
 // ponytail: .harness/calls is never cleaned, and a process killed between the command and the store runs the command again on a replay;
 // upgrade: harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects.

@@ -41,5 +41,5 @@ test('a TRANSCRIPTION refusal with --call stores nothing, so the right command w
   cli(dir, blocked, [...sign(blocked), '--call', 'r1.1.3']);
   assert.equal(records(dir).length, 1);
   const badId = cli(dir, blocked, [...sign(blocked), '--call', '../x']);
-  assert.equal(badId.status, 2);
+  assert.deepEqual([badId.status, badId.json.exit, badId.json.fp], [0, 2, sign(blocked)[1]]);
 });
