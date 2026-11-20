@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-a9e8f814",
+  "kind": "debt",
+  "text": "1 retry, so an empty stdout that repeats stops the run with NOJSON. Upgrade: a longer retry with a pause.",
+  "files": [
+    "workflows/run.mjs"
+  ],
+  "evidence": [
+    "workflows/run.mjs:83",
+    "W3 at c12bd5287366dad17aebcd00f2081e48f70f0738"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "runner-idempotent-202611200114",
+    "item": "W3"
+  },
+  "add_when": "a longer retry with a pause."
+}

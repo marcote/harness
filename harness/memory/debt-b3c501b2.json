@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-b3c501b2",
+  "kind": "debt",
+  "text": ".harness/calls is never cleaned, and a process killed between the command and the store runs the command again on a replay; upgrade: harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects. Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is.",
+  "files": [
+    "bin/harness.mjs"
+  ],
+  "evidence": [
+    "bin/harness.mjs:37",
+    "W1 at 33d5983ad722e1606e99ec96d1a6c84a3292fbbb"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "runner-idempotent-202611200114",
+    "item": "W1"
+  },
+  "add_when": "harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects. Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is."
+}
