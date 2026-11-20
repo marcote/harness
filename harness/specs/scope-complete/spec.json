@@ -1,0 +1,239 @@
+{
+  "id": "scope-complete",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "The spec drafter never drops, narrows or reinterprets what the user named or dictated without asking, and gate 1 shows what the user named that ended out of scope or later.",
+    "source": {
+      "quote": "Scope completeness in the spec phase, seen in real use in find-great-value."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The user stops correcting the scope at gate 1.",
+      "source": {
+        "quote": "the user stops correcting the scope at gate 1"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Requirements stop drifting from the dictation without the user's say-so.",
+      "source": {
+        "quote": "requirements stop drifting from the dictation without the user's say-so"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "grilling.md tells the drafter to ask only when a wrong default costs more than 1 fix round and to turn each other gap into an assumption.",
+      "file": "skills/spec/grilling.md",
+      "lines": [
+        23,
+        23
+      ],
+      "blob": "ef66c1d2d066ff57f56f1b1852d893dfd32bd942"
+    },
+    {
+      "id": "F2",
+      "claim": "The spec skill lets an out-of-scope item be sourced by a quote, an answer, a fact, an assumption or a decision.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        40,
+        40
+      ],
+      "blob": "e19e423cba55dcd0681b3a07cfd9b37e5264b316"
+    },
+    {
+      "id": "F3",
+      "claim": "Spec lint checks that each out-of-scope source id exists, but not which kind of source it is.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        64,
+        75
+      ],
+      "blob": "515c0125881f771610387c95f4dda9c3ec48fd0d"
+    },
+    {
+      "id": "F4",
+      "claim": "The last spec lint rule is L14; each rule has an entry in baseline/lint-rules.json.",
+      "file": "baseline/lint-rules.json",
+      "lines": [
+        165,
+        168
+      ],
+      "blob": "d7590a70132c03d8523d55fc36a88b00399bce9f"
+    },
+    {
+      "id": "F5",
+      "claim": "Gate 1 step 13 of the spec skill lists lint ignores, pending proposals and backlog counts in chat.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        60,
+        66
+      ],
+      "blob": "e19e423cba55dcd0681b3a07cfd9b37e5264b316"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The rule is enforced by the spec skill text and by 1 spec lint rule on the source of out-of-scope items; a fact source stays allowed.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "This spec changes only harness; the idea plugin's /idea:spec gets a later entry in the idea repo.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "A drafter told to ask before dropping a named or dictated point, and stopped by lint when it excludes one on its own, stops dropping them.",
+      "risk": "The drafter narrows a requirement without moving anything out of scope, which the lint rule cannot see.",
+      "signal": "gate-correction signal and gate 1 corrections that add back a named item, and fidelity refutations for narrowed requirements"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness lint spec CLI"
+    },
+    {
+      "id": "U2",
+      "name": "spec skill skills/spec/SKILL.md and skills/spec/grilling.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "skill",
+      "text": "The spec skill says the drafter never narrows, drops or reinterprets a point the user dictated or named, and never puts it out of scope, on its own: it asks a grilling question and cites the user's answer.",
+      "source": {
+        "quote": "The spec drafter never narrows, drops or reinterprets a point the user dictated or named, and never puts it out of scope, on its own: it asks it as a grilling question and cites the user's answer"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "skill",
+      "text": "Before gate 1 the drafter lists each table, entity, file, command or feature the user named in the dictation and the answers, and adds or asks each one that no requirement, later requirement or user-sourced out-of-scope item carries.",
+      "source": {
+        "quote": "Before gate 1 the drafter lists each table, entity, file, command or feature the user named in the dictation and the answers, and checks that each one is in a requirement, a later requirement or an out-of-scope item sourced by the user's words; a missing one is added or asked"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "lint",
+      "text": "harness lint spec fails an out-of-scope item sourced by an assumption, and one sourced by a decision whose own source is not a quote or an answer; a fact source passes.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "skill",
+      "text": "At gate 1 the chat lists each item the user named that ended out of scope or later, with the answer id that put it there.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Lint rejects an exclusion the drafter decided alone",
+      "surface": "U1",
+      "given": [
+        "a spec with 4 out-of-scope items sourced by an assumption, by a decision sourced by a fact, by a decision sourced by an answer, and by a fact"
+      ],
+      "when": "harness lint spec runs on it",
+      "then": [
+        "lint exits 1 with a failure for the assumption-sourced item and one for the item whose decision is fact-sourced",
+        "the items sourced by an answer-sourced decision and by a fact get no failure",
+        "baseline/lint-rules.json lists the new rule with scope spec"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "The spec skill asks before dropping and shows named items at gate 1",
+      "surface": "U2",
+      "given": [
+        "skills/spec/SKILL.md and skills/spec/grilling.md after the change"
+      ],
+      "when": "a test reads both files",
+      "then": [
+        "grilling.md says a narrowed, dropped, reinterpreted or excluded point the user dictated or named is always asked, never an assumption",
+        "SKILL.md has a step before gate 1 that lists each table, entity, file, command or feature the user named and adds or asks each one no requirement or user-sourced out-of-scope item carries",
+        "SKILL.md gate 1 lists each named item that ended out of scope or later with its answer id"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Changing the idea plugin's /idea:spec; a later entry in the idea repo carries it, filed by hand after delivery.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-20T00:51:07Z",
+    "sha256": "42295de957effdb021f9d0e3e861f967f2a6214a8eb7bf75000722603e62dbb7",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "In datalake-institutional the drafter put the sibling tables holdings (SF3), holdings_investor (SF3B) and insiders (SF2) out of scope on its own, and the user had to ask at gate 1 why and then to add the missing tables."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "In datalake-backlog-cleanup several requirements narrowed or reinterpreted the user's answers."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The fidelity check judges only what the spec says and the coverage check only uncited sentences, so neither catches a dropped item."
+    }
+  ]
+}
