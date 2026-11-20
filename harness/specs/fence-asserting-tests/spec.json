@@ -1,0 +1,222 @@
+{
+  "id": "fence-asserting-tests",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "The planner fences each item with the tests that assert on what it changes, and the reviewer blocks untested fix-round code and unsourced edits to tests outside the item.",
+    "source": {
+      "quote": "Two real-use gaps in how items are fenced and reviewed."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Items stop hitting fence stops and merge failures caused by tests outside their fence.",
+      "source": {
+        "quote": "items stop hitting fence stops and merge failures caused by tests outside their fence"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Code added in a fix round no longer reaches the backlog untested.",
+      "source": {
+        "quote": "code added in a fix round no longer reaches the backlog untested"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "planner.md puts a shared test fixture in files.modify of every item that changes what it must serve; it says nothing about tests that assert on what an item changes or removes.",
+      "file": "agents/planner.md",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "b189ac714d9abfc3815fc1aeb701845e455910ba"
+    },
+    {
+      "id": "F2",
+      "claim": "reviewer.md ends its severity list with 'Minor: polish. Broader coverage is Minor.'",
+      "file": "agents/reviewer.md",
+      "lines": [
+        66,
+        69
+      ],
+      "blob": "28f0b178dd085b1ad638d92a79415096a7acbb7d"
+    },
+    {
+      "id": "F3",
+      "claim": "In a fix round the reviewer looks for new issues only in git diff since..head, the fixer's changes.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        45,
+        49
+      ],
+      "blob": "28f0b178dd085b1ad638d92a79415096a7acbb7d"
+    },
+    {
+      "id": "F4",
+      "claim": "test/agents.test.mjs asserts the planner.md shared test fixture rule and reviewer.md Important wording by regex.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        20,
+        43
+      ],
+      "blob": "7143f94d739c04bd02a07c9f83d6e64a76076e92"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The asserting-tests rule lives only in the planner prompt; the retro broken-plan and merge-fail signals measure whether it works.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The reviewer guards each test file that enters a fence only because it asserts on what the item changes.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "A planner that searches the tests before fencing finds the test files that assert on what the item changes.",
+      "risk": "The planner misses a test that asserts a prompt phrase or a count, and the run still stops on a test outside the fence.",
+      "signal": "broken-plan and merge-fail retro signals whose stop or failure names a test file outside the item fence"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "planner prompt agents/planner.md"
+    },
+    {
+      "id": "U2",
+      "name": "reviewer prompt agents/reviewer.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "planner",
+      "text": "Before it fences an item, the planner searches the tests for assertions on each file, function, constant, schema, prompt text or count the item changes or removes, and lists each test file it finds in the item files.modify.",
+      "source": {
+        "quote": "Before it fences an item, the planner searches the tests for assertions on each file, function, constant, schema, prompt text or count the item changes or removes, and lists each test file it finds in the item files.modify"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "planner",
+      "text": "The asserting-tests rule extends the shared fixture rule, which covers only fixtures that later items extend.",
+      "source": {
+        "quote": "This extends the shared fixture rule, which covers only fixtures that later items extend"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "reviewer",
+      "text": "The reviewer reports as Important a branch or cleanup path that a fix round added with no committed test reaching it.",
+      "source": {
+        "quote": "A branch or cleanup path that a fix round added with no committed test reaching it is an Important finding, so the fix round ends only when that test is committed"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "reviewer",
+      "text": "The reviewer reports as Important a removed or loosened assertion in a test file that is not one of the item's own tests, unless a requirement or decision of the spec calls for that edit.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "The planner prompt fences the tests that assert on what an item changes",
+      "surface": "U1",
+      "given": [
+        "agents/planner.md after the change"
+      ],
+      "when": "a test reads planner.md",
+      "then": [
+        "planner.md says to search the tests for assertions on what the item changes or removes and to list each such test file in files.modify",
+        "planner.md names file, function, constant, schema, prompt text and count as what the search covers",
+        "planner.md still states the shared test fixture rule"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "The reviewer prompt blocks untested fix-round code and unsourced test edits",
+      "surface": "U2",
+      "given": [
+        "agents/reviewer.md after the change"
+      ],
+      "when": "a test reads reviewer.md",
+      "then": [
+        "reviewer.md makes a branch or cleanup path added by a fix round with no committed test reaching it Important",
+        "reviewer.md makes a removed or loosened assertion in a test file outside the item's own tests Important unless a requirement or decision calls for it"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "A plan lint rule or CLI scan that greps the tests for names an item touches.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-19T04:14:20Z",
+    "sha256": "7dc59c86f8504de5a81b408024b99c7fdd12031c920cbab68a1e921e38987e5a",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "First, the planner fences an item without the test files that assert on what the item changes or removes, so the item check or the merge verify fails on a test outside the fence, and the run stops with a fence stop or a merge failure."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Second, the item reviewer files a missing committed test for code that a fix round added as a Minor finding, because broader coverage is Minor."
+    }
+  ]
+}
