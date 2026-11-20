@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger runner-idempotent-202611200114/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "runner-idempotent-202611200114",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "bin/harness.mjs:33 A bad --call id given with --fp prints a signed line without fp and exit fields and exits 2. P3 says that with --fp the process exits 0 and the exit code goes into the signed body, so the workflow sees NOFP instead of a clear refusal. Print {error, fp, exit: 2} and exit 0, as the TRANSCRIPTION refusal above does. Do not route it through finish(), because finish() would write the call file at the unvalidated path. Update the badId assertion in test/call-replay.test.mjs:43 to match.",
+  "files": [
+    "bin/harness.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-34dcaeb2"
+}
