@@ -82,9 +82,36 @@ test('harness() is the only place that starts a runner', () => {
 });
 
 // A command already ran when its output comes back, so a changed copy stops the run instead of running it again.
-test('a runner that changes the stdout it reports stops the run, and the command ran once', async () => {
+// R5: the second runner gets the same call id, so the CLI prints the stored line again and the command ran once.
+test('a runner that changes the stdout it reports stops the run after 2 merge runners that print the same line', async () => {
   const { log, result } = await run({ reply: (out, sent) => (sent.startsWith('harness merge r1 W2 ') ? out.replace('"ledger":"r1-W2-', '"ledger":"r1-W3-') : undefined) });
   assert.equal(result.status, 'failed');
   assert.match(retroCmd(log), /--error OFP:merge$/);
-  assert.equal(log.filter((l) => l.cmd.startsWith('harness merge r1 W2 ')).length, 1);
+  const merges = log.filter((l) => l.cmd.startsWith('harness merge r1 W2 '));
+  assert.equal(merges.length, 2);
+  assert.equal(merges[0].stdout, merges[1].stdout);
+});
+
+test('S1: a note after the record JSON line and a first non-JSON merge stdout do not stop the run, and the merge gets 2 runners with the same --call', async () => {
+  let noted = false, merged = 0;
+  const { log, result } = await run({
+    reply: (out, sent) => {
+      if (sent.startsWith('harness record ') && !noted) { noted = true; return `${out.trim()}\nNote: I ran it once.\n`; }
+      if (sent.startsWith('harness merge ') && !merged++) return 'not json';
+      return undefined;
+    },
+  }, [['W2']]);
+  assert.equal(result.status, 'done');
+  assert.ok(noted);
+  assert.ok(log.every((l) => /^harness .* --call r1\.\d+\.\d+ --fp [0-9a-f]+$/.test(l.sent)));
+  const merges = log.filter((l) => l.cmd.startsWith('harness merge '));
+  assert.equal(merges.length, 2);
+  assert.equal(merges[0].call, merges[1].call);
+});
+
+test('an empty stdout from both runners of a merge stops the run with NOJSON:merge after exactly 2 runners', async () => {
+  const { log, result } = await run({ reply: (out, sent) => (sent.startsWith('harness merge ') ? '' : undefined) });
+  assert.equal(result.status, 'failed');
+  assert.match(retroCmd(log), /--error NOJSON:merge$/);
+  assert.equal(log.filter((l) => l.cmd.startsWith('harness merge ')).length, 2);
 });

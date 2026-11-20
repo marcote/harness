@@ -1,0 +1,190 @@
+{
+  "spec": {
+    "id": "fence-asserting-tests",
+    "sha256": "7dc59c86f8504de5a81b408024b99c7fdd12031c920cbab68a1e921e38987e5a"
+  },
+  "base": "633b09581c4d0e03dc94840205d4485779dbd10a",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "planner.md puts a shared test fixture in files.modify of every item that changes what it must serve; it says nothing about tests that assert on what an item changes or removes.",
+      "file": "agents/planner.md",
+      "lines": [
+        21,
+        21
+      ],
+      "blob": "b189ac714d9abfc3815fc1aeb701845e455910ba"
+    },
+    {
+      "id": "F2",
+      "claim": "reviewer.md ends its severity list with 'Minor: polish. Broader coverage is Minor.'",
+      "file": "agents/reviewer.md",
+      "lines": [
+        66,
+        69
+      ],
+      "blob": "28f0b178dd085b1ad638d92a79415096a7acbb7d"
+    },
+    {
+      "id": "F3",
+      "claim": "In a fix round the reviewer looks for new issues only in git diff since..head, the fixer's changes.",
+      "file": "agents/reviewer.md",
+      "lines": [
+        45,
+        49
+      ],
+      "blob": "28f0b178dd085b1ad638d92a79415096a7acbb7d"
+    },
+    {
+      "id": "F4",
+      "claim": "test/agents.test.mjs asserts the planner.md shared test fixture rule and reviewer.md Important wording by regex; the S6 test needs 'a real run on the spec branch that no longer works after the item merges' on the same line as `Important`:.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        20,
+        43
+      ],
+      "blob": "7143f94d739c04bd02a07c9f83d6e64a76076e92"
+    },
+    {
+      "id": "F5",
+      "claim": "A search of test/ for agents/planner.md and agents/reviewer.md text finds only test/agents.test.mjs; test/s1-install.test.mjs reads the agents/*.md frontmatter (name, tools), which this spec leaves alone.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        8,
+        8
+      ],
+      "blob": "7143f94d739c04bd02a07c9f83d6e64a76076e92"
+    },
+    {
+      "id": "F6",
+      "claim": "workflows/run.mjs builds the fix-round reviewer prompt with previous and since and asks to look for new issues only in git diff since..head; the reviewer reads the item, its tests and scenarios from the context file.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        165,
+        176
+      ],
+      "blob": "f22c1a56357e685bd027f3bfd642f0ac5e770b2a"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In agents/planner.md, a new bullet right after the shared test fixture bullet says: before you fence an item, search the tests for assertions on each file, function, constant, schema, prompt text or count the item changes or removes, and list each test file you find in the item `files.modify` (R1, D1). The same bullet says this extends the shared test fixture rule, which covers only fixtures that later items extend (R2). The shared test fixture bullet stays word for word (R2, fact F1, fact F4). In agents/reviewer.md, the Fix rounds section gets a bullet: a branch or cleanup path that the fix round added with no committed test reaching it is Important, so the fix round ends only when that test is committed (R3, facts F3, F6). The Tests section gets a sentence: a removed or loosened assertion in a test file that is not one of the item's own tests is Important, unless a requirement or decision of the spec calls for that edit (R4, D2). The Minor line keeps 'Broader coverage is Minor' and adds the exception that a fix-round branch or cleanup path with no committed test is Important (R3, fact F2). The `Important`: line keeps its text on one line, so the existing S6 regex still matches (fact F4). test/agents.test.mjs gains the S1 test, which reads planner.md and asserts the search sentence, the six names file, function, constant, schema, prompt text and count, and the shared test fixture rule. It gains the S2 test, which reads reviewer.md and asserts the fix-round branch or cleanup path rule and the removed or loosened assertion rule, each with Important. No other test reads these prompts' text (fact F5).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/planner.md",
+          "agents/reviewer.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/planner.md"
+          },
+          {
+            "path": "agents/reviewer.md"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              48
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "agents/planner.md asserting-tests bullet",
+          "agents/reviewer.md fix-round untested path rule and outside-test assertion rule"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/agents.test.mjs",
+          "name": "S1: planner.md says to search the tests for assertions on what an item changes and to fence each test file it finds",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/agents.test.mjs",
+          "name": "S2: reviewer.md makes untested fix-round paths and unsourced edits to outside tests Important",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs test/s1-install.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "agents/reviewer.md after the change",
+      "expect": "the `Important`: severity line still holds 'a real run on the spec branch that no longer works after the item merges' on one line, and 'Broader coverage is Minor' carries the fix-round exception",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "The reviewer reads 'the item's own tests' as the test paths in the item tests list (R4); a test file the planner fenced only in files.modify because it asserts on what the item changes is outside them, which is the case D2 guards."
+    },
+    {
+      "kind": "note",
+      "text": "This plan applied R1 to itself: a search of test/ for planner.md and reviewer.md text finds only test/agents.test.mjs (fact F5), so W1 fences it."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-20T00:37:02Z",
+    "sha256": "6d411362e3a31bbf690922abcf5ab49b481915a63921f114d76cedbf3235f78b",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

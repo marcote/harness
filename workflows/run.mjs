@@ -9,7 +9,8 @@ export const meta = {
 // slice of the level, the spec id, the base, items {id, depends_on, model, tier}, the ids already merged, and prior
 // {item, stop?, resolution?}. D1, R3: the spec text of each agent is in its context file under .harness/runs/<run>/context/,
 // which harness args run writes on each start and resume and the agent reads by path.
-const { run, root = '.', spec: specId, base: planBase, items = [], levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false } = args;
+const { run, root = '.', spec: specId, base: planBase, items = [], levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false, session = 1 } = args;
+let seq = 0;
 const spec = `harness/${specId}`;
 
 // R1: each agent writes its file (schemas/agents/<role>.schema.json) at the prompt field out; its result holds only ids,
@@ -64,21 +65,29 @@ const SAFE = /^[A-Za-z0-9_.,=:/-]+$/;
 // An argument outside the alphabet stops the run before a runner types it.
 async function harness(...a) {
   if (!a.every((s) => SAFE.test(s))) throw fail(`UNSAFE:${a[0]}`);
-  const cmd = `harness ${a.join(' ')}`;
+  // D1, R2: 1 call id per harness() call, shared by all its runners; the CLI stores the signed line under it and prints it again.
+  const cmd = `harness ${a.join(' ')} --call ${run}.${session}.${++seq}`;
   const fp = fnv(canon(a));
-  let r, out;
-  for (let runners = 1; ; runners++) {
+  let r, out, runners = 0, retried = false;
+  for (;;) {
     r = await agent(`Run this command once, from the project root, exactly as written:\n${cmd} --fp ${fp}`, { agentType: 'harness:runner', label: a.slice(0, 3).join(' '), schema: RUNNER });
-    try { out = JSON.parse(r.stdout); } catch { throw fail(`NOJSON:${a[0]}`); }
-    // The command already ran, so a copy that lost its ofp signature stops the run; another runner would run it twice.
-    // ponytail: a one-off bad copy stops a run that could go on. Upgrade: the CLI keeps each output and a new runner prints it again.
-    if (out?.fp !== undefined || out?.ofp !== undefined) {
+    // R1: only the first line counts, so a note after the JSON does no harm.
+    let bad;
+    try { out = JSON.parse(String(r.stdout).split('\n')[0]); } catch { bad = 'NOJSON'; }
+    if (!bad && (out?.fp !== undefined || out?.ofp !== undefined)) {
       const { ofp, ...body } = out;
-      if (ofp !== fnv(canon(body))) throw fail(`OFP:${a[0]}`);
-      out = body;
+      if (ofp !== fnv(canon(body))) bad = 'OFP';
+      else out = body;
+    }
+    // R5, D3: 1 new runner with the same prompt makes the CLI print the stored line; it does not use up a TRANSCRIPTION runner.
+    // ponytail: 1 retry, so an empty stdout that repeats stops the run with NOJSON. Upgrade: a longer retry with a pause.
+    if (bad) {
+      if (retried) throw fail(`${bad}:${a[0]}`);
+      retried = true;
+      continue;
     }
     if (out?.code === 'TRANSCRIPTION' || (out?.fp !== undefined && out.fp !== fp)) {
-      if (runners >= 3) throw fail(`TRANSCRIPTION:${a[0]}`);
+      if (++runners >= 3) throw fail(`TRANSCRIPTION:${a[0]}`);
       continue;
     }
     if (out?.fp === undefined) throw fail(`NOFP:${a[0]}`);

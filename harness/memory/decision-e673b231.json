@@ -1,0 +1,19 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "fence-asserting-tests",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "agents/planner.md",
+    "agents/reviewer.md",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "fence-asserting-tests"
+  },
+  "id": "decision-e673b231"
+}

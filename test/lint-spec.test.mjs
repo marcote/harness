@@ -179,3 +179,23 @@ test('S5: L3 fails only the must requirement without scenarios, not the one with
   }).filter((x) => x.message === 'requirement has no scenario');
   assert.deepEqual(f.map((x) => x.pointer), ['/requirements/2/scenarios']);
 });
+
+test('S1: harness lint spec fails an out-of-scope item sourced by an assumption or by a fact-sourced decision, and passes one sourced by an answer-sourced decision or a fact', () => {
+  const { root } = fixture((s) => {
+    s.facts = [{ id: 'F1', claim: 'The CLI exists.' }];
+    s.decisions.push({ id: 'D2', text: 'The CLI is a script.', source: { fact: 'F1' } });
+    s.out_of_scope = [
+      { text: 'A GUI.', source: { assumption: 'A1' } },
+      { text: 'A web app.', source: { decision: 'D2' } },
+      { text: 'A mobile app.', source: { decision: 'D1' } },
+      { text: 'A daemon.', source: { fact: 'F1' } },
+    ];
+  });
+  const r = spawnSync('node', [BIN, 'lint', 'spec', 'harness/specs/demo'], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  const l15 = JSON.parse(r.stdout).failures.filter((x) => x.rule === 'L15');
+  assert.deepEqual(l15.map((x) => x.pointer), ['/out_of_scope/0/source/assumption', '/out_of_scope/1/source/decision']);
+  assert.ok(l15.every((x) => /ask the user/.test(x.message)));
+  const rules = JSON.parse(readFileSync(new URL('../baseline/lint-rules.json', import.meta.url), 'utf8'));
+  assert.equal(rules.find((x) => x.id === 'L15').scope, 'spec');
+});

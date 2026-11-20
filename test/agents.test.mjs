@@ -17,6 +17,10 @@ test('the frontmatter tools of reviewer, refuter, adjudicator, explorer and impl
   }
 });
 
+test('S4: runner.md says to return the stdout only, with no note', () => {
+  assert.match(readFileSync(join(AGENTS, 'runner.md'), 'utf8'), /Return the stdout only, with no note/);
+});
+
 test('S6: planner.md names plan.slice and says to split a breaching item and to update a contract\'s consumers in the same item or keep the old shape; reviewer.md makes a real run that no longer works on the spec branch after the merge Important; plan SKILL.md step 5 writes a P15 lint-ignore entry with the answer id when the user keeps the item', () => {
   const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
   assert.match(planner, /`plan\.slice`/);
@@ -141,4 +145,18 @@ test('S6: run SKILL.md step 4 resolves a review stop: approve resumes with --res
   const bullet = step4.split('\n').find((l) => l.includes('Class `review`')) ?? '';
   assert.match(bullet, /Approve[^\n]*--resolution final=<returned id>/);
   assert.match(bullet, /Revert[^\n]*harness abandon <run>/);
+});
+
+test('S1: planner.md says to search the tests for assertions on what an item changes and to fence each test file it finds', () => {
+  const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
+  assert.match(planner, /search the tests for assertions on each [^\n]*the item changes or removes, and list each test file you find in the item `files\.modify`/);
+  assert.match(planner, /each file, function, constant, schema, prompt text or count the item/);
+  assert.match(planner, /extends the shared test fixture rule/);
+});
+
+test('S2: reviewer.md makes untested fix-round paths and unsourced edits to outside tests Important', () => {
+  const reviewer = readFileSync(join(AGENTS, 'reviewer.md'), 'utf8');
+  assert.match(reviewer, /A branch or cleanup path that the fix round added with no committed test reaching it is Important/);
+  assert.match(reviewer, /A removed or loosened assertion in a test file that is not one of the item's own tests is Important, unless a requirement or decision of the spec calls for that edit/);
+  assert.match(reviewer, /`Minor`:[^\n]*Broader coverage is Minor, except that a fix-round branch or cleanup path with no committed test is Important/);
 });

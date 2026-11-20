@@ -1,0 +1,25 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "runner-idempotent",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [
+    "test/call-replay.test.mjs",
+    "bin/harness.mjs",
+    "lib/cmd/args.mjs",
+    "test/args.test.mjs",
+    "workflows/run.mjs",
+    "agents/runner.md",
+    "test/support/wf-fixture.mjs",
+    "test/transcription.test.mjs",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "runner-idempotent"
+  },
+  "id": "decision-e81ccb72"
+}

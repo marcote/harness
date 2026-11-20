@@ -1,0 +1,17 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "harness record drops a new minor whose file and line match an open minor and appends its evidence to that minor instead, so a fix round that changed no code does not file the same finding twice and count it twice toward the backlog threshold. From find-great-value accepted proposal backlog-open-minor-f9258904.1 (minor-f9258904 duplicated minor-e7612ae2, tests/suite_time.py:13).",
+  "files": [
+    "lib/cmd/record.mjs"
+  ],
+  "evidence": [
+    "find-great-value harness/retro/backlog-open-minor-f9258904.1.dictation.json",
+    "find-great-value minor-e7612ae2 and minor-f9258904"
+  ],
+  "origin": {
+    "by": "user decision"
+  },
+  "add_when": "A second duplicate minor (same file and line as an open minor) is filed in any repo.",
+  "id": "later-db8d7be1"
+}

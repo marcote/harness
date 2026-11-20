@@ -1,0 +1,38 @@
+{
+  "dictation": "Two real-use gaps in how items are fenced and reviewed. First, the planner fences an item without the test files that assert on what the item changes or removes, so the item check or the merge verify fails on a test outside the fence, and the run stops with a fence stop or a merge failure. Before it fences an item, the planner searches the tests for assertions on each file, function, constant, schema, prompt text or count the item changes or removes, and lists each test file it finds in the item files.modify. This extends the shared fixture rule, which covers only fixtures that later items extend. Second, the item reviewer files a missing committed test for code that a fix round added as a Minor finding, because broader coverage is Minor. A branch or cleanup path that a fix round added with no committed test reaching it is an Important finding, so the fix round ends only when that test is committed. Expected effect: items stop hitting fence stops and merge failures caused by tests outside their fence, and code added in a fix round no longer reaches the backlog untested.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Enforcement of the asserting-tests rule: a planner prompt rule only (the planner greps the test dir for each file, function, constant, schema field, prompt text or count the item changes or removes, and lists each hit test file in files.modify), with the retro broken-plan and merge-fail signals as the measure of whether it works; or also a mechanical plan lint or CLI scan that greps the tests for names the item touches. Recommended: prompt rule only; a name grep in lint would be noisy (common words, prompt phrases), and the signals already count each miss.\nQ2 - Guard against weakening a fenced test: once a test file enters an item fence only because it asserts on what the item changes, the implementer may edit it. Add 1 reviewer rule: an edit to a test file that is not one of the item's own tests must follow a requirement or a decision of the spec (remove an assertion on removed code, update an expected value the spec changes); a removed or loosened assertion with no such source is Important. Or rely on the existing review. Recommended: add the reviewer rule.\n",
+          "answer": "sí, acepto recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "ok, avísame cuando esté el plan",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

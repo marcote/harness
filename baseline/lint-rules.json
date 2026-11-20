@@ -168,6 +168,12 @@
     "status": "active"
   },
   {
+    "id": "L15",
+    "scope": "spec",
+    "rule": "An out-of-scope item is not sourced by an assumption, nor by a decision whose own source is not a quote or an answer; a fact source passes.",
+    "status": "active"
+  },
+  {
     "id": "C1",
     "scope": "constitution",
     "rule": "Each principle names an existing check: a lint id, a verify command or a hook.",

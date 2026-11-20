@@ -3,7 +3,7 @@
 // A command signals a failed check with process.exitCode = 1. A thrown error of a run command prints {code, command, error_id} and exits e.exit, default 1;
 // other commands print {error, code?, data?}.
 // P3 with amendment A1: with --fp the process exits 0 and that exit code goes into the signed JSON body as field exit.
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +14,10 @@ const out = (obj) => process.stdout.write(sign(obj) + '\n');
 const [cmd, ...args] = process.argv.slice(2);
 
 // R3: --fp is the fingerprint a runner computed for the command it meant to type; a different command is refused before it loads.
+// R4: --call <id> is spliced the same way before the check, so the fp covers neither flag.
+let call;
+const callAt = args.lastIndexOf('--call');
+if (callAt >= 0) call = args.splice(callAt, 2)[1];
 let fp;
 const at = args.lastIndexOf('--fp');
 if (at >= 0) {
@@ -25,9 +29,27 @@ if (at >= 0) {
     process.exit(0);
   }
 }
+// R3: the call id becomes a file name, so it must be <run>.<n>.<n> with the run part a NAME (F15).
+if (call !== undefined && !/^[A-Za-z0-9_-]+\.\d+\.\d+$/.test(call)) {
+  out(fp === undefined ? { error: 'bad --call id: expected <run>.<n>.<n>' } : { error: 'bad --call id: expected <run>.<n>.<n>', fp, exit: 2 });
+  process.exit(fp === undefined ? 2 : 0);
+}
+// ponytail: .harness/calls is never cleaned, and a process killed between the command and the store runs the command again on a replay;
+// upgrade: harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects.
+// Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is.
+const callFile = call !== undefined && fp !== undefined ? join(process.cwd(), '.harness', 'calls', `${call}.json`) : undefined;
+if (callFile && existsSync(callFile)) {
+  process.stdout.write(readFileSync(callFile));
+  process.exit(0);
+}
 // Prints o with exit: in the body (and fp) with --fp, else as the process exit code.
 const finish = (o, exit) => {
-  out(fp === undefined ? o : { ...o, fp, exit });
+  const line = sign(fp === undefined ? o : { ...o, fp, exit }) + '\n';
+  process.stdout.write(line);
+  if (callFile) {
+    mkdirSync(join(callFile, '..'), { recursive: true });
+    writeFileSync(callFile, line);
+  }
   process.exitCode = fp === undefined ? exit : 0;
 };
 

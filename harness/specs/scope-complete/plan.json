@@ -1,0 +1,289 @@
+{
+  "spec": {
+    "id": "scope-complete",
+    "sha256": "42295de957effdb021f9d0e3e861f967f2a6214a8eb7bf75000722603e62dbb7"
+  },
+  "base": "5852272c66327cd4466c392fb735dd2b39fe0136",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "grilling.md tells the drafter to ask only when a wrong default costs more than 1 fix round and to turn each other gap into an assumption.",
+      "file": "skills/spec/grilling.md",
+      "lines": [
+        23,
+        23
+      ],
+      "blob": "ef66c1d2d066ff57f56f1b1852d893dfd32bd942"
+    },
+    {
+      "id": "F2",
+      "claim": "The spec skill lets an out-of-scope item be sourced by a quote, an answer, a fact, an assumption or a decision.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        40,
+        40
+      ],
+      "blob": "e19e423cba55dcd0681b3a07cfd9b37e5264b316"
+    },
+    {
+      "id": "F3",
+      "claim": "Spec lint L1 checks that each out-of-scope source id exists, but not which kind of source it is; L2 checks exactly 1 source per item. No rule looks at the source of a decision an out-of-scope item cites.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        64,
+        104
+      ],
+      "blob": "515c0125881f771610387c95f4dda9c3ec48fd0d"
+    },
+    {
+      "id": "F4",
+      "claim": "The last spec lint rule is L14; each rule has an entry in baseline/lint-rules.json.",
+      "file": "baseline/lint-rules.json",
+      "lines": [
+        165,
+        168
+      ],
+      "blob": "d7590a70132c03d8523d55fc36a88b00399bce9f"
+    },
+    {
+      "id": "F5",
+      "claim": "Gate 1 step 13 of the spec skill lists lint ignores, pending proposals and backlog counts in chat.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        60,
+        66
+      ],
+      "blob": "e19e423cba55dcd0681b3a07cfd9b37e5264b316"
+    },
+    {
+      "id": "F6",
+      "claim": "lintSpec runs each active scope=spec rule of the table through the CHECKS map, and an active rule with no CHECKS entry is itself a failure, so the L15 table entry and its check land together.",
+      "file": "lib/lint-spec.mjs",
+      "lines": [
+        205,
+        229
+      ],
+      "blob": "515c0125881f771610387c95f4dda9c3ec48fd0d"
+    },
+    {
+      "id": "F7",
+      "claim": "Spec step 10 handles lint failures (3 failed passes become grilling questions, L12 and L3 special cases) and step 12 acts on the spec-check result and loops back to step 10.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        48,
+        58
+      ],
+      "blob": "e19e423cba55dcd0681b3a07cfd9b37e5264b316"
+    },
+    {
+      "id": "F8",
+      "claim": "skills/goal/SKILL.md cites spec step 14 for gate 1 and step 4 and step 7 for grilling; test/goal-skill.test.mjs asserts '- Gate 1 (spec step 14)'.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        20,
+        22
+      ],
+      "blob": "4cab3f46a787b46590d930c6196d1bb917dc107d"
+    },
+    {
+      "id": "F9",
+      "claim": "test/handoff-skill.test.mjs finds spec step 15 by the line prefix '15. ' and asserts its handoff text, so a new numbered spec step would break it.",
+      "file": "test/handoff-skill.test.mjs",
+      "lines": [
+        8,
+        18
+      ],
+      "blob": "24a6e9d62228cecf46f3dda2adc67d4da74cade2"
+    },
+    {
+      "id": "F10",
+      "claim": "test/idea-spec-skill.test.mjs asserts spec SKILL.md text of steps 3, 6, 7 and 9 by regex, including the step 9 assumptions bullet.",
+      "file": "test/idea-spec-skill.test.mjs",
+      "lines": [
+        8,
+        22
+      ],
+      "blob": "62ffed6cfce731fe5673718536ba4ce811fd53b4"
+    },
+    {
+      "id": "F11",
+      "claim": "test/lint-spec.test.mjs builds a spec with good() and fixture(mut) whose only out-of-scope item is quote-sourced, and runs the real CLI with spawnSync on bin/harness.mjs lint spec.",
+      "file": "test/lint-spec.test.mjs",
+      "lines": [
+        12,
+        42
+      ],
+      "blob": "f46c8962ed071d7ad17d975c1ce5e812c70547c9"
+    },
+    {
+      "id": "F12",
+      "claim": "The spec fixture of test/s3-spec.test.mjs sources its out-of-scope items by quote only; with test/lint-spec.test.mjs these are the only test specs that lint out-of-scope items, so L15 fails no existing test.",
+      "file": "test/s3-spec.test.mjs",
+      "lines": [
+        35,
+        35
+      ],
+      "blob": "5615820c109c67b1c5be3e7e06ef3c3aff745598"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "lib/lint-spec.mjs gets a check L15 in CHECKS that fails each out-of-scope item sourced by an assumption, at pointer /out_of_scope/<i>/source/assumption, and each one sourced by a decision whose own source has no quote or answer key, at /out_of_scope/<i>/source/decision (R3, D1). A fact, quote or answer source passes, and a decision id that does not exist is left to L1 (R3, fact F3). Each failure message says the drafter excluded a point on its own and must ask the user and cite the answer (R1). baseline/lint-rules.json gets the entry {id L15, scope spec, rule 'An out-of-scope item is not sourced by an assumption, nor by a decision whose own source is not a quote or an answer; a fact source passes.', status active} right after L14 (R3, facts F4, F6). In skills/spec/grilling.md, line 23 starts with 'Except for a point the user dictated or named,' and a new bullet after it says: 'Never narrow, drop or reinterpret a point the user dictated or named, and never put it out of scope, on your own: ask it as a question and cite the user's answer, whatever a wrong default costs; it is never an assumption.' (R1, fact F1). In skills/spec/SKILL.md, step 9 gets the bullet 'A requirement never narrows, drops or reinterprets a point the user dictated or named on your own: ask it as grilling.md says and cite the answer.' and the source bullet adds that an out-of-scope item that excludes a named point takes a quote or answer source, while a fact source stays allowed for code facts (R1, D1, fact F2). Step 10 gets the sub-bullet: for an L15 failure, ask the exclusion as a grilling question and source the item by the answer, or carry the point in a requirement (R1, fact F7). Step 12 gets a bullet before its last one: 'Named items: before gate 1, list each table, entity, file, command or feature the user named in the dictation and the answers. Add each one that no requirement, later requirement or out-of-scope item sourced by the user's words carries, or ask it as a grilling question (step 7).' (R2, fact F7). Step 13 gets a chat bullet after the lint ignores: each item the user named that ended out of scope or later, with the answer id that put it there; an item a must requirement carries is not listed (R4, fact F5). No step is renumbered, so goal SKILL.md and the handoff test keep their step numbers (facts F8, F9), and the text the idea-spec test asserts stays (fact F10). test/lint-spec.test.mjs gains the S1 test, which writes a spec with 4 out-of-scope items sourced by assumption A1, by a decision sourced by a fact, by decision D1 sourced by an answer, and by a fact, adds labels so no other rule fails, and runs the CLI (fact F11). The new test/spec-scope-skill.test.mjs holds the S2 test, which reads grilling.md and SKILL.md. No existing test spec sources an out-of-scope item by an assumption or decision (fact F12).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F3",
+        "F6"
+      ],
+      "files": {
+        "create": [
+          "test/spec-scope-skill.test.mjs"
+        ],
+        "modify": [
+          "lib/lint-spec.mjs",
+          "baseline/lint-rules.json",
+          "skills/spec/grilling.md",
+          "skills/spec/SKILL.md",
+          "test/lint-spec.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/lint-spec.mjs"
+          },
+          {
+            "path": "baseline/lint-rules.json",
+            "lines": [
+              160,
+              175
+            ]
+          },
+          {
+            "path": "skills/spec/grilling.md"
+          },
+          {
+            "path": "skills/spec/SKILL.md"
+          },
+          {
+            "path": "test/lint-spec.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "test/lint-spec.test.mjs",
+            "lines": [
+              120,
+              181
+            ]
+          },
+          {
+            "path": "test/handoff-skill.test.mjs"
+          },
+          {
+            "path": "test/idea-spec-skill.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "spec lint rule L15 in baseline/lint-rules.json and lib/lint-spec.mjs",
+          "skills/spec/grilling.md named-point rule",
+          "skills/spec/SKILL.md named-items step 12 bullet and gate 1 step 13 bullet"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/lint-spec.test.mjs",
+          "name": "S1: harness lint spec fails an out-of-scope item sourced by an assumption or by a fact-sourced decision, and passes one sourced by an answer-sourced decision or a fact",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S2",
+          "path": "test/spec-scope-skill.test.mjs",
+          "name": "S2: the spec skill asks before dropping a named point, checks named items before gate 1 and lists excluded ones at gate 1",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/lint-spec.test.mjs test/spec-scope-skill.test.mjs test/handoff-skill.test.mjs test/goal-skill.test.mjs test/idea-spec-skill.test.mjs test/s3-spec.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "skills/spec/SKILL.md after the change",
+      "expect": "steps are still numbered 1 to 15, the named-items check is a bullet of step 12 and the excluded named items are a bullet of step 13",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "The named-items check of R2 is a bullet of step 12, the last step before gate 1, not a new numbered step: skills/goal/SKILL.md cites spec step 14 and test/handoff-skill.test.mjs finds step 15 by number (facts F8, F9)."
+    },
+    {
+      "kind": "note",
+      "text": "D2: after delivery, file by hand a later entry in the idea repo for the same change to /idea:spec."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-20T00:55:13Z",
+    "sha256": "148a740f8293b38619f6229b9cd74dc47aa8f2d3c20d115f8a54dc7f35c850b0",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

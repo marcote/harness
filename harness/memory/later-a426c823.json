@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "spec": {
     "id": "idea-part2",
@@ -15,5 +15,6 @@
     "by": "R20.Q1",
     "spec": "idea-part2"
   },
-  "id": "later-a426c823"
+  "id": "later-a426c823",
+  "reason": "Superseded 2026-11-19: the idea plugin, now the front end, replaced splitting an idea into child ideas with one general idea per repo that emits a series of piece specs (/idea:idea picks the next piece). /harness:idea is frozen."
 }
