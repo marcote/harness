@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.5.11 (2026-11-20)
+
+Found in real use (find-great-value and this repo): items stopped on tests outside their fence, the spec drafter
+dropped tables the user had named, and a runner that ran a command twice or added a note stopped runs with NOJSON
+(5 runs across repos). 293 tests.
+
+### Changed
+
+- The planner searches the tests for assertions on each file, function, constant, schema, prompt text or count an item
+  changes or removes, and lists each such test file in the item `files.modify`. It extends the shared fixture rule.
+- The reviewer reports as Important a branch or cleanup path a fix round added with no committed test reaching it, and
+  a removed or loosened assertion in a test outside the item's own tests that no requirement or decision calls for.
+- The spec drafter never narrows, drops, reinterprets or excludes a point the user dictated or named without a grilling
+  question. Before gate 1 it checks each table, entity, file, command or feature the user named, and gate 1 lists the
+  named items that ended out of scope or later with their answer id.
+- New spec lint rule L15: an out-of-scope item sourced by an assumption, or by a decision whose own source is not a
+  quote or an answer, fails. A fact source passes.
+
+### Fixed
+
+- Runner calls are idempotent: each workflow call carries `--call <run>.<session>.<seq>`, the CLI stores its signed
+  output line under `.harness/calls/` and prints it again when the same call id comes back, so a command a runner runs
+  twice has no second effect. `harness args run` prints a `session` counter for each start and resume.
+- The workflow parses only the first line of the runner stdout, and after an unparsable line or an ofp mismatch it
+  starts 1 new runner that replays the stored line before it stops the run. The runner prompt asks for stdout only.
+
 ## 0.5.10 (2026-11-19)
 
 Found in real use (find-great-value): one slow verify measure made every later merge of the run skip the full verify,

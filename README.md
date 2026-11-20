@@ -199,12 +199,12 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 | `bin/`, `lib/` | the `harness` CLI: `lib/cmd/<command>.mjs` per command, stdlib only |
 | `schemas/`, `baseline/` | JSON Schemas, lint rules, levels, retro patterns, baseline constitution |
 | `specs/harness/` | the bootstrap intent, spec and plan of harness (October 2026) |
-| `harness/specs/` | every later change to harness, each built with harness itself: 29 delivered specs, 2 discarded ideas |
+| `harness/specs/` | every later change to harness, each built with harness itself: 32 delivered specs, 2 discarded ideas |
 | `test/` | `npm test` (node:test, no dependencies) |
 
 ## Status
 
-Version 0.5.10. Validated by 36 live runs and 4 review rounds, with 283 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.11. Validated by 39 live runs and 4 review rounds, with 293 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Feature freeze since 0.5.3: the next releases fix bugs found in real use, each with a failing test first. New ideas go
 to `harness/memory/` as `later` entries with their "add when" condition.
