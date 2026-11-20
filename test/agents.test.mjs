@@ -142,3 +142,16 @@ test('S6: run SKILL.md step 4 resolves a review stop: approve resumes with --res
   assert.match(bullet, /Approve[^\n]*--resolution final=<returned id>/);
   assert.match(bullet, /Revert[^\n]*harness abandon <run>/);
 });
+
+test('S1: planner.md says to search the tests for assertions on what an item changes and to fence each test file it finds', () => {
+  const planner = readFileSync(join(AGENTS, 'planner.md'), 'utf8');
+  assert.match(planner, /search the tests for assertions on each [^\n]*the item changes or removes, and list each test file you find in the item `files\.modify`/);
+  assert.match(planner, /each file, function, constant, schema, prompt text or count the item/);
+  assert.match(planner, /extends the shared test fixture rule/);
+});
+
+test('S2: reviewer.md makes untested fix-round paths and unsourced edits to outside tests Important', () => {
+  const reviewer = readFileSync(join(AGENTS, 'reviewer.md'), 'utf8');
+  assert.match(reviewer, /A branch or cleanup path that the fix round added with no committed test reaching it is Important/);
+  assert.match(reviewer, /A removed or loosened assertion in a test file that is not one of the item's own tests is Important, unless a requirement or decision of the spec calls for that edit/);
+});
