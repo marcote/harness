@@ -1,0 +1,346 @@
+{
+  "id": "runner-idempotent",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "A runner that runs a command twice or adds a note after the JSON no longer stops a run or writes a second ledger record.",
+    "source": {
+      "quote": "Make the runner step idempotent and tolerant of runner chatter"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A runner that runs a command twice or adds a note no longer stops a run or writes a second ledger record.",
+      "source": {
+        "quote": "a runner that runs a command twice or adds a note no longer stops a run or writes a second ledger record"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness() in the run workflow parses the whole runner stdout with JSON.parse and stops the run with NOJSON on any extra text; a ponytail comment names the upgrade of a stored output a new runner prints again.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        65,
+        95
+      ],
+      "blob": "f22c1a56357e685bd027f3bfd642f0ac5e770b2a"
+    },
+    {
+      "id": "F2",
+      "claim": "bin/harness.mjs splices --fp from the arguments, recomputes the fingerprint of the rest and signs its output line with ofp.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        11,
+        31
+      ],
+      "blob": "a98d971c84be48606fcd40dc632427c72ed0d6dd"
+    },
+    {
+      "id": "F3",
+      "claim": "The runner prompt says to run the command exactly as given, once, and to return stdout verbatim.",
+      "file": "agents/runner.md",
+      "lines": [
+        9,
+        14
+      ],
+      "blob": "80bfeb265cc2a19ef4475c607987b7c93c09a2fe"
+    },
+    {
+      "id": "F4",
+      "claim": "args-check compares only the args the approved files decide; run, root, level, goal_mode, done and prior come from the call and the ledger.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        26,
+        26
+      ],
+      "blob": "20b2566732c9769fec811b42afa92be36e20e0fb"
+    },
+    {
+      "id": "F5",
+      "claim": "The workflow test runner stub requires each runner prompt to match harness <args> --fp <hex> exactly.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        65,
+        65
+      ],
+      "blob": "3aec2ab3d78f02d65faca9127868c6f5e8761de6"
+    },
+    {
+      "id": "F6",
+      "claim": "harness args run prints the Workflow args from the approved files and the ledger.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        1,
+        3
+      ],
+      "blob": "e23403178c217082f334aa91ca87b45ca3f6f33c"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "The call id is <run>.<session>.<seq> and the CLI stores each call's signed output line at .harness/calls/<call id>.json.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The fingerprint covers the command name and its arguments without --fp and without --call.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "supersedes": [
+        "record-outcome-transcription:D7"
+      ]
+    },
+    {
+      "id": "D3",
+      "text": "After an unparsable stdout or an ofp mismatch the workflow starts exactly 1 new runner with the same command and call id before it stops the run.",
+      "source": {
+        "quote": "when the stdout still cannot be parsed or its ofp does not match, the workflow starts 1 new runner with the same command and call id, which prints the stored output, before it stops the run"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Runner chatter and double runs cause most NOJSON stops; a runner that returns an empty stdout still stops the run after its 1 retry.",
+      "risk": "A NOJSON from an empty stdout (a command that never finished) repeats on the retry and still stops the run.",
+      "signal": "NOJSON and OFP run errors in ledgers of runs after the release"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness CLI bin/harness.mjs with --call"
+    },
+    {
+      "id": "U2",
+      "name": "harness args run"
+    },
+    {
+      "id": "U3",
+      "name": "run workflow workflows/run.mjs"
+    },
+    {
+      "id": "U4",
+      "name": "runner prompt agents/runner.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "workflow",
+      "text": "The run workflow parses only the first line of the runner stdout, and the ofp signature still guards that line.",
+      "source": {
+        "quote": "the workflow parses only the first line of the runner stdout, the one JSON line the CLI prints, and the ofp signature still guards it"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "workflow",
+      "text": "Each runner call of the run workflow carries a call id made of the session id that harness args run printed and a sequence number within that session.",
+      "source": {
+        "quote": "each runner call carries a call id from the workflow, made of a session id that harness args run prints on each start and resume and a sequence number within that session"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "The CLI stores the signed output of each call with a call id and, when the same call id comes again, prints the stored output instead of running the command again.",
+      "source": {
+        "quote": "the CLI stores the signed output of each call under the run dir and, when the same call id comes again, prints the stored output instead of running the command again, so a command run twice by mistake has no second effect"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "The CLI strips the call id from the arguments before the fingerprint check, as it does --fp.",
+      "source": {
+        "quote": "The call id is stripped before the fingerprint check, like --fp"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "workflow",
+      "text": "When the first stdout line still cannot be parsed or its ofp does not match, the run workflow starts 1 new runner with the same command and call id before it stops the run.",
+      "source": {
+        "quote": "when the stdout still cannot be parsed or its ofp does not match, the workflow starts 1 new runner with the same command and call id, which prints the stored output, before it stops the run"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "prompt",
+      "text": "The runner prompt says to return the stdout only, with no note.",
+      "source": {
+        "quote": "The runner prompt also says to return the stdout only, with no note"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "args",
+      "text": "harness args run increments a counter in .harness/runs/<run>/session on each start and resume and prints it as field session, and args-check leaves session out of its comparison.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "cli",
+      "text": "A call without --call runs as before and stores nothing.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "cli",
+      "text": "Any stored output replays, a failed command's output included, and the replayed line is byte-identical to the stored one.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "A runner note or a bad copy does not stop the run",
+      "surface": "U3",
+      "given": [
+        "a 1-item plan run through the workflow with stub agents",
+        "the runner of the first record call returns its JSON line followed by a note line",
+        "the runner of the merge call first returns a line that is not JSON"
+      ],
+      "when": "the workflow runs the plan",
+      "then": [
+        "the workflow result status is done",
+        "every runner prompt carries --call <run>.<session>.<seq> before --fp",
+        "the merge call got 2 runners whose prompts carry the same --call value"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Each start and resume gets a new session",
+      "surface": "U2",
+      "given": [
+        "an approved plan and a run id"
+      ],
+      "when": "harness args run runs twice for the same run",
+      "then": [
+        "the first output has session 1 and the second has session 2",
+        "harness args-check accepts each output with its session field"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "The same call id replays instead of running again",
+      "surface": "U1",
+      "given": [
+        "a run with a begun item"
+      ],
+      "when": "the same harness record command runs twice with the same --call and --fp, and once more without --call",
+      "then": [
+        "the second call with --call prints a line byte-identical to the first",
+        "the ledger holds 2 records for the 3 calls: 1 for the --call pair and 1 for the call without --call",
+        "a call whose command failed replays its failed output line with the same exit field",
+        "the --fp check passes with --call present"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "The runner prompt asks for stdout only",
+      "surface": "U4",
+      "given": [
+        "agents/runner.md after the change"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "runner.md says to return the stdout only, with no note"
+      ]
+    }
+  ],
+  "out_of_scope": [],
+  "approved": {
+    "at": "2026-11-20T01:09:08Z",
+    "sha256": "f4797ac04c9a057055dbc4fcbb4091a99783efafc0745217958cb00500af197e",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Three changes."
+    }
+  ]
+}

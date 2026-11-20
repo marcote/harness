@@ -1,0 +1,41 @@
+{
+  "dictation": "Make the runner step idempotent and tolerant of runner chatter, seen in real use: in run scope-complete-202611200055 the haiku runner ran harness record final and then harness finish twice each and appended a note after the JSON, so the workflow stopped with NOJSON although finish had succeeded and moved the trunk; NOJSON stopped 5 runs across repos. Three changes. First, the workflow parses only the first line of the runner stdout, the one JSON line the CLI prints, and the ofp signature still guards it. Second, each runner call carries a call id from the workflow, made of a session id that harness args run prints on each start and resume and a sequence number within that session; the CLI stores the signed output of each call under the run dir and, when the same call id comes again, prints the stored output instead of running the command again, so a command run twice by mistake has no second effect. The call id is stripped before the fingerprint check, like --fp. Third, when the stdout still cannot be parsed or its ofp does not match, the workflow starts 1 new runner with the same command and call id, which prints the stored output, before it stops the run. The runner prompt also says to return the stdout only, with no note. Expected effect: a runner that runs a command twice or adds a note no longer stops a run or writes a second ledger record.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Call id and store: the workflow passes --call <run>.<session>.<seq> and the CLI stores the signed output line of that call at .harness/calls/<call id>.json; or a per-run dir keyed by a shorter id. Recommended: .harness/calls/<call id>.json with the run in the id, so commands whose first argument is not the run need no parsing.\nQ2 - Session id: harness args run increments a counter file .harness/runs/<run>/session on each start and resume and prints it as field session; args-check leaves session out of its comparison, as it does run, done and prior. Recommended: yes.\nQ3 - Fingerprint: the fingerprint covers the command name and its arguments without --fp and without --call, superseding record-outcome-transcription:D7. Recommended: yes.\nQ4 - Calls without --call (skills, a person typing a command) run as today, with nothing stored. Recommended: yes.\nQ5 - Replay scope: any stored output replays, a failed command's output included, and the replayed line is byte-identical to the stored one. Recommended: yes.\n",
+          "answer": "Q1: .harness/calls/<call id>.json with the run in the id, so commands whose first argument is not the run need no parsing. Q2: yes. Q3: yes. Q4: yes. Q5: yes.\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "Goal mode: approve gate 1 (recommended answer). Lint passes, all 9 requirements passed fidelity, 1 dictation sentence labeled noise, no lint ignores, 0 pending proposals.",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "Goal mode: approve gate 2 (recommended answer). Plan lint passes, no flagged token estimate, 3 flags of kind note, 0 pending proposals.",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}

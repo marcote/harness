@@ -1,0 +1,523 @@
+{
+  "spec": {
+    "id": "runner-idempotent",
+    "sha256": "f4797ac04c9a057055dbc4fcbb4091a99783efafc0745217958cb00500af197e"
+  },
+  "base": "efef0d3925a40649f0446b2a682aa8f9cff42136",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness() builds the command from its arguments, computes fp = fnv(canon(a)), starts up to 3 runners on a TRANSCRIPTION error or another fp, parses the whole runner stdout with JSON.parse (NOJSON on failure), checks ofp (OFP on mismatch), then NOFP and NOEXIT; a ponytail comment at the OFP check names the upgrade this spec builds.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        65,
+        93
+      ],
+      "blob": "f22c1a56357e685bd027f3bfd642f0ac5e770b2a"
+    },
+    {
+      "id": "F2",
+      "claim": "cli() catches a record or merge refusal, asks the agent to rewrite its file, then calls harness(...a) again: a second harness() call that must run the command again, not replay the refusal.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        112,
+        121
+      ],
+      "blob": "f22c1a56357e685bd027f3bfd642f0ac5e770b2a"
+    },
+    {
+      "id": "F3",
+      "claim": "The workflow destructures run, root, spec, base, items, levels, level, max_parallel, done, prior and goal_mode from args; any other field is ignored today.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        12,
+        12
+      ],
+      "blob": "f22c1a56357e685bd027f3bfd642f0ac5e770b2a"
+    },
+    {
+      "id": "F4",
+      "claim": "In a clean 1-item run the first record call is the final review record harness record <run> final --level <level> --status DONE --round review-0.json.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        363,
+        363
+      ],
+      "blob": "f22c1a56357e685bd027f3bfd642f0ac5e770b2a"
+    },
+    {
+      "id": "F5",
+      "claim": "bin/harness.mjs splices --fp with lastIndexOf, signs each output line with ofp through sign/out, prints the TRANSCRIPTION refusal with out() and exits before loading the command, and prints every other result (pass, failed check, thrown error, unknown command) through finish().",
+      "file": "bin/harness.mjs",
+      "lines": [
+        11,
+        62
+      ],
+      "blob": "a98d971c84be48606fcd40dc632427c72ed0d6dd"
+    },
+    {
+      "id": "F6",
+      "claim": "The runner prompt says to run the command exactly as given, once, and to return stdout verbatim; it says nothing about notes.",
+      "file": "agents/runner.md",
+      "lines": [
+        9,
+        16
+      ],
+      "blob": "80bfeb265cc2a19ef4475c607987b7c93c09a2fe"
+    },
+    {
+      "id": "F7",
+      "claim": "args-check fingerprints only spec, base, items, max_parallel and levels; any other args field, session included, never enters the comparison.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        26,
+        33
+      ],
+      "blob": "20b2566732c9769fec811b42afa92be36e20e0fb"
+    },
+    {
+      "id": "F8",
+      "claim": "runArgs in harness args run reads the ledger, writes goal.json and the context files under .harness/runs/<run>/ on each call, and returns {run, goal_mode, level, ...small, done, prior, root}.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        22,
+        47
+      ],
+      "blob": "e23403178c217082f334aa91ca87b45ca3f6f33c"
+    },
+    {
+      "id": "F9",
+      "claim": "Run skill step 5 runs harness args run on each start and resume and passes its JSON verbatim as the Workflow args, so a new args field reaches the workflow with no skill change.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        35,
+        35
+      ],
+      "blob": "9226b36d018c9811beeab0de933186c363884e60"
+    },
+    {
+      "id": "F10",
+      "claim": "Test S1 of test/args.test.mjs deepEquals the args run output minus levels and root, so a new session field breaks it; its fixture() and cli() helpers run the real CLI, and the test already calls args-check with fingerprint(a, level).",
+      "file": "test/args.test.mjs",
+      "lines": [
+        13,
+        56
+      ],
+      "blob": "41b00101e0d527fa957e158b5ad9c40906327c41"
+    },
+    {
+      "id": "F11",
+      "claim": "The stub runner of the shared workflow fixture checks each prompt against ^harness [ -~]+ --fp [0-9a-f]+$, counts attempts per sent prompt, really runs the CLI, logs cmd as the typed command minus its trailing --fp, and lets reply(stdout, sent) replace the stdout the runner returns.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        54,
+        78
+      ],
+      "blob": "3aec2ab3d78f02d65faca9127868c6f5e8761de6"
+    },
+    {
+      "id": "F12",
+      "claim": "Workflow tests compare the logged cmd exactly, e.g. l.cmd === 'harness finish r1' and the begin and render commands, so the logged cmd must not carry --call.",
+      "file": "test/s7-stop.test.mjs",
+      "lines": [
+        51,
+        101
+      ],
+      "blob": "ef3b8661ef23ae24184030f339f25b6fc3aa54ec"
+    },
+    {
+      "id": "F13",
+      "claim": "The last test of test/transcription.test.mjs has a reply hook that edits every merge stdout copy and asserts OFP:merge with exactly 1 merge runner; with R5 a second runner replays the stored line. Its S7 and S8 tests change or drop --fp and expect TRANSCRIPTION after 3 runners and NOFP after 1.",
+      "file": "test/transcription.test.mjs",
+      "lines": [
+        8,
+        90
+      ],
+      "blob": "bc1c2c4bfce5dd1edd54b69bfff89f6078380f9c"
+    },
+    {
+      "id": "F14",
+      "claim": "test/exit-in-body.test.mjs runs the real CLI with spawnSync and signs arguments with ['--fp', fnv(canon(a))]; a record with --status DONE --round review-0.json of a review without issues exits 0 under --fp with body exit 2 and code USAGE.",
+      "file": "test/exit-in-body.test.mjs",
+      "lines": [
+        11,
+        32
+      ],
+      "blob": "c4e8b9d221f76dd0b13bfb415e1928c53c343df5"
+    },
+    {
+      "id": "F15",
+      "claim": "Run ids match NAME = /^[A-Za-z0-9_-]+$/.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        13,
+        13
+      ],
+      "blob": "b0a11647153ef864af513d62d7c65414f9a4ef9d"
+    },
+    {
+      "id": "F16",
+      "claim": "test/agents.test.mjs reads agent and skill markdown files and asserts their text by regex.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        1,
+        20
+      ],
+      "blob": "8bf17626f0e757dc23e4b0b70a2d7b91b68f7d85"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "bin/harness.mjs splices --call <id> from the arguments with lastIndexOf, like --fp, before the fingerprint check, so the fp covers the command name and its arguments without --fp and without --call (R4, D2, fact F5). A call id that does not match <run>.<n>.<n>, the run part matching NAME, gets a usage error with exit 2 and stores nothing, because the id becomes a file name (D1, P3, fact F15). Only after the fp check passes, a call with both --call and --fp looks for .harness/calls/<call id>.json under the project root: when it exists, the CLI writes its content to stdout byte for byte, sets process exit 0 and does not load the command (R3, R9, D1). Otherwise the command runs as today, and the signed line finish() prints is first written to .harness/calls/<call id>.json, so a failed command, a thrown error and a failed check are stored and replay too (R3, R9, fact F5). The TRANSCRIPTION refusal is never stored, so the next runner with the same call id and the right command runs it (R3, fact F5). A call without --call runs as before and stores nothing (R8); a call with --call but without --fp has --call removed and stores nothing, since only a signed line is stored (D1). Add a ponytail: comment naming the ceilings: .harness/calls is never cleaned, and a process killed between the command and the store runs the command again on a replay; upgrade: harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects. The new test/call-replay.test.mjs builds a run with a begun item through fixture([['W1']]) of test/support/wf-fixture.mjs and harness begin r1 W1 --from harness/s, then runs the real CLI with spawnSync as test/exit-in-body.test.mjs does (fact F14).",
+      "covers": [
+        "R3",
+        "R4",
+        "R8",
+        "R9"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F5"
+      ],
+      "files": {
+        "create": [
+          "test/call-replay.test.mjs"
+        ],
+        "modify": [
+          "bin/harness.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "bin/harness.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              16,
+              24
+            ]
+          },
+          {
+            "path": "test/exit-in-body.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              1,
+              52
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              10,
+              15
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F14",
+          "F15"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness CLI flag --call <run>.<session>.<seq>: stripped before the --fp check; with --fp the signed output line is stored at .harness/calls/<call id>.json and a repeat call id prints it byte for byte instead of running the command"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/call-replay.test.mjs",
+          "name": "S3: the same harness record with the same --call and --fp replays its line byte for byte, a failed record replays its exit, and a call without --call runs again",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/call-replay.test.mjs",
+          "name": "a TRANSCRIPTION refusal with --call stores nothing, so the right command with the same call id runs and writes its ledger record",
+          "asserts": []
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/call-replay.test.mjs test/exit-in-body.test.mjs test/dispatcher.test.mjs test/transcription.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In lib/cmd/args.mjs, harness args run reads the counter in .harness/runs/<run>/session (a missing file counts as 0), writes the counter plus 1 back, and prints that number as field session of the run args, on each start and resume (R7, D1, fact F8). harness args spec-check prints no session. Update the header comment of lib/cmd/args.mjs that lists the run args fields to name session. args-check needs no change: its fingerprint never includes session (R7, fact F7), and the run skill passes the new field verbatim (fact F9). In test/args.test.mjs, test S1 expects session 1 in its deepEqual (fact F10), and a new test holds scenario S2 with the file's fixture() and cli() helpers.",
+      "covers": [
+        "R7"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "stdlib",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "test/args.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              26,
+              46
+            ]
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              1,
+              84
+            ]
+          },
+          {
+            "path": "lib/io.mjs"
+          }
+        ],
+        "facts": [
+          "F7",
+          "F8",
+          "F9",
+          "F10"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness args run output field session: an integer, 1 on the first start of a run and 1 more on each resume, kept in .harness/runs/<run>/session"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/args.test.mjs",
+          "name": "S2: harness args run twice for the same run prints session 1 then session 2, and args-check accepts each output",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/args.test.mjs test/s14-level.test.mjs test/context-files.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "workflows/run.mjs takes session from args and keeps a counter seq; each harness() call takes the call id <run>.<session>.<++seq> once and every runner of that call gets the prompt command harness <args> --call <call id> --fp <fp>, with fp still fnv(canon(a)) over the arguments without --call (R2, D1, D2, facts F1, F3). The second harness() call of cli() after an agent rewrites its file takes a new call id, so the command runs again (fact F2). harness() parses only the first line of the runner stdout, the text before the first newline, and checks its ofp as today (R1, fact F1). When that line cannot be parsed or its ofp does not match, harness() starts exactly 1 new runner with the same prompt, so the same command and call id, which makes the CLI print the stored line; when the new stdout also fails, the run stops with NOJSON:<command> or OFP:<command> as today (R5, D3). This retry does not use up one of the 3 TRANSCRIPTION runners, and a TRANSCRIPTION retry keeps the same call id, since the CLI stores no refusal (fact F1). Replace the ponytail comment at the OFP check, whose upgrade this builds, with a comment on the 1 retry and the ceiling of an empty stdout that repeats (A1). agents/runner.md gets the bullet: Return the stdout only, with no note: no text of your own before or after it (R6, fact F6). In test/support/wf-fixture.mjs the stub runner logs cmd without --call as well as without --fp, and logs the --call value of the sent prompt as call, so the exact cmd comparisons of the workflow tests still hold (facts F11, F12). In test/transcription.test.mjs the OFP test expects 2 merge runners whose CLI stdout is the same line, because the second replays (R5, fact F13), and a new test holds scenario S1 on a 1-item fixture whose reply hook appends a note line to the first record stdout (the final review record, fact F4) and returns a non-JSON line for the first merge runner. test/agents.test.mjs gets the S4 test, which reads agents/runner.md (fact F16).",
+      "covers": [
+        "R1",
+        "R2",
+        "R5",
+        "R6"
+      ],
+      "scenarios": [
+        "S1",
+        "S4"
+      ],
+      "depends_on": [
+        "W1",
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line",
+      "files": {
+        "create": [],
+        "modify": [
+          "workflows/run.mjs",
+          "agents/runner.md",
+          "test/support/wf-fixture.mjs",
+          "test/transcription.test.mjs",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              1,
+              125
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              340,
+              400
+            ]
+          },
+          {
+            "path": "agents/runner.md"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/transcription.test.mjs"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              20
+            ]
+          },
+          {
+            "path": "test/s7-stop.test.mjs",
+            "lines": [
+              20,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F6",
+          "F9",
+          "F11",
+          "F12",
+          "F13",
+          "F16"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness CLI flag --call <run>.<session>.<seq> from W1",
+          "harness args run output field session from W2"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/transcription.test.mjs",
+          "name": "S1: a note after the record JSON line and a first non-JSON merge stdout do not stop the run, and the merge gets 2 runners with the same --call",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/transcription.test.mjs",
+          "name": "an empty stdout from both runners of a merge stops the run with NOJSON:merge after exactly 2 runners",
+          "asserts": []
+        },
+        {
+          "scenario": "S4",
+          "path": "test/agents.test.mjs",
+          "name": "S4: runner.md says to return the stdout only, with no note",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "bin/harness.mjs after W1",
+      "expect": "the call file is read and written only after the --fp check passes, so a TRANSCRIPTION refusal is never stored or replayed, and the call id is validated before it becomes a path",
+      "test_in": "W1"
+    },
+    {
+      "input": "harness() in workflows/run.mjs after W3",
+      "expect": "1 call id per harness() call shared by all its runners, the NOJSON/OFP retry happens at most once and does not consume a TRANSCRIPTION runner, and cli() reruns with a new call id",
+      "test_in": "W3"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "W1: --call without --fp is removed and stores nothing, since D1 stores the signed output line and only --fp signs; an invalid call id is a usage error (exit 2), because the id becomes a file name."
+    },
+    {
+      "kind": "note",
+      "text": ".harness/calls/ is never cleaned (D1 puts it outside the run dir); W1 marks it with a ponytail: comment."
+    },
+    {
+      "kind": "note",
+      "text": "W3 changes the existing OFP test of test/transcription.test.mjs from 1 merge runner to 2, as R5 requires; the second runner replays and the merge does not run twice."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-20T01:14:17Z",
+    "sha256": "1100e5f3a53f0def783584177990a3671b0b3cd8744d915f61595ff9acc2154e",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}
