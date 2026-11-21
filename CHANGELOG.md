@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.12 (2026-11-21)
+
+Found in real use (find-great-value): a normal run waited for the user on every fence stop, and the spec drafter
+recorded a user-chosen later as a lint-ignore entry. 298 tests.
+
+### Changed
+
+- A normal run handles a fence stop as goal mode does: the run skill takes the fence amendment with an auto answer,
+  runs `harness fence` and resumes with no question. Past a bound it asks the user as before.
+- `harness fence` refuses an auto amendment (exit 1, nothing written) for a file under `harness/`, `.harness/` or
+  `idea/`, a secret-like file (`.env`, `.env.*`, `*.pem`, `*.key`, a name with `secret` or `credential`), code
+  `FENCE_PATH`, or one that adds no file, code `FENCE_EMPTY`. The 3-file cap per item stays. A user answer has no limit.
+- Each fence amendment stores the why of the item's last stop. `harness summary` and the run report list each auto
+  fence amendment with item, files and why; the report section is now "Auto decisions".
+
+### Fixed
+
+- The spec drafter sets `cut_by` to the user's answer id on a requirement the user moved to later, instead of a
+  lint-ignore entry for L11.
+
 ## 0.5.11 (2026-11-20)
 
 Found in real use (find-great-value and this repo): items stopped on tests outside their fence, the spec drafter
