@@ -139,6 +139,17 @@ test('S1: run SKILL.md step 4 offers allow only for class permission or irrevers
   assert.match(skill, /harness fence <run> <item> --add <files> --by <returned id>/);
 });
 
+test('S1: run SKILL.md step 4 amends a fence stop with intent append --auto and harness fence and resumes with no question, and asks fence amendment or abandon on harness fence exit 1', () => {
+  const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
+  const step4 = skill.split('\n4. ')[1].split('\n5. ')[0];
+  const bullet = step4.split('\n').find((l) => l.includes('Class `broken_plan` with files')) ?? '';
+  assert.match(bullet, /--answer-file <file> --auto`, then `harness fence <run> <item> --add <files> --by <returned id>`\. On success, resume with no question/);
+  assert.match(bullet, /When `harness fence` exits 1[^\n]*FENCE_CAP[^\n]*FENCE_PATH[^\n]*FENCE_EMPTY[^\n]*ask fence amendment or abandon/);
+  assert.match(step4, /except for a fence stop that the auto amendment/);
+  const step10 = skill.split('\n10. ')[1];
+  assert.match(step10, /each stopped item is a `broken_plan` stop with files[^\n]*go back to step 5/);
+});
+
 test('S6: run SKILL.md step 4 resolves a review stop: approve resumes with --resolution final, revert runs harness abandon', () => {
   const skill = readFileSync(join(AGENTS, '..', 'skills', 'run', 'SKILL.md'), 'utf8');
   const step4 = skill.split('\n4. ')[1].split('\n5. ')[0];

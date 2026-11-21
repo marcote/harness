@@ -40,7 +40,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
    - Each decision, requirement and out-of-scope item has exactly 1 source: a verbatim `quote` of the dictation, an `answer` id (an idea-phase answer id counts), a `fact`, an `assumption` or a `decision`. An out-of-scope item that excludes a named point takes a quote or answer source; a fact source stays allowed for code facts.
    - A requirement never narrows, drops or reinterprets a point the user dictated or named on your own: ask it as grilling.md says and cite the answer.
    - `assumptions`: each assumption whose idea round has destination `accept` is a `spec.assumptions` entry `{id, text, risk, signal, source: {"answer": <that round id>}}`, with the risk and signal from that answer. It is never a `must` requirement.
-   - A quote- or answer-sourced requirement is `must`. An assumption-sourced one is `later` with `add_when`. Only the user moves a requirement to later.
+   - A quote- or answer-sourced requirement is `must`. An assumption-sourced one is `later` with `add_when`. Only the user moves a requirement to later: that requirement gets `cut_by` set to the id of the user answer that moved it, never a lint-ignore entry.
    - A requirement that breaks a principle gets an amendment naming that principle.
    - A decision that replaces an active decision lists it in `supersedes` as `<slug>:<Dn>`.
 

@@ -1,0 +1,395 @@
+{
+  "spec": {
+    "id": "fence-auto-retry",
+    "sha256": "28fd9c52f19ab3eabaae22a3edbfe193fa943a6e6495ace6d08cdd5caa404db9"
+  },
+  "base": "e05e547fb13e3928088ec32372b8aa58ec1b89f4",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run skill asks the user fence amendment or abandon on a broken_plan stop with files, then runs harness intent append and harness fence and resumes.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        24,
+        24
+      ],
+      "blob": "9226b36d018c9811beeab0de933186c363884e60"
+    },
+    {
+      "id": "F2",
+      "claim": "Goal mode takes the fence amendment with an auto answer (intent append --auto, then harness fence) and stops on FENCE_CAP.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        29,
+        29
+      ],
+      "blob": "4cab3f46a787b46590d930c6196d1bb917dc107d"
+    },
+    {
+      "id": "F3",
+      "claim": "harness fence caps the files that auto answers add to 1 item in a run at 3, rejects absolute paths and .., and stores each amendment as {item, added, by} in git.json fences; the cap check throws {code FENCE_CAP, exit 1, data} before plan.json is written, and no path-limit check exists in lib/, bin/ or workflows/.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        11,
+        53
+      ],
+      "blob": "4fa3245c96ad2a87aa170167f1164b14448a57eb"
+    },
+    {
+      "id": "F4",
+      "claim": "harness summary lists the auto fence amendments of a run as item, files and answer id, for any run whose spec intent has auto answers, with no goal-mode test.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        42,
+        55
+      ],
+      "blob": "9428a34dabadd53e1a835c69f6c650c69f9cc6b6"
+    },
+    {
+      "id": "F5",
+      "claim": "The run report shows auto answers and auto fence amendments under the heading Goal mode, with columns item, files and by; the section shows whenever the spec intent has an auto answer.",
+      "file": "lib/render.mjs",
+      "lines": [
+        145,
+        150
+      ],
+      "blob": "122cc170517eb34a53debf84a92341539ab11fa4"
+    },
+    {
+      "id": "F6",
+      "claim": "A ledger stop is {class, why, files?}; a stop ruling sets why to \"<ruling id>: <ruling>\".",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        139,
+        140
+      ],
+      "blob": "51ed2438bace6619a82ccc7877093cca9bad1f4a"
+    },
+    {
+      "id": "F7",
+      "claim": "readJsonl reads a JSONL file strictly and a missing file as []; paths(root).runs is .harness/runs, where each run keeps ledger.jsonl and git.json.",
+      "file": "lib/io.mjs",
+      "lines": [
+        8,
+        47
+      ],
+      "blob": "c81a0626a1a9f052a073b2fff879701594db6a65"
+    },
+    {
+      "id": "F8",
+      "claim": "test/fence.test.mjs has a fixture() with a git repo, an approved 2-item plan, a run r1 with W1 merged and a cli() helper that runs the real CLI; its FENCE_CAP test writes intent.json with auto and user answers and deepEquals git.json fences to [{item, added, by}] with no ledger stop for W2.",
+      "file": "test/fence.test.mjs",
+      "lines": [
+        8,
+        83
+      ],
+      "blob": "6bfd110e12571f63e195f9c84f0477ea08bca8af"
+    },
+    {
+      "id": "F9",
+      "claim": "test/goal-summary.test.mjs asserts the summary line \"auto fence amendments: W2 +lib/x.mjs by R1.Q2\" for a fence entry with no why, and its renderReport test reads the report section under <h2>Goal mode</h2>.",
+      "file": "test/goal-summary.test.mjs",
+      "lines": [
+        12,
+        56
+      ],
+      "blob": "0761f357c053f6bad3d923f42a4da12442618527"
+    },
+    {
+      "id": "F10",
+      "claim": "The S1 test of test/agents.test.mjs asserts that run SKILL.md has \"Class `broken_plan` with files[^\\n]*name those files and ask fence amendment or abandon\" and the harness fence command.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        134,
+        140
+      ],
+      "blob": "8a8f0de70bfdae1d4cc29132c6377cef67e1bfbc"
+    },
+    {
+      "id": "F11",
+      "claim": "test/goal-skill.test.mjs asserts that the goal skill names \"harness fence <run> <item> --add <files> --by <returned id>\" and FENCE_CAP.",
+      "file": "test/goal-skill.test.mjs",
+      "lines": [
+        8,
+        23
+      ],
+      "blob": "f9a9eae6929fb640b8e48fab305a30ee78d4d5bd"
+    },
+    {
+      "id": "F12",
+      "claim": "Run skill step 10 makes the summary the final message; step 4 runs only when /harness:run starts again on a stopped run.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        19,
+        52
+      ],
+      "blob": "9226b36d018c9811beeab0de933186c363884e60"
+    },
+    {
+      "id": "F13",
+      "claim": "The goal skill overrides run step 10 so that a stop is handled per run step 4 in the same session before going back to run step 5, and overrides the fence stop with the auto amendment.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        28,
+        30
+      ],
+      "blob": "4cab3f46a787b46590d930c6196d1bb917dc107d"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/cmd/fence.mjs, when --by is an auto answer id, harness fence exits 1 with code FENCE_PATH and data {item, files} and writes nothing to plan.json or git.json when a file to add has a first path segment harness, .harness or idea, or a file name (the last path segment) that is .env or starts with .env., ends in .pem or .key, or contains secret or credential in any letter case (R3, fact F3). Run this check in the auto branch before the FENCE_CAP check and before any write, on the normalized path, so ./harness/x counts as under harness/ (R3). Next in the auto branch, when the deduplicated added list is empty because the fence already holds every file, harness fence exits 1 with code FENCE_EMPTY and data {item, files} and writes nothing to plan.json or git.json (R3). A user answer id has neither limit, so a user amendment that adds no file behaves as today (R3). harness fence reads .harness/runs/<run>/ledger.jsonl with readJsonl and stores the stop why of the item's last ledger record as field why of the new git.json fences entry, so the entry is {item, added, by, why}; with no stop on that record the entry has no why (R4, facts F6, F7). In lib/cmd/summary.mjs each auto fence amendment reads <item> +<files> by <id>, followed by ' (why: <why>)' when the entry has a why, so the line of an entry without why stays as it is (R5, facts F4, F9). In lib/render.mjs the section of auto answers and auto fence amendments is titled Auto decisions instead of Goal mode, and the fence table gets a fourth column why (R5, fact F5); update the comment above it. Both already list auto amendments of any run whose spec intent has an auto answer, goal mode or not, so no goal-mode check is added (R5, facts F4, F5). In test/fence.test.mjs the S2 test uses fixture() and cli() (fact F8), writes intent.json with an auto and a user answer, appends a ledger record for W2 with stop {class broken_plan, why 'needs test/x.test.mjs', files ['test/x.test.mjs']} to .harness/runs/r1/ledger.jsonl, and creates .env in the fixture root, since plan lint requires each files.modify entry to exist; it runs the auto amendments for harness/specs/s/plan.json, .env, test/x.test.mjs and test/x.test.mjs again, then the user amendment for .env, and compares plan.json and git.json before and after each refused call. In test/goal-summary.test.mjs the renderReport test reads section Auto decisions instead of Goal mode (fact F9), and the S3 test writes its own git.json whose W2 fence entry has why 'needs test/x.test.mjs' and an auto by, then runs harness summary r1 and harness render report .harness/runs/r1 through the real CLI.",
+      "covers": [
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "scenarios": [
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F3"
+      ],
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/fence.mjs",
+          "lib/cmd/summary.mjs",
+          "lib/render.mjs",
+          "test/fence.test.mjs",
+          "test/goal-summary.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/fence.mjs"
+          },
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              136,
+              156
+            ]
+          },
+          {
+            "path": "lib/io.mjs",
+            "lines": [
+              1,
+              50
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              130,
+              160
+            ]
+          },
+          {
+            "path": "test/fence.test.mjs"
+          },
+          {
+            "path": "test/goal-summary.test.mjs"
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9"
+        ],
+        "from_items": [],
+        "decisions": [
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness fence with an auto answer id exits 1 and writes nothing, with code FENCE_PATH and data {item, files} (the refused files) when a file is outside the path limits of R3, and with code FENCE_EMPTY and data {item, files} when it adds no file",
+          "git.json fences entry {item, added, by, why?}: why is the stop why of the item last ledger record at the time of the amendment"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/fence.test.mjs",
+          "name": "S2: harness fence refuses auto amendments for harness/specs/s/plan.json and .env, stores the stop why with the auto amendment for test/x.test.mjs, refuses a second auto amendment for test/x.test.mjs that adds no file, and passes a user amendment for .env",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S3",
+          "path": "test/goal-summary.test.mjs",
+          "name": "S3: harness summary and the run report of a run without goal mode list the auto fence amendment of W2 with test/x.test.mjs and its why under Auto decisions",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/fence.test.mjs",
+          "name": "an auto fence amendment refuses .harness/, idea/, ./harness/, .env.local, .pem, .key, SECRET and credential names with FENCE_PATH and accepts test/env.test.mjs",
+          "asserts": []
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/fence.test.mjs test/goal-summary.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In skills/run/SKILL.md step 4, the bullet for class broken_plan with files takes the fence amendment with an auto answer: write the answer to a file, run harness intent append <dir> --phase plan --q \"Fence <item>: <files>\" --answer-file <file> --auto, then harness fence <run> <item> --add <files> --by <returned id>, and on success resume with no question to the user and no --resolution for that item, as today the amended item reruns from scratch (R1, D1, fact F1). When harness fence exits 1 (code FENCE_CAP past the 3-file bound, FENCE_PATH for a file outside the path limits, FENCE_EMPTY for an amendment that adds no file, or a lint failure), the bullet shows the error and its data and asks the user fence amendment or abandon as today; a fence amendment then appends the user's answer without --auto and runs harness fence with that id, and abandon runs harness abandon <run> and the plan skill as today (R2, D2). The question 'Ask the user in 1 question per item' that opens the stopped-run bullet excludes a fence stop that the auto amendment resolved (R1). Step 10: when the workflow returned a stop and each stopped item is a broken_plan stop with files, the summary is not the final message: handle each per step 4 in this session, then go back to step 5; any other stop keeps the summary as the final message and step 4 handles all stops on the next /harness:run, as today (R1, D1, fact F12). In skills/goal/SKILL.md the fence stop override stops goal mode on any harness fence exit 1, naming FENCE_CAP, FENCE_PATH and FENCE_EMPTY, and keeps the harness fence command text, so test/goal-skill.test.mjs still passes (D2, facts F2, F11, F13). In test/agents.test.mjs, the old S1 test's assertion on 'name those files and ask fence amendment or abandon' follows the new bullet text (fact F10), and a new S1 test reads step 4 and step 10 of run SKILL.md.",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "skills/run/SKILL.md",
+          "skills/goal/SKILL.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "skills/goal/SKILL.md",
+            "lines": [
+              20,
+              32
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              120,
+              150
+            ]
+          },
+          {
+            "path": "test/goal-skill.test.mjs",
+            "lines": [
+              1,
+              23
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F10",
+          "F11",
+          "F12",
+          "F13"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": [
+          "harness fence exit 1 with code FENCE_CAP, FENCE_PATH or FENCE_EMPTY for an auto answer id (W1)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/agents.test.mjs",
+          "name": "S1: run SKILL.md step 4 amends a fence stop with intent append --auto and harness fence and resumes with no question, and asks fence amendment or abandon on harness fence exit 1",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs test/goal-skill.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "lib/cmd/fence.mjs after W1",
+      "expect": "the path-limit and no-file checks run only for an auto answer id, the path check on the normalized path and the last path segment, and both throw before plan.json or git.json is written",
+      "test_in": "W1"
+    },
+    {
+      "input": "skills/run/SKILL.md step 4 and step 10 after W2",
+      "expect": "a fence stop gets no user question unless harness fence exits 1; a run whose stops are all fence stops resumes in the same session, and any other stop still ends with the summary",
+      "test_in": "W2"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "W1 names the new refusal codes FENCE_PATH and FENCE_EMPTY with data {item, files}; R3 fixes only exit 1 and no write."
+    },
+    {
+      "kind": "note",
+      "text": "W1 matches secret and credential in the file name in any letter case, so SECRET.txt is refused too (R3)."
+    },
+    {
+      "kind": "note",
+      "text": "W2: a normal run resumes in the same session only when every stopped item is a fence stop; with a fence stop next to another stop, the summary ends the session and the next /harness:run amends the fence and asks about the other stop, so no fence is amended twice."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-21T20:57:13Z",
+    "sha256": "2144f26c5c60830ce7bfe9e9d7e37c1cb338eefe581d0bec12bf64c38304a191",
+    "by": [
+      "R6.Q1",
+      "R3.Q1"
+    ]
+  }
+}

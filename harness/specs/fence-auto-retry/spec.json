@@ -1,0 +1,316 @@
+{
+  "id": "fence-auto-retry",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "A fence stop in a normal run is amended and resumed without a user question, as goal mode already does, and shows in the summary and report instead.",
+    "source": {
+      "quote": "Make fence stops retry on their own."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A fence stop such as W4 needing web/src/runs.test.tsx, a test of W3 that its change breaks, no longer waits for the user and shows in the report instead.",
+      "source": {
+        "quote": "a fence stop such as \"W4 needs web/src/runs.test.tsx, a test of W3 that its change breaks\" no longer waits for the user. It shows in the report instead."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run skill asks the user fence amendment or abandon on a broken_plan stop with files, then runs harness intent append and harness fence and resumes.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        24,
+        24
+      ],
+      "blob": "9226b36d018c9811beeab0de933186c363884e60"
+    },
+    {
+      "id": "F2",
+      "claim": "Goal mode takes the fence amendment with an auto answer (intent append --auto, then harness fence) and stops on FENCE_CAP.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        29,
+        29
+      ],
+      "blob": "4cab3f46a787b46590d930c6196d1bb917dc107d"
+    },
+    {
+      "id": "F3",
+      "claim": "harness fence caps the files that auto answers add to 1 item in a run at 3, rejects absolute paths and .., and stores each amendment as {item, added, by} in git.json fences.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        11,
+        53
+      ],
+      "blob": "4fa3245c96ad2a87aa170167f1164b14448a57eb"
+    },
+    {
+      "id": "F4",
+      "claim": "harness summary lists the auto fence amendments of a run as item, files and answer id.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        44,
+        55
+      ],
+      "blob": "9428a34dabadd53e1a835c69f6c650c69f9cc6b6"
+    },
+    {
+      "id": "F5",
+      "claim": "The run report shows auto answers and auto fence amendments under the heading Goal mode, with columns item, files and by.",
+      "file": "lib/render.mjs",
+      "lines": [
+        146,
+        150
+      ],
+      "blob": "122cc170517eb34a53debf84a92341539ab11fa4"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "A normal run handles a fence stop as goal mode does: the run stops, the run skill amends the fence with an auto answer and resumes; the workflow does not amend the fence mid-run.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "Goal mode and a normal run share one bound on auto fence amendments: at most 3 added files per item in a run, the cap goal mode has today, plus the path limits of R3.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "A fence stop with files mostly names a test or fixture that another item's change breaks, so amending it without a question rarely widens an item the wrong way.",
+      "risk": "An auto amendment lets an item edit a file it should not, and the user sees it only in the summary after the run.",
+      "signal": "final review findings on files that an auto fence amendment added"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run skill skills/run/SKILL.md"
+    },
+    {
+      "id": "U2",
+      "name": "harness fence CLI"
+    },
+    {
+      "id": "U3",
+      "name": "harness summary and the run report"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "skill",
+      "text": "On a broken_plan stop with files, the run skill takes the fence amendment with an auto answer (harness intent append --auto, then harness fence) and resumes the run with no question to the user.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "skill",
+      "text": "When an auto fence amendment is past the 3-file bound or names a file outside the path limits of R3, the run stops and asks the user as it does today.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "harness fence with an auto answer id exits 1 and writes nothing when a file is under harness/, .harness/ or idea/, or its name is .env or .env.*, ends in .pem or .key, or contains secret or credential, or when it adds no file; a user answer has no such limit.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must",
+      "amended_by": "R4.Q1"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "harness fence stores with each amendment the why of the item's last ledger stop.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "report",
+      "text": "harness summary and the run report list each auto fence amendment with its item, files and stop why, in a normal run as in goal mode, and the report section is titled Auto decisions.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "The run skill amends a fence stop by itself",
+      "surface": "U1",
+      "given": [
+        "skills/run/SKILL.md after the change"
+      ],
+      "when": "a test reads step 4",
+      "then": [
+        "a broken_plan stop with files runs harness intent append with --auto and harness fence, then resumes with no question",
+        "on harness fence exit 1 the skill asks fence amendment or abandon"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "harness fence bounds auto amendments by path and stores the stop why",
+      "surface": "U2",
+      "given": [
+        "a run whose item W2 has a broken_plan stop with why 'needs test/x.test.mjs' in its last ledger record"
+      ],
+      "when": "harness fence r1 W2 runs with an auto answer id for harness/specs/s/plan.json, then .env, then test/x.test.mjs, then test/x.test.mjs again, and with a user answer id for .env",
+      "then": [
+        "the auto amendments for harness/specs/s/plan.json and .env exit 1 and leave plan.json and git.json unchanged",
+        "the auto amendment for test/x.test.mjs passes and its git.json fence entry holds why 'needs test/x.test.mjs'",
+        "the second auto amendment for test/x.test.mjs adds no file, exits 1 and leaves plan.json and git.json unchanged",
+        "the user amendment for .env passes"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "A normal run shows its auto fence amendments",
+      "surface": "U3",
+      "given": [
+        "a run without goal mode with 1 auto fence amendment of W2 adding test/x.test.mjs with why 'needs test/x.test.mjs'"
+      ],
+      "when": "harness summary and harness render report run",
+      "then": [
+        "the summary lists W2, test/x.test.mjs and the why",
+        "the report has a section Auto decisions that lists W2, test/x.test.mjs and the why"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "The run workflow amending the fence and rerunning the item without stopping the run.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "A cap of 1 auto amendment per item; the 3-file cap of goal mode holds instead.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "The gate-2 report of the next plan listing auto fence amendments.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-11-21T20:56:05Z",
+    "sha256": "28fd9c52f19ab3eabaae22a3edbfe193fa943a6e6495ace6d08cdd5caa404db9",
+    "by": [
+      "R5.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Today an implementer that needs a file outside its item's fence stops the run with class broken_plan and its files."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The user must answer a fence amendment question, the orchestrator runs `harness intent append` and `harness fence <run> <item> --add <files> --by <id>`, and then resumes the run by hand."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The item reruns from scratch."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The user's view: \"los errores de ampliación deberían ser reintentables automáticamente por el harness\"."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Change the run workflow so that a broken_plan stop with files is handled inside the run."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "It amends the item's fence with those files, records the amendment in the ledger and in the report as an automatic fence amendment that names the files and the stop's why, and reruns the item, without stopping the run."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Bound it: at most 1 automatic amendment per item, and only for files inside the worktree that are not under harness/ or idea/ and are not secrets."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The final review and the gate-2 report of the next plan list each automatic amendment so the user still sees it."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Expected effect: a fence stop such as \"W4 needs web/src/runs.test.tsx, a test of W3 that its change breaks\" no longer waits for the user."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Past the bound, or for a file outside those limits, the run stops as today."
+    },
+    {
+      "from": "R2.Q1",
+      "label": "noise",
+      "sentence": "apruebo"
+    }
+  ]
+}
