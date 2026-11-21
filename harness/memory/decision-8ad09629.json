@@ -1,0 +1,24 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "fence-auto-retry",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/fence.mjs",
+    "lib/cmd/summary.mjs",
+    "lib/render.mjs",
+    "test/fence.test.mjs",
+    "test/goal-summary.test.mjs",
+    "skills/run/SKILL.md",
+    "skills/goal/SKILL.md",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "fence-auto-retry"
+  },
+  "id": "decision-8ad09629"
+}

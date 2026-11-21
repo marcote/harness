@@ -1,0 +1,71 @@
+{
+  "dictation": "Make fence stops retry on their own. Today an implementer that needs a file outside its item's fence stops the run with class broken_plan and its files. The user must answer a fence amendment question, the orchestrator runs `harness intent append` and `harness fence <run> <item> --add <files> --by <id>`, and then resumes the run by hand. The item reruns from scratch. The user's view: \"los errores de ampliación deberían ser reintentables automáticamente por el harness\". Change the run workflow so that a broken_plan stop with files is handled inside the run. It amends the item's fence with those files, records the amendment in the ledger and in the report as an automatic fence amendment that names the files and the stop's why, and reruns the item, without stopping the run. Bound it: at most 1 automatic amendment per item, and only for files inside the worktree that are not under harness/ or idea/ and are not secrets. Past the bound, or for a file outside those limits, the run stops as today. The final review and the gate-2 report of the next plan list each automatic amendment so the user still sees it. Expected effect: a fence stop such as \"W4 needs web/src/runs.test.tsx, a test of W3 that its change breaks\" no longer waits for the user. It shows in the report instead.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Where the retry happens: (a) the run workflow calls harness fence mid-run and reruns the item, or (b) as in goal mode, the run stops and the run skill amends the fence with an auto answer and resumes with no question to the user. Recommended: (b).\nQ2 - Bounds: recommended 1 auto amendment per item with at most 3 files; only relative paths inside the worktree; nothing under harness/, .harness/ or idea/; nothing that looks like a secret (.env, .env.*, *.pem, *.key, names containing secret or credential); past the bound the run stops and asks as today; harness fence checks it for any auto answer.\nQ3 - Visibility: recommended each amendment stores the stop why; the run summary and report show item, files and why; the report section is renamed Auto decisions; the gate-2 report of the next plan is out of scope.\nQ4 - Goal mode: recommended the Q2 rule replaces the 3-file cap in goal mode too, one rule for both modes.\n",
+          "answer": "no se si segui todo correctamente, pero la idea es seguir el modo goal. o sea. en Q2 el limite seria 3, igual que en modo \"goal\". el resto OK con las recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "agrega la consideración para la nota 4",
+          "phase": "plan"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Amend",
+          "answer": "An auto fence amendment that adds no file (every file of the stop is already in the fence) exits 1 like a file past the bound, so the run stops and asks the user instead of rerunning the item in a loop. (gate 2: agrega la consideración para la nota 4)",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 2",
+          "answer": "apruebo",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}
