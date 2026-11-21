@@ -48,9 +48,21 @@ test('renderReport lists the auto answers and fence amendments of the run and ma
   renderReport(run);
   const html = readFileSync(join(run, 'report.html'), 'utf8');
   const section = (h) => html.split(`<h2>${h}</h2>`)[1].split('<h2>')[0];
-  const goal = section('Goal mode');
+  const goal = section('Auto decisions');
   for (const s of ['R1.Q1', 'question R1.Q2', 'answer R1.Q2', 'lib/x.mjs']) assert.ok(goal.includes(s), s);
   assert.ok(!goal.includes('R1.Q3'));
   const dev = section('Deviations');
   assert.ok(dev.includes('auto amendment</th>') && dev.includes('<td>yes</td>'));
+});
+
+test('S3: harness summary and the run report of a run without goal mode list the auto fence amendment of W2 with test/x.test.mjs and its why under Auto decisions', () => {
+  const { root, run } = fixture();
+  writeFileSync(join(run, 'git.json'), JSON.stringify({ spec: 'harness/s', slug: 's', base: 'a'.repeat(40), plan: 'b'.repeat(64), fences: [{ item: 'W2', added: ['test/x.test.mjs'], by: 'R1.Q2', why: 'needs test/x.test.mjs' }] }));
+  const cli = (...a) => spawnSync(process.execPath, [BIN, ...a], { cwd: root, encoding: 'utf8' });
+  const s = cli('summary', 'r1');
+  assert.ok(JSON.parse(s.stdout).summary.split('\n').includes('auto fence amendments: W2 +test/x.test.mjs by R1.Q2 (why: needs test/x.test.mjs)'), s.stdout);
+  const r = cli('render', 'report', '.harness/runs/r1');
+  assert.equal(r.status, 0, r.stdout);
+  const section = readFileSync(join(run, 'report.html'), 'utf8').split('<h2>Auto decisions</h2>')[1].split('<h2>')[0];
+  for (const t of ['W2', 'test/x.test.mjs', 'needs test/x.test.mjs']) assert.ok(section.includes(t), t);
 });

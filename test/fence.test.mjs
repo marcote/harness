@@ -81,3 +81,33 @@ test('an auto fence amendment over 3 files per item in a run exits 1 with FENCE_
   assert.deepEqual([over.code, over.out.code, over.out.data, ...[f.planFile, f.stateFile].map((p) => get(p, 'utf8'))], [1, 'FENCE_CAP', { item: 'W2', cap: 3, auto_added: 3, added: 1 }, ...before]);
   assert.equal(f.cli('fence', 'r1', 'W2', '--add', 'test/d.test.mjs', '--by', 'U.Q1').code, 0);
 });
+const autoIntent = (f) => put(join(f.root, 'harness/specs/s/intent.json'), JSON.stringify({ dictation: 'd', rounds: [{ n: 1, phase: 'spec', questions: [{ id: 'A.Q1', q: 'q', answer: 'a', auto: true }, { id: 'U.Q1', q: 'q', answer: 'a' }] }] }));
+test('S2: harness fence refuses auto amendments for harness/specs/s/plan.json and .env, stores the stop why with the auto amendment for test/x.test.mjs, refuses a second auto amendment for test/x.test.mjs that adds no file, and passes a user amendment for .env', () => {
+  const f = fixture();
+  autoIntent(f);
+  put(join(f.root, '.harness/runs/r1/ledger.jsonl'), JSON.stringify({ id: 'r1-W2', at: '2026-01-01T00:00:00Z', run: 'r1', item: 'W2', level: 'full', status: 'BLOCKED', stop: { class: 'broken_plan', why: 'needs test/x.test.mjs', files: ['test/x.test.mjs'] } }) + '\n');
+  put(join(f.root, '.env'), 'x\n');
+  const snap = () => [f.planFile, f.stateFile].map((p) => get(p, 'utf8'));
+  const before = snap();
+  for (const file of ['harness/specs/s/plan.json', '.env']) {
+    const r = f.cli('fence', 'r1', 'W2', '--add', file, '--by', 'A.Q1');
+    assert.deepEqual([r.code, r.out.code, ...snap()], [1, 'FENCE_PATH', ...before]);
+  }
+  const ok = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'A.Q1');
+  assert.equal(ok.code, 0, JSON.stringify(ok.out));
+  assert.deepEqual(JSON.parse(get(f.stateFile, 'utf8')).fences, [{ item: 'W2', added: ['test/x.test.mjs'], by: 'A.Q1', why: 'needs test/x.test.mjs' }]);
+  const mid = snap();
+  const again = f.cli('fence', 'r1', 'W2', '--add', 'test/x.test.mjs', '--by', 'A.Q1');
+  assert.deepEqual([again.code, again.out.code, ...snap()], [1, 'FENCE_EMPTY', ...mid]);
+  assert.equal(f.cli('fence', 'r1', 'W2', '--add', '.env', '--by', 'U.Q1').code, 0);
+});
+test('an auto fence amendment refuses .harness/, idea/, ./harness/, .env.local, .pem, .key, SECRET and credential names with FENCE_PATH and accepts test/env.test.mjs', () => {
+  const f = fixture();
+  autoIntent(f);
+  put(join(f.root, 'test/env.test.mjs'), 'x\n');
+  for (const file of ['.harness/a', 'idea/a', './harness/x', 'a/.env.local', 'a/b.pem', 'a/b.key', 'a/MY_SECRET.txt', 'a/Credentials.json']) {
+    const r = f.cli('fence', 'r1', 'W2', '--add', file, '--by', 'A.Q1');
+    assert.deepEqual([r.code, r.out.code, r.out.data], [1, 'FENCE_PATH', { item: 'W2', files: [file] }], file);
+  }
+  assert.equal(f.cli('fence', 'r1', 'W2', '--add', 'test/env.test.mjs', '--by', 'A.Q1').code, 0);
+});
