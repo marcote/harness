@@ -96,4 +96,14 @@ test('S4: memory close with an unknown id exits 2 and changes nothing, then clos
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   assert.deepEqual(JSON.parse(ok.stdout), { closed: ['concern-a', 'concern-b'] });
   for (const id of ['concern-a', 'concern-b']) assert.deepEqual([status(id).status, status(id).reason], ['done', 'covered by W2']);
+
+  // later-f6ad51e5: closing a closed entry again exits 1, names it, and keeps its first reason; a mix with an open id changes nothing.
+  writeFileSync(join(dir, `harness/memory/concern-c.json`), JSON.stringify({ id: 'concern-c', kind: 'concern', status: 'open', text: 'x', evidence: ['e'], files: [], origin: { by: 'W1 implementer' } }));
+  writeFileSync(join(dir, 'weaker.txt'), 'weaker');
+  const again = run('memory', 'close', 'concern-c', 'concern-a', '--reason-file', 'weaker.txt');
+  assert.equal(again.status, 1, again.stdout + again.stderr);
+  const out = JSON.parse(again.stdout);
+  assert.equal(out.code, 'NOT_OPEN');
+  assert.deepEqual(out.data, [{ id: 'concern-a', status: 'done', reason: 'covered by W2' }]);
+  assert.deepEqual([status('concern-a').reason, status('concern-c').status], ['covered by W2', 'open']);
 });
