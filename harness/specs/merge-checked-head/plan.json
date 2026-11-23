@@ -1,0 +1,601 @@
+{
+  "spec": {
+    "id": "merge-checked-head",
+    "sha256": "204d9df70d31755ea8208162c30f5648650338ea0f12e1be1e4d6bc4fdcd5e31"
+  },
+  "base": "981413b03fbaad8586b3591c70d4aafeb660474c",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness merge returns before the lock when the record flags leave open findings; inside the lock it checks the spec worktree is clean and the item branch exists, runs git merge --no-ff on the item branch by name, runs the item checks and verify, and after a passing merge removes the item worktree with --force and deletes the item branch with -D.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        12,
+        91
+      ],
+      "blob": "58cdc855bc5f81dd7e3bb6f19016697fd590bf2c"
+    },
+    {
+      "id": "F2",
+      "claim": "harness check records the item worktree HEAD as head in .harness/runs/<run>/<item>.check.json before its findings, so a failing check still writes head; a check that finds uncommitted files returns before writing that file.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        66,
+        100
+      ],
+      "blob": "8ba0cf514c1cc4bac3e7c44962393d1c50c97406"
+    },
+    {
+      "id": "F3",
+      "claim": "dropRun removes the worktrees whose branch is the spec branch or an item branch of the slug, then deletes those branches; finish calls it after the trunk merge and abandon instead of one.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        55,
+        62
+      ],
+      "blob": "b0a11647153ef864af513d62d7c65414f9a4ef9d"
+    },
+    {
+      "id": "F4",
+      "claim": "harness finish runs harness audit first, and returns deleted: dropRun(...) only once the trunk moved.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        12,
+        64
+      ],
+      "blob": "25bd35983f1da411afd7ef26b10df451291e331a"
+    },
+    {
+      "id": "F5",
+      "claim": "writeEntry(root, entry) defaults status to open, makes the id <kind>-<8 hex>, validates the entry against schemas/memory-entry.schema.json and writes harness/memory/<id>.json; an invalid entry throws.",
+      "file": "lib/memory.mjs",
+      "lines": [
+        15,
+        24
+      ],
+      "blob": "79bc61eb7bd46a42feb9040e48b0f6cc5ef50613"
+    },
+    {
+      "id": "F6",
+      "claim": "A memory entry requires id, kind, evidence (array of strings), files (array of strings), origin (object with by, optional run, item, spec) and status; kind observation is in the enum.",
+      "file": "schemas/memory-entry.schema.json",
+      "lines": [
+        1,
+        120
+      ],
+      "blob": "b2b1ea1e87d40bcea69502253e53da003864f372"
+    },
+    {
+      "id": "F7",
+      "claim": "harness record writes observation entries with kind observation, text, files and add_when, and origin {by, run, item} plus evidence ['ledger <run>/<item>'].",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        194,
+        211
+      ],
+      "blob": "51ed2438bace6619a82ccc7877093cca9bad1f4a"
+    },
+    {
+      "id": "F8",
+      "claim": "A thrown error of a run command such as merge is appended with its message to .harness/runs/<run>/errors.jsonl, and the CLI prints {code, command, error_id} and exits 1; test/support/last-error.mjs reads the last entry.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        64,
+        84
+      ],
+      "blob": "ba28f12453693e202ca4b5f36fecb4e7d87f4ff3"
+    },
+    {
+      "id": "F9",
+      "claim": "The run workflow calls harness check in assess() before each harness merge of an item round, and the ruled merge after the breaker follows the last round's check.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        175,
+        291
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F10",
+      "claim": "test/s10-merge-fail.test.mjs merges W1, W2 and a fixed W1 without running harness check, and asserts after the W1 merge that only harness-wt/s-W2 is left under refs/heads/harness-wt/.",
+      "file": "test/s10-merge-fail.test.mjs",
+      "lines": [
+        28,
+        88
+      ],
+      "blob": "8e8a8545c9e976de85f19dfbe6285598cae2020f"
+    },
+    {
+      "id": "F11",
+      "claim": "test/s13-backlog.test.mjs runs harness check before its merge, then merges W1 a second time and asserts exit 1 with the error 'no branch harness-wt/s-W1: run harness begin r1 W1 first'.",
+      "file": "test/s13-backlog.test.mjs",
+      "lines": [
+        100,
+        150
+      ],
+      "blob": "198b06e48c9c509428637bbb061486ea02aed18d"
+    },
+    {
+      "id": "F12",
+      "claim": "test/git-run.test.mjs merges without harness check in 3 subtests (L1 title 'a merge removes only its own', the merge.lock wait, begin ignores harness files); its fixture plan item has no files or tests, so harness check cannot run on it.",
+      "file": "test/git-run.test.mjs",
+      "lines": [
+        21,
+        111
+      ],
+      "blob": "1a7743868ed094323cf94c4fa65a985e5e48ec34"
+    },
+    {
+      "id": "F13",
+      "claim": "test/findings-file.test.mjs merges W2 without harness check and expects exit 1 with a W2-merge integration finding in merge.json.",
+      "file": "test/findings-file.test.mjs",
+      "lines": [
+        43,
+        66
+      ],
+      "blob": "611191845ea648224b2dc9be0791469c71d62da1"
+    },
+    {
+      "id": "F14",
+      "claim": "The fixture of test/fence.test.mjs merges W1 without harness check, and its tests assert harness/s:w1.txt.",
+      "file": "test/fence.test.mjs",
+      "lines": [
+        8,
+        45
+      ],
+      "blob": "3bfa9152bf8d6a9a0704c78cc4e1115090bb07f9"
+    },
+    {
+      "id": "F15",
+      "claim": "The fixture of test/merge-verify.test.mjs begins and commits W1 and W2 and its merge and tryMerge helpers merge them without harness check.",
+      "file": "test/merge-verify.test.mjs",
+      "lines": [
+        8,
+        30
+      ],
+      "blob": "f03703a44ac9aebdacb9d7ed0a1cdc5077e1a2c1"
+    },
+    {
+      "id": "F16",
+      "claim": "The begun() helper of test/record-files.test.mjs begins and commits W1 without harness check; the refuted-finding test then expects harness merge to exit 0.",
+      "file": "test/record-files.test.mjs",
+      "lines": [
+        116,
+        162
+      ],
+      "blob": "73b25eafc4f594ac1d6fa40ba67600333f3e8242"
+    },
+    {
+      "id": "F17",
+      "claim": "The setup of test/s11-trunk-moved.test.mjs builds a run that finish can audit: a plan item with files.create, tests [] and a check, harness begin, a commit, harness check --base, then harness merge --level full --status DONE; its first test asserts finish leaves no harness/ or harness-wt/ branch and 1 worktree.",
+      "file": "test/s11-trunk-moved.test.mjs",
+      "lines": [
+        14,
+        67
+      ],
+      "blob": "c217843e351103d8f8512d077a0708a08c1cb2a1"
+    },
+    {
+      "id": "F18",
+      "claim": "With only the worktree removal and branch deletion dropped from harness merge, npm test fails exactly 2 tests: test/s10-merge-fail.test.mjs:11 and test/s13-backlog.test.mjs:53; with merge also requiring the check head, it additionally fails the merges of test/git-run.test.mjs, test/findings-file.test.mjs, test/fence.test.mjs, test/merge-verify.test.mjs, test/record-files.test.mjs and both s10 tests, and no workflow test (planner prototype at base 981413b).",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        75,
+        81
+      ],
+      "blob": "58cdc855bc5f81dd7e3bb6f19016697fd590bf2c"
+    },
+    {
+      "id": "F19",
+      "claim": "harness check flags an item whose added test lines exceed max(test_floor 40, 15 per planned test) and also exceed its added source lines times max_test_ratio 1.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        131,
+        137
+      ],
+      "blob": "8ba0cf514c1cc4bac3e7c44962393d1c50c97406"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In lib/cmd/merge.mjs, delete the removal of the item worktree (git worktree remove --force) and the deletion of the item branch (git branch -D) after a passing merge, and the imports and consts this leaves unused, so harness merge leaves both in place (R4, fact F1). Rewrite the header comment line of merge.mjs that says a passing merge deletes the item branch and worktree: harness finish drops them. harness finish already calls dropRun once its audit passed and the trunk moved, so finish.mjs needs no change (R4, fact F4). dropRun in lib/git-run.mjs matches worktrees by branch only, so an item worktree whose HEAD left its item branch survives finish (fact F3). Make dropRun also remove each worktree whose path is an item worktree of the slug: the parent directory is join(paths(root).dot, 'wt') and the base name is <slug>-<item> with no dash in <item>, the itemWorktree path (R4). Compare the parent directories through realpathSync, since a temp root can sit behind a symlink such as /var on macOS, and skip a listed path that no longer exists. Remove each matched worktree once with git worktree remove --force; the branch deletion stays as it is, and abandon gets the same cleanup through dropRun (fact F3). Create test/merge-checked-head.test.mjs with a fixture built like the setup of test/s11-trunk-moved.test.mjs, through the real CLI with spawnSync: a temp repo, a plan item W1 with files.create ['w1.txt'], tests [] and a check, harness begin r1 W1, a commit in the item worktree, harness check r1 W1 --base <base>, harness merge r1 W1 --level full --status DONE (fact F17). Its S3 test first asserts that the item worktree directory and the branch harness-wt/s-W1 exist after the merge, the given of S3. It then runs harness finish r1, asserts exit 0, and asserts that git for-each-ref refs/heads/harness-wt/ prints nothing and the item worktree directory is gone (R4). Add a split worktree test on the same fixture: after the merge, run git switch --detach in the item worktree, run harness finish r1, assert exit 0, that the item worktree directory is gone, that git worktree list prints 1 line and that git for-each-ref refs/heads/harness-wt/ prints nothing (R4). Keep the fixture reusable: W2 and W3 add their tests to this file. In test/s10-merge-fail.test.mjs, the assertion after the W1 merge now expects both harness-wt/s-W1 and harness-wt/s-W2 (fact F10). In test/s13-backlog.test.mjs, drop the second merge of W1 and its no-branch assertions: the item branch now survives the merge (fact F11). Fact F18 lists the only 2 tests the merge change breaks. This item adds few source lines, so keep the added test lines within 45, the allowance for its 2 tests and 1 review focus (fact F19).",
+      "covers": [
+        "R4"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "new code",
+      "files": {
+        "create": [
+          "test/merge-checked-head.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "lib/git-run.mjs",
+          "test/s10-merge-fail.test.mjs",
+          "test/s13-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              1,
+              100
+            ]
+          },
+          {
+            "path": "lib/cmd/finish.mjs",
+            "lines": [
+              12,
+              64
+            ]
+          },
+          {
+            "path": "test/s11-trunk-moved.test.mjs",
+            "lines": [
+              1,
+              67
+            ]
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs",
+            "lines": [
+              28,
+              58
+            ]
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              135,
+              150
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F3",
+          "F4",
+          "F10",
+          "F11",
+          "F17",
+          "F18",
+          "F19"
+        ],
+        "decisions": [],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "test/merge-checked-head.test.mjs: a fixture that builds a run with item W1 begun, committed and checked through the real CLI, for the S1, S2 and S3 tests",
+          "harness merge leaves .harness/wt/<slug>-<item> and harness-wt/<slug>-<item> in place after a passing merge",
+          "dropRun(root, spec, slug) of lib/git-run.mjs also removes the item worktrees of the slug by path, whatever their HEAD, for finish and abandon"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/merge-checked-head.test.mjs",
+          "name": "S3: harness finish drops the item worktree and branch that harness merge kept",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/merge-checked-head.test.mjs",
+          "name": "harness finish drops an item worktree whose HEAD left its item branch"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/merge-checked-head.test.mjs test/s10-merge-fail.test.mjs test/s13-backlog.test.mjs test/s11-trunk-moved.test.mjs test/git-run.test.mjs"
+        }
+      ],
+      "rung_facts": [
+        "F3"
+      ]
+    },
+    {
+      "id": "W2",
+      "deliverable": "In lib/cmd/merge.mjs, inside the lock and after the item branch check, read head from .harness/runs/<run>/<item>.check.json, the evidence harness check writes (fact F2). When that file is missing, cannot be read or has no head, throw an Error whose message starts with 'no check head for <item>', names the check.json path and says to run harness check <run> <item> first (R3). Throw it before the spec worktree head is read and before any git merge, so harness merge merges nothing and the spec branch stays where it was (R3). bin/harness.mjs records the thrown error in .harness/runs/<run>/errors.jsonl and exits 1, which the workflow reads as a run error at the item (fact F8). A merge whose record flags leave open findings still returns before the lock and reads no check head (fact F1). This item still merges the item branch by name; W3 switches the merge to the check head. The workflow runs harness check before each merge, so runs need no change (facts F9, F18). The tests that merge without a prior harness check now hit that error (facts F12 to F16, F18). In each of their fixtures, before each merge that must merge, write .harness/runs/r1/<item>.check.json as {\"head\": <git rev-parse HEAD of the item worktree>}, as one line or one small local helper per file. These are test/git-run.test.mjs (3 subtests), test/s10-merge-fail.test.mjs (W1 and W2 in the first test, and in the second test again after the fix commit so the passing merge sees the fix), test/findings-file.test.mjs, the fence.test.mjs fixture, the merge-verify.test.mjs fixture and the record-files.test.mjs begun() helper. Rename the git-run.test.mjs L1 subtest title, which says a merge removes only its own worktree, to say the other spec's worktree stays untouched. Add the S2 test to test/merge-checked-head.test.mjs on its fixture, with harness begin and a commit but no harness check. It runs harness merge r1 W1, asserts exit 1 and that lastError(dir, 'r1').error matches /no check head for W1/, and asserts git rev-parse harness/s equals its value before the merge (R3).",
+      "covers": [
+        "R3"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [
+        "W1"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "test/merge-checked-head.test.mjs",
+          "test/git-run.test.mjs",
+          "test/s10-merge-fail.test.mjs",
+          "test/findings-file.test.mjs",
+          "test/fence.test.mjs",
+          "test/merge-verify.test.mjs",
+          "test/record-files.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              60,
+              105
+            ]
+          },
+          {
+            "path": "bin/harness.mjs",
+            "lines": [
+              64,
+              84
+            ]
+          },
+          {
+            "path": "test/support/last-error.mjs"
+          },
+          {
+            "path": "test/merge-checked-head.test.mjs"
+          },
+          {
+            "path": "test/git-run.test.mjs",
+            "lines": [
+              21,
+              111
+            ]
+          },
+          {
+            "path": "test/s10-merge-fail.test.mjs"
+          },
+          {
+            "path": "test/findings-file.test.mjs",
+            "lines": [
+              43,
+              66
+            ]
+          },
+          {
+            "path": "test/fence.test.mjs",
+            "lines": [
+              8,
+              31
+            ]
+          },
+          {
+            "path": "test/merge-verify.test.mjs",
+            "lines": [
+              8,
+              30
+            ]
+          },
+          {
+            "path": "test/record-files.test.mjs",
+            "lines": [
+              116,
+              162
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F8",
+          "F9",
+          "F12",
+          "F13",
+          "F14",
+          "F15",
+          "F16",
+          "F18",
+          "F19"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness merge <run> <item> exits 1 with a run error starting 'no check head for <item>' when .harness/runs/<run>/<item>.check.json is missing or has no head (schemas/check-evidence.schema.json)"
+        ],
+        "consumes": [
+          ".harness/runs/<run>/<item>.check.json head, written by harness check (schemas/check-evidence.schema.json)",
+          "test/merge-checked-head.test.mjs fixture from W1"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/merge-checked-head.test.mjs",
+          "name": "S2: harness merge of a begun item with no check.json exits 1 naming the missing check head and leaves the spec branch head",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/merge-checked-head.test.mjs test/git-run.test.mjs test/s10-merge-fail.test.mjs test/findings-file.test.mjs test/fence.test.mjs test/merge-verify.test.mjs test/record-files.test.mjs test/s13-backlog.test.mjs test/s11-trunk-moved.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "deliverable": "In lib/cmd/merge.mjs, merge the check head read from <item>.check.json instead of the item branch name: git merge --no-ff -m 'harness: merge <item>' <check head> in the spec worktree, whatever commit the item branch points at (R1, D1, fact F1). The failed-merge finding text names the item and its check head instead of the branch. Before the merge, compare git rev-parse of the item branch with the check head. When they differ, write an observation memory entry through writeEntry of lib/memory.mjs and go on with the merge (R2, D2, fact F5). The entry has kind observation and status open, the writeEntry default (R2). Its text names the item, the item branch and the commit it points at, the item worktree HEAD and the check head (R2). The worktree HEAD is git rev-parse HEAD in itemWorktree, or 'missing' when that directory does not exist. evidence is ['check <run>/<item>.check.json'], files is [] and origin is {by: 'harness merge', run, item, spec: slug}, so the entry is valid against schemas/memory-entry.schema.json (facts F6, F7). A failed memory write throws before the merge and merges nothing, like any thrown merge error (fact F8). When the branch and the check head match, no entry is written. Add the S1 test to test/merge-checked-head.test.mjs on its fixture. In the item worktree commit A then B, run harness check r1 W1 --base <base> (head B), then git switch --detach in the worktree and git branch -f harness-wt/s-W1 <A> from the root, and run harness merge r1 W1. Assert that git merge-base --is-ancestor <B> harness/s succeeds (R1). Assert that harness/memory holds exactly one open observation entry whose text contains A and B, B being both the worktree HEAD and the check head (R2). Assert that the item worktree directory and harness-wt/s-W1 still exist.",
+      "covers": [
+        "R1",
+        "R2"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse",
+      "files": {
+        "create": [],
+        "modify": [
+          "lib/cmd/merge.mjs",
+          "test/merge-checked-head.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/merge.mjs"
+          },
+          {
+            "path": "lib/memory.mjs",
+            "lines": [
+              1,
+              24
+            ]
+          },
+          {
+            "path": "schemas/memory-entry.schema.json"
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              194,
+              211
+            ]
+          },
+          {
+            "path": "lib/git-run.mjs",
+            "lines": [
+              16,
+              18
+            ]
+          },
+          {
+            "path": "test/merge-checked-head.test.mjs"
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F5",
+          "F6",
+          "F7",
+          "F8"
+        ],
+        "from_items": [
+          "W1",
+          "W2"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness/memory/observation-<hex>.json written by harness merge on a split: kind observation, status open, text naming item branch ref, worktree HEAD and check head (schemas/memory-entry.schema.json)"
+        ],
+        "consumes": [
+          "the check head read and the 'no check head' error of harness merge from W2",
+          "test/merge-checked-head.test.mjs fixture from W1"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/merge-checked-head.test.mjs",
+          "name": "S1: with the item branch moved back to A, harness merge lands check head B, writes an open observation naming A and B, and keeps the worktree and branch",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/merge-checked-head.test.mjs test/s10-merge-fail.test.mjs test/git-run.test.mjs"
+        }
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "lib/git-run.mjs dropRun after W1",
+      "expect": "a worktree under .harness/wt named <slug>-<item> is removed even when detached from its branch, and the spec worktree spec-<slug> or another slug's item worktree is never matched by path",
+      "test_in": "W1"
+    },
+    {
+      "input": "lib/cmd/merge.mjs after W2",
+      "expect": "the missing check head throws inside the lock before git rev-parse of the spec worktree and before git merge, and a merge with open findings still returns before the lock",
+      "test_in": "W2"
+    },
+    {
+      "input": "lib/cmd/merge.mjs after W3",
+      "expect": "git merge gets the check head, never the item branch name; the observation is written only when the branch ref differs from the check head, and the merge goes on after it",
+      "test_in": "W3"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "W1 drops the s13 assertion that a second merge of a merged item fails on the missing item branch: the branch now survives the merge, so that state error no longer has a test; the guard itself stays for an item that was never begun."
+    },
+    {
+      "kind": "note",
+      "text": "W2 makes every test fixture that merges without harness check write the check evidence head by hand; the planner ran a prototype at base to list exactly those tests (fact F18), and no workflow test is affected because the workflow always checks before it merges (fact F9)."
+    },
+    {
+      "kind": "note",
+      "text": "W2 modifies 8 files, above the 5-modified-file warning: the 6 fixture files cannot move to another item, since each one breaks as soon as merge requires the check head."
+    }
+  ],
+  "approved": {
+    "at": "2026-11-23T00:23:29Z",
+    "sha256": "1cf45e785332c656f5ba94622b256101a58cdf83ab568bb2880e15609760946f",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}
