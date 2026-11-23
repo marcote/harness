@@ -1,0 +1,26 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "merge-checked-head",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [
+    "test/merge-checked-head.test.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/git-run.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/s13-backlog.test.mjs",
+    "test/git-run.test.mjs",
+    "test/findings-file.test.mjs",
+    "test/fence.test.mjs",
+    "test/merge-verify.test.mjs",
+    "test/record-files.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "merge-checked-head"
+  },
+  "id": "decision-570d03e8"
+}

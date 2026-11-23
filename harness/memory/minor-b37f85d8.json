@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger merge-checked-head-202611230023/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "merge-checked-head-202611230023",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/merge.mjs:58 Because merge now keeps the item branch, a second harness merge of an already merged item no longer fails as a state error (test/s13-backlog.test.mjs dropped that assertion). git merge --no-ff of a check head that is already an ancestor of the spec branch says 'Already up to date', exits 0, and merge re-runs the checks and re-records the item. Consider refusing or reporting a no-op when the check head is already an ancestor of the spec branch.",
+  "files": [
+    "lib/cmd/merge.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-b37f85d8"
+}

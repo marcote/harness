@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger merge-checked-head-202611230023/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "merge-checked-head-202611230023",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/git-run.mjs:63 mineByPath matches any .harness/wt/<slug>-<x> with no further dash, so a run whose slug is literally 'spec' also matches the spec worktree of another spec (spec-foo) and force-removes it at finish or abandon. The review focus says a spec worktree spec-<slug> of another spec is never matched by path. Exclude names that start with 'spec-' unless the worktree's branch is this run's, or require the basename to equal an item id from the plan.",
+  "files": [
+    "lib/git-run.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-5f6dac95"
+}

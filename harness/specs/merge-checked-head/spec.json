@@ -1,0 +1,283 @@
+{
+  "id": "merge-checked-head",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "harness merge lands the commit that check and review approved, and the item worktree and branch stay until finish passes its audit.",
+    "source": {
+      "quote": "Make `harness merge` merge the commit that check and review approved, not the item branch by name."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A split between the item branch and the checked head no longer lands an unreviewed commit, and shows at the item instead of at finish.",
+      "source": {
+        "quote": "so a mismatch shows at the item and not at finish"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The item worktree survives until the run is validated, so a split can be inspected.",
+      "source": {
+        "quote": "Keep item worktrees and branches until `harness finish` passes its audit and moves the trunk"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness merge runs git merge --no-ff on the item branch by name, and after a passing merge removes the item worktree with --force and deletes the item branch with -D.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        34,
+        78
+      ],
+      "blob": "58cdc855bc5f81dd7e3bb6f19016697fd590bf2c"
+    },
+    {
+      "id": "F2",
+      "claim": "harness check records the item worktree HEAD as head in .harness/runs/<run>/<item>.check.json.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        68,
+        100
+      ],
+      "blob": "8ba0cf514c1cc4bac3e7c44962393d1c50c97406"
+    },
+    {
+      "id": "F3",
+      "claim": "dropRun removes the spec branch, the item branches and their worktrees; finish calls it after the trunk merge and abandon instead of one.",
+      "file": "lib/git-run.mjs",
+      "lines": [
+        56,
+        63
+      ],
+      "blob": "b0a11647153ef864af513d62d7c65414f9a4ef9d"
+    },
+    {
+      "id": "F4",
+      "claim": "harness finish returns deleted: dropRun(...) once its audit passed and the trunk moved.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        63,
+        63
+      ],
+      "blob": "25bd35983f1da411afd7ef26b10df451291e331a"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "harness merge always merges the head recorded in <item>.check.json, never the item branch by name.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "A split between the item branch and the check head does not stop the run; it leaves an observation memory entry with the refs.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Keeping every item worktree until finish fits the disk of a normal run.",
+      "risk": "A long run with a heavy worktree.setup fills the disk before finish.",
+      "signal": "a run error or begin failure that names no space left on device"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness merge CLI"
+    },
+    {
+      "id": "U2",
+      "name": "harness finish CLI"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "harness merge merges the head recorded in .harness/runs/<run>/<item>.check.json into the spec branch, whatever commit the item branch points at.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "When the item branch does not point at the check head, harness merge writes an observation memory entry that names the item branch ref, the item worktree HEAD and the check head, and the merge goes on.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "When <item>.check.json is missing or has no head, harness merge exits with a run error at the item and merges nothing.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "harness merge no longer removes the item worktree or deletes the item branch; harness finish drops them after its audit passes.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "cli",
+      "text": "Before finish, an item worktree is removed early only without --force and only when its HEAD equals the merged commit and its tree is clean.",
+      "source": {
+        "quote": "If disk space forces an earlier cleanup, remove without --force and only when the worktree HEAD equals the merged commit and the tree is clean."
+      },
+      "serves": [
+        "O2"
+      ],
+      "priority": "later",
+      "add_when": "a run runs out of disk space before finish",
+      "cut_by": "R1.Q1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "merge lands the checked head when the branch points elsewhere",
+      "surface": "U1",
+      "given": [
+        "a begun item whose worktree has commits A then B, checked at head B",
+        "the item branch moved back to A"
+      ],
+      "when": "harness merge runs for the item",
+      "then": [
+        "the spec branch contains B",
+        "an open observation memory entry names the branch ref A, the worktree HEAD and the check head B",
+        "the item worktree and the item branch still exist"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "merge refuses an item with no check head",
+      "surface": "U1",
+      "given": [
+        "a begun item with no <item>.check.json"
+      ],
+      "when": "harness merge runs for the item",
+      "then": [
+        "harness merge exits non-zero with an error that names the missing check head",
+        "the spec branch head is unchanged"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "finish drops the kept item worktrees",
+      "surface": "U2",
+      "given": [
+        "a run whose items all merged and kept their worktrees and branches"
+      ],
+      "when": "harness finish passes its audit",
+      "then": [
+        "no item worktree or item branch of the run is left"
+      ]
+    }
+  ],
+  "out_of_scope": [],
+  "approved": {
+    "at": "2026-11-22T03:15:11Z",
+    "sha256": "204d9df70d31755ea8208162c30f5648650338ea0f12e1be1e4d6bc4fdcd5e31",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Today check records the item worktree HEAD as `head` in <item>.check.json and as evidence in the ledger, while lib/cmd/merge.mjs:40 runs `git merge --no-ff harness-wt/<slug>-<item>`."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "When the branch ref and the worktree HEAD differ, merge lands an unreviewed commit and says nothing."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "In strategy-lab-202611212329 the W22 check head was 80e4e4a (after 2 fix rounds), the branch pointed at the first commit 0bccc4d, and merge landed 0bccc4d: the Important fix W22-r0-1 (a stuck 'A Lab run is already running' after a 409) was lost."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Only the finish audit caught it, 26 items later ('W22: evidence commit 80e4e4a..."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "is not reachable from harness/strategy-lab'), and the orchestrator merged 80e4e4a into the spec branch by hand."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "On a mismatch, record both refs (branch and worktree HEAD) in the error data: the fix agents ran a plain `git commit` in the item worktree with no checkout, reset or switch, so the root cause of the split is still unknown and the next case needs that data."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Second change: stop deleting the item worktree and branch at merge time."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "lib/cmd/merge.mjs:77-78 runs `git worktree remove --force` and `git branch -D` right after the merge, so the W22 worktree (and whatever HEAD it held) was gone before the run was validated, and the cause could not be inspected."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The user's view: \"es una lastima que el worktree del item se haya borrado."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "y peligroso tambien me parece aun cuando el run no se pudo validar\"."
+    }
+  ]
+}

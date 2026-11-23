@@ -56,6 +56,7 @@ test('a failed merge writes merge.json with W2-merge, and a second begin empties
   writeFileSync(join(wt, 'a.txt'), 'x\n');
   g(wt, 'add', '-A');
   g(wt, 'commit', '-qm', 'W2');
+  writeFileSync(join(root, '.harness/runs/r1/W2.check.json'), JSON.stringify({ head: g(wt, 'rev-parse', 'HEAD') }));
   assert.equal(run('merge', 'r1', 'W2').status, 1);
   const file = join(root, '.harness/runs/r1/W2/merge.json');
   const f = JSON.parse(readFileSync(file, 'utf8')).findings;

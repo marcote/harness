@@ -1,0 +1,38 @@
+{
+  "dictation": "Make `harness merge` merge the commit that check and review approved, not the item branch by name. Today check records the item worktree HEAD as `head` in <item>.check.json and as evidence in the ledger, while lib/cmd/merge.mjs:40 runs `git merge --no-ff harness-wt/<slug>-<item>`. When the branch ref and the worktree HEAD differ, merge lands an unreviewed commit and says nothing. In strategy-lab-202611212329 the W22 check head was 80e4e4a (after 2 fix rounds), the branch pointed at the first commit 0bccc4d, and merge landed 0bccc4d: the Important fix W22-r0-1 (a stuck 'A Lab run is already running' after a 409) was lost. Only the finish audit caught it, 26 items later ('W22: evidence commit 80e4e4a... is not reachable from harness/strategy-lab'), and the orchestrator merged 80e4e4a into the spec branch by hand. Change merge to merge the recorded check head, or to stop with a run error when the item branch does not point at that head, so a mismatch shows at the item and not at finish. On a mismatch, record both refs (branch and worktree HEAD) in the error data: the fix agents ran a plain `git commit` in the item worktree with no checkout, reset or switch, so the root cause of the split is still unknown and the next case needs that data. Second change: stop deleting the item worktree and branch at merge time. lib/cmd/merge.mjs:77-78 runs `git worktree remove --force` and `git branch -D` right after the merge, so the W22 worktree (and whatever HEAD it held) was gone before the run was validated, and the cause could not be inspected. The user's view: \"es una lastima que el worktree del item se haya borrado. y peligroso tambien me parece aun cuando el run no se pudo validar\". Keep item worktrees and branches until `harness finish` passes its audit and moves the trunk; finish already drops them (lib/git-run.mjs:58-60). If disk space forces an earlier cleanup, remove without --force and only when the worktree HEAD equals the merged commit and the tree is clean.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - What merge does when the item branch does not point at the check head: (a) always merge the check head (what review approved); when the branch points elsewhere the run goes on and an observation memory entry records the 3 refs (branch, worktree HEAD, check head); (b) a run error at the item with the 3 refs in its data. Recommended: (a).\nQ2 - When the item worktree and branch go: recommended merge stops deleting them and finish drops them after its audit passes, as it already does; the earlier cleanup for disk space (no --force, only when the worktree HEAD equals the merged commit and the tree is clean) becomes a later requirement with add_when a run runs out of disk.\nQ3 - No check head at merge (no <item>.check.json or no head in it): recommended a run error at the item.\n",
+          "answer": "ok, acepto tus recomendaciones",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo el spec.",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "si, apruebo",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

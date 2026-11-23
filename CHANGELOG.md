@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.13 (2026-11-22)
+
+Found in real use (find-great-value): `harness merge` landed the item branch instead of the reviewed commit, and
+deleted the item worktree before the run was validated. 302 tests.
+
+### Changed
+
+- `harness merge` merges the head that `harness check` recorded in `<item>.check.json`, whatever the item branch
+  points at. When the branch points elsewhere the merge goes on and an `observation` memory entry names the branch
+  ref, the worktree HEAD and the check head. With no check head, merge exits with a run error and merges nothing.
+- `harness merge` no longer removes the item worktree or branch; `harness finish` (and `harness abandon`) drop them,
+  also matching item worktrees by path, so a worktree whose HEAD left its branch goes too. A second merge of an
+  already merged item is refused.
+
+### Fixed
+
+- `harness memory close` refuses, with code `NOT_OPEN` and before any write, an entry that is not open, so a closed
+  entry keeps the reason it was closed with.
+- A `ponytail:` block comment closed mid-line (`/* ponytail: ... */ }`) no longer leaves `*/ }` in its debt text.
+
 ## 0.5.12 (2026-11-21)
 
 Found in real use (find-great-value): a normal run waited for the user on every fence stop, and the spec drafter

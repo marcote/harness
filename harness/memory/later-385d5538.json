@@ -1,0 +1,27 @@
+{
+  "status": "open",
+  "kind": "later",
+  "spec": {
+    "id": "merge-checked-head",
+    "ref": "R5"
+  },
+  "add_when": "a run runs out of disk space before finish",
+  "evidence": [],
+  "files": [
+    "test/merge-checked-head.test.mjs",
+    "lib/cmd/merge.mjs",
+    "lib/git-run.mjs",
+    "test/s10-merge-fail.test.mjs",
+    "test/s13-backlog.test.mjs",
+    "test/git-run.test.mjs",
+    "test/findings-file.test.mjs",
+    "test/fence.test.mjs",
+    "test/merge-verify.test.mjs",
+    "test/record-files.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "merge-checked-head"
+  },
+  "id": "later-385d5538"
+}

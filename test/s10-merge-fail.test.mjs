@@ -31,6 +31,8 @@ test('a merge whose check prints it\'s "bad" é exits 1, keeps the text in merge
     writeFileSync(join(out.worktree, `${item.toLowerCase()}.txt`), item);
     g(out.worktree, 'add', '-A');
     g(out.worktree, 'commit', '-qm', item);
+    // R3: merge needs the head harness check records.
+    writeFileSync(join(dir, `.harness/runs/r1/${item}.check.json`), JSON.stringify({ head: g(out.worktree, 'rev-parse', 'HEAD') }));
   }
   const w1 = cli('merge', 'r1', 'W1');
   assert.equal(w1.code, 0, JSON.stringify(w1.out));
@@ -53,8 +55,7 @@ test('a merge whose check prints it\'s "bad" é exits 1, keeps the text in merge
   assert.ok(!JSON.stringify(printed).includes('bad'));
   assert.ok(!JSON.stringify(printed).includes('é'));
   assert.deepEqual(kept.files, ['w2.txt']);
-  // R63: the merged item's branch is deleted.
-  assert.equal(g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/'), 'harness-wt/s-W2');
+  assert.equal(g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/'), 'harness-wt/s-W1\nharness-wt/s-W2');
 });
 
 test('S2: a merge that fails writes merge.json, and the merge that passes after the fix leaves no merge.json in the item dir', () => {
@@ -75,6 +76,8 @@ test('S2: a merge that fails writes merge.json, and the merge that passes after 
   writeFileSync(join(begun.out.worktree, 'a.txt'), 'a');
   g(begun.out.worktree, 'add', '-A');
   g(begun.out.worktree, 'commit', '-qm', 'a');
+  const check = join(dir, '.harness/runs/r1/W1.check.json');
+  writeFileSync(check, JSON.stringify({ head: g(begun.out.worktree, 'rev-parse', 'HEAD') }));
 
   assert.equal(cli('merge', 'r1', 'W1').code, 1);
   assert.ok(existsSync(join(dir, '.harness/runs/r1/W1/merge.json')));
@@ -82,6 +85,7 @@ test('S2: a merge that fails writes merge.json, and the merge that passes after 
   writeFileSync(join(begun.out.worktree, 'fix.txt'), 'fix');
   g(begun.out.worktree, 'add', '-A');
   g(begun.out.worktree, 'commit', '-qm', 'fix');
+  writeFileSync(check, JSON.stringify({ head: g(begun.out.worktree, 'rev-parse', 'HEAD') }));
   const ok = cli('merge', 'r1', 'W1');
   assert.equal(ok.code, 0, JSON.stringify(ok.out));
   assert.equal(existsSync(join(dir, '.harness/runs/r1/W1/merge.json')), false);
