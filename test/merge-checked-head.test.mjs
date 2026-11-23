@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -53,4 +53,25 @@ test('S2: harness merge of a begun item with no check.json exits 1 naming the mi
   assert.equal(r.code, 1);
   assert.match(lastError(dir, 'r1').error, /no check head for W1/);
   assert.equal(g(dir, 'rev-parse', 'harness/s'), before);
+});
+
+test('S1: with the item branch moved back to A, harness merge lands check head B, writes an open observation naming A and B, and keeps the worktree and branch', () => {
+  const { dir, g, cli, wt } = setup({ merge: false });
+  const A = g(wt, 'rev-parse', 'HEAD');
+  writeFileSync(join(wt, 'w1.txt'), 'B');
+  g(wt, 'add', '-A');
+  g(wt, 'commit', '-qm', 'B');
+  const B = g(wt, 'rev-parse', 'HEAD');
+  assert.equal(cli('check', 'r1', 'W1', '--base', g(dir, 'rev-parse', 'main')).code, 0);
+  g(wt, 'switch', '--detach');
+  g(dir, 'branch', '-f', 'harness-wt/s-W1', A);
+  assert.equal(cli('merge', 'r1', 'W1').code, 0);
+  g(dir, 'merge-base', '--is-ancestor', B, 'harness/s');
+  const mem = join(dir, 'harness/memory');
+  const entries = readdirSync(mem).map((f) => JSON.parse(readFileSync(join(mem, f), 'utf8')));
+  assert.equal(entries.length, 1);
+  assert.deepEqual([entries[0].kind, entries[0].status], ['observation', 'open']);
+  assert.ok(entries[0].text.includes(A) && entries[0].text.includes(B));
+  assert.ok(existsSync(wt));
+  assert.equal(heads(g, dir), 'harness-wt/s-W1');
 });
