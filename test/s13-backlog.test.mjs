@@ -86,6 +86,7 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
     'let c = 0;',
     '++c;',
     `// ${tag} global counter`,
+    `if (c) { /* ${tag} inline block */ }`,
     'export const sum = (xs) => { let s = 0; for (const x of xs) s += x; return s; };',
   ].join('\n') + '\n');
   mkdirSync(join(wt, 't'));
@@ -117,17 +118,19 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   // R42: the new acceptance test fails at base.
   assert.deepEqual(ok.json.red_at_base, [{ test: t, failed: true }]);
   // R43: added test and source lines.
-  assert.deepEqual(ok.json.lines, { test: 3, src: 7 });
+  assert.deepEqual(ok.json.lines, { test: 3, src: 8 });
   // R107: each comment becomes 1 debt entry, with its continuation line; the string literal does not.
   // The '++c;' line is content, not a file header, so the second entry keeps its file and line.
-  assert.equal(ok.json.debt.length, 2);
-  const [debt, second] = ok.json.debt.map((id) => JSON.parse(readFileSync(join(root, 'harness/memory', `${id}.json`), 'utf8')));
+  // A block comment closed mid-line ends the text at its */ (debt-fc0c944a kept '*/ }').
+  assert.equal(ok.json.debt.length, 3);
+  const [debt, second, third] = ok.json.debt.map((id) => JSON.parse(readFileSync(join(root, 'harness/memory', `${id}.json`), 'utf8')));
   assert.equal(debt.kind, 'debt');
   assert.equal(debt.text, 'naive loop, upgrade: reduce over xs');
   assert.equal(debt.add_when, 'reduce over xs');
   assert.deepEqual(debt.files, ['sum.mjs']);
   assert.deepEqual([second.text, second.files, second.evidence[0]], ['global counter', ['sum.mjs'], 'sum.mjs:6']);
-  assert.equal(readdirSync(join(root, 'harness/memory')).length, 2);
+  assert.equal(third.text, 'inline block');
+  assert.equal(readdirSync(join(root, 'harness/memory')).length, 3);
   // An unknown item is bad usage, exit 2 (P3).
   assert.equal(run('check', 'r1', 'W9', '--base', base).status, 2);
 

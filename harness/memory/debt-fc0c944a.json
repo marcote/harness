@@ -2,7 +2,7 @@
   "status": "open",
   "id": "debt-fc0c944a",
   "kind": "debt",
-  "text": "an unreadable file reads as no head; the error below names the path */ }",
+  "text": "an unreadable file reads as no head; the error below names the path",
   "files": [
     "lib/cmd/merge.mjs"
   ],
@@ -15,5 +15,5 @@
     "run": "merge-checked-head-202611230023",
     "item": "W2"
   },
-  "add_when": "an unreadable file reads as no head; the error below names the path */ }"
+  "add_when": "an unreadable file reads as no head; the error below names the path"
 }
