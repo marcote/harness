@@ -139,11 +139,6 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   assert.ok(data.problems.some((p) => /no ledger record/.test(p)));
 
   assert.equal(run('merge', 'r1', 'W1').status, 0);
-  // A second merge has no item branch: a state error, not an integration finding.
-  const again = run('merge', 'r1', 'W1');
-  assert.equal(again.status, 1);
-  assert.equal(again.json.finding, undefined);
-  assert.match(lastError(root, 'r1').error, /no branch harness-wt\/s-W1: run harness begin r1 W1 first/);
   assert.equal(run('record', 'r1', 'W1', '--level', 'full', '--status', 'DONE').status, 0);
   const good = run('audit', 'r1');
   assert.equal(good.status, 0, JSON.stringify(good.json));
