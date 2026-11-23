@@ -17,6 +17,7 @@ function fixture(verify, max) {
     const { worktree } = cli('begin', 'r1', item, '--from', 'harness/s');
     writeFileSync(join(worktree, `${item}.txt`), item);
     g(worktree, 'add', '-A'); g(worktree, 'commit', '-qm', item);
+    writeFileSync(join(dir, `.harness/runs/r1/${item}.check.json`), JSON.stringify({ head: g(worktree, 'rev-parse', 'HEAD').trim() }));
   }
   const file = join(dir, 'harness/lessons.jsonl');
   return {

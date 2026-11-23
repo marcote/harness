@@ -124,6 +124,7 @@ const begun = (prefix) => {
   writeFileSync(join(b.out.worktree, 'a.mjs'), 'x\n');
   g(b.out.worktree, 'add', '-A');
   g(b.out.worktree, 'commit', '-qm', 'W1');
+  writeFileSync(join(dir, '.harness/runs/r1/W1.check.json'), JSON.stringify({ head: g(b.out.worktree, 'rev-parse', 'HEAD') }));
   return dir;
 };
 
