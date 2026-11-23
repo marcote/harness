@@ -53,7 +53,6 @@ test('a merge whose check prints it\'s "bad" é exits 1, keeps the text in merge
   assert.ok(!JSON.stringify(printed).includes('bad'));
   assert.ok(!JSON.stringify(printed).includes('é'));
   assert.deepEqual(kept.files, ['w2.txt']);
-  // R4: the merged item's branch stays until finish.
   assert.equal(g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/'), 'harness-wt/s-W1\nharness-wt/s-W2');
 });
 
