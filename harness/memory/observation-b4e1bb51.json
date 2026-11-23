@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger agent-file-retry-202610122340/W2"
   ],
@@ -14,5 +14,6 @@
     "test/validate.test.mjs"
   ],
   "add_when": "A spec or item changes test/validate.test.mjs.",
-  "id": "observation-b4e1bb51"
+  "id": "observation-b4e1bb51",
+  "reason": "Reviewer note from the October runs wire-agent-files-202610122104 and agent-file-retry-202610122340: a test file outside item.files that item.tests names. harness check has counted item.tests paths in the fence since d3c89d8 (2026-10-10), so it was expected and asks for no change."
 }
