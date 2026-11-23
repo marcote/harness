@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-fc0c944a",
+  "kind": "debt",
+  "text": "an unreadable file reads as no head; the error below names the path */ }",
+  "files": [
+    "lib/cmd/merge.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/merge.mjs:40",
+    "W2 at bc827c30b2ce45d09f8b59f629a56945533b5bf0"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "merge-checked-head-202611230023",
+    "item": "W2"
+  },
+  "add_when": "an unreadable file reads as no head; the error below names the path */ }"
+}
