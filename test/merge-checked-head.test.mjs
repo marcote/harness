@@ -5,8 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { lastError } from './support/last-error.mjs';
 const BIN = fileURLToPath(new URL('../bin/harness.mjs', import.meta.url));
-function setup() {
+function setup({ merge = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'harness mch '));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
   const cli = (...a) => {
@@ -23,8 +24,10 @@ function setup() {
   writeFileSync(join(wt, 'w1.txt'), 'W1');
   g(wt, 'add', '-A');
   g(wt, 'commit', '-qm', 'W1');
-  assert.equal(cli('check', 'r1', 'W1', '--base', base).code, 0);
-  assert.equal(cli('merge', 'r1', 'W1', '--level', 'full', '--status', 'DONE').code, 0);
+  if (merge) {
+    assert.equal(cli('check', 'r1', 'W1', '--base', base).code, 0);
+    assert.equal(cli('merge', 'r1', 'W1', '--level', 'full', '--status', 'DONE').code, 0);
+  }
   return { dir, g, cli, wt };
 }
 const heads = (g, dir) => g(dir, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/harness-wt/');
@@ -41,4 +44,13 @@ test('harness finish drops an item worktree whose HEAD left its item branch', ()
   g(wt, 'switch', '--detach');
   assert.equal(cli('finish', 'r1').code, 0);
   assert.deepEqual([existsSync(wt), g(dir, 'worktree', 'list').split('\n').length, heads(g, dir)], [false, 1, '']);
+});
+
+test('S2: harness merge of a begun item with no check.json exits 1 naming the missing check head and leaves the spec branch head', () => {
+  const { dir, g, cli } = setup({ merge: false });
+  const before = g(dir, 'rev-parse', 'harness/s');
+  const r = cli('merge', 'r1', 'W1');
+  assert.equal(r.code, 1);
+  assert.match(lastError(dir, 'r1').error, /no check head for W1/);
+  assert.equal(g(dir, 'rev-parse', 'harness/s'), before);
 });

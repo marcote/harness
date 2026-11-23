@@ -18,6 +18,12 @@ test('sh() of a command that prints 100 lines of 10 characters returns the last 
   assert.equal(long.output, 'x'.repeat(2000));
 });
 
+// R3: harness merge needs the head harness check records; these fixtures commit without a check.
+function checked(dir, worktree) {
+  mkdirSync(join(dir, '.harness/runs/r1'), { recursive: true });
+  writeFileSync(join(dir, '.harness/runs/r1/W1.check.json'), JSON.stringify({ head: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: worktree, encoding: 'utf8' }).trim() }));
+}
+
 function fixture() {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'harness git run ')));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
@@ -47,7 +53,7 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.equal(g(out.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'), 'harness-wt/s-W1');
   });
 
-  await t.test('2 specs in flight with the same item id get separate worktrees, and a merge removes only its own (L1)', () => {
+  await t.test('2 specs in flight with the same item id get separate worktrees, and a merge leaves the worktree of the other spec untouched (L1)', () => {
     const { dir, g, cli } = fixture();
     mkdirSync(join(dir, 'harness/specs/t'), { recursive: true });
     writeFileSync(join(dir, 'harness/specs/t/plan.json'), readFileSync(join(dir, 'harness/specs/s/plan.json')));
@@ -66,6 +72,7 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     assert.equal(refused.code, 2, JSON.stringify(refused.out));
     assert.equal(g(dir, 'rev-parse', 'harness/s'), head);
     assert.equal(g(dir, 'rev-parse', '--verify', 'harness-wt/s-W1').length, 40);
+    checked(dir, s.out.worktree);
     assert.equal(cli('merge', 'r1', 'W1').code, 0);
     assert.equal(g(t2.out.worktree, 'rev-parse', '--abbrev-ref', 'HEAD'), 'harness-wt/t-W1');
     assert.equal(readFileSync(join(t2.out.worktree, 'w1.txt'), 'utf8'), t2.out.worktree);
@@ -77,6 +84,7 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     writeFileSync(join(out.worktree, 'w1.txt'), 'W1');
     g(out.worktree, 'add', '-A');
     g(out.worktree, 'commit', '-qm', 'W1');
+    checked(dir, out.worktree);
     const before = g(dir, 'rev-parse', 'harness/s');
     const lock = join(dir, '.harness/merge.lock');
     writeFileSync(lock, String(process.pid)); // held by a live process: this test
@@ -106,6 +114,7 @@ test('paths with spaces, concurrent merge lock, and dirty tree refusal', async (
     // merge ignores them too, in the spec worktree it merges into.
     const spec = join(dir, '.harness/wt/spec-s');
     writeFileSync(join(spec, 'harness/lessons.jsonl'), '{}\n');
+    checked(dir, out.worktree);
     const merged = cli('merge', 'r1', 'W1');
     assert.equal(merged.code, 0, JSON.stringify(merged.out));
   });

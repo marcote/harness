@@ -26,6 +26,7 @@ function fixture() {
   for (const a of [['add', '-A'], ['commit', '-qm', 'init']]) g(root, ...a);
   const w1 = cli('begin', 'r1', 'W1', '--from', 'harness/s').out.worktree;
   put(join(w1, 'w1.txt'), 'w1'); for (const a of [['add', '-A'], ['commit', '-qm', 'W1']]) g(w1, ...a);
+  put(join(root, '.harness/runs/r1/W1.check.json'), JSON.stringify({ head: g(w1, 'rev-parse', 'HEAD') }));
   cli('merge', 'r1', 'W1');
   return { root, g, cli, planFile, stateFile: join(root, '.harness/runs/r1/git.json') };
 }
