@@ -62,3 +62,17 @@ test('S3: harness tokens with a missing dir after tx1 keeps source transcripts a
   assert.equal(t.skipped[0].dir, join(dir, 'nope'));
   assert.ok(t.skipped[0].reason);
 });
+
+test('a dir that fails twice has 1 skipped entry, and storing it later as a launch drops that entry', () => {
+  const { dir, cli, agent, saved } = fixture();
+  agent('tx1', 'a', 'harness:implementer', 'implement:W1', 100);
+  cli('tokens', 'r1', '--transcripts', join(dir, 'tx1'));
+  cli('tokens', 'r1', '--transcripts', join(dir, 'later'));
+  cli('tokens', 'r1', '--transcripts', join(dir, 'later'));
+  assert.equal(saved().skipped.length, 1);
+  agent('later', 'b', 'harness:runner', 'run', 50);
+  cli('tokens', 'r1', '--transcripts', join(dir, 'later'));
+  const t = saved();
+  assert.equal(t.skipped, undefined);
+  assert.equal(t.total.output, 150);
+});

@@ -181,7 +181,7 @@ test('S2: one new finding reopens a rejected pattern at twice its threshold', ()
   assert.equal(out.needs_proposer, true);
 });
 
-test('harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only', async () => {
+test('harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only (R174, T10)', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
   const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
   const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
