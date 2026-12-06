@@ -112,6 +112,13 @@
    "threshold_text": "1 broken_plan stop",
    "threshold": 1,
    "proposal": "Name the cause given in the stop (fence, missing dependency, wrong file) and propose the plan or planner change that removes it"
+  },
+  {
+   "id": "test-ratio",
+   "signal": "Items over the test ratio (ratio.over in <item>.check.json)",
+   "threshold_text": "2 items in 1 run",
+   "threshold": 2,
+   "proposal": "Name the unplanned tests of those items; propose an implementer prompt or tests key change"
   }
  ]
 }
