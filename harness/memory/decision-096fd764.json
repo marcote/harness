@@ -1,0 +1,28 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "test-ratio-signal",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/check.mjs",
+    "schemas/check-evidence.schema.json",
+    "test/check-head.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/retro-test-ratio.test.mjs",
+    "lib/cmd/retro.mjs",
+    "baseline/retro-patterns.json",
+    "test/s12-retro.test.mjs",
+    "test/read-jsonl.test.mjs",
+    "test/baseline-constitution.test.mjs",
+    "baseline/constitution.json",
+    "test/s2-onboard.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "test-ratio-signal"
+  },
+  "id": "decision-096fd764"
+}

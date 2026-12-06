@@ -43,12 +43,6 @@
       "check": "commands.test"
     },
     {
-      "id": "P7",
-      "rule": "Above tests.test_floor added test lines, or tests.lines_per_planned_test per test the plan names for the item if more, test code stays under the test-to-source ratio in tests.max_test_ratio.",
-      "enforced_by": "verify",
-      "check": "harness check"
-    },
-    {
       "id": "P8",
       "rule": "Each principle names a check that exists.",
       "enforced_by": "lint",

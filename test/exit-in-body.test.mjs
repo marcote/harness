@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
-import { BIN, WF, fixture, writeItem, agents, args, ledger } from './support/wf-fixture.mjs';
+import { BIN, WF, fixture, agents, args, ledger } from './support/wf-fixture.mjs';
 import { canon, fnv } from '../lib/cmd/args-check.mjs';
 import { validate } from '../lib/validate.mjs';
 const project = () => {
@@ -57,22 +57,16 @@ test('S5: a merge output for W1 re-signed without exit fails W1 with a BLOCKED r
   assert.equal(result.status, 'failed');
 });
 
-test('S6: a first check body with exit 1 and findings starts a fix round and the item merges', async () => {
+test('S6: a first review with 1 Important finding starts a fix round and the item merges', async () => {
   const fx = fixture([['W1']], 'fixround');
-  const tf = (d) => join(d.worktree, 'test/W1.test.mjs');
+  let n = 0;
   const { log, calls, stub } = agents(fx.dir, {
-    implement: (d) => {
-      if (!d.fix_round) writeItem(d);
-      const t = readFileSync(tf(d), 'utf8');
-      writeFileSync(tf(d), d.fix_round ? t.replace(/(\/\/ pad\n)+/, '') : t + '// pad\n'.repeat(45));
-      spawnSync('git', ['commit', '-qam', 'W1: edit'], { cwd: d.worktree });
-      return { status: 'DONE', concerns: [], skipped: [] };
-    },
+    review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
   });
   const { result } = await runWorkflow(WF, args(fx), stub);
   const checks = log.filter((l) => l.cmd.startsWith('harness check r1 W1'));
-  assert.equal(checks[0].exit, 1);
-  assert.ok(checks[0].out.findings.length && calls.some((c) => c.label === 'implement:W1:fix1'));
+  assert.equal(checks[0].exit, 0);
+  assert.ok(calls.some((c) => c.label === 'implement:W1:fix1'));
   assert.equal(result.status, 'done');
 });
 

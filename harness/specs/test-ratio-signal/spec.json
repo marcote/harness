@@ -1,0 +1,319 @@
+{
+  "id": "test-ratio-signal",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "The test ratio never makes a finding or starts a fix round; harness check still measures it and the retro turns a run with many items over it into a signal.",
+    "source": {
+      "quote": "Change it so the ratio never makes a finding and never starts a fix round."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "No fix round exists only to trim tests, and no test the implementer wrote is cut to fit a number.",
+      "source": {
+        "quote": "no fix round exists only to trim tests, and no test the implementer wrote is cut to fit a number"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Test bloat still shows up over runs.",
+      "source": {
+        "quote": "so test bloat still shows up over runs"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "ratio() returns an Important finding that says to cut tests the plan does not name when added test lines pass the test allowance and the source lines times tests.max_test_ratio.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        126,
+        137
+      ],
+      "blob": "d3964d51d2fa557b3119f6b086e86b48e5d1fbad"
+    },
+    {
+      "id": "F2",
+      "claim": "harness check writes lines {test, src} into <item>.check.json and adds the ratio findings to the item findings, so any of them fails the check.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        91,
+        115
+      ],
+      "blob": "d3964d51d2fa557b3119f6b086e86b48e5d1fbad"
+    },
+    {
+      "id": "F3",
+      "claim": "The baseline constitution holds principle P7, the test ratio rule enforced by harness check, and the tests keys max_test_ratio 1.0, test_floor 40 and lines_per_planned_test 15.",
+      "file": "baseline/constitution.json",
+      "lines": [
+        45,
+        77
+      ],
+      "blob": "f203fa8669fc41342904988e53407847c1f65ddb"
+    },
+    {
+      "id": "F4",
+      "claim": "Retro patterns are entries {id, signal, threshold_text, threshold, proposal} in baseline/retro-patterns.json; retro.mjs add() compares a value to the pattern threshold, doubled when a proposal for it was rejected.",
+      "file": "lib/cmd/retro.mjs",
+      "lines": [
+        57,
+        66
+      ],
+      "blob": "48edcf405c32565e69b820652cb9b0ef0d08fb1f"
+    },
+    {
+      "id": "F5",
+      "claim": "The test of the planned-test allowance records that a 40-line floor sent record-outcome-transcription W4 to the fix loop, which cut the review focus test the plan asked for.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        221,
+        231
+      ],
+      "blob": "1377168d20e885121537ad6b8602f580385078d7"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "An item over the test ratio gets no finding of any severity; <item>.check.json records the ratio next to its lines.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The retro gets a test-ratio pattern: the items of a run over the ratio, threshold 2 items in 1 run, through the normal proposal path.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "The baseline drops principle P7 and keeps the tests keys as the retro's measure; target constitutions stay untouched.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Without the ratio finding, implementers keep their tests near the scenarios the plan names, because the implementer prompt already asks for exactly one acceptance test per scenario.",
+      "risk": "Tests grow with no push back, and the suite gets slow or noisy.",
+      "signal": "the test-ratio signal crosses in 2 runs in a row"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness check CLI"
+    },
+    {
+      "id": "U2",
+      "name": "harness retro CLI"
+    },
+    {
+      "id": "U3",
+      "name": "baseline constitution"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "harness check never returns a finding for the test ratio, so an item whose only problem is test lines over the ratio passes the check.",
+      "source": {
+        "quote": "Change it so the ratio never makes a finding and never starts a fix round."
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "harness check writes ratio {allowed, max, over} into <item>.check.json next to lines, where allowed is the test allowance and over is true when test lines pass both allowed and src times max.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "retro",
+      "text": "baseline/retro-patterns.json has a test-ratio pattern with threshold 2, and harness retro adds a test-ratio signal whose value is the count of this run's items with ratio.over true and whose evidence is their item ids.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "constitution",
+      "text": "baseline/constitution.json no longer holds the test ratio principle P7, keeps tests.max_test_ratio, tests.test_floor and tests.lines_per_planned_test, and keeps the ids of the other principles.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "an item over the ratio passes check and records it",
+      "surface": "U1",
+      "given": [
+        "a begun item with 1 planned test whose commit adds 60 test lines and 10 source lines, and whose checks pass"
+      ],
+      "when": "harness check runs for the item",
+      "then": [
+        "harness check exits 0 with no findings",
+        "<item>.check.json has lines {test: 60, src: 10} and ratio {allowed: 40, max: 1, over: true}"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "the retro counts the items over the ratio",
+      "surface": "U2",
+      "given": [
+        "a run whose W1 and W2 check.json have ratio.over true and whose W3 check.json has ratio.over false"
+      ],
+      "when": "harness retro runs for the run",
+      "then": [
+        "the retro signals hold test-ratio with value 2, threshold 2, crossed true and evidence [W1, W2]"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "the baseline constitution has no test ratio principle",
+      "surface": "U3",
+      "given": [
+        "baseline/constitution.json"
+      ],
+      "when": "its principles and tests keys are read",
+      "then": [
+        "no principle rule names tests.max_test_ratio",
+        "tests has max_test_ratio, test_floor and lines_per_planned_test",
+        "harness lint constitution passes on the baseline with commands.test and commands.verify filled as harness onboard apply fills them"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Editing the constitutions of target projects that already hold the old P7; the CHANGELOG tells their owners to delete it.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Restoring the assertions recorded in skipped-584e2855 and skipped-6d1cc564; they stay open with their add_when.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "The C1 failure of the baseline constitution on P6: its commands.test stays empty until harness onboard fills it.",
+      "source": {
+        "answer": "R3.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-12-06T22:40:10Z",
+    "sha256": "af3eae601557c7a923c1aaa7e7b5588d36e50622de3c12ccac735b24fb4e2085",
+    "by": [
+      "R5.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Stop the test-to-source ratio from forcing implementers to delete tests."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Today `harness check` turns an item whose added test lines pass tests.max_test_ratio (above the test floor and the per-planned-test allowance) into an Important finding that says 'cut tests the plan does not name', so the fix loop runs a round whose only job is to trim tests."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "In this repo it hit 16 items in 34 runs, and in 15 of them it was the only finding of the first round."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The fix rounds cut real coverage: 'removed one redundant bad-value case', 'Trimmed added test lines from 58 to 45', 'merged asserts', and two open skipped entries record assertions cut to fit the ratio."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Two of those items ended BLOCKED."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "This is the kind of preset the FreeHand paper (arXiv 2612.02442) warns about: a rule decided before the task that makes the model do worse work."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Decide what the retro does with it and what happens to the baseline principle that states the ratio as a rule for target projects and to their constitutions."
+    },
+    {
+      "from": "R2.Q1",
+      "label": "noise",
+      "sentence": "Approve the spec (goal mode auto approval)."
+    },
+    {
+      "from": "R3.Q1",
+      "label": "lost_intent",
+      "ref": "/out_of_scope/2",
+      "sentence": "Amend S3: the baseline constitution fails harness lint constitution at base on P6 (commands.test is empty until harness onboard fills it), which has nothing to do with P7."
+    },
+    {
+      "from": "R3.Q1",
+      "label": "lost_intent",
+      "ref": "R4",
+      "sentence": "S3 then item 3 becomes: harness lint constitution passes on the baseline with commands.test and commands.verify filled as harness onboard apply fills them."
+    },
+    {
+      "from": "R3.Q1",
+      "label": "noise",
+      "sentence": "Plan flag conflict on S3 resolved by this amendment (goal mode auto answer)."
+    },
+    {
+      "from": "R4.Q1",
+      "label": "noise",
+      "sentence": "Approve the amended spec (goal mode auto approval)."
+    }
+  ]
+}

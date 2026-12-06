@@ -74,6 +74,26 @@
       },
       "additionalProperties": false
     },
+    "ratio": {
+      "type": "object",
+      "required": [
+        "allowed",
+        "max",
+        "over"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "number"
+        },
+        "over": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "debt": {
       "type": "array",
       "items": {

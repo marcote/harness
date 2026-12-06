@@ -10,5 +10,6 @@
   { "term": "destination", "avoid": ["disposition"] },
   { "term": "decided proposal", "avoid": ["handled proposal", "closed proposal"] },
   { "term": "verify budget", "avoid": ["cap", "time limit", "timeout", "skip"] },
-  { "term": "launch", "avoid": ["invocation", "workflow run", "execution"] }
+  { "term": "launch", "avoid": ["invocation", "workflow run", "execution"] },
+  { "term": "test allowance", "avoid": ["test floor", "test budget", "test cap"] }
 ]

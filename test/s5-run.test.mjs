@@ -122,19 +122,14 @@ test('each implementer concern gets a reviewer verdict and only unresolved conce
   assert.deepEqual(memory(dir).filter((e) => e.kind === 'concern').map((e) => e.text), ['timing unverified']);
 });
 
-test('agents see the text of covered requirements, and a test ratio above the floor is a check finding', async () => {
+test('agents see the text of covered requirements', async () => {
   const fx = fixture([['W1']]);
   fx.plan.items[0].covers = ['R1'];
   approve(fx, 'harness/specs/s/plan.json', fx.plan);
   const requirements = [{ id: 'R1', text: 'W1 exports 1.', priority: 'must' }, { id: 'R2', text: 'W1 caches.', priority: 'later' }];
-  const testFile = (d) => join(d.worktree, 'test/W1.test.mjs');
+  let n = 0;
   const { calls, stub } = agents(fx.dir, {
-    implement: (d) => {
-      if (d.fix_round) writeFileSync(testFile(d), readFileSync(testFile(d), 'utf8').replace(/(\/\/ pad\n)+/, ''));
-      else { writeItem(d); writeFileSync(testFile(d), readFileSync(testFile(d), 'utf8') + '// pad\n'.repeat(45)); }
-      git(d.worktree, 'commit', '-qam', `W1: ${d.fix_round ? 'trim' : 'pad'}`);
-      return { status: 'DONE', concerns: [], skipped: [] };
-    },
+    review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }] } : {}),
   });
   const goal = 'W1 exports a constant.', decisions = [{ id: 'D1', text: 'Exports are constants.' }];
   approve(fx, 'harness/specs/s/spec.json', { goal: { text: goal }, decisions, requirements });
@@ -144,9 +139,8 @@ test('agents see the text of covered requirements, and a test ratio above the fl
   for (const label of ['implement:W1', 'review:W1', 'implement:W1:fix1', 'final:review']) assert.deepEqual([calls.find((c) => c.label === label).d.goal, calls.find((c) => c.label === label).d.decisions], [goal, decisions], label);
   const seen = (label) => calls.find((c) => c.label === label).d.requirements;
   for (const label of ['implement:W1', 'review:W1', 'final:review']) assert.deepEqual(seen(label), [{ id: 'R1', text: 'W1 exports 1.' }], label);
-  // 49 test lines against 2 source lines: above the 40-line floor, so check sends it to the fix loop.
+  // The first review returns 1 Important finding, so fix round 1 runs.
   const fix1 = calls.find((c) => c.label === 'implement:W1:fix1').d;
-  assert.match(readFileSync(fix1.files[0], 'utf8'), /ratio 49:2 is above 1/);
   // The ledger record the fix round names is in ledger_file.
   assert.ok(readFileSync(fix1.ledger_file, 'utf8').split('\n').some((l) => l.includes(`"id":"${fix1.ledger}"`)));
 });
@@ -224,10 +218,10 @@ test('fixtures and data under a test dir are neither test nor source lines', () 
 test('the test floor grows with the tests the plan names for the item', () => {
   const plan = { review_focus: [{ test_in: 'W4' }, { test_in: 'W1' }] };
   const item = { id: 'W4', tests: [{}, {}, {}] };
-  assert.deepEqual(ratio({}, plan, item, { test: 47, src: 14 }), []); // 4 planned tests: 60 lines
-  assert.match(ratio({}, plan, item, { test: 61, src: 14 })[0].text, /^test-to-source ratio 61:14 is above 1 \(tests\.max_test_ratio\)/);
-  assert.equal(ratio({ tests: { lines_per_planned_test: 10 } }, plan, item, { test: 47, src: 14 }).length, 1); // 40 lines
-  assert.equal(ratio({}, plan, { id: 'W2', tests: [{}] }, { test: 49, src: 16 }).length, 1); // 1 planned test: the 40-line floor
+  assert.deepEqual(ratio({}, plan, item, { test: 47, src: 14 }), { allowed: 60, max: 1, over: false }); // 4 planned tests: 60 lines
+  assert.deepEqual(ratio({}, plan, item, { test: 61, src: 14 }), { allowed: 60, max: 1, over: true });
+  assert.deepEqual(ratio({ tests: { lines_per_planned_test: 10 } }, plan, item, { test: 47, src: 14 }), { allowed: 40, max: 1, over: true });
+  assert.deepEqual(ratio({}, plan, { id: 'W2', tests: [{}] }, { test: 49, src: 16 }), { allowed: 40, max: 1, over: true }); // 1 planned test: the 40-line floor
 });
 
 // Second review (data between steps): each test pins one handoff the review found lost.

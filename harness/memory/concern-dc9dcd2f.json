@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger test-ratio-signal-202612062240/W1"
+  ],
+  "origin": {
+    "by": "W1 implementer",
+    "run": "test-ratio-signal-202612062240",
+    "item": "W1"
+  },
+  "kind": "concern",
+  "text": "test/exit-in-body.test.mjs test 'S6: a first check body with exit 1 and findings starts a fix round and the item merges' pads test/W1.test.mjs with 45 lines so the old ratio finding starts fix round 1. With the ratio no longer a finding, check exits 0 and the test fails (asserts checks[0].exit === 1 at line 74). The file is outside the W1 fence, so I left it unchanged. It needs the same change as the s5-run workflow test: no padding, first W1 review returns 1 Important issue, assert fix1 runs.",
+  "files": [
+    "lib/cmd/check.mjs",
+    "schemas/check-evidence.schema.json",
+    "test/check-head.test.mjs",
+    "test/s5-run.test.mjs"
+  ],
+  "id": "concern-dc9dcd2f"
+}
