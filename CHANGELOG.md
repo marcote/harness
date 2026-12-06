@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.15 (2026-12-06)
+
+Found in the first ablation pass over 34 runs: the test-to-source ratio was the only first-round finding in 15 of the
+16 items it hit, and its fix rounds cut real tests to fit the number. 309 tests.
+
+### Changed
+
+- `harness check` no longer turns the test ratio into a finding, so it never starts a fix round. It records
+  `ratio: {allowed, max, over}` in `<item>.check.json` next to `lines` (`allowed` is the test allowance:
+  `max(tests.test_floor, tests.lines_per_planned_test x planned tests)`).
+- The retro has a `test-ratio` signal: the items of a run with `ratio.over`, threshold 2 items in 1 run, through the
+  normal proposal path.
+- The baseline constitution drops principle P7 (the test ratio rule); the `tests` keys stay as the retro's measure.
+  A project onboarded earlier keeps its old P7, which now enforces nothing: delete it from `harness/constitution.json`.
+
 ## 0.5.14 (2026-12-06)
 
 Found while comparing harness with the FreeHand paper (arXiv 2612.02442): the token meter counted only the last
