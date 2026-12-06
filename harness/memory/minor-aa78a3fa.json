@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger tokens-all-workflows-202612062204/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "tokens-all-workflows-202612062204",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "test/s12-retro.test.mjs:184 The test title dropped its '(R174, T10)' traceability tag. No requirement asks for that, and lib/cmd/tokens.mjs:2 and lib/render.mjs:136 still cite R174. Put the tag back. Moving the fallback check to run r2 is correct under R4 and needs no change.",
+  "files": [
+    "test/s12-retro.test.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-aa78a3fa"
+}

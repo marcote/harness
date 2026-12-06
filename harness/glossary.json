@@ -9,5 +9,6 @@
   { "term": "challenger pass", "avoid": ["challenge round"] },
   { "term": "destination", "avoid": ["disposition"] },
   { "term": "decided proposal", "avoid": ["handled proposal", "closed proposal"] },
-  { "term": "verify budget", "avoid": ["cap", "time limit", "timeout", "skip"] }
+  { "term": "verify budget", "avoid": ["cap", "time limit", "timeout", "skip"] },
+  { "term": "launch", "avoid": ["invocation", "workflow run", "execution"] }
 ]

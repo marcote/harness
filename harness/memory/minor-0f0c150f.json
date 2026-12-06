@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger tokens-all-workflows-202612062204/W1"
+  ],
+  "origin": {
+    "by": "W1 review",
+    "run": "tokens-all-workflows-202612062204",
+    "item": "W1"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/tokens.mjs:80 The branch that drops a dir's skipped entry when a later call stores that dir as a launch, and the 1-entry-per-dir rule on a repeated failure, have no test. Scenarios S1-S3 do not reach them. Add one test that fails a dir twice, then stores it.",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-0f0c150f"
+}

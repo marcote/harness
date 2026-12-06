@@ -1,0 +1,276 @@
+{
+  "id": "tokens-all-workflows",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "harness tokens measures the whole run: tokens.json of a run sums every Workflow launch of that run, without counting a launch twice.",
+    "source": {
+      "quote": "Make the token meter count the whole run."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The cost of a run with more than 1 launch, such as a goal-mode run or a run resumed after a stop, is known per role and per phase, as for a run with 1 launch.",
+      "source": {
+        "quote": "the cost of a goal-mode run is known per role and per phase, as for a run with no stop"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The tokens-per-item history that tokens-growth and harness tokens estimate read holds the whole run, not its last launch.",
+      "source": {
+        "quote": "it still feeds the tokens-growth mean and `harness tokens estimate`, so the history is polluted"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "usage() reads the agent-*.meta.json and agent-*.jsonl files of 1 transcript dir, and run() writes tokens.json from that dir alone, replacing the file each call.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        20,
+        89
+      ],
+      "blob": "a5311f03f07ccdf1e6f090ec5b40a157813a08a4"
+    },
+    {
+      "id": "F2",
+      "claim": "When the dir holds no usage, run() writes {source: \"output only\"} over tokens.json and returns no signal.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        84,
+        88
+      ],
+      "blob": "a5311f03f07ccdf1e6f090ec5b40a157813a08a4"
+    },
+    {
+      "id": "F3",
+      "claim": "lastRuns keeps the last tokens-per-item value of each earlier run, the last 5 runs; tokens-growth and estimate read it.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        44,
+        65
+      ],
+      "blob": "a5311f03f07ccdf1e6f090ec5b40a157813a08a4"
+    },
+    {
+      "id": "F4",
+      "claim": "Run step 6 keeps the transcript dir of the Workflow launch, and step 7 runs harness tokens with that dir after the workflow returns, including a stopped one.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        36,
+        40
+      ],
+      "blob": "0bdb78218c98a1801ce3f97dc079921f8bd8e601"
+    },
+    {
+      "id": "F5",
+      "claim": "runner-idempotent-202611200114 has 2 tokens-per-item lessons, 668391 after its first launch and 22453 after its second, so step 7 ran after each launch and the second replaced the first.",
+      "file": "harness/lessons.jsonl",
+      "lines": [
+        216,
+        218
+      ],
+      "blob": "07f00f29aba7f16f3a28f2b6acacc25ab3d3acfc"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Each harness tokens call adds the usage of its transcript dir to the run's tokens.json under launches, keyed by the absolute dir; the run skill does not change.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "No history-repair code: after delivery, runner-idempotent-202611200114 is recomputed by hand with the new harness tokens on its 2 launch dirs; runs with no transcripts left stay as they are, already outside the last 5 runs.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "A transcript dir that cannot be read never erases launches already counted.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "The orchestrator passes harness tokens the transcript dir of the launch that just returned, a new dir per launch.",
+      "risk": "A resumed run passes an earlier launch's dir again, so the new launch is never counted.",
+      "signal": "a run with a resolution in its ledger whose tokens.json holds 1 launch"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness tokens CLI"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "cli",
+      "text": "harness tokens <run> --transcripts <dir> stores the usage of that dir in .harness/runs/<run>/tokens.json under launches, keyed by the absolute dir, and writes total, by_role, by_phase, by_item and per_item as sums over all stored launches.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "cli",
+      "text": "A second harness tokens call with a dir already stored for the run replaces that launch's usage, so a launch never counts twice.",
+      "source": {
+        "quote": "a second tokens call never counts a launch twice"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "cli",
+      "text": "The tokens-per-item lesson each harness tokens call appends carries the per_item summed over the run's stored launches, and tokens-growth compares that sum.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "cli",
+      "text": "When the dir cannot be read and tokens.json already holds launches of the run, harness tokens keeps them and their sums, lists that dir with its reason under skipped, and keeps source transcripts; with no launch stored, it writes the output-only fallback as before.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "two launches of one run are summed",
+      "surface": "U1",
+      "given": [
+        "a run whose ledger has item W1 and whose plan has item W1",
+        "transcript dir tx1 with an implementer agent labelled implement:W1 that used 100 output tokens",
+        "transcript dir tx2 with a runner agent that used 50 output tokens"
+      ],
+      "when": "harness tokens runs for the run with --transcripts tx1, then with --transcripts tx2",
+      "then": [
+        "tokens.json total output is 150",
+        "tokens.json by_role has implementer with output 100 and runner with output 50",
+        "tokens.json launches has 2 entries, keyed by the absolute paths of tx1 and tx2",
+        "the last tokens-per-item lesson of the run has value 150"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "the same launch measured twice counts once",
+      "surface": "U1",
+      "given": [
+        "a run whose ledger has item W1",
+        "transcript dir tx1 with an agent that used 100 output tokens"
+      ],
+      "when": "harness tokens runs for the run with --transcripts tx1 twice",
+      "then": [
+        "tokens.json total output is 100",
+        "tokens.json launches has 1 entry"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "an unreadable launch keeps the counted ones",
+      "surface": "U1",
+      "given": [
+        "a run whose ledger has item W1",
+        "tokens.json already holds launch tx1 with 100 output tokens"
+      ],
+      "when": "harness tokens runs for the run with --transcripts pointing at a dir that does not exist",
+      "then": [
+        "tokens.json source is transcripts and total output is 100",
+        "tokens.json skipped lists that dir with a reason"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Code that repairs the tokens.json or lessons of runs measured before this change: runner-idempotent-202611200114, the only one inside the last 5 runs, is recomputed by hand after delivery, and the runs with no transcripts left stay outside the mean and the estimate.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "The open debt entries debt-88b0af6b and debt-afb10710 (by_item skipped with no git.json or plan).",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "text": "Measuring which harness pieces change an outcome and what they cost (the ablation); this spec is its prerequisite.",
+      "source": {
+        "quote": "This is the prerequisite to measure, from the ledgers and tokens of past runs, which harness pieces (refuter, adjudicator, fidelity judge, coverage critic, fix rounds 2 and above) ever change an outcome and what they cost"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-12-06T22:02:34Z",
+    "sha256": "994f7b2476efe8f5542acdbd44e02b6abc78bd34e3b6cfb5aaeb5f8bff839b8c",
+    "by": [
+      "R3.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Today `harness tokens <run> --transcripts <dir>` reads only the transcript dir of the last Workflow launch (run step 6 keeps 1 dir)."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "A run that stops and resumes has more than 1 launch, and every launch before the last is lost."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Goal mode always stops at the final review and resumes, so the last launch holds only finish and retro: 4 goal-mode runs record only the runner role in tokens.json, with no implementer and no reviewer."
+    },
+    {
+      "from": "dictation",
+      "label": "lost_intent",
+      "ref": "/out_of_scope/0",
+      "sentence": "Decide what happens to the 4 polluted runs: recompute them if their transcripts still exist, else keep them out of the mean and the estimate."
+    }
+  ]
+}

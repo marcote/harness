@@ -206,9 +206,10 @@ test('harness tokens sums input, cache and output by role and phase from the tra
   assert.match(readFileSync(cli('render', 'report', '.harness/runs/r1').out.path, 'utf8'), /1805 tokens per item/);
 
   // A missing transcript dir: output only, no signal, and the run still goes on (exit 0).
-  const f = cli('tokens', 'r1', '--transcripts', join(dir, 'nope'));
+  put('.harness/runs/r2/ledger.jsonl', JSON.stringify({ id: 'r2-W1', at: '2026-01-02T00:00:00Z', run: 'r2', item: 'W1', level: 'full', status: 'DONE', findings: [] }) + '\n');
+  const f = cli('tokens', 'r2', '--transcripts', join(dir, 'nope'));
   assert.deepEqual([f.code, f.out.source, f.out.signals], [0, 'output only', []]);
-  assert.equal(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/tokens.json'), 'utf8')).source, 'output only');
+  assert.equal(JSON.parse(readFileSync(join(dir, '.harness/runs/r2/tokens.json'), 'utf8')).source, 'output only');
 });
 
 test('fidelity refutations count once per spec across runs, and a run dir without ledger keeps its corrections open (J10, J14)', () => {

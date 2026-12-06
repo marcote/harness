@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger tokens-all-workflows-202612062204/final"
+  ],
+  "origin": {
+    "by": "final review",
+    "run": "tokens-all-workflows-202612062204",
+    "item": "final"
+  },
+  "kind": "minor",
+  "text": "lib/cmd/tokens.mjs:4 The header comment still says a missing or changed transcript layout writes {source: \"output only\"}. Since R4 that happens only when no launch is stored yet. Otherwise the dir goes under skipped and the stored sums stay. Update the sentence to say so.",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "add_when": "The final fix wave fixes it.",
+  "id": "minor-761031e7"
+}

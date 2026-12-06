@@ -1,0 +1,64 @@
+{
+  "dictation": "Make the token meter count the whole run. Today `harness tokens <run> --transcripts <dir>` reads only the transcript dir of the last Workflow launch (run step 6 keeps 1 dir). A run that stops and resumes has more than 1 launch, and every launch before the last is lost. Goal mode always stops at the final review and resumes, so the last launch holds only finish and retro: 4 goal-mode runs record only the runner role in tokens.json, with no implementer and no reviewer. Their tokens-per-item is far too low, and it still feeds the tokens-growth mean and `harness tokens estimate`, so the history is polluted. Change it so tokens.json of a run sums every Workflow launch of that run, in goal mode and in a normal run resumed after a stop, and a second tokens call never counts a launch twice. Decide what happens to the 4 polluted runs: recompute them if their transcripts still exist, else keep them out of the mean and the estimate. Expected effect: the cost of a goal-mode run is known per role and per phase, as for a run with no stop. This is the prerequisite to measure, from the ledgers and tokens of past runs, which harness pieces (refuter, adjudicator, fidelity judge, coverage critic, fix rounds 2 and above) ever change an outcome and what they cost, as the FreeHand paper (arXiv 2612.02442) does with its ablations.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - How harness tokens counts every launch of a run: (a) accumulate: each `harness tokens <run> --transcripts <dir>` call (run step 7 already runs it after every Workflow launch, including a stopped one) adds that dir's usage to the run's tokens.json under a `launches` map keyed by the absolute transcript dir; total, by_role, by_phase, by_item and per_item are the sum over launches; a second call with the same dir replaces that launch's entry, so it never counts twice; the run skill does not change; (b) harness tokens scans Claude Code's workflow state files (~/.claude/projects/<project>/*/workflows/*.json) for args.run equal to the run and reads each launch's dir: a second private layout to depend on; (c) run step 6 records each launch's transcript dir in the run dir and tokens reads that list: a skill change plus a new file. Recommended: (a), the smallest change; it uses the call each launch already makes.\nQ2 - The runs measured before this fix: 12 of 33 runs had more than 1 launch (harness/lessons.jsonl holds more than 1 tokens-per-item entry for each), and their tokens.json holds only the last launch. tokens-growth and `harness tokens estimate` read only the last 5 runs; of the polluted ones, only runner-idempotent-202611200114 is in that window, and its 2 launch dirs still exist (wf_8cf94392-a44 and wf_b90a4724-03a). The Oct 24 goal runs have no transcripts left and are already out of the window. (a) no history-repair code: after delivery, recompute runner-idempotent by hand with the new tokens on its 2 dirs; the runs with no transcripts stay as they are and are already out of the mean and the estimate; (b) a repair command that rebuilds per-run values from the lessons entries for all 12 runs; (c) a mark on polluted runs that lastRuns skips. Recommended: (a); it keeps the dictated outcome (recompute when transcripts exist, else out of the mean and the estimate) with no new code.\nQ3 - Term: one start of the Workflow tool for a run. Recommended: \"launch\"; avoid \"invocation\", \"workflow run\", \"execution\".\n",
+          "answer": "Q1: (a). Q2: (a). Q3: \"launch\", avoid \"invocation\", \"workflow run\", \"execution\".",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Q1 - A launch whose transcript dir cannot be read (missing dir or no usage), when tokens.json already holds earlier launches of the run: (a) keep the counted launches and their sums, record that dir with its reason in a `skipped` list of tokens.json, and keep source \"transcripts\"; with no launch counted at all, write the output-only fallback as today; (b) fall back to output only for the whole run, as today, which erases the launches already counted. Recommended: (a); a read error never erases tokens already measured.\nQ2 - Open memory entries on lib/cmd/tokens.mjs: debt-88b0af6b and debt-afb10710 (both the ponytail at tokens.mjs:78-80: with no git.json or plan, by_item is skipped). Recommended: leave them open; they are deliberate ceilings not touched by this change.\n",
+          "answer": "Q1: (a). Q2: leave them open.",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 1",
+          "answer": "Approve the spec (goal mode auto approval).",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 2",
+          "answer": "Approve the plan (goal mode auto approval).",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Stop final: review",
+          "answer": "apruebo, cierra las debt duplicadas",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}
