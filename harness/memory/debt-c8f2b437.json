@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-c8f2b437",
+  "kind": "debt",
+  "text": "the final check records none; each merged item already recorded its own. Ceiling: many items each just under the limit.",
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/check.mjs:129",
+    "W1 at 6575e45748de350b150e7cf3ba92ebd565b77e68"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "test-ratio-signal-202612062240",
+    "item": "W1"
+  },
+  "add_when": "the final check records none; each merged item already recorded its own. Ceiling: many items each just under the limit."
+}
