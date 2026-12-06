@@ -181,7 +181,7 @@ test('S2: one new finding reopens a rejected pattern at twice its threshold', ()
   assert.equal(out.needs_proposer, true);
 });
 
-test('harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only (R174, T10)', async () => {
+test('harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness s12 '));
   const cli = (...a) => { const r = spawnSync(process.execPath, [BIN, ...a], { cwd: dir, encoding: 'utf8' }); return { code: r.status, out: JSON.parse(r.stdout) }; };
   const put = (p, o) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), typeof o === 'string' ? o : JSON.stringify(o)); };
@@ -206,9 +206,10 @@ test('harness tokens sums input, cache and output by role and phase from the tra
   assert.match(readFileSync(cli('render', 'report', '.harness/runs/r1').out.path, 'utf8'), /1805 tokens per item/);
 
   // A missing transcript dir: output only, no signal, and the run still goes on (exit 0).
-  const f = cli('tokens', 'r1', '--transcripts', join(dir, 'nope'));
+  put('.harness/runs/r2/ledger.jsonl', JSON.stringify({ id: 'r2-W1', at: '2026-01-02T00:00:00Z', run: 'r2', item: 'W1', level: 'full', status: 'DONE', findings: [] }) + '\n');
+  const f = cli('tokens', 'r2', '--transcripts', join(dir, 'nope'));
   assert.deepEqual([f.code, f.out.source, f.out.signals], [0, 'output only', []]);
-  assert.equal(JSON.parse(readFileSync(join(dir, '.harness/runs/r1/tokens.json'), 'utf8')).source, 'output only');
+  assert.equal(JSON.parse(readFileSync(join(dir, '.harness/runs/r2/tokens.json'), 'utf8')).source, 'output only');
 });
 
 test('fidelity refutations count once per spec across runs, and a run dir without ledger keeps its corrections open (J10, J14)', () => {
