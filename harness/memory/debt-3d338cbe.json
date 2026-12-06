@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-3d338cbe",
+  "kind": "debt",
+  "text": "by_item is skipped, see above",
+  "files": [
+    "lib/cmd/tokens.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/tokens.mjs:83",
+    "W1 at 639108e51ee12ca1783ae8a26c167d3743a7ab38"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "tokens-all-workflows-202612062204",
+    "item": "W1"
+  },
+  "add_when": "by_item is skipped, see above"
+}
