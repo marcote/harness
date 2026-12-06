@@ -1,0 +1,77 @@
+{
+  "dictation": "Stop the test-to-source ratio from forcing implementers to delete tests. Today `harness check` turns an item whose added test lines pass tests.max_test_ratio (above the test floor and the per-planned-test allowance) into an Important finding that says 'cut tests the plan does not name', so the fix loop runs a round whose only job is to trim tests. In this repo it hit 16 items in 34 runs, and in 15 of them it was the only finding of the first round. The fix rounds cut real coverage: 'removed one redundant bad-value case', 'Trimmed added test lines from 58 to 45', 'merged asserts', and two open skipped entries record assertions cut to fit the ratio. Two of those items ended BLOCKED. This is the kind of preset the FreeHand paper (arXiv 2612.02442) warns about: a rule decided before the task that makes the model do worse work. Change it so the ratio never makes a finding and never starts a fix round. Keep measuring it: record each item's test and source lines and whether it is over the ratio, and let the retro see it, so test bloat still shows up over runs. Decide what the retro does with it and what happens to the baseline principle that states the ratio as a rule for target projects and to their constitutions. Expected effect: no fix round exists only to trim tests, and no test the implementer wrote is cut to fit a number.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - What harness check does with an item over the ratio: (a) no finding of any severity; <item>.check.json keeps `lines` and adds `ratio: {allowed, max, over}` (allowed = max(tests.test_floor, tests.lines_per_planned_test x planned tests), over = test above allowed and above src x max), so the item never fails check for it and no fix round starts; (b) a Minor finding: it no longer blocks the item, but the final wave fixes Minors, so it would still trim tests at the end; (c) stop measuring it at all. Recommended: (a); it keeps the measure and removes the push to cut tests.\nQ2 - What the retro does with it: (a) a new retro pattern `test-ratio` in baseline/retro-patterns.json: value = items of this run whose <item>.check.json ratio.over is true, evidence = those item ids, threshold 2 items in 1 run, proposal \"Name the items whose tests grew past the allowance; propose a planner or implementer test rule, or a different tests.max_test_ratio\"; it reaches the proposer like any crossed signal; (b) no signal, the lines only show in check.json. Recommended: (a); test bloat still shows over runs and goes through the normal proposal path, where the user decides. 16 of 127 items crossed the ratio, so 2 in 1 run flags a run where it is common, not each single item.\nQ3 - The baseline principle P7 (\"test code stays under the test-to-source ratio\", enforced by harness check) in baseline/constitution.json: (a) remove it from the baseline; keep the tests.max_test_ratio, test_floor and lines_per_planned_test keys as the retro's measure; do not renumber the other principles; (b) rewrite it as a principle that names the retro signal; (c) keep it as it is. Recommended: (a); a principle states a rule the harness enforces, and the ratio is no longer one.\nQ4 - Target projects whose harness/constitution.json already holds the old P7 (find-great-value and others onboarded before this change): (a) leave them untouched; the stale P7 still lints (its check `harness check` exists) and enforces nothing; the CHANGELOG says to delete it; (b) harness onboard or a lint warns on a principle whose rule names tests.max_test_ratio. Recommended: (a); harness never edits a target constitution outside an accepted proposal, and a dead principle costs nothing.\nQ5 - The open skipped entries skipped-584e2855 and skipped-6d1cc564 (assertions cut to fit the ratio): recommended: leave them open with their add_when; restoring those assertions is other work, not part of this change.\nQ6 - Term: the number of added test lines an item may have before the ratio applies. Recommended: \"test allowance\"; avoid \"test floor\" (that is one input to it), \"test budget\", \"test cap\".\n",
+          "answer": "Q1: (a). Q2: (a). Q3: (a). Q4: (a). Q5: leave them open. Q6: \"test allowance\", avoid \"test floor\", \"test budget\", \"test cap\".",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "Approve the spec (goal mode auto approval).",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Amend",
+          "answer": "Amend S3: the baseline constitution fails harness lint constitution at base on P6 (commands.test is empty until harness onboard fills it), which has nothing to do with P7. S3 then item 3 becomes: harness lint constitution passes on the baseline with commands.test and commands.verify filled as harness onboard apply fills them. Plan flag conflict on S3 resolved by this amendment (goal mode auto answer).",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 1",
+          "answer": "Approve the amended spec (goal mode auto approval).",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 1",
+          "answer": "Approve the amended spec with the P6 out-of-scope item (goal mode auto approval).",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 2",
+          "answer": "Approve the plan (goal mode auto approval).",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}
