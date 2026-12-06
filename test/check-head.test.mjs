@@ -51,3 +51,13 @@ test('S4: a scenario test that runs at head keeps red-at-base', () => {
   assert.equal(r.status, 0, JSON.stringify(r.findings));
   assert.deepEqual(r.evidence.red_at_base, [{ test: 'test/b.test.mjs', failed: true }]);
 });
+test('S1: an item over the test ratio passes check and records lines and ratio in its check.json', () => {
+  const r = checked('test/r.test.mjs', ['src.mjs'], (wt) => {
+    writeFileSync(join(wt, 'src.mjs'), Array.from({ length: 10 }, (_, i) => `export const v${i} = ${i};\n`).join(''));
+    writeFileSync(join(wt, 'test/r.test.mjs'), "import './../src.mjs';\n" + '// line\n'.repeat(59));
+  });
+  assert.equal(r.status, 0, JSON.stringify(r.findings));
+  assert.deepEqual(r.findings, []);
+  assert.deepEqual(r.evidence.lines, { test: 60, src: 10 });
+  assert.deepEqual(r.evidence.ratio, { allowed: 40, max: 1, over: true });
+});
