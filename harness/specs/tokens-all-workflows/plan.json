@@ -1,0 +1,297 @@
+{
+  "spec": {
+    "id": "tokens-all-workflows",
+    "sha256": "994f7b2476efe8f5542acdbd44e02b6abc78bd34e3b6cfb5aaeb5f8bff839b8c"
+  },
+  "base": "e529c434323f84cf9ac011f1b70c5ab1367e36da",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "usage() reads the agent-*.meta.json and agent-*.jsonl files of 1 transcript dir and throws when the dir holds no usage; run() writes tokens.json from that dir alone, replacing the file each call.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        20,
+        89
+      ],
+      "blob": "a5311f03f07ccdf1e6f090ec5b40a157813a08a4"
+    },
+    {
+      "id": "F2",
+      "claim": "When usage() throws, run() writes {source: \"output only\", reason, budget} over tokens.json and returns {source, reason, signals: []} with no lesson.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        84,
+        88
+      ],
+      "blob": "a5311f03f07ccdf1e6f090ec5b40a157813a08a4"
+    },
+    {
+      "id": "F3",
+      "claim": "lastRuns keeps the last tokens-per-item value of each earlier run, the last 5 runs; the tokens-growth signal of run() and estimate() read it, and estimate() sums by_item[].tokens and by_item[].measure of each of those runs' tokens.json.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        43,
+        65
+      ],
+      "blob": "a5311f03f07ccdf1e6f090ec5b40a157813a08a4"
+    },
+    {
+      "id": "F4",
+      "claim": "Run step 6 keeps the transcript dir of the Workflow launch, and step 7 runs harness tokens with that dir after the workflow returns, including a stopped one.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        36,
+        40
+      ],
+      "blob": "0bdb78218c98a1801ce3f97dc079921f8bd8e601"
+    },
+    {
+      "id": "F5",
+      "claim": "The run report reads tokens.json source, by_role, per_item and reason only; any extra top-level field (launches, skipped) is ignored.",
+      "file": "lib/render.mjs",
+      "lines": [
+        139,
+        152
+      ],
+      "blob": "0de92cd862ef2aadf5c42da13bebe7db58d6eca2"
+    },
+    {
+      "id": "F6",
+      "claim": "The tokens test of s12-retro calls harness tokens r1 with tx, then with a missing dir nope on the same run and asserts source output only in the output and in tokens.json; R4 turns that second call into a kept launch, so this assertion must change.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        184,
+        212
+      ],
+      "blob": "254824fa6b2c3e03bbd7a3faa321ba894dabe845"
+    },
+    {
+      "id": "F7",
+      "claim": "The test 'tokens history counts each run once' calls harness tokens r1 twice with the same tx dir and asserts the tokens-growth value 0 against an earlier mean of 3000; with R2 the second call replaces the launch, so the total stays 3000.",
+      "file": "test/s12-retro.test.mjs",
+      "lines": [
+        247,
+        275
+      ],
+      "blob": "254824fa6b2c3e03bbd7a3faa321ba894dabe845"
+    },
+    {
+      "id": "F8",
+      "claim": "The tokens-item test builds a run with git.json {slug: s}, a plan at harness/specs/s/plan.json and a tx dir of labelled agents, runs the real CLI with spawnSync and deepEquals tokens.json by_item and total after 1 call.",
+      "file": "test/tokens-item.test.mjs",
+      "lines": [
+        11,
+        37
+      ],
+      "blob": "08cb3c51a150489291dd44e35f1adc62600d8bef"
+    },
+    {
+      "id": "F9",
+      "claim": "read-jsonl asserts that lib/cmd/tokens.mjs imports readJsonl from io.mjs and defines no const lines helper.",
+      "file": "test/read-jsonl.test.mjs",
+      "lines": [
+        23,
+        28
+      ],
+      "blob": "02d74a5044bd731ab61dda79bd5de30dac78a0d6"
+    },
+    {
+      "id": "F10",
+      "claim": "tokens-estimate writes tokens.json files with only by_item and asserts estimate output from them; estimate keeps reading top-level by_item.",
+      "file": "test/tokens-estimate.test.mjs",
+      "lines": [
+        11,
+        30
+      ],
+      "blob": "f95ea886233687312997f64862f6911519c90b8c"
+    },
+    {
+      "id": "F11",
+      "claim": "readJsonl reads a missing file as []; readJson throws on a missing file.",
+      "file": "lib/io.mjs",
+      "lines": [
+        5,
+        9
+      ],
+      "blob": "c81a0626a1a9f052a073b2fff879701594db6a65"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "run() in lib/cmd/tokens.mjs resolves the --transcripts dir with path.resolve and reads the run's tokens.json when it exists (R1, fact F1). A tokens.json with no launches field, output only or older, counts as no launch stored (fact F11). When usage() of the dir succeeds, run() puts {total, by_role, by_phase, by_item} of that dir under launches[<absolute dir>] (R1, D1). An entry with the same key gets replaced, so a launch never counts twice (R2). Each launch keeps by_item as raw tokens per plan item id. run() then writes total, by_role, by_phase and per_item as sums over all stored launches (R1). It writes by_item as the summed tokens per plan item with measureSum, so estimate reads by_item as today (R1, fact F3). When usage() throws and tokens.json holds a launch, run() keeps the launches, their sums and source transcripts (R4, D3). It adds {dir, reason} to skipped, 1 entry per dir (R4). A later call that stores that dir as a launch drops its skipped entry. With no launch in tokens.json it writes the output-only fallback and returns no signal as before (R4, fact F2). Each call that writes source transcripts appends the tokens-per-item lesson with the summed per_item, and tokens-growth compares that sum (R3, fact F3). The CLI output keeps {source, total, per_item, signals} and adds skipped when present (P3). The run skill and the run report stay as they are (D1, fact F4, fact F5). The new test/tokens-launches.test.mjs builds fixtures like test/tokens-item.test.mjs and runs the real CLI with spawnSync (fact F8). In test/s12-retro.test.mjs the missing-dir call moves to a run r2 with 1 ledger item and no tokens.json (fact F6). It still asserts output only (R4). That test drops the old requirement ids from its name.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "test/tokens-launches.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/tokens.mjs",
+          "test/s12-retro.test.mjs",
+          "test/tokens-item.test.mjs",
+          "test/tokens-estimate.test.mjs",
+          "test/read-jsonl.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/tokens.mjs"
+          },
+          {
+            "path": "lib/render.mjs",
+            "lines": [
+              130,
+              155
+            ]
+          },
+          {
+            "path": "test/tokens-item.test.mjs"
+          },
+          {
+            "path": "test/s12-retro.test.mjs",
+            "lines": [
+              184,
+              275
+            ]
+          },
+          {
+            "path": "test/read-jsonl.test.mjs",
+            "lines": [
+              23,
+              28
+            ]
+          },
+          {
+            "path": "lib/io.mjs",
+            "lines": [
+              1,
+              16
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11"
+        ],
+        "decisions": [
+          "D1",
+          "D3"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          ".harness/runs/<run>/tokens.json with source transcripts: {source, launches: {<absolute transcript dir>: {total, by_role, by_phase, by_item: {<item id>: tokens}}}, total, by_role, by_phase, per_item, by_item?: {<item id>: {tokens, measure}}, skipped?: [{dir, reason}]}; total, by_role, by_phase, per_item and by_item are sums over launches"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "path": "test/tokens-launches.test.mjs",
+          "name": "S1: harness tokens with tx1 then tx2 sums both launches: total output 150, implementer 100 and runner 50, 2 launches keyed by absolute dir, last tokens-per-item lesson 150",
+          "scenario": "S1",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "path": "test/tokens-launches.test.mjs",
+          "name": "S2: harness tokens with tx1 twice counts the launch once: total output 100, 1 launch",
+          "scenario": "S2",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "path": "test/tokens-launches.test.mjs",
+          "name": "S3: harness tokens with a missing dir after tx1 keeps source transcripts and total output 100, and lists the dir with a reason under skipped",
+          "scenario": "S3",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "path": "test/s12-retro.test.mjs",
+          "name": "harness tokens sums input, cache and output by role and phase from the transcripts, and falls back to output only",
+          "reason": "regression"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/tokens-launches.test.mjs test/s12-retro.test.mjs test/tokens-item.test.mjs test/tokens-estimate.test.mjs test/read-jsonl.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "new code",
+      "rung_facts": [
+        "F1",
+        "F2"
+      ]
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "run() in lib/cmd/tokens.mjs after W1",
+      "expect": "launches are keyed by path.resolve of the dir, a repeated dir replaces its entry, the top-level sums are recomputed from launches on every write, and an unreadable dir never rewrites tokens.json as output only while a launch is stored",
+      "test_in": "W1"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "After delivery, recompute runner-idempotent-202611200114 by hand with the new harness tokens on its 2 launch dirs (D2); no repair code is planned."
+    },
+    {
+      "kind": "note",
+      "text": "W1: a tokens.json written before this change has no launches field and counts as no launch stored, so the next call replaces it with the current launch only, as today."
+    },
+    {
+      "kind": "note",
+      "text": "W1: a call whose dir cannot be read but that keeps stored launches still appends a tokens-per-item lesson with the stored sum, since R3 says each call appends one; lastRuns keeps only the last value per run, so it never counts twice."
+    },
+    {
+      "kind": "note",
+      "text": "W1: skipped holds 1 entry per dir and drops a dir once a later call stores it as a launch; R4 does not say how long a skipped entry lives."
+    }
+  ],
+  "approved": {
+    "at": "2026-12-06T22:04:49Z",
+    "sha256": "c091b600729ab0f8762694704a638d3ee5f202d2b72dfd7f8d4e33d4ed645c3c",
+    "by": [
+      "R4.Q1"
+    ]
+  }
+}

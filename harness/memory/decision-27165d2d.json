@@ -1,0 +1,22 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "tokens-all-workflows",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [
+    "test/tokens-launches.test.mjs",
+    "lib/cmd/tokens.mjs",
+    "test/s12-retro.test.mjs",
+    "test/tokens-item.test.mjs",
+    "test/tokens-estimate.test.mjs",
+    "test/read-jsonl.test.mjs"
+  ],
+  "origin": {
+    "by": "R3.Q1",
+    "spec": "tokens-all-workflows"
+  },
+  "id": "decision-27165d2d"
+}
