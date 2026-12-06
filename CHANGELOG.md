@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.14 (2026-12-06)
+
+Found while comparing harness with the FreeHand paper (arXiv 2612.02442): the token meter counted only the last
+Workflow launch of a run, so every goal-mode run and every run resumed after a stop was undercounted (12 of 33 runs).
+306 tests.
+
+### Fixed
+
+- `harness tokens` stores each transcript dir as a launch of the run in `tokens.json` `launches`, keyed by the
+  absolute dir, and writes `total`, `by_role`, `by_phase`, `by_item` and `per_item` as sums over all launches.
+  Measuring the same dir again replaces its launch, so nothing counts twice. The tokens-per-item lesson and
+  tokens-growth use the summed value.
+- A transcript dir that cannot be read no longer erases launches already counted: it goes under `skipped` with its
+  reason. With no launch stored, the output-only fallback is unchanged.
+
 ## 0.5.13 (2026-11-22)
 
 Found in real use (find-great-value): `harness merge` landed the item branch instead of the reviewed commit, and
