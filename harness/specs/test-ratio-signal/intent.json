@@ -72,6 +72,18 @@
           "auto": true
         }
       ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Fence W1: test/exit-in-body.test.mjs",
+          "answer": "Amend the W1 fence with test/exit-in-body.test.mjs: its S6 workflow test pads W1 tests so the old ratio finding starts fix round 1; with the ratio no longer a finding it must start the fix round from a review finding instead, like the s5-run workflow test (goal mode auto answer).",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
     }
   ]
 }

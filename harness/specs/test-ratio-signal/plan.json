@@ -196,7 +196,8 @@
           "lib/cmd/check.mjs",
           "schemas/check-evidence.schema.json",
           "test/check-head.test.mjs",
-          "test/s5-run.test.mjs"
+          "test/s5-run.test.mjs",
+          "test/exit-in-body.test.mjs"
         ]
       },
       "context": {
@@ -509,10 +510,11 @@
     }
   ],
   "approved": {
-    "at": "2026-12-06T22:40:48Z",
-    "sha256": "fd33d2dec8c0cbb2770bafeada72934b0906fa50099ae921e021ec321fda012b",
+    "at": "2026-12-06T22:45:20Z",
+    "sha256": "f860273567460a508efa1a485bb4f4a2fccf10944f2da4cff503fef07c3688fa",
     "by": [
-      "R6.Q1"
+      "R6.Q1",
+      "R7.Q1"
     ]
   }
 }
