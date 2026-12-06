@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-afb10710",
   "kind": "debt",
   "text": "no git.json or plan means no by_item; any read error drops it, nothing else changes.",
@@ -15,5 +15,6 @@
     "run": "item-token-cap-202610181512",
     "item": "W2"
   },
-  "add_when": "no git.json or plan means no by_item; any read error drops it, nothing else changes."
+  "add_when": "no git.json or plan means no by_item; any read error drops it, nothing else changes.",
+  "reason": "Duplicate: run tokens-all-workflows-202612062204 moved this ponytail comment out of the try block in lib/cmd/tokens.mjs, and harness check re-filed it as debt-3d338cbe and debt-b669f319, which stay open. Closed at the user's request (R5.Q1)."
 }

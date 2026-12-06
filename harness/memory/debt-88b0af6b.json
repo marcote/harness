@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-88b0af6b",
   "kind": "debt",
   "text": "by_item is skipped, see above */ }",
@@ -15,5 +15,6 @@
     "run": "fence-followups-202610182044",
     "item": "W1"
   },
-  "add_when": "by_item is skipped, see above */ }"
+  "add_when": "by_item is skipped, see above */ }",
+  "reason": "Duplicate: run tokens-all-workflows-202612062204 moved this ponytail comment out of the try block in lib/cmd/tokens.mjs, and harness check re-filed it as debt-3d338cbe and debt-b669f319, which stay open. Closed at the user's request (R5.Q1)."
 }
