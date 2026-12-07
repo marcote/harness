@@ -27,7 +27,7 @@ differently, or grade their own homework. harness puts the decisions where you c
   start.
 - **The models decide; the CLI keeps the books.** Every file, git and command operation goes through the `harness` CLI,
   with JSON in and out, a JSON Schema for every artifact and a lint for every rule. A model never edits the ledger by hand.
-- **No item grades its own work.** A reviewer reads each diff cold. At `full` and `ultra`, a refuter tries to knock
+- **No item grades its own work.** A reviewer reads each diff cold. At `ultra`, a refuter tries to knock
   down each Important finding before anyone fixes it.
 
 ## Quick start
@@ -154,7 +154,7 @@ Pick a level per repo in the constitution, or per command (`/harness:run stats l
 | level | grilling | planner | reviewer | refuters | fix rounds |
 |---|---|---|---|---|---|
 | `lite` | 1 round | opus, medium effort | sonnet, low effort | none | 3 |
-| `full` | until nothing is open | opus, high effort | sonnet, opus on design items | 1 per Important finding | 5 |
+| `full` | until nothing is open | opus, high effort | sonnet, opus on design items | none | 5 |
 | `ultra` | until nothing is open, with a refuter | opus, max effort | opus, high effort, plus a simplicity reviewer | 1 per Important finding | 5 |
 
 Per-role values live in [`baseline/levels.json`](baseline/levels.json).
