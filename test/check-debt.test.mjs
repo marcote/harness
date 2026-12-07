@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -14,7 +14,8 @@ const code = (...lines) => lines.join('\n') + '\n';
 const base = code(`// ${tag} ${OLD}`, 'export const a = 1;', 'export const b = 2;');
 
 // Base holds lib.mjs with a comment and its open debt entry; the item rewrites lib.mjs.
-function checked(after) {
+// after null deletes lib.mjs; opts.before and opts.old replace the base content and the open entry's text.
+function checked(after, { before = base, old: OLD_TEXT = OLD } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'check-debt-'));
   const g = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
   const run = (...a) => spawnSync(process.execPath, [bin, ...a], { cwd: root, encoding: 'utf8' });
@@ -23,9 +24,9 @@ function checked(after) {
   mkdirSync(join(root, 'harness/specs/s'), { recursive: true });
   mkdirSync(join(root, 'harness/memory'));
   writeFileSync(join(root, 'harness/constitution.json'), JSON.stringify({ commands: { test: 'node', verify: 'true' }, branching: { trunk: 'main' } }));
-  writeFileSync(join(root, 'lib.mjs'), base);
-  writeFileSync(join(root, 'harness/memory', `${idOf(OLD)}.json`), JSON.stringify({
-    id: idOf(OLD), kind: 'debt', text: OLD, add_when: OLD, files: ['lib.mjs'], evidence: ['lib.mjs:1'], origin: { by: 'harness check' }, status: 'open',
+  writeFileSync(join(root, 'lib.mjs'), before);
+  writeFileSync(join(root, 'harness/memory', `${idOf(OLD_TEXT)}.json`), JSON.stringify({
+    id: idOf(OLD_TEXT), kind: 'debt', text: OLD_TEXT, add_when: OLD_TEXT, files: ['lib.mjs'], evidence: ['lib.mjs:1'], origin: { by: 'harness check' }, status: 'open',
   }));
   g(root, 'add', '-A'); g(root, 'commit', '-qm', 'init');
   const head0 = g(root, 'rev-parse', 'HEAD');
@@ -34,7 +35,8 @@ function checked(after) {
   ] }));
   g(root, 'add', '-A'); g(root, 'commit', '-qm', 'plan');
   const wt = JSON.parse(run('begin', 'r1', 'W1', '--from', 'harness/s').stdout).worktree;
-  writeFileSync(join(wt, 'lib.mjs'), after);
+  if (after === null) rmSync(join(wt, 'lib.mjs'));
+  else writeFileSync(join(wt, 'lib.mjs'), after);
   g(wt, 'add', '-A'); g(wt, 'commit', '-qm', 'W1');
   const out = run('check', 'r1', 'W1', '--base', head0);
   assert.equal(out.status, 0, out.stdout + out.stderr);
@@ -65,4 +67,23 @@ test('S3: a deleted ponytail comment closes its debt entry', () => {
   const r = checked(code('export const a = 1;', 'export const b = 2;'));
   assert.equal(r.entry(idOf(OLD)).status, 'done');
   assert.deepEqual(r.evidence.debt_closed, [idOf(OLD)]);
+});
+
+test('a removed content line that starts with -- is not a file header', () => {
+  const r = checked(code('export const a = 1;'), { before: code(`-- ${tag} sql loop`, 'export const a = 1;'), old: 'sql loop' });
+  assert.equal(r.entry(idOf('sql loop')).status, 'done');
+  assert.deepEqual(r.evidence.debt_closed, [idOf('sql loop')]);
+});
+
+test('a deleted file closes the entry hashed with its old path', () => {
+  const r = checked(null);
+  assert.equal(r.entry(idOf(OLD)).status, 'done');
+  assert.deepEqual(r.evidence.debt_closed, [idOf(OLD)]);
+});
+
+test('a removed continuation line never joins an added ponytail comment', () => {
+  const before = code(`// ${tag} naive loop`, '// extra words', 'export const a = 1;');
+  const r = checked(code(`// ${tag} indexed loop`, 'export const a = 1;'), { before, old: 'naive loop extra words' });
+  assert.deepEqual(r.evidence.debt, [idOf('indexed loop')]);
+  assert.deepEqual(r.evidence.debt_closed, [idOf('naive loop extra words')]);
 });
