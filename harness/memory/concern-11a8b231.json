@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger backlog-cleanup-202612070059/final"
   ],
@@ -19,5 +19,6 @@
     "schemas/check-evidence.schema.json",
     "test/s13-backlog.test.mjs"
   ],
-  "id": "concern-11a8b231"
+  "id": "concern-11a8b231",
+  "reason": "Checked after delivery: the close reasons of skipped-584e2855 and skipped-6d1cc564 (commit 599138a) name the W1 commit 5d9307b, the ERROR:args-check assert not restored with why (args-check now leaves an E-<8 hex> error id in retro.json), and the s7 irreversible assert as already present."
 }
