@@ -1,0 +1,398 @@
+{
+  "id": "backlog-cleanup",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Restore the test assertions cut only to fit tests.max_test_ratio, and make harness check close the debt entry of a ponytail comment that an item diff removes.",
+    "source": {
+      "quote": "Two backlog fixes."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "The goal-mode review stop and the run error refs and stop classes have their own guards again, and skipped-584e2855 and skipped-6d1cc564 are closed.",
+      "source": {
+        "quote": "restore the test assertions that were cut only to fit tests.max_test_ratio, which since 0.5.15 limits nothing"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "No open debt entry is left for a ponytail comment that no longer exists, so nobody closes duplicates by hand.",
+      "source": {
+        "quote": "tokens-all-workflows left debt-88b0af6b and debt-afb10710 open next to debt-3d338cbe and debt-b669f319 that way, and they were closed by hand"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "recordDebt scans only added lines of the -U0 item diff: a line matching DEBT, plus the MORE continuation lines below it, gives text; the id is debt-<first 8 hex of sha256(file NUL text)>; an entry is written when its file is missing. Removed lines are never read.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        162,
+        195
+      ],
+      "blob": "b78d010d9bc5df2dce0030d03b23bb702533acf7"
+    },
+    {
+      "id": "F2",
+      "claim": "check writes <item>.check.json with debt: [] and fills debt from recordDebt only when the check is not final.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        99,
+        103
+      ],
+      "blob": "b78d010d9bc5df2dce0030d03b23bb702533acf7"
+    },
+    {
+      "id": "F3",
+      "claim": "Commit 57027bf (auto-goal W4) cut from test/goal-review.test.mjs the deepEqual of the final ledger stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'}, and in both goal-review tests the harness finish r1 exit 0 assert and the trunk head equal to finish.out.head assert.",
+      "file": "test/goal-review.test.mjs",
+      "lines": [
+        7,
+        37
+      ],
+      "blob": "544575c25662a14931b6e74e90ffd602e81cbb59"
+    },
+    {
+      "id": "F4",
+      "claim": "Commit 89076a4 (wire-agent-files W2) cut from test/s5-run.test.mjs the retro.json error asserts 'FIXWAVE:final' and 'ERROR:args-check'; today the FIXWAVE:final ref is checked only through the harness summary text at line 166.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        166,
+        358
+      ],
+      "blob": "2b25ebf58fe202b349f4c6790a490cd1651cc5f2"
+    },
+    {
+      "id": "F5",
+      "claim": "Commit 89076a4 cut from test/s6-breaker.test.mjs the harness summary asserts 'stop class broken_plan at W2: W2-F1: stop: rename later' and 'stop class permission at W2'; the ledger stop why of the stop ruling now reads 'W2-r2-1: stop: rename later'.",
+      "file": "test/s6-breaker.test.mjs",
+      "lines": [
+        52,
+        86
+      ],
+      "blob": "9b24ac460fc4d3b14e45faba753b3b89e48775de"
+    },
+    {
+      "id": "F6",
+      "claim": "test/s7-stop.test.mjs already asserts again that the first harness summary line holds 'stop class irreversible at W3'.",
+      "file": "test/s7-stop.test.mjs",
+      "lines": [
+        27,
+        27
+      ],
+      "blob": "ef3b8661ef23ae24184030f339f25b6fc3aa54ec"
+    },
+    {
+      "id": "F7",
+      "claim": "debt-88b0af6b holds the text 'by_item is skipped, see above */ }', which an older parser filed; today's parser strips the closing '*/' and files 'by_item is skipped, see above' as debt-3d338cbe.",
+      "file": "harness/memory/debt-88b0af6b.json",
+      "lines": [
+        5,
+        5
+      ],
+      "blob": "367e57cb58576618c9046863b5ecd5fc5ea4f7ec"
+    },
+    {
+      "id": "F8",
+      "claim": "harness merge merges an item branch with --no-ff, so the item commits keep their shas on the trunk.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        62,
+        62
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Only the named assertions come back: in test/goal-review.test.mjs the final ledger stop why text, the harness finish exit 0 and the trunk head equal to finish.out.head (both tests); in test/s5-run.test.mjs the retro.json error refs FIXWAVE:final and ERROR:args-check; the harness summary stop-class asserts of test/s6-breaker.test.mjs (broken_plan at W2, permission at W2) and of test/s7-stop.test.mjs (irreversible at W3).",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "An assertion that the suite already makes on the same value from the same source is not added twice; it is named as already present in the close reason. The summary-text check of FIXWAVE:final reads another source than retro.json, so the retro.json ref assert is added.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "The session closes skipped-584e2855 and skipped-6d1cc564 after delivery with harness memory close, not a run item.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "check parses each removed ponytail comment as it parses an added one (DEBT and MORE on removed lines) and hashes file and text into the same debt id; only an open entry with that id is closed. An entry filed by an older parser does not match; a ponytail: comment names that ceiling.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "Only a comment whose ponytail: line is itself a removed or added diff line is handled; a comment extended only by a new continuation line below an unchanged ponytail: line stays as today, and a ponytail: comment names that ceiling.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D6",
+      "text": "The final check scans no debt, neither added nor removed comments.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness check"
+    },
+    {
+      "id": "U2",
+      "name": "test suite (npm test)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "tests",
+      "text": "test/goal-review.test.mjs asserts again, where the code still does it: the final ledger stop of a goal run is {class: 'review'} with its why text, and in both goal-review tests harness finish r1 exits 0 and the trunk head equals finish.out.head.",
+      "source": {
+        "quote": "skipped-584e2855 (the ledger stop why text, the finish exit and the head equality checks of the goal-mode review stop, cut in auto-goal W4)"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "tests",
+      "text": "test/s5-run.test.mjs asserts again that retro.json holds error FIXWAVE:final and ERROR:args-check in the tests that cut them, and test/s6-breaker.test.mjs and test/s7-stop.test.mjs assert again the stop class lines of harness summary, where the code still does it.",
+      "source": {
+        "quote": "skipped-6d1cc564 (the retro.json ref asserts for FIXWAVE:final and ERROR:args-check, and the harness summary stop-class asserts in s6 and s7, cut in wire-agent-files W2)"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "tests",
+      "text": "An assertion whose behavior changed since it was cut is not forced back; it is named, with what changed, in the close reason of its skipped entry.",
+      "source": {
+        "quote": "an assertion whose behavior changed since then is named in the close reason, not forced"
+      },
+      "no_scenario": "R1.Q1 (Q3): the close reason is written by the session after delivery, outside the run; the reviewer checks the restored tests against D1 and D2.",
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "memory",
+      "text": "After delivery, skipped-584e2855 and skipped-6d1cc564 are closed with harness memory close and a reason that names the item commit that restored their assertions, and each assertion not restored with why.",
+      "source": {
+        "quote": "close both skipped entries with the commit that restored them"
+      },
+      "no_scenario": "R1.Q1 (Q3): the session closes them after delivery with the existing harness memory close; no run code changes.",
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "check",
+      "text": "harness check of an item closes the open debt entry of each ponytail comment that the item diff removes.",
+      "source": {
+        "quote": "Make check close the open debt entry of a ponytail comment that the item diff removes"
+      },
+      "scenarios": [
+        "S1",
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "check",
+      "text": "A removed ponytail comment that the same item diff adds back with the same file and text keeps its debt entry open.",
+      "source": {
+        "quote": "unless the same diff adds that same comment back (a moved comment keeps its entry)"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "check",
+      "text": "The close reason of a debt entry closed by check names the item and the head commit that check read.",
+      "source": {
+        "quote": "with a reason that names the item and head"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "check",
+      "text": "After an item rewords a ponytail comment, the entry of the old text is closed and an entry for the new text is open.",
+      "source": {
+        "quote": "A reworded comment then ends with the old entry closed and the new one open."
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "check",
+      "text": "check records the ids it closed in a field debt_closed of <item>.check.json and of its stdout JSON, next to debt.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "a reworded ponytail comment closes the old entry and opens a new one",
+      "surface": "U1",
+      "given": [
+        "an open debt entry for a ponytail comment in a file on the item base",
+        "an item commit that rewords that comment"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "the old entry has status done and a reason naming the item and the head",
+        "an open entry exists for the new text",
+        "<item>.check.json lists the old id in debt_closed and the new id in debt"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "a moved ponytail comment keeps its entry",
+      "surface": "U1",
+      "given": [
+        "an open debt entry for a ponytail comment",
+        "an item commit that moves that comment to another line of the same file, text unchanged"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "the entry stays open",
+        "debt_closed is empty"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "a deleted ponytail comment closes its entry",
+      "surface": "U1",
+      "given": [
+        "an open debt entry for a ponytail comment",
+        "an item commit that deletes that comment"
+      ],
+      "when": "harness check runs on the item",
+      "then": [
+        "the entry has status done",
+        "debt_closed lists its id"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "the restored assertions pass",
+      "surface": "U2",
+      "given": [
+        "test/goal-review.test.mjs, test/s5-run.test.mjs, test/s6-breaker.test.mjs and test/s7-stop.test.mjs with the named assertions back"
+      ],
+      "when": "npm test runs",
+      "then": [
+        "every test passes",
+        "goal-review asserts the final stop why text, the finish exit 0 and the trunk head equal to finish.out.head",
+        "s5-run asserts the retro.json error refs, and s6 and s7 the summary stop class lines, each where the code still does it"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "The other assertions the trim commits 57027bf and 89076a4 cut (agents.test.mjs bullet check, run-error.test.mjs details, the s5 final.ok and merged/failed summary asserts, the s7 rulings line, the summary.test.mjs rewrite).",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Matching debt entries filed by an older parser, such as debt-88b0af6b, by file and text prefix.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Widening the diff context so a comment extended only by a new continuation line is seen.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Debt scanning in the final check.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-12-07T00:53:51Z",
+    "sha256": "1a5b83552561928e853cac66b8e2c3620fcb43c57ea80da99763edc291ad4a49",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Second, harness check leaves a debt entry open after its ponytail comment changes."
+    }
+  ]
+}

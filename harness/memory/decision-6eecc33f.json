@@ -1,0 +1,23 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "backlog-cleanup",
+    "ref": "D4"
+  },
+  "evidence": [],
+  "files": [
+    "test/goal-review.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/check-debt.test.mjs",
+    "lib/cmd/check.mjs",
+    "schemas/check-evidence.schema.json",
+    "test/s13-backlog.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "backlog-cleanup"
+  },
+  "id": "decision-6eecc33f"
+}

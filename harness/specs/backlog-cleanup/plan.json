@@ -1,0 +1,494 @@
+{
+  "spec": {
+    "id": "backlog-cleanup",
+    "sha256": "1a5b83552561928e853cac66b8e2c3620fcb43c57ea80da99763edc291ad4a49"
+  },
+  "base": "696606affd0bd5ae432d73aa62dd2deaa18a83f8",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "recordDebt scans only added lines of the -U0 item diff: a line matching DEBT, plus the MORE continuation lines below it, gives text; the id is debt-<first 8 hex of sha256(file NUL text)>; an entry is written when its file is missing. Removed lines are never read. The file comes from a +++ line right after a --- line, with b/ dropped; own(file) skips files under harness/. DEBT accepts a leading '+ *' and MORE requires a leading '+'.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        159,
+        196
+      ],
+      "blob": "b78d010d9bc5df2dce0030d03b23bb702533acf7"
+    },
+    {
+      "id": "F2",
+      "claim": "check writes <item>.check.json with debt: [] and fills debt from recordDebt only when the check is not final; the item check returns that evidence object as its stdout JSON when there are no findings. recordDebt has 1 caller, line 102.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        93,
+        114
+      ],
+      "blob": "b78d010d9bc5df2dce0030d03b23bb702533acf7"
+    },
+    {
+      "id": "F3",
+      "claim": "Commit 57027bf (auto-goal W4) cut from test/goal-review.test.mjs the deepEqual of the final ledger stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'}, and in both goal-review tests the harness finish r1 exit 0 assert and the trunk head equal to finish.out.head assert.",
+      "file": "test/goal-review.test.mjs",
+      "lines": [
+        7,
+        37
+      ],
+      "blob": "544575c25662a14931b6e74e90ffd602e81cbb59"
+    },
+    {
+      "id": "F4",
+      "claim": "Commit 89076a4 (wire-agent-files W2) cut from test/s5-run.test.mjs the retro.json error asserts 'FIXWAVE:final' and 'ERROR:args-check'; today the FIXWAVE:final ref is checked only through the harness summary text at line 166. The file imports readFileSync and join and defines summaryOf at line 11.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        1,
+        358
+      ],
+      "blob": "2b25ebf58fe202b349f4c6790a490cd1651cc5f2"
+    },
+    {
+      "id": "F5",
+      "claim": "Commit 89076a4 cut from test/s6-breaker.test.mjs the harness summary asserts 'stop class broken_plan at W2: W2-F1: stop: rename later' and 'stop class permission at W2', and its execFileSync import and summaryOf helper; the ledger stop why of the stop ruling now reads 'W2-r2-1: stop: rename later', and the permission ruling why reads 'W2-blocked: allow git in .harness/wt'. The file still imports BIN from wf-fixture.mjs.",
+      "file": "test/s6-breaker.test.mjs",
+      "lines": [
+        1,
+        86
+      ],
+      "blob": "9b24ac460fc4d3b14e45faba753b3b89e48775de"
+    },
+    {
+      "id": "F6",
+      "claim": "test/s7-stop.test.mjs already asserts again that the first harness summary line holds 'stop class irreversible at W3'.",
+      "file": "test/s7-stop.test.mjs",
+      "lines": [
+        27,
+        27
+      ],
+      "blob": "ef3b8661ef23ae24184030f339f25b6fc3aa54ec"
+    },
+    {
+      "id": "F7",
+      "claim": "debt-88b0af6b holds the text 'by_item is skipped, see above */ }', which an older parser filed; today's parser strips the closing '*/' and files 'by_item is skipped, see above' as debt-3d338cbe.",
+      "file": "harness/memory/debt-88b0af6b.json",
+      "lines": [
+        5,
+        5
+      ],
+      "blob": "367e57cb58576618c9046863b5ecd5fc5ea4f7ec"
+    },
+    {
+      "id": "F8",
+      "claim": "harness merge merges an item branch with --no-ff, so the item commits keep their shas on the trunk.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        62,
+        62
+      ]
+    },
+    {
+      "id": "F9",
+      "claim": "harness record accepts --stop only as 'review' for item final, and then writes stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'}; the workflow calls it in goal mode before harness finish.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        179,
+        183
+      ],
+      "blob": "51ed2438bace6619a82ccc7877093cca9bad1f4a"
+    },
+    {
+      "id": "F10",
+      "claim": "harness finish moves the trunk to the spec head and returns {finished: true, trunk, head, verify, audit, deleted}, where head is that spec head.",
+      "file": "lib/cmd/finish.mjs",
+      "lines": [
+        46,
+        63
+      ],
+      "blob": "25bd35983f1da411afd7ef26b10df451291e331a"
+    },
+    {
+      "id": "F11",
+      "claim": "harness summary prints retro.json error as is unless it is the id of an errors.jsonl entry, which it replaces by '<command> <code>: <error>'; its first line holds ', stop class <class> at <item>: <why>' from the last ledger record with a stop when the run is not delivered.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        31,
+        50
+      ],
+      "blob": "500db990150d5abad54f93996fcc7ec37f68cc16"
+    },
+    {
+      "id": "F12",
+      "claim": "args-check is in RUN_COMMANDS, so an error it throws is appended to .harness/runs/<run>/errors.jsonl with id E-<8 hex>, and stdout prints {code, command, error_id}.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        63,
+        80
+      ],
+      "blob": "ba28f12453693e202ca4b5f36fecb4e7d87f4ff3"
+    },
+    {
+      "id": "F13",
+      "claim": "The workflow ref of a failed harness command is out.error_id when the CLI printed one, else '<code or ERROR>:<command>'; the run error is that ref and goes to harness retro --error, which writes it to retro.json error. FIXWAVE:final is thrown by fail('FIXWAVE:final') with no CLI error id.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        98,
+        440
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F14",
+      "claim": "A probe at base 696606a ran the goal-review fixtures and the S4 args-check fixture of test/s5-run.test.mjs: the goal run's last final ledger record has stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'}; the plain run's 'harness finish r1' log entry has exit 0 and out.head equal to main; the edited context/W1.json run leaves retro.json error 'E-7099c413', an errors.jsonl id, not 'ERROR:args-check'."
+    },
+    {
+      "id": "F15",
+      "claim": "lib/memory.mjs exports readEntry(root, id), which throws on a missing entry, and close(root, id, reason), which sets status done and reason, validates the entry against schemas/memory-entry.schema.json and writes it back.",
+      "file": "lib/memory.mjs",
+      "lines": [
+        26,
+        79
+      ],
+      "blob": "79bc61eb7bd46a42feb9040e48b0f6cc5ef50613"
+    },
+    {
+      "id": "F16",
+      "claim": "schemas/check-evidence.schema.json describes <item>.check.json with top-level additionalProperties false, required [checks, fence_outside, red_at_base, lines, debt, head] and debt an array of non-empty strings; no code under lib/ validates against it.",
+      "file": "schemas/check-evidence.schema.json",
+      "lines": [
+        1,
+        114
+      ],
+      "blob": "9e1d15136b814c1071f339d5f84dbb98e535b27f"
+    },
+    {
+      "id": "F17",
+      "claim": "checked(testPath, create, work, seed) in test/check-head.test.mjs builds a repo with a plan of 1 item W1 whose files.modify is empty and whose base holds only README.md and an optional seeded test file, begins W1, commits work in the worktree and runs the real harness check r1 W1 --base; it cannot seed a base source file or memory entry.",
+      "file": "test/check-head.test.mjs",
+      "lines": [
+        8,
+        30
+      ],
+      "blob": "8a7666572b0c93a3d60fde6304bcd0713858642d"
+    },
+    {
+      "id": "F18",
+      "claim": "The s13 check test builds the ponytail tag with ['ponytail', ':'].join('') so its own lines carry no debt marker, asserts W1.check.json debt [] after a failed memory write (read-only harness/memory), and asserts ok.json.debt has 3 ids with their texts, files and evidence.",
+      "file": "test/s13-backlog.test.mjs",
+      "lines": [
+        52,
+        131
+      ],
+      "blob": "3465b278bd17fbf9e11666b488a2dee49866602b"
+    },
+    {
+      "id": "F19",
+      "claim": "No code under lib/, bin/, workflows/, skills/ or agents/ reads the debt field of check stdout or <item>.check.json; only lib/cmd/check.mjs writes it, so an added debt_closed field needs no consumer change."
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "In test/goal-review.test.mjs the S5 test asserts again that the last ledger record of item final has stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'} (R1, fact F3, fact F9). Its plain run keeps agents(plain.dir) as b, finds the b.log entry whose cmd is 'harness finish r1', and asserts its exit is 0 and the trunk head equals its out.head (R1, fact F10). The resumed-run test makes the same two asserts on second.log (R1). In test/s5-run.test.mjs the test 'refuter and adjudicator see the item, the final review diffs from the fork, a blocked final fixer fails the run' asserts again that .harness/runs/r1/retro.json has error 'FIXWAVE:final', and keeps its summary assert (R2, D2, fact F4, fact F13). The ERROR:args-check assert does not come back: an args-check failure now leaves an errors.jsonl id E-<8 hex> in retro.json, and the S4 test already checks that error through the summary text (R3, fact F12, fact F14). In test/s6-breaker.test.mjs a summaryOf helper runs the real harness summary r1 with execFileSync and BIN, as test/s5-run.test.mjs line 11 does (fact F5). The stop-ruling run of 'a defer ruling merges and parks the finding in memory; a stop ruling stops the run unmerged (D1)' asserts that the summary matches /stop class broken_plan at W2: W2-r2-1: stop: rename later/, the why its ledger assert holds today (R2, R3, fact F5, fact F11). The adjudicator run of the permission test asserts that the summary matches /stop class permission at W2/ (R2, fact F11). test/s7-stop.test.mjs needs no change (D2, fact F6). W1 changes no code under lib/, bin/ or workflows/: the restored asserts hold at base (fact F14). The W1 commit message lists each restored assert, and each named assert not restored with why, so the session can cite that commit when it closes skipped-584e2855 and skipped-6d1cc564 after delivery (R3, R4, D3, fact F8). W1 writes no memory entry (D3).",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S4"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "test/goal-review.test.mjs",
+          "test/s5-run.test.mjs",
+          "test/s6-breaker.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "test/goal-review.test.mjs"
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              58,
+              148
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              1,
+              11
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              147,
+              167
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              342,
+              359
+            ]
+          },
+          {
+            "path": "test/s6-breaker.test.mjs",
+            "lines": [
+              1,
+              86
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              179,
+              183
+            ]
+          },
+          {
+            "path": "lib/cmd/summary.mjs",
+            "lines": [
+              20,
+              60
+            ]
+          }
+        ],
+        "facts": [
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12",
+          "F13",
+          "F14"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "path": "test/goal-review.test.mjs",
+          "name": "S5: a goal run stops for review on final before harness finish and leaves the trunk head; without goal mode it finishes",
+          "scenario": "S4",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "path": "test/s6-breaker.test.mjs",
+          "name": "a defer ruling merges and parks the finding in memory; a stop ruling stops the run unmerged (D1)",
+          "scenario": "S4",
+          "asserts": [
+            0,
+            2
+          ]
+        },
+        {
+          "path": "test/goal-review.test.mjs",
+          "name": "a goal run resumed with a resolution on its review stop skips the final review and finishes",
+          "reason": "regression"
+        },
+        {
+          "path": "test/s5-run.test.mjs",
+          "name": "refuter and adjudicator see the item, the final review diffs from the fork, a blocked final fixer fails the run",
+          "reason": "regression"
+        },
+        {
+          "path": "test/s6-breaker.test.mjs",
+          "name": "a denied command stops the run with class permission, from the implementer or from the adjudicator",
+          "reason": "regression"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/goal-review.test.mjs test/s5-run.test.mjs test/s6-breaker.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "transcription",
+      "rung": "reuse"
+    },
+    {
+      "id": "W2",
+      "deliverable": "recordDebt in lib/cmd/check.mjs reads the removed lines of the -U0 item diff as well as the added ones (R5, D4, fact F1). A '--- ' line followed by a '+++ ' line is a file header, and its path without the a/ prefix is the file of the removed lines below it, so a deleted file keeps its old path. A removed line that matches DEBT, plus the removed MORE continuation lines right below it, gives text and id exactly as for added lines: DEBT and MORE accept '-' where they now require '+', and a continuation joins only lines of the same sign (D4, fact F1). recordDebt skips removed comments in files under harness/, as own() does for added ones (fact F1). Added comments keep today's behavior: an entry is written when its file is missing, and debt lists their ids (fact F1). Each removed id that is not also an added id of the same diff, and whose entry exists with status open, is closed with close() from lib/memory.mjs (R5, R6, fact F15). A moved comment, same file and same text, has the same id on both sides, so its entry stays open (R6). The close reason reads 'harness check <run> <item> at <head>: the item diff removes this ponytail comment' (R7). A reworded comment thus ends with the old entry closed and an entry for the new text open (R8). An id with no entry file, or whose entry is not open, is left alone (D4). recordDebt returns {debt, closed}, and run() sets evidence.debt and evidence.debt_closed from it before the second write of <item>.check.json; the stdout JSON is that evidence (R9, fact F2). The evidence literal holds debt_closed: [] next to debt: [], so the first write, the final check and a failed memory write record an empty list (R9, D6, fact F2). The final check scans no debt, as today (D6). Two ponytail: comments next to DEBT name the ceilings: an entry filed by an older parser has another id and stays open (D4, fact F7), and a comment extended only by a continuation line below an unchanged ponytail: line is not seen (D5). schemas/check-evidence.schema.json gets an optional property debt_closed, an array of non-empty strings like debt, so check files written before W2 stay valid (R9, fact F16, fact F19). The new test/check-debt.test.mjs builds a git repo whose base commits lib.mjs with a ponytail comment, seeds an open debt entry for it in harness/memory under the id computed from file and text, plans 1 item W1 whose files.modify is [lib.mjs], begins W1, commits the item change in its worktree and runs the real harness check r1 W1 --base with spawnSync (fact F17). It builds the ponytail tag with join, so its own added lines carry no debt marker (fact F18). Its S1 test rewords the comment and asserts the old entry done with a reason holding W1 and the check head, an open entry for the new text, and debt_closed [old id] and debt [new id] in W1.check.json and stdout (S1); its S2 test moves the comment to another line and asserts the entry open and debt_closed [] (S2); its S3 test deletes the comment and asserts the entry done and debt_closed [its id] (S3). test/s13-backlog.test.mjs keeps its debt asserts and also asserts debt_closed [] in the evidence of the failed memory write (fact F18).",
+      "covers": [
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "test/check-debt.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/check.mjs",
+          "schemas/check-evidence.schema.json",
+          "test/s13-backlog.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs"
+          },
+          {
+            "path": "lib/memory.mjs",
+            "lines": [
+              1,
+              80
+            ]
+          },
+          {
+            "path": "schemas/check-evidence.schema.json"
+          },
+          {
+            "path": "schemas/memory-entry.schema.json"
+          },
+          {
+            "path": "test/check-head.test.mjs"
+          },
+          {
+            "path": "test/s13-backlog.test.mjs",
+            "lines": [
+              52,
+              131
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F7",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F19"
+        ],
+        "decisions": [
+          "D4",
+          "D5",
+          "D6"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          ".harness/runs/<run>/<item>.check.json and harness check stdout gain debt_closed: [debt id] next to debt; final.check.json has debt_closed [] (schemas/check-evidence.schema.json)",
+          "a debt entry closed by check: status done, reason 'harness check <run> <item> at <head>: the item diff removes this ponytail comment' (schemas/memory-entry.schema.json)"
+        ],
+        "consumes": [
+          "harness/memory/debt-<8 hex>.json entries written by recordDebt (schemas/memory-entry.schema.json)"
+        ]
+      },
+      "tests": [
+        {
+          "path": "test/check-debt.test.mjs",
+          "name": "S1: a reworded ponytail comment closes the old debt entry and opens one for the new text",
+          "scenario": "S1",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "path": "test/check-debt.test.mjs",
+          "name": "S2: a moved ponytail comment keeps its debt entry open",
+          "scenario": "S2",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "path": "test/check-debt.test.mjs",
+          "name": "S3: a deleted ponytail comment closes its debt entry",
+          "scenario": "S3",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "path": "test/s13-backlog.test.mjs",
+          "name": "check reports fence, red at base, line counts and comment debt; audit fails until evidence and ledger agree",
+          "reason": "regression"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/check-debt.test.mjs test/s13-backlog.test.mjs test/check-head.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "recordDebt in lib/cmd/check.mjs after W2",
+      "expect": "a removed content line that starts with '--' (diff line '--- ...') is not taken for a file header unless a '+++ ' line follows it; a deleted file's comments hash with the old path, not /dev/null; a removed MORE line never joins an added ponytail comment; an id both removed and added is not closed",
+      "test_in": "W2"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "S4: its then items name asserts in three test files, so it has two acceptance tests, the goal-review S5 test (then 0 and 1) and the s6 stop-ruling test (then 0 and 2); the other restored asserts sit in regression tests of W1."
+    },
+    {
+      "kind": "note",
+      "requirement": "R3",
+      "text": "W1 does not restore the retro.json assert 'ERROR:args-check': args-check is a run command, so retro.json now holds the errors.jsonl id E-<8 hex> (fact F12, fact F14). The s6 broken_plan summary assert comes back with today's finding id W2-r2-1 in place of W2-F1. The s7 irreversible assert is already present (fact F6). The session names all three in the close reasons of skipped-6d1cc564 (R4)."
+    },
+    {
+      "kind": "note",
+      "text": "W2: a file renamed with its ponytail comment unchanged shows no removed or added line in the -U0 diff, so the entry under the old path stays open; no requirement covers it."
+    }
+  ],
+  "approved": {
+    "at": "2026-12-07T00:59:16Z",
+    "sha256": "df982f27e2eaccf28900cb28fdb2636574ba4d98beb9a4a20092d5784ec467c9",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "dictation": "Two backlog fixes. First, restore the test assertions that were cut only to fit tests.max_test_ratio, which since 0.5.15 limits nothing: skipped-584e2855 (the ledger stop why text, the finish exit and the head equality checks of the goal-mode review stop, cut in auto-goal W4) and skipped-6d1cc564 (the retro.json ref asserts for FIXWAVE:final and ERROR:args-check, and the harness summary stop-class asserts in s6 and s7, cut in wire-agent-files W2). Add each assertion back where the code still does what it asserted, and close both skipped entries with the commit that restored them; an assertion whose behavior changed since then is named in the close reason, not forced. Second, harness check leaves a debt entry open after its ponytail comment changes. The debt id hashes the file and the comment text, so when an item rewords, extends or deletes a ponytail comment, check files a new debt for the new text and the old entry stays open for a comment that no longer exists: tokens-all-workflows left debt-88b0af6b and debt-afb10710 open next to debt-3d338cbe and debt-b669f319 that way, and they were closed by hand. Make check close the open debt entry of a ponytail comment that the item diff removes, unless the same diff adds that same comment back (a moved comment keeps its entry), with a reason that names the item and head. A reworded comment then ends with the old entry closed and the new one open.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Which cut assertions come back: the trim commits also cut assertions the dictation does not name (57027bf: the class review bullet assert.ok in test/agents.test.mjs; 89076a4: run-error.test.mjs detail asserts, the s5 final.ok and \"merged: W2; failed: W1\" summary asserts, the s7 \"rulings: 1 (0 deviation)\" line, the summary.test.mjs rewrite). (a) only the named ones: in test/goal-review.test.mjs the final ledger stop deepEqual with its why text, the harness finish exit 0 and the trunk head equal to finish.out.head in both goal-review tests (57027bf); in test/s5-run.test.mjs the retro.json error asserts FIXWAVE:final and ERROR:args-check, in test/s6-breaker.test.mjs the summary stop-class asserts (broken_plan at W2, permission at W2) and in test/s7-stop.test.mjs the summary stop-class assert (irreversible at W3) (89076a4); (b) every assertion the two commits cut.\nRecommended: (a); the dictation and the two skipped entries name exactly these.\n\nQ2 - An assertion the suite holds again today: test/s7-stop.test.mjs:27 already asserts \"stop class irreversible at W3\" through harness summary; test/s5-run.test.mjs:166 asserts \"failed: FIXWAVE:final\" through the summary text, not the retro.json field. (a) an assertion that checks the same value from the same source today is not added twice and is named \"already present\" in the close reason; the summary-text FIXWAVE check is a different source, so the retro.json ref assert is added; (b) add every named assertion even when a duplicate exists.\nRecommended: (a).\n\nQ3 - Who closes skipped-584e2855 and skipped-6d1cc564: (a) the session after delivery runs harness memory close with a reason naming the item commit that restored the assertions (harness merge keeps item commit shas) and each assertion not restored with why, as concerns-noise did for its concern entries; (b) a run item closes them in harness/memory.\nRecommended: (a); an item cannot name its own commit before it exists, and the session sees the merged commit.\n\nQ4 - How check finds the entry of a removed comment: (a) it parses each removed ponytail comment the same way as an added one (DEBT, MORE continuation lines) and hashes file and text into the same debt id; an open entry with that id is closed. An entry filed by an older parser does not match (debt-88b0af6b holds \"by_item is skipped, see above */ }\", which today's parser strips to \"by_item is skipped, see above\"); a ponytail: comment names that ceiling; (b) also match open entries by file and a text prefix.\nRecommended: (a).\n\nQ5 - A comment extended only by a new continuation line below an unchanged ponytail: line: the -U0 diff shows only the new line, so check sees no ponytail comment on either side and files nothing new (no duplicate entry; the open entry keeps its older text). (a) handle only comments whose ponytail: line is a removed or added line of the diff; the continuation-only case stays as today, with a ponytail: comment naming it; (b) widen the diff context to read whole comment blocks.\nRecommended: (a); that case files no duplicate, which is the reported bug.\n\nQ6 - Check output: (a) check records the closed ids in a new field debt_closed of <item>.check.json and of its stdout JSON, next to debt; (b) no output field, only the entry files change.\nRecommended: (a); a test and the audit can see what check closed.\n\nQ7 - The final review check (final: true) never scans debt today, neither added nor removed. (a) keep it so: closing follows adding, item checks only; (b) also close in the final check.\nRecommended: (a).\n",
+          "answer": "Q1: (a). Q2: (a). Q3: (a). Q4: (a). Q5: (a). Q6: (a). Q7: (a).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "Approve the spec (goal mode auto approval).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "Approve the plan (goal mode auto approval).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}
