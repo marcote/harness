@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-1069f46c",
+  "kind": "debt",
+  "text": "a comment extended only by a continuation line below an unchanged ponytail: line is not seen (-U0). Upgrade: wider diff context.",
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/check.mjs:164",
+    "W2 at 79f13d594013a2c8991dc457eae5524c825a7782"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "backlog-cleanup-202612070059",
+    "item": "W2"
+  },
+  "add_when": "wider diff context."
+}
