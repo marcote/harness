@@ -49,13 +49,13 @@ test('S1: a reviewer whose first result has no out and writes no file is asked a
 test('S2: IMPL, REVIEW, FINAL, VERDICTS, RULINGS and EXPLORE each reject a result without out', async () => {
   const schemas = new Set();
   const issue = { severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' };
-  const run = async (hooks) => {
+  const run = async (hooks, level) => {
     const fx = fixture([['W1']], 'schemas');
-    const { calls } = await runWorkflow(WF, args(fx), agents(fx.dir, hooks).stub);
+    const { calls } = await runWorkflow(WF, args(fx, { level }), agents(fx.dir, hooks).stub);
     calls.filter((c) => c.fn === 'agent' && c.args[1].schema.properties.out).forEach((c) => schemas.add(JSON.stringify(c.args[1].schema)));
   };
   let n = 0;
-  await run({ implement: (d) => (!d.explorer && !d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['where?'], skipped: [] } : undefined), review: () => (n++ === 0 ? { issues: [issue] } : {}) });
+  await run({ implement: (d) => (!d.explorer && !d.fix_round ? { status: 'NEEDS_CONTEXT', concerns: ['where?'], skipped: [] } : undefined), review: () => (n++ === 0 ? { issues: [issue] } : {}) }, 'ultra');
   await run({ implement: () => ({ status: 'BLOCKED', concerns: ['stuck'], skipped: [] }) });
   assert.equal(schemas.size, 6);
   for (const s of schemas) assert.ok(validate(JSON.parse(s), {}).some((e) => e.message === 'missing required property out'));

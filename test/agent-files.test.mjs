@@ -18,5 +18,5 @@ test('W1 with a round 0 review issue and a clean round 1 merges with the text in
     assert.match(l.cmd, / --level full --status [A-Z_]+ /, l.cmd);
     assert.doesNotMatch(l.cmd, /--outcome/, l.cmd);
   }
-  assert.match(calls.find((l) => l.cmd.startsWith('harness merge r1 W1 ') && l.exit === 0).cmd, / --impl impl-0\.json,impl-1\.json --round review-0\.json,refute-0-1\.json --round review-1\.json$/);
+  assert.match(calls.find((l) => l.cmd.startsWith('harness merge r1 W1 ') && l.exit === 0).cmd, / --impl impl-0\.json,impl-1\.json --round review-0\.json --round review-1\.json$/);
 });

@@ -36,3 +36,15 @@ test('level lite lowers effort and rounds and keeps the same audit', async () =>
   assert.deepEqual(audit(l.log), audit(f.log));
   assert.deepEqual(audit(l.log), [['harness finish r1', 0, [{ test: 'test/W1.test.mjs', exit: 0 }], []]]);
 });
+
+test('S1: a review with 1 Important finding starts no refuter at full and 1 refuter at ultra', async () => {
+  const refuters = async (extra) => {
+    const fx = fixture([['W1']]);
+    let n = 0;
+    const { calls, stub } = agents(fx.dir, { review: () => (n++ === 0 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 2, what: 'export name W1 says nothing' }] } : {}) });
+    assert.equal((await runWorkflow(WF, args(fx, extra), stub)).result.status, 'done');
+    return calls.filter((c) => c.type === 'refuter').map((c) => c.label);
+  };
+  assert.deepEqual(await refuters({}), []);
+  assert.deepEqual(await refuters({ level: 'ultra' }), ['W1:refute']);
+});

@@ -33,7 +33,7 @@ test('round 5 ends in a ruling that reaches dependent items', async () => {
   assert.equal(ledger(dir).find((r) => r.id === named).rulings[0].ruling, ruling);
   // then 2: the run continues to the end with 0 user questions: only harness agents ran.
   assert.equal(result.status, 'done');
-  assert.deepEqual([...new Set(calls.map((c) => c.type))].sort(), ['adjudicator', 'implementer', 'refuter', 'reviewer']);
+  assert.deepEqual([...new Set(calls.map((c) => c.type))].sort(), ['adjudicator', 'implementer', 'reviewer']);
   // then 3: a ruling that departs from a requirement is a deviation entry.
   const dev = memory(dir).filter((e) => e.kind === 'deviation');
   assert.equal(dev.length, 1);
