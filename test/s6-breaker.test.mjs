@@ -2,10 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { runWorkflow } from './support/wf-stub.mjs';
 
 import { BIN, WF, LEVELS, git, CLEAN, fixture as baseFixture, writeItem, agents, approve, args, ledger, memory } from './support/wf-fixture.mjs';
 const fixture = (items) => baseFixture(items, 's6');
+const summaryOf = (dir) => JSON.parse(execFileSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' })).summary;
 
 test('round 5 ends in a ruling that reaches dependent items', async () => {
   const fx = fixture([['W2'], ['W3', ['W2']]]);
@@ -65,6 +67,7 @@ test('a defer ruling merges and parks the finding in memory; a stop ruling stops
   assert.equal(result.status, 'stop');
   assert.equal(stopping.log.some((l) => l.cmd === 'harness merge r1 W2'), false);
   assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'broken_plan', why: 'W2-r2-1: stop: rename later' });
+  assert.match(summaryOf(fy.dir), /stop class broken_plan at W2: W2-r2-1: stop: rename later/);
 });
 
 // Run record-outcome-transcription, W1: shell commands were denied in its worktree; the adjudicator asked the user to allow them,
@@ -80,6 +83,7 @@ test('a denied command stops the run with class permission, from the implementer
   const ruled = agents(fy.dir, { implement: () => ({ status: 'BLOCKED', concerns: ['git commit was denied'], skipped: [] }), adjudicate: rule });
   await runWorkflow(WF, args(fy), ruled.stub);
   assert.deepEqual(ledger(fy.dir).at(-1).stop, { class: 'permission', why: 'W2-blocked: allow git in .harness/wt' });
+  assert.match(summaryOf(fy.dir), /stop class permission at W2/);
   // Both agent schemas accept the class.
   const schema = (n) => JSON.parse(readFileSync(new URL(`../schemas/agents/${n}.schema.json`, import.meta.url), 'utf8'));
   assert.ok(schema('implementer').properties.stop.properties.class.enum.includes('permission'));

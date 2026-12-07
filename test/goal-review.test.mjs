@@ -12,13 +12,18 @@ test('S5: a goal run stops for review on final before harness finish and leaves 
   assert.equal(result.status, 'stop');
   assert.deepEqual(result.stop, { item: 'final', class: 'review' });
   assert.equal(git(goal.dir, 'rev-parse', 'main'), before);
+  assert.deepEqual(ledger(goal.dir).filter((r) => r.item === 'final').at(-1).stop, { class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish' });
   assert.equal(a.log.some((l) => l.cmd.startsWith('harness finish')), false);
   // then 2: the same run without goal mode finishes and moves the trunk.
   const plain = fixture([['W1']], 'goal');
   const start = git(plain.dir, 'rev-parse', 'main');
-  const done = await runWorkflow(WF, args(plain, { goal_mode: false }), agents(plain.dir).stub);
+  const b = agents(plain.dir);
+  const done = await runWorkflow(WF, args(plain, { goal_mode: false }), b.stub);
   assert.equal(done.result.status, 'done');
   assert.notEqual(git(plain.dir, 'rev-parse', 'main'), start);
+  const finish = b.log.find((l) => l.cmd === 'harness finish r1');
+  assert.equal(finish.exit, 0);
+  assert.equal(git(plain.dir, 'rev-parse', 'main'), finish.out.head);
 });
 
 test('a goal run resumed with a resolution on its review stop skips the final review and finishes', async () => {
@@ -34,6 +39,9 @@ test('a goal run resumed with a resolution on its review stop skips the final re
   assert.equal(result.status, 'done');
   assert.equal(second.calls.some((c) => c.label === 'final:review'), false);
   assert.notEqual(git(fx.dir, 'rev-parse', 'main'), before);
+  const finish = second.log.find((l) => l.cmd === 'harness finish r1');
+  assert.equal(finish.exit, 0);
+  assert.equal(git(fx.dir, 'rev-parse', 'main'), finish.out.head);
 });
 
 test('record --stop and --mode exit 2 on a bad value or the wrong item', async () => {

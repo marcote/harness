@@ -163,6 +163,7 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
   assert.match(calls.find((c) => c.label === 'final:review').prompt, new RegExp(`git diff ${fork}\\.\\.\\.`));
   assert.equal(calls.find((c) => c.label === 'final:fix').d.item.files.modify.includes('W1.mjs'), true);
   assert.equal(result.status, 'failed');
+  assert.equal(JSON.parse(readFileSync(join(fx.dir, '.harness/runs/r1/retro.json'), 'utf8')).error, 'FIXWAVE:final');
   assert.match(summaryOf(fx.dir), /^run r1 \(ultra\): failed: FIXWAVE:final\n/);
 });
 
