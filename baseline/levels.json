@@ -26,7 +26,7 @@
   },
   "reviewer": {
     "lite": {"model": "sonnet", "effort": "low", "rounds": null, "refuter": 0},
-    "full": {"model": {"default": "sonnet", "design": "opus"}, "effort": null, "rounds": null, "refuter": 1},
+    "full": {"model": {"default": "sonnet", "design": "opus"}, "effort": null, "rounds": null, "refuter": 0},
     "ultra": {"model": "opus", "effort": "high", "rounds": null, "refuter": 1}
   },
   "fix-loop": {

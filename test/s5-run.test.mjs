@@ -66,11 +66,10 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   assert.equal(git(dir, 'for-each-ref', 'refs/heads/harness/', 'refs/heads/harness-wt/'), '');
   assert.equal(git(dir, 'worktree', 'list').split('\n').length, 1);
 
-  // then 11: the Important finding has a refuter verdict before fix round 1, and the ledger keeps it.
-  const at = (label) => calls.findIndex((c) => c.label === label);
-  assert.ok(at('W1:refute') >= 0 && at('W1:refute') < at('implement:W1:fix1'));
+  // then 11: at full no refuter starts, so the Important finding has no refuter verdict in the ledger.
+  assert.equal(calls.some((c) => c.label === 'W1:refute'), false);
   const [round1] = ledger(dir).filter((r) => r.item === 'W1');
-  assert.deepEqual(round1.findings.map((f) => [f.severity, f.refuted, f.refutation]), [['Important', false, 'stands: read the cited line']]);
+  assert.deepEqual(round1.findings.map((f) => [f.severity, f.refuted, f.refutation]), [['Important', undefined, undefined]]);
 
   // then 7: each ponytail comment names a ceiling and an upgrade path; its debt entry carries the upgrade as add_when.
   const debt = memory(dir).filter((e) => e.kind === 'debt');
@@ -156,7 +155,7 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
     review: (d) => (calls.filter((c) => c.label === 'review:W1').length === 1 ? { issues: [{ severity: 'Important', file: 'W1.mjs', line: 1, what: 'x' }, { severity: 'Minor', file: 'W1.mjs', line: 1, what: 'wording' }] } : {}),
     final: (d) => ({ minor: d.minor.map(({ id }) => ({ id, to: 'fix' })) }),
   });
-  const { result } = await runWorkflow(WF, args(fx, { requirements }), stub);
+  const { result } = await runWorkflow(WF, args(fx, { requirements, level: 'ultra' }), stub);
   const refuter = calls.find((c) => c.type === 'refuter');
   assert.deepEqual([refuter.d.item.id, refuter.d.requirements], ['W1', [{ id: 'R1', text: 'W1 exports 1.' }]]);
   const fork = log.find((l) => l.cmd.startsWith('harness begin')).out.fork;
@@ -164,7 +163,7 @@ test('refuter and adjudicator see the item, the final review diffs from the fork
   assert.match(calls.find((c) => c.label === 'final:review').prompt, new RegExp(`git diff ${fork}\\.\\.\\.`));
   assert.equal(calls.find((c) => c.label === 'final:fix').d.item.files.modify.includes('W1.mjs'), true);
   assert.equal(result.status, 'failed');
-  assert.match(summaryOf(fx.dir), /^run r1 \(full\): failed: FIXWAVE:final\n/);
+  assert.match(summaryOf(fx.dir), /^run r1 \(ultra\): failed: FIXWAVE:final\n/);
 });
 
 test('a final reviewer file that fails its schema fails the run with a final record', async () => {

@@ -21,7 +21,7 @@ test('S3: each agent payload names its context file and carries no requirement, 
     review: () => ({ issues: [issue] }),
     final: () => (finals++ ? {} : { issues: [issue] }),
   });
-  const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions, principles }), stub);
+  const { result } = await runWorkflow(WF, args(fx, { requirements, goal, decisions, principles, level: 'ultra' }), stub);
   assert.equal(result.status, 'done');
   for (const label of ['implement:W1', 'review:W1', 'W1:refute', 'adjudicate:W1', 'explore:W1', 'final:review', 'final:fix']) {
     const c = calls.find((x) => x.label.startsWith(label));
