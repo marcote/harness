@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.16 (2026-12-07)
+
+Found in the second ablation pass (49 runs in harness and find-great-value): the item refuter knocked down 3 of 80
+judged Important findings and saved 1 fix round, and every runner call pays for injected context it never reads.
+312 tests.
+
+### Changed
+
+- At level `full` the item reviewer gets no refuter (`reviewer.full.refuter` 0 in `baseline/levels.json`).
+  `ultra` keeps its refuters; a run that wants them uses `ultra`.
+- The runner agent sets `omitClaudeMd: true`, so the project CLAUDE.md files no longer reach an agent whose prompt
+  holds the exact command it runs. Whether Claude Code honors the key for a plugin agent shows in the runner token
+  data of the next live run.
+
 ## 0.5.15 (2026-12-06)
 
 Found in the first ablation pass over 34 runs: the test-to-source ratio was the only first-round finding in 15 of the
