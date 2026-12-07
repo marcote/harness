@@ -1,0 +1,256 @@
+{
+  "id": "lean-agents",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "At level full the item reviewer gets no refuter, and the runner agent stops loading the project CLAUDE.md files.",
+    "source": {
+      "quote": "Make two agents of the run cheaper where the data says they buy nothing."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A run at full spends nothing on refuters, which knocked down 3 of 80 judged Important findings.",
+      "source": {
+        "quote": "Over 49 runs in this repo and find-great-value the refuter knocked down 3 of 80 judged Important findings"
+      }
+    },
+    {
+      "id": "O2",
+      "text": "Each runner call carries less injected context.",
+      "source": {
+        "quote": "so the project CLAUDE.md files stop reaching an agent whose prompt already holds the exact command it runs"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The reviewer row of baseline/levels.json sets refuter 1 at full and refuter 1 at ultra.",
+      "file": "baseline/levels.json",
+      "lines": [
+        27,
+        31
+      ],
+      "blob": "9c71a8d0fef029d25ab6c2b41bafbd4e1d41262b"
+    },
+    {
+      "id": "F2",
+      "claim": "The run workflow starts lv('reviewer').refuter refuters for the Important findings of each item round.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        160,
+        192
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F3",
+      "claim": "Levels come only from the plugin's baseline/levels.json; a project has no levels file of its own.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        13,
+        13
+      ],
+      "blob": "20b2566732c9769fec811b42afa92be36e20e0fb"
+    },
+    {
+      "id": "F4",
+      "claim": "The README says a refuter works at full and ultra, and its level table gives full 1 refuter per Important finding.",
+      "file": "README.md",
+      "lines": [
+        30,
+        158
+      ],
+      "blob": "12205368bf3708694dac93df1088117d8b225df1"
+    },
+    {
+      "id": "F5",
+      "claim": "The runner agent frontmatter holds name, description, tools Bash, model haiku and effort low.",
+      "file": "agents/runner.md",
+      "lines": [
+        1,
+        7
+      ],
+      "blob": "83c2af63ad2c6e5ee99179fda0bdd81d0b1c5cb2"
+    },
+    {
+      "id": "F6",
+      "claim": "Two run tests at level full expect a refuter agent call: the refuter test of s5-run and the agent types of s6-breaker.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        148,
+        161
+      ],
+      "blob": "81dd9aaeafcbad23b5e38a5312fd9f9ed36d1ace"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Only reviewer.full changes, from refuter 1 to 0; every ultra refuter cell keeps its value.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The way back to a refuter is level ultra for a run, or a change to the plugin baseline/levels.json; the harness builds no project levels override.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "Only the runner gets omitClaudeMd; the other agents keep the project CLAUDE.md, which holds conventions they apply.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "Without a refuter at full, wrong Important review findings stay rare enough that no fix round is wasted on them.",
+      "risk": "A wrong finding starts a fix round that changes correct code.",
+      "signal": "an adjudicator ruling or a final-review note names an item fix round spent on a finding that was wrong"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "run workflow"
+    },
+    {
+      "id": "U2",
+      "name": "README"
+    },
+    {
+      "id": "U3",
+      "name": "runner agent file"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "levels",
+      "text": "baseline/levels.json sets refuter 0 in reviewer.full, so a run at full starts no refuter for item review findings. Every other refuter cell keeps its value.",
+      "source": {
+        "quote": "the reviewer row of baseline/levels.json sets refuter 0 at full, and ultra keeps its refuters as they are"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "docs",
+      "text": "README.md says a refuter works only at ultra, and its level table gives none in the refuters column of the full row.",
+      "source": {
+        "quote": "The README level table and the sentence that says a refuter works at full and ultra must say what the levels now do."
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "agents",
+      "text": "agents/runner.md has omitClaudeMd: true in its frontmatter.",
+      "source": {
+        "quote": "the runner agent gets omitClaudeMd: true in its frontmatter"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "a run at full has no refuter, a run at ultra has one",
+      "surface": "U1",
+      "given": [
+        "a 1-item plan whose first review returns 1 Important finding"
+      ],
+      "when": "the run workflow runs it at level full, and again at level ultra",
+      "then": [
+        "at full no refuter agent starts",
+        "at ultra 1 refuter agent starts for that item round"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "the README says refuters work only at ultra",
+      "surface": "U2",
+      "given": [
+        "README.md"
+      ],
+      "when": "a test reads its principles list and level table",
+      "then": [
+        "no sentence says a refuter works at full",
+        "the full row of the level table has none in the refuters column"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "the runner omits the project CLAUDE.md",
+      "surface": "U3",
+      "given": [
+        "agents/runner.md"
+      ],
+      "when": "a test reads its frontmatter",
+      "then": [
+        "it has omitClaudeMd: true"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Removing the refuter agent, its schema, the refute step of the run workflow or the refuted retro pattern; ultra still uses them.",
+      "source": {
+        "quote": "Keep the refuter agent, its schema, the refute step in the run workflow and the refuted retro pattern"
+      }
+    },
+    {
+      "text": "A project levels override that would let a project set refuter back to 1.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "omitClaudeMd on any agent other than the runner, and the run diagram line 'review + refuters' of the README.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-12-07T00:22:36Z",
+    "sha256": "b185036fa2e2cec0ab34337811bb69798871bd237f697a0fc8f69331e349747f",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "The runner is about 16% of a run's cost over 892 calls, and each call writes about 7.9K tokens of injected context to the cache."
+    }
+  ]
+}

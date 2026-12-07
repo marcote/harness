@@ -1,0 +1,476 @@
+{
+  "spec": {
+    "id": "lean-agents",
+    "sha256": "b185036fa2e2cec0ab34337811bb69798871bd237f697a0fc8f69331e349747f"
+  },
+  "base": "f64ccb0f526cceb48e2ab82dc85fc4ce854d731e",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The reviewer row of baseline/levels.json sets refuter 1 at full and refuter 1 at ultra.",
+      "file": "baseline/levels.json",
+      "lines": [
+        27,
+        31
+      ],
+      "blob": "9c71a8d0fef029d25ab6c2b41bafbd4e1d41262b"
+    },
+    {
+      "id": "F2",
+      "claim": "The run workflow starts lv('reviewer').refuter refuters for the Important findings of each item round; refute() returns [] and starts no agent when n is 0, so assess() then lists no refute file in the round.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        160,
+        192
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F3",
+      "claim": "Levels come only from the plugin's baseline/levels.json; a project has no levels file of its own.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        13,
+        13
+      ],
+      "blob": "20b2566732c9769fec811b42afa92be36e20e0fb"
+    },
+    {
+      "id": "F4",
+      "claim": "The README says a refuter works at full and ultra (lines 30-31, the principles bullet 'No item grades its own work'), and its level table gives full and ultra 1 refuter per Important finding (lines 154-158).",
+      "file": "README.md",
+      "lines": [
+        30,
+        158
+      ],
+      "blob": "12205368bf3708694dac93df1088117d8b225df1"
+    },
+    {
+      "id": "F5",
+      "claim": "The runner agent frontmatter holds name, description, tools Bash, model haiku and effort low.",
+      "file": "agents/runner.md",
+      "lines": [
+        1,
+        7
+      ],
+      "blob": "83c2af63ad2c6e5ee99179fda0bdd81d0b1c5cb2"
+    },
+    {
+      "id": "F6",
+      "claim": "The s5-run test 'refuter and adjudicator see the item, the final review diffs from the fork, a blocked final fixer fails the run' runs at level full, asserts the refuter call sees item W1 and requirement R1, and matches the summary against 'run r1 (full): failed: FIXWAVE:final'.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        148,
+        166
+      ],
+      "blob": "81dd9aaeafcbad23b5e38a5312fd9f9ed36d1ace"
+    },
+    {
+      "id": "F7",
+      "claim": "The s5-run test 'an approved plan runs to an audited report with 1 notification' asserts in its then 11 that a W1:refute call comes before implement:W1:fix1 and that the first W1 ledger round holds [['Important', false, 'stands: read the cited line']] as [severity, refuted, refutation].",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        69,
+        73
+      ],
+      "blob": "81dd9aaeafcbad23b5e38a5312fd9f9ed36d1ace"
+    },
+    {
+      "id": "F8",
+      "claim": "The s6-breaker test 'round 5 ends in a ruling that reaches dependent items' asserts the set of agent types is ['adjudicator', 'implementer', 'refuter', 'reviewer'].",
+      "file": "test/s6-breaker.test.mjs",
+      "lines": [
+        34,
+        36
+      ],
+      "blob": "ebe5d1b57d830cfccd597eaabcf598d8b1caa715"
+    },
+    {
+      "id": "F9",
+      "claim": "The agent-files test asserts the merge command of W1 ends in ' --impl impl-0.json,impl-1.json --round review-0.json,refute-0-1.json --round review-1.json'.",
+      "file": "test/agent-files.test.mjs",
+      "lines": [
+        6,
+        22
+      ],
+      "blob": "03a7a6d152e00ac3b880b16285d7b3402e317b97"
+    },
+    {
+      "id": "F10",
+      "claim": "The context-files S3 test runs at level full and checks the payload context file of each label in ['implement:W1', 'review:W1', 'W1:refute', 'adjudicate:W1', 'explore:W1', 'final:review', 'final:fix'].",
+      "file": "test/context-files.test.mjs",
+      "lines": [
+        12,
+        33
+      ],
+      "blob": "ad28cf569900ca0e15de5165d9c1a97a4c6980ce"
+    },
+    {
+      "id": "F11",
+      "claim": "The agent-file-retry S2 test collects the schema of every agent call with an out property over 2 runs at level full and asserts there are 6 (IMPL, REVIEW, FINAL, VERDICTS, RULINGS, EXPLORE); VERDICTS comes only from a refuter call.",
+      "file": "test/agent-file-retry.test.mjs",
+      "lines": [
+        49,
+        61
+      ],
+      "blob": "0b9414870b3087dcd633e18daa5c89010029570c"
+    },
+    {
+      "id": "F12",
+      "claim": "The workflow test fixture: args(fx, extra) runs the real harness args run s r1 <extra.level ?? 'full'> and spreads extra over its output; the stub refuter writes verdicts {refuted: false, why: 'stands: read the cited line'} for each finding id.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        112,
+        145
+      ],
+      "blob": "a80a57f2f23a08683fd3491ad45fedb0a2bf1950"
+    },
+    {
+      "id": "F13",
+      "claim": "harness record sets refuted and refutation on a finding only when the current round holds a refute file; a round without one leaves both keys absent.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        72,
+        83
+      ],
+      "blob": "51ed2438bace6619a82ccc7877093cca9bad1f4a"
+    },
+    {
+      "id": "F14",
+      "claim": "test/s14-level.test.mjs holds the level tests of the run workflow: it runs the real harness args run output through runWorkflow and asserts no refuter call at lite.",
+      "file": "test/s14-level.test.mjs",
+      "lines": [
+        1,
+        37
+      ],
+      "blob": "35cbee15d585a1ac34cfdcc81dd14caedd26a6cc"
+    },
+    {
+      "id": "F15",
+      "claim": "The final review refuters come from lv('final-reviewer').refuter, a separate row that this spec does not change.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        366,
+        366
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F16",
+      "claim": "The install test reads only the tools line of each agents/*.md frontmatter, and the agents test of runner.md matches only its body text, so an added frontmatter key changes neither.",
+      "file": "test/s1-install.test.mjs",
+      "lines": [
+        11,
+        40
+      ],
+      "blob": "a7150fa1bf933df1c2fca554872da4058e49a013"
+    },
+    {
+      "id": "F17",
+      "claim": "verify-budget-docs reads README.md lines and finds a principles bullet by its bold prefix; it does not read the refuter bullet or the level table.",
+      "file": "test/verify-budget-docs.test.mjs",
+      "lines": [
+        18,
+        28
+      ],
+      "blob": "1ae46f7e588984a0c8e98012f39f92d45615ef82"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "baseline/levels.json sets refuter 0 in reviewer.full (R1, D1, fact F1). Every other cell keeps its value, including reviewer.ultra refuter 1 (R1, D1). No workflow code changes: refute() already starts no agent when n is 0 (fact F2), and final review refuters use their own row (fact F15). The item builds no project levels override (D2, fact F3). A new S1 test in test/s14-level.test.mjs runs a 1-item plan whose first W1 review returns 1 Important finding (fact F14). It runs once with args(fx) at full and once with args(fx, {level: 'ultra'}) (fact F12). It asserts no refuter call at full and exactly 1 refuter call labeled W1:refute at ultra (S1). Existing tests that pinned a refuter at full change as follows. In test/s5-run.test.mjs then 11 of the audited-report test asserts no W1:refute call and a first W1 round of [['Important', undefined, undefined]] (fact F7, fact F13). The refuter test of fact F6 passes level 'ultra' to args and expects '(ultra)' in its summary regex; its other assertions stay (fact F6). In test/s6-breaker.test.mjs the agent types become ['adjudicator', 'implementer', 'reviewer'] (fact F8). In test/agent-files.test.mjs the merge command ends in ' --round review-0.json --round review-1.json' (fact F9). test/context-files.test.mjs passes level 'ultra' to args so its W1:refute label still gets a refuter call (fact F10). test/agent-file-retry.test.mjs passes level 'ultra' in its first S2 run, so the VERDICTS schema is still collected and the count stays 6 (fact F11).",
+      "covers": [
+        "R1"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "baseline/levels.json",
+          "test/s14-level.test.mjs",
+          "test/s5-run.test.mjs",
+          "test/s6-breaker.test.mjs",
+          "test/agent-files.test.mjs",
+          "test/context-files.test.mjs",
+          "test/agent-file-retry.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "baseline/levels.json"
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              160,
+              192
+            ]
+          },
+          {
+            "path": "test/support/wf-fixture.mjs",
+            "lines": [
+              1,
+              150
+            ]
+          },
+          {
+            "path": "test/s14-level.test.mjs"
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              1,
+              80
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              148,
+              166
+            ]
+          },
+          {
+            "path": "test/s6-breaker.test.mjs",
+            "lines": [
+              1,
+              42
+            ]
+          },
+          {
+            "path": "test/agent-files.test.mjs"
+          },
+          {
+            "path": "test/context-files.test.mjs"
+          },
+          {
+            "path": "test/agent-file-retry.test.mjs",
+            "lines": [
+              1,
+              61
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F15"
+        ],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "baseline/levels.json reviewer.full.refuter 0; the row shape {model, effort, rounds, refuter} is unchanged"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "path": "test/s14-level.test.mjs",
+          "name": "S1: a review with 1 Important finding starts no refuter at full and 1 refuter at ultra",
+          "scenario": "S1",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s14-level.test.mjs test/s5-run.test.mjs test/s6-breaker.test.mjs test/agent-files.test.mjs test/context-files.test.mjs test/agent-file-retry.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "one line"
+    },
+    {
+      "id": "W2",
+      "deliverable": "The README.md bullet 'No item grades its own work' then reads: 'At `ultra`, a refuter tries to knock down each Important finding before anyone fixes it.' (R2, fact F4). The full row of the level table has 'none' in the refuters column; the lite and ultra rows keep theirs (R2, fact F4). The run diagram line 'review + refuters' stays as it is (out of scope). The new test/readme-levels.test.mjs reads README.md. It asserts no line of the principles list matches /full[^.]*refuter|refuter[^.]*full/ (S2). It splits the table row that starts with '| `full` |' on '|' and asserts the cell under the 'refuters' header is 'none' (S2). verify-budget-docs needs no change (fact F17).",
+      "covers": [
+        "R2"
+      ],
+      "scenarios": [
+        "S2"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "test/readme-levels.test.mjs"
+        ],
+        "modify": [
+          "README.md"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "README.md",
+            "lines": [
+              1,
+              40
+            ]
+          },
+          {
+            "path": "README.md",
+            "lines": [
+              100,
+              160
+            ]
+          },
+          {
+            "path": "test/verify-budget-docs.test.mjs"
+          }
+        ],
+        "facts": [
+          "F4",
+          "F17"
+        ],
+        "decisions": [
+          "D1"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "path": "test/readme-levels.test.mjs",
+          "name": "S2: the README says refuters work only at ultra and the full row has no refuters",
+          "scenario": "S2",
+          "asserts": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/readme-levels.test.mjs test/verify-budget-docs.test.mjs"
+        }
+      ],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "reuse"
+    },
+    {
+      "id": "W3",
+      "deliverable": "agents/runner.md gets the frontmatter line 'omitClaudeMd: true'; name, description, tools, model, effort and the body stay as they are (R3, D3, fact F5). No other agent file changes (D3). A new S3 test in test/agents.test.mjs reads the runner.md frontmatter between the first two '---' lines (S3). It asserts the frontmatter holds the line 'omitClaudeMd: true' (S3). The install test and the existing runner body test need no change (fact F16).",
+      "covers": [
+        "R3"
+      ],
+      "scenarios": [
+        "S3"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": [
+          "agents/runner.md",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "agents/runner.md"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              1,
+              22
+            ]
+          },
+          {
+            "path": "test/s1-install.test.mjs",
+            "lines": [
+              1,
+              40
+            ]
+          }
+        ],
+        "facts": [
+          "F5",
+          "F16"
+        ],
+        "decisions": [
+          "D3"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "path": "test/agents.test.mjs",
+          "name": "S3: runner.md frontmatter has omitClaudeMd: true",
+          "scenario": "S3",
+          "asserts": [
+            0
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/agents.test.mjs test/s1-install.test.mjs"
+        }
+      ],
+      "model": "haiku",
+      "tier": "transcription",
+      "rung": "one line"
+    }
+  ],
+  "review_focus": [],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "W3: no fact shows how Claude Code reads omitClaudeMd from a plugin agent frontmatter; S3 checks the file only, so O2 (less injected context per runner call) shows only in the token data of a later live run."
+    },
+    {
+      "kind": "note",
+      "text": "W1: context-files and agent-file-retry move to level ultra to keep their refuter coverage; at ultra the ponytail reviewer and 3 final refuters also run in those tests."
+    }
+  ],
+  "approved": {
+    "at": "2026-12-07T00:27:24Z",
+    "sha256": "dbdb29b8e4ca487539f14a004d3202d9e906bec1a2bca747f553e938e101cc26",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

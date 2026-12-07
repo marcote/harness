@@ -1,0 +1,27 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "lean-agents",
+    "ref": "D3"
+  },
+  "evidence": [],
+  "files": [
+    "baseline/levels.json",
+    "test/s14-level.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/agent-files.test.mjs",
+    "test/context-files.test.mjs",
+    "test/agent-file-retry.test.mjs",
+    "test/readme-levels.test.mjs",
+    "README.md",
+    "agents/runner.md",
+    "test/agents.test.mjs"
+  ],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "lean-agents"
+  },
+  "id": "decision-1c0b7ca8"
+}
