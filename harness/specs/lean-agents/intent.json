@@ -1,0 +1,52 @@
+{
+  "dictation": "Make two agents of the run cheaper where the data says they buy nothing. First, at level full the item reviewer gets no refuter: the reviewer row of baseline/levels.json sets refuter 0 at full, and ultra keeps its refuters as they are, because no run at ultra gives data to judge them. Over 49 runs in this repo and find-great-value the refuter knocked down 3 of 80 judged Important findings, all three implementer concerns, and only one of them saved a fix round; it costs about 0.5% of the run. The README level table and the sentence that says a refuter works at full and ultra must say what the levels now do. Second, the runner agent gets omitClaudeMd: true in its frontmatter, so the project CLAUDE.md files stop reaching an agent whose prompt already holds the exact command it runs. The runner is about 16% of a run's cost over 892 calls, and each call writes about 7.9K tokens of injected context to the cache. Keep the refuter agent, its schema, the refute step in the run workflow and the refuted retro pattern: ultra still uses them, and a project can set refuter back to 1 in its levels.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - How a project gets the full refuter back: the dictation says \"a project can set refuter back to 1 in its levels\", but levels come only from the plugin's baseline/levels.json (lib/cmd/args-check.mjs:13, lib/cmd/args.mjs:91); a project has no levels file of its own. Options: (a) drop that clause: the way back is level ultra for a run, or a plugin change to baseline/levels.json; no project override is built; (b) build a project levels override (harness/levels.json merged over the baseline). Recommended: (a); an override is new machinery for a need no run has shown.\nQ2 - Which refuter cells change: (a) only reviewer.full goes from 1 to 0; grilling.ultra, reviewer.ultra, ponytail-reviewer.ultra and final-reviewer.ultra keep theirs; final-reviewer.full is already 0; (b) also the ultra cells. Recommended: (a); the dictation keeps ultra as it is.\nQ3 - The README: (a) the sentence at README.md:30-31 says a refuter works only at ultra, and the full row of the level table at README.md:157 says none in the refuters column; the run diagram \"review + refuters\" at README.md:107 stays, since ultra still has them; (b) also reword the diagram. Recommended: (a).\nQ4 - Which agents get omitClaudeMd: true: (a) only the runner, whose prompt holds the exact command; the implementer, reviewer, adjudicator, explorer and others keep the project CLAUDE.md, which holds conventions they apply; (b) also the refuter. Recommended: (a); the dictation names the runner only.\nQ5 - The refuted retro pattern in baseline/retro-patterns.json: at full it no longer sees refuted findings. (a) keep it unchanged for ultra runs; (b) remove it. Recommended: (a); the dictation keeps it.\n",
+          "answer": "Q1: (a). Q2: (a). Q3: (a). Q4: (a). Q5: (a).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "Approve the spec (goal mode auto approval).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Gate 2",
+          "answer": "Approve the plan (goal mode auto approval).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Stop final: review",
+          "answer": "apruebo\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger lean-agents-202612070027/final"
+  ],
+  "origin": {
+    "by": "final reviewer",
+    "run": "lean-agents-202612070027",
+    "item": "final"
+  },
+  "kind": "concern",
+  "text": "cannot verify: O2 (less injected context per runner call): the diff only adds omitClaudeMd: true to agents/runner.md:7; whether Claude Code honors that key in a plugin agent frontmatter shows only in the token data of a later live run.",
+  "files": [
+    "baseline/levels.json",
+    "test/s14-level.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/agent-files.test.mjs",
+    "test/context-files.test.mjs",
+    "test/agent-file-retry.test.mjs",
+    "test/readme-levels.test.mjs",
+    "README.md",
+    "agents/runner.md",
+    "test/agents.test.mjs"
+  ],
+  "id": "concern-e450ec0a"
+}
