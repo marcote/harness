@@ -99,7 +99,8 @@ test('check reports fence, red at base, line counts and comment debt; audit fail
   mkdirSync(join(root, 'harness/memory'), { recursive: true });
   chmodSync(join(root, 'harness/memory'), 0o500);
   assert.notEqual(run('check', 'r1', 'W1', '--base', base).status, 0);
-  assert.deepEqual(JSON.parse(readFileSync(join(root, '.harness/runs/r1/W1.check.json'), 'utf8')).debt, []);
+  const failed = JSON.parse(readFileSync(join(root, '.harness/runs/r1/W1.check.json'), 'utf8'));
+  assert.deepEqual([failed.debt, failed.debt_closed], [[], []]);
   chmodSync(join(root, 'harness/memory'), 0o700);
 
   // R33: a file outside the fence is a finding, exit 1.

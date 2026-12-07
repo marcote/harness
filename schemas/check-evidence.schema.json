@@ -101,6 +101,13 @@
         "minLength": 1
       }
     },
+    "debt_closed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "diff_path": {
       "type": "string",
       "minLength": 1
