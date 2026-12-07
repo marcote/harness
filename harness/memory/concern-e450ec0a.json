@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger lean-agents-202612070027/final"
   ],
@@ -23,5 +23,6 @@
     "agents/runner.md",
     "test/agents.test.mjs"
   ],
-  "id": "concern-e450ec0a"
+  "id": "concern-e450ec0a",
+  "reason": "Verified with live token data: in runner-only resume sessions (1 runner call per phase), a runner call on 0.5.16 (run backlog-cleanup-202612070059, session 2) writes ~3.8K cache and reads ~6.9K, against ~9.7K written and ~12.9K read per call in lean-agents-202612070027, tokens-all-workflows-202612062204 and test-ratio-signal-202612062240. Claude Code honors omitClaudeMd in the plugin runner frontmatter; context per runner call fell from ~22.6K to ~10.7K tokens."
 }
