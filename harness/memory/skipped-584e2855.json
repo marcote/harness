@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger auto-goal-202610232351/W4"
   ],
@@ -18,5 +18,6 @@
     "skills/run/SKILL.md",
     "test/agents.test.mjs"
   ],
-  "id": "skipped-584e2855"
+  "id": "skipped-584e2855",
+  "reason": "Restored in 5d9307b (run backlog-cleanup-202612070059 W1): test/goal-review.test.mjs asserts again the final ledger stop {class: 'review', why: 'goal mode: the final gate approves or reverts the run before harness finish'}, and in both goal-review tests that harness finish r1 exits 0 and the trunk head equals finish.out.head. Nothing left out."
 }
