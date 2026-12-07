@@ -1,0 +1,18 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger backlog-cleanup-202612070059/W2"
+  ],
+  "origin": {
+    "by": "W2 review",
+    "run": "backlog-cleanup-202612070059",
+    "item": "W2"
+  },
+  "kind": "minor",
+  "text": "test/check-debt.test.mjs:49 The review focus for W2 names four edge cases: a removed content line starting with '--' is not a file header, a deleted file hashes with its old path, a removed continuation line never joins an added ponytail comment, and an id both removed and added is not closed. Only the last is covered, by S2. The other three have no test. S3 deletes a comment but not the file. The code in lib/cmd/check.mjs lines 175-215 handles all three correctly.",
+  "files": [
+    "test/check-debt.test.mjs"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-2e419924"
+}

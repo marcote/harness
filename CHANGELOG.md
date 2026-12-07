@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.17 (2026-12-07)
+
+Two backlog fixes. 318 tests.
+
+### Fixed
+
+- `harness check` closes the open debt entry of a `ponytail:` comment that the item diff removes, unless the same
+  diff adds that comment back (a moved comment keeps its entry). The reason names the item and head, and
+  `<item>.check.json` lists the closed ids in `debt_closed`. A reworded comment now ends with the old entry closed
+  and the new one open, instead of two open entries. Not covered: an entry filed by an older parser, and a comment
+  extended only by a new continuation line.
+- Test assertions cut only to fit `tests.max_test_ratio` are back: the goal-mode review stop (stop why text, finish
+  exit, trunk head), the `FIXWAVE:final` ref in retro.json and the s6 summary stop classes.
+
 ## 0.5.16 (2026-12-07)
 
 Found in the second ablation pass (49 runs in harness and find-great-value): the item refuter knocked down 3 of 80

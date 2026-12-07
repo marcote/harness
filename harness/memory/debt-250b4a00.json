@@ -1,0 +1,19 @@
+{
+  "status": "open",
+  "id": "debt-250b4a00",
+  "kind": "debt",
+  "text": "an entry filed by an older parser has another id and stays open. Upgrade: match by file and text prefix.",
+  "files": [
+    "lib/cmd/check.mjs"
+  ],
+  "evidence": [
+    "lib/cmd/check.mjs:163",
+    "W2 at 79f13d594013a2c8991dc457eae5524c825a7782"
+  ],
+  "origin": {
+    "by": "harness check",
+    "run": "backlog-cleanup-202612070059",
+    "item": "W2"
+  },
+  "add_when": "match by file and text prefix."
+}

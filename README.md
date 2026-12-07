@@ -147,6 +147,55 @@ What the plan does not pin, like an error format or a test convention two items 
 review catches. That is the price of parallelism. `run.max_parallel: 1` in the constitution lowers it: each item
 then starts from the code the earlier ones merged.
 
+### Why the presets have to earn their place
+
+[Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442) (December 2026) argues
+that the decisions a harness fixes before the task (prescribed workflows, fixed timeouts, threshold compaction,
+large tool sets and prompts) help weaker models but cost frontier models more than they save. Its one-tool harness
+beats each model's first-party harness in all 11 settings it tests, by 5.1 points on average at 49% lower cost.
+harness presets more than most, so it answers this way:
+
+- **It pins what to build, not how to run.** The decisions fixed in advance are yours: the spec, and the plan's
+  files, interfaces and checks. Inside an item the implementer has a shell in its worktree; harness sets no
+  timeout, no compaction threshold and no tool budget.
+- **The process steps are presets too.** The implementer prompt prescribes the ponytail ladder and red-before-green
+  tests, and a run adds grilling rounds, reviewers and fix rounds. Freehand's point applies to them, so each one is
+  a hypothesis that the ledgers and token data of past runs test.
+- **A preset that makes the work worse goes.** `tests.max_test_ratio` made implementers cut real assertions to fit
+  a number: since 0.5.15 it is only measured, and 0.5.17 put the cut assertions back. The item refuter at `full`
+  knocked down 3 of 80 judged Important findings: since 0.5.16 it runs only at `ultra`.
+- **Injected context is a cost.** Freehand measures the static prefix of Claude Code, Gemini CLI and Codex at
+  8.5K to 15.1K tokens. The runner, whose prompt already holds the exact command it runs, stopped loading the
+  project CLAUDE.md in 0.5.16, and its tokens per call fell from about 22.6K to 10.7K.
+- **The meter comes first.** `harness tokens` counts every launch of a run by role, phase and item, so a piece
+  of the harness is removed on data, not on taste.
+
+Freehand's main claim is still untested here: the same approved spec built by one strong model with a shell and
+no run process. That is the ablation to run before adding another preset.
+
+### Elephants and goldfish
+
+The [Elephant-Goldfish Model](https://egm.dev/) splits plan writing in two: an elephant drafts the plan with the
+whole conversation, and goldfish, fresh reviewers that never saw it, read only the written plan and report what is
+missing or unclear. You then decide what to change. Its review loop repeats until 2 rounds in a row find no serious
+problem, or stops at 5 rounds and asks you. harness is built on the same split, and takes it past the plan:
+
+- **Every reader after you is a goldfish.** The challenger reads the idea, the fidelity judge reads each requirement
+  against its source, the coverage critic reads each sentence no requirement cites, the planner reads only the spec,
+  and each reviewer reads only the item and its diff. None of them saw your conversation.
+- **The planner is the goldfish of the spec.** It writes the plan from `spec.json` alone, so a decision the spec left
+  out comes back as a plan flag of kind `gap`, and gate 2 asks you to decide it.
+- **The checks are narrower, and mechanical where they can be.** Lint, fidelity and coverage ask whether each
+  requirement traces to your words and whether each sentence you said landed somewhere. They do not judge style or
+  clarity, which the egm reviewers do.
+- **The loop has a breaker too.** A fix loop that does not shrink its open findings for 2 rounds, or reaches its last
+  round, goes to an adjudicator instead of going on.
+- **The goldfish keep reading after the plan.** egm stops at an approved document and reports drift later. harness
+  implements it, and fresh reviewers check each item diff and the whole branch against the spec before the trunk moves.
+
+The price is the one egm names: a review is feedback, not proof. A gap no reader can see from the spec, the code or
+your words reaches the run.
+
 ## Levels
 
 Pick a level per repo in the constitution, or per command (`/harness:run stats lite`).
@@ -204,7 +253,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.5.16. Validated by 44 live runs and 4 review rounds, with 312 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.17. Validated by 45 live runs and 4 review rounds, with 318 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Each fix lands with a failing test first. Ideas not built yet wait in `harness/memory/` as `later` entries with their
 "add when" condition.

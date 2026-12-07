@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "evidence": [
+    "ledger backlog-cleanup-202612070059/final"
+  ],
+  "origin": {
+    "by": "final reviewer",
+    "run": "backlog-cleanup-202612070059",
+    "item": "final"
+  },
+  "kind": "concern",
+  "text": "cannot verify: R3/R4: the ERROR:args-check retro.json assert was not restored (W1 notes say an args-check failure now carries an error_id ref, covered via the summary text in test/s5-run.test.mjs S4) and the s7 irreversible summary assert was already present at test/s7-stop.test.mjs:27. The controller should check that the harness memory close reasons of skipped-584e2855 and skipped-6d1cc564 name the W1 commit 5d9307b and both of these with why, after delivery (D3).",
+  "files": [
+    "test/goal-review.test.mjs",
+    "test/s5-run.test.mjs",
+    "test/s6-breaker.test.mjs",
+    "test/check-debt.test.mjs",
+    "lib/cmd/check.mjs",
+    "schemas/check-evidence.schema.json",
+    "test/s13-backlog.test.mjs"
+  ],
+  "id": "concern-11a8b231",
+  "reason": "Checked after delivery: the close reasons of skipped-584e2855 and skipped-6d1cc564 (commit 599138a) name the W1 commit 5d9307b, the ERROR:args-check assert not restored with why (args-check now leaves an E-<8 hex> error id in retro.json), and the s7 irreversible assert as already present."
+}

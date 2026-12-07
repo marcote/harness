@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger wire-agent-files-202610122104/W2"
   ],
@@ -21,5 +21,6 @@
     "test/run-error.test.mjs",
     "test/summary.test.mjs"
   ],
-  "id": "skipped-6d1cc564"
+  "id": "skipped-6d1cc564",
+  "reason": "Restored in 5d9307b (run backlog-cleanup-202612070059 W1): test/s5-run.test.mjs asserts again retro.json error FIXWAVE:final; test/s6-breaker.test.mjs asserts again the harness summary stop class lines 'broken_plan at W2' and 'permission at W2' (the broken_plan why now cites finding id W2-r2-1, not W2-F1, since finding ids changed). Not restored: ERROR:args-check in retro.json, because behavior changed: an args-check failure now leaves an errors.jsonl id E-<8 hex> in retro.json, which the S4 test checks through the summary text. Already present: the s7 'stop class irreversible at W3' summary assert (test/s7-stop.test.mjs:27)."
 }
