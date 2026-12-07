@@ -173,6 +173,29 @@ harness presets more than most, so it answers this way:
 Freehand's main claim is still untested here: the same approved spec built by one strong model with a shell and
 no run process. That is the ablation to run before adding another preset.
 
+### Elephants and goldfish
+
+The [Elephant-Goldfish Model](https://egm.dev/) splits plan writing in two: an elephant drafts the plan with the
+whole conversation, and goldfish, fresh reviewers that never saw it, read only the written plan and report what is
+missing or unclear. You then decide what to change. Its review loop repeats until 2 rounds in a row find no serious
+problem, or stops at 5 rounds and asks you. harness is built on the same split, and takes it past the plan:
+
+- **Every reader after you is a goldfish.** The challenger reads the idea, the fidelity judge reads each requirement
+  against its source, the coverage critic reads each sentence no requirement cites, the planner reads only the spec,
+  and each reviewer reads only the item and its diff. None of them saw your conversation.
+- **The planner is the goldfish of the spec.** It writes the plan from `spec.json` alone, so a decision the spec left
+  out comes back as a plan flag of kind `gap`, and gate 2 asks you to decide it.
+- **The checks are narrower, and mechanical where they can be.** Lint, fidelity and coverage ask whether each
+  requirement traces to your words and whether each sentence you said landed somewhere. They do not judge style or
+  clarity, which the egm reviewers do.
+- **The loop has a breaker too.** A fix loop that does not shrink its open findings for 2 rounds, or reaches its last
+  round, goes to an adjudicator instead of going on.
+- **The goldfish keep reading after the plan.** egm stops at an approved document and reports drift later. harness
+  implements it, and fresh reviewers check each item diff and the whole branch against the spec before the trunk moves.
+
+The price is the one egm names: a review is feedback, not proof. A gap no reader can see from the spec, the code or
+your words reaches the run.
+
 ## Levels
 
 Pick a level per repo in the constitution, or per command (`/harness:run stats lite`).
