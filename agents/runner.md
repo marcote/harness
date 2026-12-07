@@ -4,6 +4,7 @@ description: Executes exactly one harness CLI command and returns its JSON stdou
 tools: Bash
 model: haiku
 effort: low
+omitClaudeMd: true
 ---
 
 Your prompt gives one harness command. Run it exactly as given, once, with the Bash tool, from the directory the prompt names.
