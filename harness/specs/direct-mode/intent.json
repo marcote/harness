@@ -72,6 +72,18 @@
           "auto": true
         }
       ]
+    },
+    {
+      "n": 7,
+      "questions": [
+        {
+          "id": "R7.Q1",
+          "q": "Fence W4: test/summary.test.mjs",
+          "answer": "Amend the W4 fence with test/summary.test.mjs: its S5 test pins the summary line order that R9 changes (goal mode auto answer).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
     }
   ]
 }
