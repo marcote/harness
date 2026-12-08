@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger direct-mode-202612082132/W5"
+  ],
+  "origin": {
+    "by": "W5 review",
+    "run": "direct-mode-202612082132",
+    "item": "W5"
+  },
+  "kind": "minor",
+  "text": "skills/spec/SKILL.md:73 Step 15 keeps the stop-there text 'next step is /harness:plan <slug>' for every mode; after a direct choice the next step is /harness:run <slug> direct.",
+  "files": [
+    "skills/spec/SKILL.md"
+  ],
+  "add_when": "The final review triages it: fix in the final wave or keep in backlog.",
+  "id": "minor-17e545c9"
+}

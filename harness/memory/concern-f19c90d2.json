@@ -1,0 +1,21 @@
+{
+  "status": "open",
+  "evidence": [
+    "ledger direct-mode-202612082132/W4"
+  ],
+  "origin": {
+    "by": "W4 implementer",
+    "run": "direct-mode-202612082132",
+    "item": "W4"
+  },
+  "kind": "concern",
+  "text": "Item W4 is committed (c2df85c) and its own tests pass (direct-tokens, s5-run, tokens-launches, s12-retro: 45 pass). The check also names test/summary.test.mjs, which fails: its S5 test asserts line 2 of the summary is 'trunk main at cafe123', but the item requires 'mode: <mode>' right after the merged line, so mode now sits at line 2 and trunk at line 3. test/summary.test.mjs is not in item.files.modify. Fix: add test/summary.test.mjs to the W4 modify list and change that test to expect out[2]='mode: planned', out[3]='trunk main at cafe123' and out.slice(4) for the rest.",
+  "files": [
+    "test/direct-tokens.test.mjs",
+    "lib/cmd/tokens.mjs",
+    "lib/cmd/summary.mjs",
+    "schemas/lesson.schema.json",
+    "test/s5-run.test.mjs"
+  ],
+  "id": "concern-f19c90d2"
+}
