@@ -102,6 +102,13 @@ test('S2: harness fence refuses auto amendments for harness/specs/s/plan.json an
   assert.deepEqual([again.code, again.out.code, ...snap()], [1, 'FENCE_EMPTY', ...mid]);
   assert.equal(f.cli('fence', 'r1', 'W2', '--add', '.env', '--by', 'U.Q1').code, 0);
 });
+test('S6: harness fence on a direct plan exits 1 and leaves plan.json unchanged', () => {
+  const f = fixture();
+  put(f.planFile, JSON.stringify({ ...JSON.parse(get(f.planFile, 'utf8')), mode: 'direct' }));
+  const before = [f.planFile, f.stateFile].map((p) => get(p, 'utf8'));
+  const r = f.cli('fence', 'r1', 'W1', '--add', 'lib/b.mjs', '--by', 'R1.Q1');
+  assert.deepEqual([r.code, r.out.code, get(f.planFile, 'utf8'), get(f.stateFile, 'utf8')], [1, 'FENCE_DIRECT', ...before]);
+});
 test('an auto fence amendment refuses .harness/, idea/, ./harness/, .env.local, .pem, .key, SECRET and credential names with FENCE_PATH and accepts test/env.test.mjs', () => {
   const f = fixture();
   autoIntent(f);
