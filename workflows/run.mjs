@@ -7,9 +7,9 @@ export const meta = {
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
 // R1, R2: the caller passes the small args harness args run prints: run, root, level (R115), goal_mode, max_parallel, the levels
 // slice of the level, the spec id, the base, items {id, depends_on, model, tier}, the ids already merged, and prior
-// {item, stop?, resolution?}. D1, R3: the spec text of each agent is in its context file under .harness/runs/<run>/context/,
+// {item, stop?, resolution?}, and the build mode (R8: direct or planned). D1, R3: the spec text of each agent is in its context file under .harness/runs/<run>/context/,
 // which harness args run writes on each start and resume and the agent reads by path.
-const { run, root = '.', spec: specId, base: planBase, items = [], levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false, session = 1 } = args;
+const { run, root = '.', spec: specId, base: planBase, items = [], levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false, session = 1, mode: buildMode = 'planned' } = args;
 let seq = 0;
 const spec = `harness/${specId}`;
 
@@ -45,6 +45,7 @@ const fingerprint = (a) => Object.fromEntries(Object.entries({
   items: a.items ?? [],
   max_parallel: a.max_parallel ?? 4,
   levels: Object.fromEntries(Object.entries(a.levels ?? {}).filter(([, v]) => v?.[level] != null).map(([k, v]) => [k, v[level]])),
+  mode: a.mode ?? 'planned',
 }).map(([k, v]) => [k, fnv(canon(v))]));
 const UP = { haiku: 'sonnet', sonnet: 'opus', opus: 'opus' };
 const lv = (role) => levels[role]?.[level] ?? {};
@@ -175,6 +176,8 @@ async function refute(id, round, findings, files, n, ctx, label) {
 async function assess(item, wt, round, impls, previous) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   if (c.exit) return ['check.json'];
+  // R6, D3: a direct W1 has no item review; the final review reads the same whole diff right after it merges.
+  if (buildMode === 'direct') return [];
   const since = previous && wt.reviewed;
   wt.reviewed = c.out.head;
   const ctx = { context: contextOf(item.id), worktree: wt.worktree, base: wt.base, head: c.out.head, impl: impls.map((n) => fileOf(item.id, n)), ...(since && { previous, since }) };
@@ -210,7 +213,10 @@ async function runItem(item) {
     return implement(item, wt, fileOf(item.id, name), extra, model);
   };
   // R2: each record and merge names the files of the item so far, 1 --round per round, the current round last.
-  const flags = (status, ...more) => ['--level', level, '--status', status, '--impl', impls.join(','), ...(wt.explorer ? ['--explore', 'explore.json'] : []), ...rounds.flatMap((r) => ['--round', r.join(',')]), ...more];
+  // R6: an empty current round (a direct item whose check passed) names no --round at all: an empty argument is UNSAFE, and an
+  // earlier round would become the current one. Its check and merge files carry no Minor finding or note, so nothing is lost.
+  const roundFlags = () => (rounds.at(-1)?.length ? rounds.flatMap((r) => ['--round', r.join(',')]) : []);
+  const flags = (status, ...more) => ['--level', level, '--status', status, '--impl', impls.join(','), ...(wt.explorer ? ['--explore', 'explore.json'] : []), ...roundFlags(), ...more];
   let res = await implementNext();
   if (res.status === 'NEEDS_CONTEXT' && !res.stop) {
     await askFile(`Find the context work item ${item.id} is missing: its implementer named it in the concerns of its file.`, { context: contextOf(item.id), worktree: wt.worktree, impl: fileOf(item.id, 'impl-0.json'), out: fileOf(item.id, 'explore.json') }, opts('explorer', `explore:${item.id}`, EXPLORE, item));
