@@ -100,9 +100,9 @@ test('an approved spec yields a plan that passes lint and shows waves', () => {
   assert.ok(r.out.failures.some((x) => x.rule === 'P4' && x.pointer === '/facts/0/blob'));
   writeFileSync(join(f.root, 'ref.txt'), 'one\n');
 
-  // Then 5: an item without a rung fails the schema at that item (the other rules wait for a valid shape).
+  // Then 5: a planned item without a rung fails P10 (the schema no longer requires it).
   f.mutate((p) => { delete p.items[1].rung; });
-  assert.deepEqual(f.hit('L1').map((x) => [x.pointer, x.message]), [['/items/1', 'missing required property rung']]);
+  assert.deepEqual(f.hit('P10').map((x) => [x.pointer, x.message]), [['/items/1/rung', 'W2 has no rung']]);
 
   // Then 6: an item that covers a later requirement fails P10.
   f.mutate((p) => { p.items[1].covers.push('R2'); });
