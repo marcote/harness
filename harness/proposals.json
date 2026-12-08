@@ -872,5 +872,53 @@
     "status": "rejected",
     "at": "2026-11-19T03:46:37.251Z",
     "reason": "Produced by the installed 0.5.9 binary, which still had the old skip during run merge-verify-always-202611190323. Part 2 is already delivered by merge-verify-always (7b29fdb removed the verify-skipped block and its tests); part 1 is the next release. User 2026-11-19: close what does not go."
+  },
+  {
+    "target": "harness",
+    "change": "Make the merge verify timer load-aware, and leave merge.verify_max_seconds at 90. Record os.loadavg()[0] and the CPU seconds (user+sys of the verify process tree) next to the wall-clock seconds. When the 1-minute load average is above 2x the core count at the end of verify, mark the run load-skewed. A load-skewed run that goes over the budget is re-run once after the load average drops below the core count. Only the re-run's result counts toward the verify-slow pattern. Separately, make the merge.lock wait time out later than the longest allowed verify, and have it report which holder (pid and age) it was waiting on.",
+    "evidence": [
+      "merge-direct-mode-202612082132-W1"
+    ],
+    "expected_effect": "An unrelated heavy process (here python3 -m datalake sync at about 500% CPU, load 25-29) no longer makes a healthy suite count as slow. A later merge also stops timing out on .harness/merge.lock because an earlier verify ran long under that load.",
+    "id": "verify-slow.1",
+    "status": "pending",
+    "at": "2026-12-08T23:31:05.100Z"
+  },
+  {
+    "target": "harness",
+    "change": "Compute the verify-seconds growth percent from verify CPU seconds (user+sys of the verify process tree), not from wall-clock seconds. Drop runs marked load-skewed (see the verify-slow proposal) from the mean of the last runs. Do not parallelize the suite. The earlier rejection shows npm test is node --test, which already runs test files in parallel.",
+    "evidence": [
+      "verify-seconds"
+    ],
+    "expected_effect": "A +8488 percent signal can no longer come from machine load alone. verify-seconds crosses its threshold only when the suite itself got slower.",
+    "id": "verify-seconds.2",
+    "status": "pending",
+    "at": "2026-12-08T23:31:05.181Z"
+  },
+  {
+    "target": "harness",
+    "change": "In harness plan, require every R-numbered requirement of the spec to map to at least one plan item, each with an acceptance check that names a test. Reject the plan when an R id has no item. At gate 2, list the R ids with no mapped test. Before approving a merge, the fidelity check compares each R id's acceptance check against the diff, and a run with an R id that has no check fails.",
+    "evidence": [
+      "R1",
+      "R9",
+      "R10",
+      "R11",
+      "R13"
+    ],
+    "expected_effect": "Requirements such as R1, R9, R10, R11 and R13 can no longer be dropped or reinterpreted between spec and merge without a failing check. Fidelity mismatches stop first appearing at the gate.",
+    "id": "fidelity-direct-mode.1",
+    "status": "pending",
+    "at": "2026-12-08T23:31:05.267Z"
+  },
+  {
+    "target": "harness",
+    "change": "When a gate correction cites requirement ids (here R11 and R14), the rerun of the planner takes the cited requirement text verbatim as hard input. After the rerun, the harness checks that each cited R id has a plan item with an acceptance check. For R11, that is /harness:run <slug> direct running harness plan direct each time, then the run as today. For R14, that is the mode answer, or the mode word of the call, being appended each time.",
+    "evidence": [
+      "gate-direct-mode-202612082132-1"
+    ],
+    "expected_effect": "A gate correction that cites R11 and R14 no longer comes back with the planner output still missing the plan-direct step and the appended mode answer. The planner is not accepted until both are covered.",
+    "id": "gate-direct-mode-202612082132-1.1",
+    "status": "pending",
+    "at": "2026-12-08T23:31:05.335Z"
   }
 ]
