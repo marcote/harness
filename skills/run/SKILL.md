@@ -2,7 +2,7 @@
 name: run
 description: Runs an approved plan with the harness run workflow, then records rulings, renders the report and starts the proposer when the retro asks for it.
 disable-model-invocation: true
-argument-hint: "<slug> [lite|full|ultra]"
+argument-hint: "<slug> [direct|planned] [lite|full|ultra]"
 ---
 
 Run one approved plan. Run `harness` below as the bare command `harness` (the plugin's `bin/` is on PATH), from the project root. Each command prints 1 JSON object. Chat with the user in their language.
@@ -13,7 +13,7 @@ Read a JSON file with the Read tool and compare its values yourself. A lookup th
 
 ## Before the workflow
 
-1. Arguments: `$ARGUMENTS`. The first word that is not `lite`, `full` or `ultra` is the slug; when it is missing, list the dirs in `harness/specs/` that have a `plan.json` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. The spec dir is `harness/specs/<slug>`.
+1. Arguments: `$ARGUMENTS`. The first word that is not `lite`, `full`, `ultra`, `direct` or `planned` is the slug; when it is missing, list the dirs in `harness/specs/` that have a `plan.json` and ask which one. A word `lite`, `full` or `ultra` is the level of this call; else the level is the constitution `level`. A word `direct` or `planned` is the mode of this call. With no mode word, the first question asks the user direct or planned, a real question with no auto answer, recommending planned when `<dir>/plan.json` exists with `approved` set and direct otherwise; keep the reply as the mode. The spec dir is `harness/specs/<slug>`. Each time, once the spec dir exists, write the reply or the mode word verbatim with the Write tool to a file under `.harness/tmp/` and run `harness intent append <dir> --phase plan --q "Build mode" --answer-file <file>`, without `--auto`; its returned id is the Build mode id. With the mode direct, before step 2, run `harness plan direct <dir> --by <Build mode id>` each time, then go on as today; on exit 1, take the spec handoff of step 2. An unfinished planned run of that spec meets the changed-plan rule of step 4.
 2. When `<dir>/plan.json` does not exist, list the slugs that have one and ask which one. When `<dir>/delivered.json` exists, the spec was already delivered: tell the user (a change is a new `/harness:spec`) and stop. Run `harness gate check spec <dir>` and `harness gate check plan <dir>`. On exit 1, show the error and hand off by its `code`: `UNAPPROVED` or `CHANGED` on the spec: read `${CLAUDE_PLUGIN_ROOT}/skills/spec/SKILL.md` and follow it with arguments `<slug>`, plus the level word of this call when it had one; on the plan, or `SPEC_CHANGED`: read `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md` and follow it with arguments `<slug>`, plus the level word of this call when it had one.
 3. The worktrees branch from the trunk head, so the approved files must be on the trunk. Check out `branching.trunk` of the constitution. When `git status --porcelain -- harness` shows changes, commit them with message `harness: approve <slug>`. When `git status --porcelain -- . ':!.harness'` shows other uncommitted files, ask the user to commit or stash them and stop.
 4. Resume or new run. A run dir of this slug is `.harness/runs/<slug>-<12 digits>` (the `YYYYMMDDHHmm` run id); `<slug>-v2-...` belongs to another slug. A run of this slug did not finish when such a dir exists and the branch `harness/<slug>` still exists (`harness finish` deletes it).

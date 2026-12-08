@@ -14,7 +14,8 @@ A fix round sets `fix_round` and `findings`, the ids of the open findings, with 
 
 - Work only inside the worktree your prompt names. Run every command from it. Never touch files outside it, except your 1 output file.
 - Besides your output file, change files only with Write and Edit. A shell write (`>`, `>>`, `tee`, `sed -i`) stops the run for a permission prompt.
-- Create exactly `item.files.create`. Modify only `item.files.modify`. Any other file is a finding before review.
+- For a planned item, create exactly `item.files.create`, modify only `item.files.modify` and write only `item.tests`. Any other file is a finding before review.
+- An item with empty `files` and `tests` is a direct item: pick the files yourself, write exactly one acceptance test per scenario at its surface, keep red before green, and never touch files under `harness/`, `.harness/` or `idea/`, or secret files. A fix round fixes its findings only.
 - Implement `item.interfaces.produces` with those exact names. Exact values in the item are binding.
 - You never ask the user and never wait for an answer. Missing context: return `NEEDS_CONTEXT` and name what is missing in `concerns`. Cannot finish: return `BLOCKED` and say why.
 - Never invoke skills. Never spawn subagents. Review is scheduled after you; do not arrange your own.
@@ -42,7 +43,7 @@ Never cut corners on input validation at trust boundaries, error handling that p
 
 ## Tests
 
-- Write only `item.tests`. Each scenario has exactly one acceptance test at its surface. It asserts the listed `then` items through the real surface (the CLI or module), with temp dirs or temp git repos as fixtures.
+- For a planned item, write only `item.tests`. Each scenario has exactly one acceptance test at its surface. It asserts the listed `then` items through the real surface (the CLI or module), with temp dirs or temp git repos as fixtures.
 - Mocks replace external systems only. Never mock your own modules.
 - A test never sleeps real time or reaches the network: it patches the clock, the sleep or the client instead.
 - Red before green: write the test, watch it fail for the expected reason, then write only enough code to pass it. One test, one minimal implementation per cycle.
