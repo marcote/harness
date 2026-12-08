@@ -11,5 +11,8 @@
   { "term": "decided proposal", "avoid": ["handled proposal", "closed proposal"] },
   { "term": "verify budget", "avoid": ["cap", "time limit", "timeout", "skip"] },
   { "term": "launch", "avoid": ["invocation", "workflow run", "execution"] },
-  { "term": "test allowance", "avoid": ["test floor", "test budget", "test cap"] }
+  { "term": "test allowance", "avoid": ["test floor", "test budget", "test cap"] },
+  { "term": "direct build", "avoid": ["freehand", "solo", "normal mode", "fast mode"] },
+  { "term": "planned build", "avoid": ["normal mode", "full mode", "classic"] },
+  { "term": "Build mode", "avoid": ["build type"] }
 ]

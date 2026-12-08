@@ -1,0 +1,592 @@
+{
+  "id": "direct-mode",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "Add a direct build mode next to the planned build: after gate 1, one opus implementer builds the whole approved spec, then check, the final review with its fix, the final gate and finish run as today.",
+    "source": {
+      "quote": "Add a direct build mode next to the current planned build."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "An approved spec can be built with no planner and no per-item review, by one implementer and the final review.",
+      "source": {
+        "quote": "In direct mode a run has no planner and no plan items: after gate 1, one implementer on opus builds the whole approved spec in one worktree, then harness check runs, then the final review with its fix, then the final gate, then finish."
+      }
+    },
+    {
+      "id": "O2",
+      "text": "The token data of each run names its mode, so direct and planned runs of the next specs can be compared.",
+      "source": {
+        "quote": "The token data of a run says which mode it ran, so harness tokens can compare direct and planned runs of the next specs."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run workflow runs each plan item through begin, implement, assess (harness check, then the item reviewer, the ponytail reviewer when its level row has a model, and the refuter), merge with a fix loop and breaker, then the final phase.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        175,
+        196
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F2",
+      "claim": "harness args run builds the run args from plan.json (spec, base, items {id, depends_on, model, tier}, max_parallel, levels) and keeps goal_mode in the run dir as goal.json so a resume stays in goal mode.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        22,
+        50
+      ],
+      "blob": "f82ed2adbb02676589d470f2f706b2e6d1b9baf3"
+    },
+    {
+      "id": "F3",
+      "claim": "args-check fingerprints spec, base, items, max_parallel and the levels slice; contexts() builds each item's context file from its covers, scenarios and context ids, and the final context fences every item path.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        39,
+        104
+      ],
+      "blob": "20b2566732c9769fec811b42afa92be36e20e0fb"
+    },
+    {
+      "id": "F4",
+      "claim": "harness check allows the files of fence(items) (files.create, files.modify and test paths) and reports every other changed file as fence_outside, a finding.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        69,
+        72
+      ],
+      "blob": "aa3b2cab44dd7626a2853d416c880b295b163d54"
+    },
+    {
+      "id": "F5",
+      "claim": "harness fence refuses files under harness/, .harness/ or idea/ and secret files (FENCE_PATH), and caps auto amendments at 3 files per item.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        12,
+        51
+      ],
+      "blob": "483bb394bfd9d701070fee05b5a31cb4a06f5923"
+    },
+    {
+      "id": "F6",
+      "claim": "Spec step 15 hands off to the plan skill with no extra question after gate 1.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        73,
+        73
+      ],
+      "blob": "b0e628fd3c210c3107113227e6f9436b956286db"
+    },
+    {
+      "id": "F7",
+      "claim": "Goal mode overrides the spec, plan and run skills with recommended answers and adds the word goal to harness args run.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        1,
+        31
+      ],
+      "blob": "44b5d0855ba4a7d58c7aa63cc8a31ea2e89cd8ee"
+    },
+    {
+      "id": "F8",
+      "claim": "The implementer creates exactly item.files.create, modifies only item.files.modify and writes only item.tests.",
+      "file": "agents/implementer.md",
+      "lines": [
+        14,
+        40
+      ],
+      "blob": "709c4b5bb87d4b471c0985c419aa56bbfee8c71b"
+    },
+    {
+      "id": "F9",
+      "claim": "harness tokens sums the workflow transcripts by role, phase and item into tokens.json and appends a tokens lesson; the planner runs in the session, outside these transcripts.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        1,
+        45
+      ],
+      "blob": "a7235b3755f22f503ae79defcddaf8f7b68959e8"
+    },
+    {
+      "id": "F10",
+      "claim": "plan.schema.json requires spec, base, level, items and approved, and each item requires id, deliverable, covers, files, context, interfaces, tests, checks, model, tier and rung.",
+      "file": "schemas/plan.schema.json",
+      "blob": "18941e0daf81d5a4c9ee2ea29bf4b52734442ee5"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "A direct run is a generated plan: harness plan direct <dir> writes plan.json with mode direct and a single item W1, and the run workflow, args, args-check, ledger, resume, check, merge, final phase and finish run on it as today.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D2",
+      "text": "The two build modes are named direct and planned.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D3",
+      "text": "W1 has no item reviewer, ponytail reviewer or refuter: the final review reads the same whole diff right after it merges.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    },
+    {
+      "id": "D4",
+      "text": "The levels lite, full and ultra apply as today to every role a direct run still has; they pick nothing new for direct.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "id": "D5",
+      "text": "The spec, its gates, the worktrees, check, the ledger, debt and memory entries, the stop classes and resume stay as they are in a direct run.",
+      "source": {
+        "quote": "The spec, its gates, the worktrees, check, the ledger, debt and memory entries, the stop classes and resume stay as they are."
+      }
+    },
+    {
+      "id": "D6",
+      "text": "direct is a word of the /harness:goal and /harness:run calls, like goal, so one spec can be built either way.",
+      "source": {
+        "quote": "Direct is a word like goal: /harness:goal <dictation> direct runs spec in goal mode and builds direct, and /harness:run <slug> direct builds an approved spec direct."
+      }
+    },
+    {
+      "id": "D7",
+      "text": "With no mode word, the mode question comes first, so in goal mode the final gate stays the only stop after the spec starts.",
+      "source": {
+        "quote": "in goal mode that question comes before the spec, so the one stop at the final gate stays the only stop after it."
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness plan direct"
+    },
+    {
+      "id": "U2",
+      "name": "harness check"
+    },
+    {
+      "id": "U3",
+      "name": "harness args run"
+    },
+    {
+      "id": "U4",
+      "name": "run workflow (workflows/run.mjs)"
+    },
+    {
+      "id": "U5",
+      "name": "skills (goal, run, spec, direct) and agents/implementer.md"
+    },
+    {
+      "id": "U6",
+      "name": "harness tokens and harness summary"
+    },
+    {
+      "id": "U7",
+      "name": "harness fence"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "plan",
+      "text": "harness plan direct <dir> writes <dir>/plan.json with mode direct and a single item W1, already approved with approved.by the round id of the Build mode answer and the sha256 harness approve writes, so harness gate check plan passes; it runs no planner, no harness lint plan and no harness tokens estimate, and it replaces an existing plan.json.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "plan",
+      "text": "W1 holds the spec goal as deliverable, every must requirement in covers, every scenario, every decision and outcome in context, empty files and tests, the constitution test command as its check, model opus and tier integration.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "schemas",
+      "text": "plan.schema.json accepts a plan with mode direct whose item has empty files, tests and interfaces and no planner-only values.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "check",
+      "text": "With plan.mode direct, harness check counts every changed file as inside the fence, at item and at final check, except files under harness/, .harness/ or idea/ and secret files, which stay a fence finding.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "area": "fence",
+      "text": "harness fence refuses to amend a direct plan with exit 1.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S6"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "area": "workflow",
+      "text": "In a direct run, the workflow runs W1 through begin, implement, harness check and merge with no item reviewer, ponytail reviewer or refuter; a failed check goes to fix rounds and the breaker as today, and after the merge the final review, its fix wave, the goal-mode final gate and finish run as today.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "area": "agents",
+      "text": "agents/implementer.md tells the implementer of an item with empty files and tests to pick the files itself, write exactly one acceptance test per scenario at its surface and keep red before green; the item.files rules apply only to planned items.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "area": "args",
+      "text": "harness args run reads plan.mode, prints mode (direct or planned) in the run args and keeps it in the run dir so a resume keeps it; args-check fingerprints the mode.",
+      "source": {
+        "answer": "R2.Q1"
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1",
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R9",
+      "area": "tokens",
+      "text": "tokens.json and the tokens lesson of a run carry its mode, and harness summary prints the mode of the run.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S5"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R10",
+      "area": "skills",
+      "text": "After gate 1, /harness:goal <dictation> direct runs harness plan direct instead of the plan skill, then the run skill with the word direct; the rest of goal mode stays.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R11",
+      "area": "skills",
+      "text": "/harness:run <slug> direct runs harness plan direct, then the run as today; an unfinished planned run of that spec meets the changed-plan rule of run step 4.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R12",
+      "area": "skills",
+      "text": "A new skill /harness:direct <dictation> reads skills/goal/SKILL.md and follows it with <dictation> direct plus the level word of the call, and asks no mode question.",
+      "source": {
+        "quote": "Add also a command /harness:direct <dictation> that is the same as /harness:goal <dictation> direct."
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R13",
+      "area": "skills",
+      "text": "When /harness:goal or /harness:run is called with no mode word, its first question asks the user direct or planned, before the spec in goal mode; it is a real user question, never an auto answer; it recommends direct, except in /harness:run on a spec with an approved plan.json, where it recommends planned.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R14",
+      "area": "skills",
+      "text": "The mode answer, or the mode word of the call, is appended verbatim to intent.json with phase plan and q Build mode once the spec dir exists, without --auto.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O2"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R15",
+      "area": "skills",
+      "text": "Spec step 15 of an interactive /harness:spec asks the mode question with direct recommended: direct runs harness plan direct and hands off to the run skill with the word direct, planned hands off to the plan skill as today; in goal mode it asks nothing.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S7"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R16",
+      "area": "plan",
+      "text": "harness plan direct writes the trunk head as the plan base, and exits 1 with no write on a spec that harness gate check spec refuses.",
+      "source": {
+        "answer": "R3.Q1"
+      },
+      "scenarios": [
+        "S1",
+        "S8"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "harness plan direct writes an approved one-item plan",
+      "surface": "U1",
+      "given": [
+        "an approved spec with must requirements, scenarios and decisions",
+        "an intent.json with a Build mode answer"
+      ],
+      "when": "harness plan direct <dir> --by <that answer id> runs",
+      "then": [
+        "plan.json has mode direct and one item W1 that covers every must requirement and every scenario, with empty files and tests and model opus",
+        "plan.json validates against plan.schema.json",
+        "harness gate check plan <dir> exits 0",
+        "plan.json base is the trunk head"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "check on a direct item fences only the path limits",
+      "surface": "U2",
+      "given": [
+        "a direct plan",
+        "a W1 commit that changes lib/a.mjs, test/a.test.mjs and harness/x.json"
+      ],
+      "when": "harness check runs on W1",
+      "then": [
+        "fence_outside lists only harness/x.json",
+        "a change only to lib/a.mjs and test/a.test.mjs has no fence finding"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "a direct run has no item review",
+      "surface": "U4",
+      "given": [
+        "a direct plan and the workflow test fixture"
+      ],
+      "when": "the run workflow runs",
+      "then": [
+        "W1 runs implement, check and merge with no reviewer or refuter agent",
+        "the final review and finish run",
+        "in goal mode the run stops at the final gate"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "args run carries the mode across a resume",
+      "surface": "U3",
+      "given": [
+        "a direct plan"
+      ],
+      "when": "harness args run runs, then runs again for a resume",
+      "then": [
+        "both outputs have mode direct",
+        "args-check fails when the mode in the args differs from plan.json"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "tokens and summary name the mode",
+      "surface": "U6",
+      "given": [
+        "a finished direct run with transcripts"
+      ],
+      "when": "harness tokens and harness summary run",
+      "then": [
+        "tokens.json and the tokens lesson have mode direct",
+        "the summary has a mode line"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "fence refuses a direct plan",
+      "surface": "U7",
+      "given": [
+        "a direct plan"
+      ],
+      "when": "harness fence <run> W1 --add lib/b.mjs runs",
+      "then": [
+        "it exits 1 and plan.json is unchanged"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "skills offer and follow the mode",
+      "surface": "U5",
+      "given": [
+        "skills/goal, skills/run, skills/spec, skills/direct and agents/implementer.md"
+      ],
+      "when": "the skill text tests run",
+      "then": [
+        "goal and run ask the mode question when no mode word is given and append it as Build mode",
+        "spec step 15 asks the mode question",
+        "skills/direct/SKILL.md follows the goal skill with direct",
+        "implementer.md has the empty-fence paragraph"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "harness plan direct refuses an unapproved spec",
+      "surface": "U1",
+      "given": [
+        "a spec.json with approved null"
+      ],
+      "when": "harness plan direct <dir> --by <a Build mode answer id> runs",
+      "then": [
+        "it exits 1",
+        "no plan.json is written"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Counting the planner agent's tokens in tokens.json, for either mode.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Plan lint, the token estimate and gate 2 for a direct plan.",
+      "source": {
+        "answer": "R2.Q1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-12-08T21:20:17Z",
+    "sha256": "ff25586262159f10dcf51acd42e0bf3c0b362be30c836ac6b1890f869bba6e68",
+    "by": [
+      "R4.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Two Freehand ablations showed that once a spec is approved, one strong model building the whole spec alone matched or beat the planner plus per-item implementers, reviews and fix rounds, at 2 to 5 times fewer tokens and 2 to 5 times less time; the quality came from the spec."
+    }
+  ]
+}

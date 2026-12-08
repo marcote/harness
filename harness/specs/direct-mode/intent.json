@@ -1,0 +1,77 @@
+{
+  "dictation": "Add a direct build mode next to the current planned build. Two Freehand ablations showed that once a spec is approved, one strong model building the whole spec alone matched or beat the planner plus per-item implementers, reviews and fix rounds, at 2 to 5 times fewer tokens and 2 to 5 times less time; the quality came from the spec. In direct mode a run has no planner and no plan items: after gate 1, one implementer on opus builds the whole approved spec in one worktree, then harness check runs, then the final review with its fix, then the final gate, then finish. The spec, its gates, the worktrees, check, the ledger, debt and memory entries, the stop classes and resume stay as they are. Direct is a word like goal: /harness:goal <dictation> direct runs spec in goal mode and builds direct, and /harness:run <slug> direct builds an approved spec direct. Add also a command /harness:direct <dictation> that is the same as /harness:goal <dictation> direct. When /harness:goal or /harness:run is called without a mode word, the skill asks the user which mode, direct or planned, before it starts; in goal mode that question comes before the spec, so the one stop at the final gate stays the only stop after it. The token data of a run says which mode it ran, so harness tokens can compare direct and planned runs of the next specs.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "**Q1 - Mechanism**: How does a direct run get its one work item: (a) a new CLI command `harness plan direct <dir>` writes plan.json from the approved spec with `mode: \"direct\"` and a single item W1, and the run workflow, args, args-check, ledger, resume, check, merge, final phase and finish run on it as today; or (b) a separate branch in workflows/run.mjs that runs with no plan.json?\n\nRecommended: (a). Every run piece keys on plan.json (args-check fingerprints its items, begin fences from it, contexts are built per item), so a generated 1-item plan reuses all of it with the smallest change.\n\n**Q2 - Names**: What are the two build modes called, and which words to avoid?\n\nRecommended: `direct` and `planned`. Avoid \"freehand\", \"solo\", \"normal mode\" and \"fast mode\" (fast mode is a Claude Code feature).\n\n**Q3 - /harness:direct**: What does the /harness:direct command do?\n\nRecommended: a skill that reads skills/goal/SKILL.md and follows it with arguments `<dictation> direct` plus the level word of the call; it asks no mode question, since its name is the mode.\n\n**Q4 - Mode question**: When /harness:goal or /harness:run is called with no mode word, where is the question asked, which option is recommended, and how is it recorded?\n\nRecommended: it is the first question of the skill, before spec in goal mode and before step 2 in run. It is a real user question, never an auto answer, even in goal mode. It recommends direct, except in /harness:run when the spec already has an approved plan.json, where it recommends planned. The reply is appended verbatim to intent.json (phase plan, q \"Build mode\") once the spec dir exists, without --auto; a mode word in the call is appended the same way with the word as the answer.\n\n**Q5 - Interactive spec handoff**: After gate 1 of an interactive /harness:spec, the handoff goes to the plan skill today. Should it ask the mode too?\n\nRecommended: yes. Step 15 asks the mode question (direct recommended): direct hands off to the run skill with the word direct, planned to the plan skill as today. In goal mode the mode was asked at the start, so the handoff asks nothing.\n\n**Q6 - Mode record**: Where is the mode of a run recorded for resume and for comparison?\n\nRecommended: like goal (decision-950f920e): `mode` in plan.json and a `mode` field in the run args, kept in the run dir so a resume keeps it; tokens.json and its tokens lesson carry `mode`, and harness summary prints the mode line. The planner agent runs in the session, outside the workflow transcripts, so tokens.json does not count it in either mode; this stays out of scope.\n\n**Q7 - Levels**: How do lite, full and ultra apply to a direct run?\n\nRecommended: as today for every role the direct run still has (final reviewer, refuter, final fix, fix loop). The level picks nothing new for direct.\n",
+          "answer": "Q1: (a) a new CLI command harness plan direct <dir> writes plan.json with mode direct and a single item W1; the run workflow, args, args-check, ledger, resume, check, merge, final phase and finish run on it as today.\nQ2: direct and planned; avoid freehand, solo, normal mode and fast mode.\nQ3: /harness:direct reads skills/goal/SKILL.md and follows it with <dictation> direct plus the level word; it asks no mode question.\nQ4: the mode question is the first question of /harness:goal and /harness:run with no mode word, a real user question even in goal mode; it recommends direct, except in /harness:run on a spec with an approved plan.json, where it recommends planned. The reply, or the mode word of the call, is appended verbatim to intent.json (phase plan, q \"Build mode\") once the spec dir exists, without --auto.\nQ5: yes, spec step 15 asks the mode question (direct recommended): direct hands off to the run skill with direct, planned to the plan skill; in goal mode it asks nothing.\nQ6: mode in plan.json and in the run args, kept in the run dir so a resume keeps it; tokens.json and its tokens lesson carry mode, and harness summary prints it. Planner tokens stay out of scope.\nQ7: levels apply as today to every role a direct run still has; nothing new for direct.\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "**Q1 - Plan gate**: Does the direct plan go through plan lint, the token estimate and gate 2?\n\nRecommended: no. harness plan direct writes plan.json already approved, with approved.by the round id of the Build mode answer and the sha256 harness approve writes, so harness gate check plan passes. There is no planner, no harness lint plan (its slicing rules like P15 would refuse the single item by design) and no harness tokens estimate.\n\n**Q2 - The item W1**: What does the generated item hold?\n\nRecommended: deliverable = the spec goal; covers = every must requirement; scenarios = every scenario; context = every decision and outcome; files and tests empty (the implementer picks them); checks = the constitution test command; model opus, tier integration; the planner-only fields the schema requires (interfaces, rung) get the empty values the schema allows, and plan.schema.json accepts them when plan.mode is direct.\n\n**Q3 - Fence**: What may W1 touch?\n\nRecommended: any file except the path limits of harness fence (harness/, .harness/, idea/ and secret files), which stay a fence finding in harness check. With plan.mode direct, check counts every other changed file as inside the fence, at item and at final check; harness fence refuses a direct plan, since it has no list to amend.\n\n**Q4 - Item loop**: Which per-item steps does W1 keep?\n\nRecommended: begin, implement, harness check, merge. No item reviewer, no ponytail reviewer and no refuter: the final review reads the same whole diff right after. A failed check goes to fix rounds and the breaker as today. After the merge, the final review, its fix wave, the goal-mode final gate and finish run as today.\n\n**Q5 - Implementer**: Which agent and model build W1, and what changes in its prompt?\n\nRecommended: harness:implementer with the item model opus and the effort of the implementer row. agents/implementer.md gets one paragraph for an item with empty files and tests: it picks the files, writes exactly one acceptance test per scenario at its surface and keeps red before green; the fence rules about item.files apply only to planned items.\n\n**Q6 - Run with an approved plan**: /harness:run <slug> direct on a spec that already has an approved planned plan.json?\n\nRecommended: the run skill runs harness plan direct, which replaces plan.json (git keeps the old one). An unfinished planned run of that spec meets the changed-plan rule of run step 4 (abandon or cancel) as today.\n\n**Q7 - How the run learns the mode**: How do harness args run and the workflow know a run is direct?\n\nRecommended: harness args run reads plan.mode and adds mode to the args it prints and to the run dir; args-check fingerprints it like the items. No new word in harness args run: /harness:run takes direct, harness plan direct writes it into plan.json.\n",
+          "answer": "Q1: no plan lint, no token estimate, no gate 2: harness plan direct writes plan.json already approved, by the Build mode answer round id, so harness gate check plan passes.\nQ2: W1 holds the spec goal as deliverable, every must requirement, every scenario, every decision and outcome, empty files and tests, the constitution test command as check, model opus, tier integration; plan.schema.json accepts empty planner-only fields when plan.mode is direct.\nQ3: any file except the harness fence path limits (harness/, .harness/, idea/, secret files), at item and final check; harness fence refuses a direct plan.\nQ4: begin, implement, check, merge; no item reviewer, ponytail reviewer or refuter; a failed check goes to fix rounds and the breaker as today; then the final phase as today.\nQ5: harness:implementer on opus with the implementer row effort; implementer.md gets a paragraph for an item with empty files and tests: it picks the files, one acceptance test per scenario at its surface, red before green.\nQ6: harness plan direct replaces plan.json; an unfinished planned run meets the changed-plan rule as today.\nQ7: harness args run reads plan.mode, adds mode to the args and the run dir; args-check fingerprints it; no new word in harness args run.\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "**Q1 - Direct plan base and precondition**: Which base does harness plan direct write, and does it accept an unapproved spec?\n\nRecommended: the base is the trunk head (git rev-parse of the constitution branching.trunk) when the command runs, as the plan skill gives the planner today; on a spec that harness gate check spec refuses, it exits 1 and writes nothing.\n\n**Q2 - Goal flow with direct**: In /harness:goal <dictation> direct, what runs after gate 1?\n\nRecommended: harness plan direct instead of the plan skill (no planner, no gate 2), then the run skill with the word direct; the rest of goal mode (auto answers, the final gate) stays.\n\n**Q3 - Run flow with direct**: What does /harness:run <slug> direct run, and what happens to an unfinished planned run of that spec?\n\nRecommended: the run skill runs harness plan direct, then the run as today. The new plan.json has another sha, so an unfinished planned run meets the changed-plan rule of run step 4 (abandon or cancel) as today.\n",
+          "answer": "Q1: harness plan direct writes the trunk head as base and exits 1 with no write on a spec that harness gate check spec refuses.\nQ2: after gate 1, /harness:goal <dictation> direct runs harness plan direct instead of the plan skill, then the run skill with the word direct; the rest of goal mode stays.\nQ3: /harness:run <slug> direct runs harness plan direct, then the run as today; an unfinished planned run meets the changed-plan rule of run step 4.\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "questions": [
+        {
+          "id": "R4.Q1",
+          "q": "Gate 1",
+          "answer": "Approve (goal mode auto answer).\n",
+          "phase": "spec",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "questions": [
+        {
+          "id": "R5.Q1",
+          "q": "Gate 2 plan flags of kind conflict:\n1. R11: W5 skips harness plan direct in /harness:run <slug> direct when plan.json already has mode direct for the approved spec. Keep the plan, or follow R11 (each /harness:run <slug> direct runs harness plan direct) and rerun the planner?\n2. R14: W5 appends the Build mode answer only when the latest Build mode answer differs. Keep the plan, or follow R14 (the mode answer or mode word is appended each time) and rerun the planner?\n",
+          "answer": "1. Follow R11: /harness:run <slug> direct runs harness plan direct each time, then the run as today; rerun the planner.\n2. Follow R14: the mode answer, or the mode word of the call, is appended each time; rerun the planner.\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "questions": [
+        {
+          "id": "R6.Q1",
+          "q": "Gate 2",
+          "answer": "Approve (goal mode auto answer).\n",
+          "phase": "plan",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}
