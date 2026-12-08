@@ -49,7 +49,7 @@ test('S1: harness args run prints only the small run args, with no deliverable, 
   const a = r.out;
   const { levels, root, ...rest } = a;
   assert.deepEqual(rest, {
-    run: 's-202610111955', level: 'lite', goal_mode: false, session: 1, max_parallel: 2, spec: 's', base: 'b0', done: [], prior: [],
+    run: 's-202610111955', level: 'lite', goal_mode: false, session: 1, max_parallel: 2, spec: 's', base: 'b0', mode: 'planned', done: [], prior: [],
     items: ids.map((id, n) => ({ id, depends_on: n ? [ids[n - 1]] : [], model: 'sonnet', tier: 'design' })),
   });
   assert.ok(root);
@@ -91,6 +91,27 @@ test('S2: harness args run twice for the same run prints session 1 then session 
     const c = f.cli('args-check', 's-202611200114', 's', 'lite', '--hashes', Object.entries(fingerprint(r.out, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
     assert.equal(c.code, 0, JSON.stringify(c.out));
   }
+});
+
+test('S4: harness args run on a direct plan prints mode direct at start and on resume, and args-check fails when the args mode differs from plan.json', () => {
+  const f = fixture();
+  f.w('harness/specs/s/plan.json', { mode: 'direct', spec: { id: 's' }, review_focus: [], items: [{ id: 'W1', depends_on: [], model: 'opus', tier: 'integration', files: { create: [], modify: [] }, tests: [] }] });
+  const check = (out) => f.cli('args-check', 's-202612082132', 's', 'lite', '--hashes', Object.entries(fingerprint(out, 'lite')).map(([k, v]) => `${k}=${v}`).join(','));
+  const differ = () => JSON.parse(readFileSync(join(f.root, '.harness/runs/s-202612082132/errors.jsonl'), 'utf8').trim().split('\n').pop()).data.differ;
+  // then 0: both outputs have mode direct.
+  const outs = [1, 2].map(() => f.cli('args', 'run', 's', 's-202612082132'));
+  assert.deepEqual(outs.map((r) => [r.code, r.out.session, r.out.mode]), [[0, 1, 'direct'], [0, 2, 'direct']]);
+  assert.equal(check(outs[1].out).code, 0);
+  // then 1: args-check fails naming mode when the args mode differs from plan.json.
+  const r = check({ ...outs[1].out, mode: 'planned' });
+  assert.equal(r.code, 1, JSON.stringify(r.out));
+  assert.deepEqual(differ(), ['mode']);
+  // A resume keeps the mode the run started with, so a plan.json changed since then fails args-check on mode.
+  f.w('harness/specs/s/plan.json', { mode: 'planned', spec: { id: 's' }, review_focus: [], items: [{ id: 'W1', depends_on: [], model: 'opus', tier: 'integration', files: { create: [], modify: [] }, tests: [] }] });
+  const resumed = f.cli('args', 'run', 's', 's-202612082132');
+  assert.equal(resumed.out.mode, 'direct');
+  assert.equal(check(resumed.out).code, 1);
+  assert.deepEqual(differ(), ['mode']);
 });
 
 test('S2: harness args run writes a context file per item and final.json, and context/W2.json holds the failed W2 attempt', () => {

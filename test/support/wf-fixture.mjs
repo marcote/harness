@@ -19,7 +19,8 @@ export const CLEAN = { concern_verdicts: [], spec: { missing: [], extra: [], mis
 
 // Temp git repo with a constitution and an approved plan; each item creates <id>.mjs and test/<id>.test.mjs.
 // .gitignore: begin refuses a root dirty with harness/memory or lessons.jsonl written earlier in the run (W13 concern).
-export function fixture(items, name = 'wf') {
+// mode 'direct': each item as harness plan direct writes W1, with no files, tests or interfaces and the test command as its check.
+export function fixture(items, name = 'wf', mode) {
   const dir = mkdtempSync(join(tmpdir(), `harness ${name} `));
   git(dir, 'init', '-q', '-b', 'main');
   git(dir, 'config', 'user.email', 't@example.com');
@@ -30,11 +31,13 @@ export function fixture(items, name = 'wf') {
   writeFileSync(join(dir, 'harness/constitution.json'), JSON.stringify({ commands, branching: { trunk: 'main' }, run: { max_parallel: 4 } }));
   git(dir, 'add', '-A');
   git(dir, 'commit', '-qm', 'init');
-  const plan = { spec: { id: 's', sha256: '0'.repeat(64) }, base: git(dir, 'rev-parse', 'HEAD'), level: 'full', items: items.map(([id, deps = []]) => ({
+  const direct = mode === 'direct';
+  const plan = { ...(direct && { mode }), spec: { id: 's', sha256: '0'.repeat(64) }, base: git(dir, 'rev-parse', 'HEAD'), level: 'full', items: items.map(([id, deps = []]) => ({
     id, deliverable: id, covers: [], depends_on: deps, model: 'sonnet', tier: 'transcription', rung: 'stdlib',
     files: { create: [`${id}.mjs`], modify: [] }, context: { read: [], facts: [] }, interfaces: { produces: [], consumes: [] },
     tests: [{ scenario: `S-${id}`, path: `test/${id}.test.mjs`, name: id, asserts: [0] }],
     checks: [{ kind: 'command', run: `node --test test/${id}.test.mjs` }],
+    ...(direct && { files: { create: [], modify: [] }, tests: [], checks: [{ kind: 'command', run: commands.test }], model: 'opus', tier: 'integration' }),
   })) };
   writeFileSync(join(dir, 'harness/specs/s/plan.json'), JSON.stringify(plan));
   git(dir, 'add', '-A');
