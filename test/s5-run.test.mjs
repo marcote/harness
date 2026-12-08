@@ -92,7 +92,7 @@ test('an approved plan runs to an audited report with 1 notification', async () 
   assert.deepEqual(lesson.budget, { items: 100, final: 100 });
 
   // then 4: the final message summarizes the run (R82: result, signals, max 3 skipped lines).
-  assert.match(summaryOf(dir), /^run r1 \(full\): done\nmerged: W1, W2\ntrunk main at [0-9a-f]{40}\nrulings: 1 \(1 deviation\)\n(?:deviations: deviation-[0-9a-f]+\n)?signals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
+  assert.match(summaryOf(dir), /^run r1 \(full\): done\nmerged: W1, W2\nmode: planned\ntrunk main at [0-9a-f]{40}\nrulings: 1 \(1 deviation\)\n(?:deviations: deviation-[0-9a-f]+\n)?signals: .+\nreport: .+\nskipped: W1 caching \(add when W1 runs in a hot loop\)$/);
   assert.deepEqual(result.phases.map((p) => p.name), ['items', 'final', 'retro']);
 });
 

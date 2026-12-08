@@ -90,6 +90,7 @@ test('S5: a finished run with 1 ruling, retro signals and report.html prints the
   writeFileSync(join(r, 'retro.json'), JSON.stringify({ status: 'done', signals: [{ signal: 'rework', value: 3, threshold: 2, crossed: true }] }));
   writeFileSync(join(r, 'report.html'), '<html></html>');
   const out = JSON.parse(spawnSync(process.execPath, [BIN, 'summary', 'r1'], { cwd: dir, encoding: 'utf8' }).stdout).summary.split('\n');
-  assert.equal(out[2], 'trunk main at cafe123');
-  assert.deepEqual(out.slice(3), ['rulings: 1 (1 deviation)', 'signals: rework 3/2 crossed', 'report: .harness/runs/r1/report.html']);
+  assert.equal(out[2], 'mode: planned');
+  assert.equal(out[3], 'trunk main at cafe123');
+  assert.deepEqual(out.slice(4), ['rulings: 1 (1 deviation)', 'signals: rework 3/2 crossed', 'report: .harness/runs/r1/report.html']);
 });
