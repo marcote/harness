@@ -1,0 +1,291 @@
+{
+  "id": "direct-plan-check",
+  "profile": "code",
+  "level": "full",
+  "constitution_version": 7,
+  "goal": {
+    "text": "The direct plan's W1 check runs commands.verify instead of commands.test, so harness check can pass in a project whose test command takes a file argument.",
+    "source": {
+      "quote": "Fix the check that `harness plan direct` writes."
+    }
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "A direct run in a project whose commands.test needs a file argument reaches merge instead of stopping W1 BLOCKED with class broken_plan.",
+      "source": {
+        "quote": "so the only way forward was to abandon the run and re-plan in planned mode."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "harness plan direct gives W1 one check, { kind: 'command', run: cons.commands.test }.",
+      "file": "lib/cmd/plan.mjs",
+      "lines": [
+        32,
+        32
+      ],
+      "blob": "97237393a6fa524accc3dc6c370eae204ba816e3"
+    },
+    {
+      "id": "F2",
+      "claim": "testOne runs one test file as `<commands.test> <path>`, so commands.test is the one-file test command; a non-final harness check runs items[0].checks as is, and a final check runs commands.verify.",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        28,
+        81
+      ],
+      "blob": "67174554ef1d91e10d2540908db39cb60af99763"
+    },
+    {
+      "id": "F3",
+      "claim": "harness merge runs each check of the item entry on the spec branch, then commands.verify, timed for the verify-seconds lesson; a failed one resets the merge.",
+      "file": "lib/cmd/merge.mjs",
+      "lines": [
+        77,
+        95
+      ],
+      "blob": "56c44896aed0afff1426c57df0e84ebd1cc8932f"
+    },
+    {
+      "id": "F4",
+      "claim": "harness fence refuses any direct plan with code FENCE_DIRECT.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        31,
+        31
+      ],
+      "blob": "70eeef0331ea46b565ad121ce9a1fd95340dd170"
+    },
+    {
+      "id": "F5",
+      "claim": "The README asks for the test command green on the trunk (line 50, line 283) and names no command for the direct W1 check.",
+      "file": "README.md",
+      "lines": [
+        50,
+        283
+      ],
+      "blob": "7850e0a637bb954ab57ffc0a93e7f15be83f0cd9"
+    },
+    {
+      "id": "F6",
+      "claim": "The plan-direct S1 test fixture sets commands.test and commands.verify both to 'npm test', so it cannot tell which one the W1 check runs.",
+      "file": "test/plan-direct.test.mjs",
+      "lines": [
+        21,
+        45
+      ],
+      "blob": "8c6a00af4ee03650083640ff5bcbc945be384de3"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "harness plan direct writes commands.verify into the W1 check of plan.json; harness check keeps running item checks as is.",
+      "source": {
+        "quote": "(1) The direct plan's W1 check runs commands.verify, which takes no argument and covers the whole repo, instead of commands.test."
+      }
+    },
+    {
+      "id": "D2",
+      "text": "harness merge skips an item check whose run equals commands.verify, because commands.verify runs and is timed right after the item checks.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    }
+  ],
+  "assumptions": [],
+  "surfaces": [
+    {
+      "id": "U1",
+      "name": "harness plan direct"
+    },
+    {
+      "id": "U2",
+      "name": "harness check"
+    },
+    {
+      "id": "U3",
+      "name": "harness merge"
+    },
+    {
+      "id": "U4",
+      "name": "README.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "area": "plan",
+      "text": "harness plan direct writes W1 checks [{ kind: 'command', run: <commands.verify of the constitution> }] in place of commands.test.",
+      "source": {
+        "quote": "(1) The direct plan's W1 check runs commands.verify, which takes no argument and covers the whole repo, instead of commands.test."
+      },
+      "scenarios": [
+        "S1"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "area": "tests",
+      "text": "A test runs harness plan direct on a constitution whose commands.test exits non-zero without a file argument and whose commands.verify passes, then harness check on W1 after a commit, and asserts the check passes.",
+      "source": {
+        "quote": "(2) A test proves it: `harness plan direct` on a constitution whose commands.test needs a file argument writes a W1 check that `harness check` can pass."
+      },
+      "scenarios": [
+        "S2"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "area": "merge",
+      "text": "harness merge does not run an item check whose run equals commands.verify; commands.verify still runs once after the item checks, timed, with its verify-seconds lesson and its reset on failure.",
+      "source": {
+        "answer": "R1.Q1"
+      },
+      "scenarios": [
+        "S3"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "area": "docs",
+      "text": "The README says that commands.verify, like commands.test, must be green on the trunk before a run, and that the direct W1 check is commands.verify; README and onboard text that recommend direct make no claim this change makes false.",
+      "source": {
+        "quote": "Also make sure the 0.5.18-0.5.20 README and onboard text that recommend direct stay true once this is fixed."
+      },
+      "scenarios": [
+        "S4"
+      ],
+      "serves": [
+        "O1"
+      ],
+      "priority": "must"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "the direct plan's W1 check is the verify command",
+      "surface": "U1",
+      "given": [
+        "an approved spec",
+        "a constitution whose commands.test and commands.verify differ"
+      ],
+      "when": "harness plan direct runs",
+      "then": [
+        "plan.json W1 checks is [{ kind: 'command', run: <commands.verify> }]",
+        "commands.test appears in no W1 check"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "a test command that needs a file argument does not fail the direct check",
+      "surface": "U2",
+      "given": [
+        "a constitution whose commands.test exits 1 when it gets no file argument and whose commands.verify exits 0",
+        "a direct plan written by harness plan direct",
+        "a committed change in the W1 worktree"
+      ],
+      "when": "harness check runs on W1",
+      "then": [
+        "it exits 0",
+        "W1.check.json lists one check, commands.verify, with exit 0"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "merge runs the verify command once",
+      "surface": "U3",
+      "given": [
+        "an item whose only check equals commands.verify, with a counter in that command"
+      ],
+      "when": "harness merge merges the item",
+      "then": [
+        "the command ran once",
+        "the merge result lists it once, with its exit",
+        "a verify-seconds lesson is written"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "the README names the verify command for direct",
+      "surface": "U4",
+      "given": [
+        "the README"
+      ],
+      "when": "a test reads it",
+      "then": [
+        "it says commands.verify must be green on the trunk before a run",
+        "it names commands.verify as the direct W1 check"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "text": "Goal mode skipping harness fence on a direct plan: a broken_plan stop with files on a direct plan still tries the auto fence amendment, gets FENCE_DIRECT and asks the user.",
+      "source": {
+        "answer": "R1.Q1"
+      }
+    },
+    {
+      "text": "Rewriting the W1 check of a direct plan.json written before this change; a new harness plan direct writes the new check.",
+      "source": {
+        "fact": "F1"
+      }
+    }
+  ],
+  "approved": {
+    "at": "2026-12-09T01:38:35Z",
+    "sha256": "891558f10a2a77c1d5810336b70b3d8c7ef65136c268c286090b299e6eefd38b",
+    "by": [
+      "R2.Q1"
+    ]
+  },
+  "coverage": [
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "lib/cmd/plan.mjs gives the direct plan's only item W1 one check, `{ kind: 'command', run: cons.commands.test }`, and `harness check` runs each item check as is (lib/cmd/check.mjs, `items[0].checks.map((x) => x.run)`)."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "But commands.test is the one-file test command: check.mjs runs it as `<commands.test> <path>` (testOne), so in any project whose test command takes the file as an argument the bare command fails."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "In find-great-value, commands.test is `sh -c 'case \"$1\" in web/*) ..."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": ";; *) PYTHONPATH=tests exec uv run python -m unittest \"$1\";; esac' test`; with no argument it runs `python -m unittest ''`, which always exits 1."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Run positions-page-limit-202612090034 (harness 0.5.18) hit it: the implementer finished the change, the check failed, and W1 stopped BLOCKED with class broken_plan."
+    },
+    {
+      "from": "dictation",
+      "label": "noise",
+      "sentence": "Two changes."
+    }
+  ]
+}
