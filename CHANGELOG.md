@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.19 (2026-12-08)
+
+Docs only: direct is now the recommended build mode. 329 tests.
+
+### Changed
+
+- The README presents direct as the default build: the flow diagram, the quick start (`/harness:direct <dictation>`
+  as the recommended way to use harness), a direct vs planned table with when planned still fits, and the Freehand
+  section, which now says direct is recommended since 0.5.18.
+- The plugin description names the direct build.
+- Onboard ends by naming the next step: `/harness:direct <dictation>` (recommended) or `/harness:spec <dictation>`.
+
 ## 0.5.18 (2026-12-08)
 
 The direct build mode, after two Freehand ablations in which one opus agent built an approved spec as well as the
