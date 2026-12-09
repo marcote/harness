@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.21 (2026-12-09)
+
+Built in direct mode from a retro dictation of find-great-value (run direct-plan-check-202612090138). 334 tests.
+
+### Fixed
+
+- The direct plan's W1 check runs `commands.verify` instead of `commands.test`. `commands.test` is the one-file test
+  command (`harness check` runs it as `<commands.test> <path>`), so in a project whose test command needs a file
+  argument the bare command always failed, W1 stopped BLOCKED with class `broken_plan`, and the run had to be
+  abandoned (find-great-value run positions-page-limit-202612090034).
+- `harness merge` skips an item check equal to `commands.verify`, which runs and is timed right after, so a direct
+  merge runs the suite once.
+- The README asks for both `commands.test` and `commands.verify` green on the trunk, and names `commands.verify` as
+  the direct W1 check.
+
 ## 0.5.20 (2026-12-08)
 
 Found by the blind judge of the first Freehand ablation. 330 tests.

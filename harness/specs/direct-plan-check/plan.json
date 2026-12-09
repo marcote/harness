@@ -1,0 +1,62 @@
+{
+  "mode": "direct",
+  "spec": {
+    "id": "direct-plan-check",
+    "sha256": "891558f10a2a77c1d5810336b70b3d8c7ef65136c268c286090b299e6eefd38b"
+  },
+  "base": "8421032d02732ed0814944c586df66b1baa8f3d0",
+  "level": "full",
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "The direct plan's W1 check runs commands.verify instead of commands.test, so harness check can pass in a project whose test command takes a file argument.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [],
+        "modify": []
+      },
+      "context": {
+        "read": [],
+        "decisions": [
+          "D1",
+          "D2"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [],
+        "consumes": []
+      },
+      "tests": [],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "npm test"
+        }
+      ],
+      "model": "opus",
+      "tier": "integration"
+    }
+  ],
+  "approved": {
+    "at": "2026-12-09T01:38:37Z",
+    "sha256": "75370bc8c935cd2f3a68f4f815f8492ed6f05c5a32d999566f8ad70744fddb11",
+    "by": [
+      "R3.Q1"
+    ]
+  }
+}

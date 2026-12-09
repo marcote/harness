@@ -1,0 +1,38 @@
+{
+  "dictation": "Fix the check that `harness plan direct` writes. lib/cmd/plan.mjs gives the direct plan's only item W1 one check, `{ kind: 'command', run: cons.commands.test }`, and `harness check` runs each item check as is (lib/cmd/check.mjs, `items[0].checks.map((x) => x.run)`). But commands.test is the one-file test command: check.mjs runs it as `<commands.test> <path>` (testOne), so in any project whose test command takes the file as an argument the bare command fails. In find-great-value, commands.test is `sh -c 'case \"$1\" in web/*) ... ;; *) PYTHONPATH=tests exec uv run python -m unittest \"$1\";; esac' test`; with no argument it runs `python -m unittest ''`, which always exits 1. Run positions-page-limit-202612090034 (harness 0.5.18) hit it: the implementer finished the change, the check failed, and W1 stopped BLOCKED with class broken_plan. Goal mode then tried its auto fence amendment, and `harness fence` refused it with FENCE_DIRECT ('a direct plan has no item fence to amend'), so the only way forward was to abandon the run and re-plan in planned mode. Two changes. (1) The direct plan's W1 check runs commands.verify, which takes no argument and covers the whole repo, instead of commands.test. (2) A test proves it: `harness plan direct` on a constitution whose commands.test needs a file argument writes a W1 check that `harness check` can pass. Also make sure the 0.5.18-0.5.20 README and onboard text that recommend direct stay true once this is fixed.",
+  "rounds": [
+    {
+      "n": 1,
+      "questions": [
+        {
+          "id": "R1.Q1",
+          "q": "Q1 - Double verify at merge: with the W1 check set to commands.verify, harness merge runs the item checks (verify) and then commands.verify again on the spec branch (lib/cmd/merge.mjs:76-90). (a) keep both runs; (b) merge skips an item check equal to commands.verify, since verify runs and is timed right after. Recommended: (b).\nQ2 - Goal mode on FENCE_DIRECT: goal mode tried its auto fence amendment on a direct plan, harness fence refused with FENCE_DIRECT, then offered fence amendment or abandon. (a) out of scope: the check fix removes the cause and the current path already asks the user; (b) change the goal skill so a broken_plan stop with files on a direct plan stops and asks re-plan as planned or abandon, without harness fence. Recommended: (a).\n",
+          "answer": "de acuerdo con las recomendaciones\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "questions": [
+        {
+          "id": "R2.Q1",
+          "q": "Gate 1",
+          "answer": "apruebo, direct\n",
+          "phase": "spec"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "questions": [
+        {
+          "id": "R3.Q1",
+          "q": "Build mode",
+          "answer": "direct\n",
+          "phase": "plan"
+        }
+      ]
+    }
+  ]
+}

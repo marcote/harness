@@ -47,7 +47,7 @@ claude plugin install harness@marcote-tools
 
 To update later: `claude plugin marketplace update marcote-tools && claude plugin update harness@marcote-tools`.
 
-Then, in the repo you want to work on, with its test command green on the trunk:
+Then, in the repo you want to work on, with its test and verify commands green on the trunk:
 
 ```sh
 claude            # start Claude Code in auto permission mode
@@ -280,7 +280,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Using it on an existing repo
 
-- `commands.test` must be green on the trunk before a run.
+- `commands.test` and `commands.verify` must be green on the trunk before a run. In direct mode the W1 check is `commands.verify`, so a `commands.test` that needs a file argument does not fail it.
 - Start with `/harness:direct` on a small change you can judge by reading the diff: the final gate shows the whole
   result before the trunk moves.
 - Facts about existing code go in the spec (`facts`, with file, lines and blob). The planner reads only what they point to.
@@ -302,7 +302,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.5.20. Validated by 46 live runs and 4 review rounds, with 330 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.21. Validated by 47 live runs and 4 review rounds, with 334 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Each fix lands with a failing test first. Ideas not built yet wait in `harness/memory/` as `later` entries with their
 "add when" condition.

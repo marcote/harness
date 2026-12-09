@@ -1,0 +1,15 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "direct-plan-check",
+    "ref": "D2"
+  },
+  "evidence": [],
+  "files": [],
+  "origin": {
+    "by": "R2.Q1",
+    "spec": "direct-plan-check"
+  },
+  "id": "decision-37eca0b9"
+}
