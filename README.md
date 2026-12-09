@@ -302,7 +302,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.5.20. Validated by 46 live runs and 4 review rounds, with 330 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.21. Validated by 47 live runs and 4 review rounds, with 334 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Each fix lands with a failing test first. Ideas not built yet wait in `harness/memory/` as `later` entries with their
 "add when" condition.
