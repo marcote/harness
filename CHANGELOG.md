@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.20 (2026-12-08)
+
+Found by the blind judge of the first Freehand ablation. 330 tests.
+
+### Fixed
+
+- `harness check` reads a `---`/`+++` pair as a file header only between a `diff --git` line and the first hunk.
+  Before, a removed SQL line `-- ponytail: ...`, an added line that starts with `++` and the next hunk read as a
+  header: the debt entry stayed open and the rest of that diff got wrong paths.
+- The check-debt test about continuation lines now tests what its name says: an added comment line never joins the
+  removed ponytail comment above it. Dropping the sign check fails it.
+
 ## 0.5.19 (2026-12-08)
 
 Docs only: direct is now the recommended build mode. 329 tests.
