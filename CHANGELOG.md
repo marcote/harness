@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.5.18 (2026-12-08)
+
+The direct build mode, after two Freehand ablations in which one opus agent built an approved spec as well as the
+planned build or better, at a half to a third of its tokens. 329 tests.
+
+### Added
+
+- **direct** build mode. `harness plan direct <dir> --by <id>` writes an approved plan with mode `direct` and one item
+  W1 that covers every must requirement and scenario, with the trunk head as base: no planner, no plan lint, no gate 2.
+  W1 runs on opus through implement, `harness check` and merge, with no item reviewer, ponytail reviewer or refuter;
+  the final review, its fix wave, the goal-mode final gate and finish run as before.
+- With plan mode `direct`, `harness check` and the finish audit count every changed file as inside the fence except
+  files under `harness/`, `.harness/` or `idea/` and secret files; `harness fence` refuses a direct plan.
+- The word `direct` on `/harness:goal` and `/harness:run`, and a `/harness:direct <dictation>` skill that runs goal
+  mode with it. With no mode word, goal and run ask direct or planned first (a real question, never an auto answer),
+  and spec step 15 asks it after gate 1. The answer goes to `intent.json` as a Build mode round.
+- The run args, `tokens.json`, the tokens lesson and `harness summary` carry the mode of the run.
+
+### Fixed
+
+- A runner that retypes a long line and drops `fp`, `exit` and `ofp` after the command ran no longer stops the run
+  with `NOFP`. The workflow asks 1 runner with `--replay`, which prints the stored line of the call and never runs the
+  command; a call with no stored line (it ran without `--fp`) prints `NOREPLAY` and the run stops as before.
+
 ## 0.5.17 (2026-12-07)
 
 Two backlog fixes. 318 tests.

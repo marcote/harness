@@ -67,6 +67,13 @@ Know what you want and trust the recommended answers? `/harness:goal <dictation>
 session. It takes each recommended answer itself and marks it `auto` in `intent.json`. It stops once, before the trunk
 moves, so you can approve or revert the whole result with every auto decision listed.
 
+The build has two modes. **planned** is the one above: a planner splits the spec into items, and each item gets its
+own review and fix rounds. **direct** skips the planner and the per-item review: one implementer on opus builds the
+whole approved spec, then `harness check`, the final review with its fix wave and the final gate run as usual. Add the
+word `direct` (`/harness:goal <dictation> direct`, `/harness:run <slug> direct`) or use `/harness:direct <dictation>`.
+With no mode word, goal and run ask which mode first. `harness tokens` and `harness summary` name the mode of each run,
+so the two can be compared on your own specs.
+
 Run sessions in **auto** permission mode: the run spawns many agents, and a permission prompt stalls one you cannot see.
 harness coexists with other plugins and never changes your user settings.
 
@@ -170,8 +177,21 @@ harness presets more than most, so it answers this way:
 - **The meter comes first.** `harness tokens` counts every launch of a run by role, phase and item, so a piece
   of the harness is removed on data, not on taste.
 
-Freehand's main claim is still untested here: the same approved spec built by one strong model with a shell and
-no run process. That is the ablation to run before adding another preset.
+We ran Freehand's main claim here: the same approved spec built by one opus agent with a shell and no run process,
+judged blind against the harness build by an opus reviewer that ran probes and code mutations on both.
+
+- **A 2-item spec** (`backlog-cleanup`), built 4 times: every solo build met every requirement in scope, and 3 of
+  the 4 avoided a parser bug the harness build shipped. The solo builds used about half the tokens and half the time.
+  The judge still preferred the harness build by a narrow margin, for the edge-case tests its final review added.
+- **A 13-item spec** (`idea-core`, 27 requirements): the judge preferred the solo build. It took 7.9 minutes against
+  36, with about a third of the output tokens. The harness build shipped a skill step its own CLI rejects, and a
+  resume path that skipped the grilling (the defect a later spec fixed). That run is from October and the solo build
+  ran on a newer model, so part of the gap may be the model.
+
+Both builds started from the same approved spec, and that is where the quality came from: the decisions and
+scenarios already settled what a builder could get wrong. The build process did not earn its cost on either size.
+So 0.5.18 adds the **direct** build mode next to the planned one. It keeps the spec, its gates, the final review and
+the ledger, and the token data names the mode so the next specs decide between them.
 
 ### Elephants and goldfish
 
@@ -253,7 +273,7 @@ Onboard also adds `@harness/CLAUDE.md` to your `CLAUDE.md` and the allow rules a
 
 ## Status
 
-Version 0.5.17. Validated by 45 live runs and 4 review rounds, with 318 tests (see [CHANGELOG](CHANGELOG.md)).
+Version 0.5.18. Validated by 46 live runs and 4 review rounds, with 329 tests (see [CHANGELOG](CHANGELOG.md)).
 
 Each fix lands with a failing test first. Ideas not built yet wait in `harness/memory/` as `later` entries with their
 "add when" condition.
