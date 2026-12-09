@@ -1,0 +1,18 @@
+{
+  "status": "open",
+  "kind": "later",
+  "text": "harness merge waits a fixed 600000 ms for .harness/merge.lock while the holder runs the full verify at any duration, so a verify slowed by machine load makes a parallel merge fail the run (run direct-mode-202612082132, W2 waited on W1). Upgrade: keep waiting while the holder pid is alive, or derive the wait from the verify budget, and name the holder pid and lock age in the error.",
+  "add_when": "a run fails again on a merge.lock timeout while the holder pid is alive",
+  "files": [
+    "lib/git-run.mjs",
+    "lib/cmd/merge.mjs"
+  ],
+  "evidence": [
+    "E-809be6a4"
+  ],
+  "origin": {
+    "by": "verify-slow.1 decision",
+    "run": "direct-mode-202612082132"
+  },
+  "id": "later-0d569e84"
+}

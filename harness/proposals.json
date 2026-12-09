@@ -881,8 +881,9 @@
     ],
     "expected_effect": "An unrelated heavy process (here python3 -m datalake sync at about 500% CPU, load 25-29) no longer makes a healthy suite count as slow. A later merge also stops timing out on .harness/merge.lock because an earlier verify ran long under that load.",
     "id": "verify-slow.1",
-    "status": "pending",
-    "at": "2026-12-08T23:31:05.100Z"
+    "status": "rejected",
+    "at": "2026-12-09T00:09:54.393Z",
+    "reason": "Rejected as written: the user accepts only the merge.lock part, filed as a later memory entry (wait while the holder is alive or from the verify budget, and name the holder). The load-aware verify timing is rejected: one run under an unrelated external load is not enough to justify os.loadavg logic.\n"
   },
   {
     "target": "harness",
@@ -892,8 +893,9 @@
     ],
     "expected_effect": "A +8488 percent signal can no longer come from machine load alone. verify-seconds crosses its threshold only when the suite itself got slower.",
     "id": "verify-seconds.2",
-    "status": "pending",
-    "at": "2026-12-08T23:31:05.181Z"
+    "status": "rejected",
+    "at": "2026-12-09T00:11:38.387Z",
+    "reason": "Rejected: it depends on the load-skewed mark of verify-slow.1, which was rejected; CPU time of the verify process tree is fragile with stdlib only (process.cpuUsage excludes children); both crossings in run direct-mode-202612082132 came from one unrelated external load.\n"
   },
   {
     "target": "harness",
@@ -907,8 +909,9 @@
     ],
     "expected_effect": "Requirements such as R1, R9, R10, R11 and R13 can no longer be dropped or reinterpreted between spec and merge without a failing check. Fidelity mismatches stop first appearing at the gate.",
     "id": "fidelity-direct-mode.1",
-    "status": "pending",
-    "at": "2026-12-08T23:31:05.267Z"
+    "status": "rejected",
+    "at": "2026-12-09T00:11:58.403Z",
+    "reason": "Rejected: it misreads the signal. The 5 refuted requirements were refuted by spec-check fidelity judges before gate 1 (a requirement said more than its source) and fixed there with grilling round 3; nothing was lost between plan and merge, and plan lint already requires every requirement to be covered.\n"
   },
   {
     "target": "harness",
@@ -918,7 +921,8 @@
     ],
     "expected_effect": "A gate correction that cites R11 and R14 no longer comes back with the planner output still missing the plan-direct step and the appended mode answer. The planner is not accepted until both are covered.",
     "id": "gate-direct-mode-202612082132-1.1",
-    "status": "pending",
-    "at": "2026-12-08T23:31:05.335Z"
+    "status": "rejected",
+    "at": "2026-12-09T00:12:30.787Z",
+    "reason": "Rejected: the planner applied the R11 and R14 correction in its second pass, so a coverage check after the rerun fixes nothing that happened. The real issue, goal mode auto-following a conflict that named a concrete defect, is filed as a later memory entry.\n"
   }
 ]
