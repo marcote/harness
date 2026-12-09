@@ -62,16 +62,18 @@ const CHECKS = new Set(['check', 'merge', 'audit', 'finish']);
 // D9: every argument stays in this alphabet, so a command needs no quoting and carries no free text a runner could rewrite.
 const SAFE = /^[A-Za-z0-9_.,=:/-]+$/;
 // R2, R6, R7: every call carries --fp, a fingerprint of its arguments that bin/harness.mjs recomputes before it runs the command.
-// A TRANSCRIPTION error or another fp means the runner typed a different command: a new runner, 3 in total. No fp means it ran unchecked: stop.
+// A TRANSCRIPTION error or another fp means the runner typed a different command: a new runner, 3 in total. No fp: 1 --replay runner,
+// then a stop when the call has no stored line, since the command then ran unchecked.
 // An argument outside the alphabet stops the run before a runner types it.
+const runner = (cmd, label) => agent(`Run this command once, from the project root, exactly as written:\n${cmd}`, { agentType: 'harness:runner', label, schema: RUNNER });
 async function harness(...a) {
   if (!a.every((s) => SAFE.test(s))) throw fail(`UNSAFE:${a[0]}`);
   // D1, R2: 1 call id per harness() call, shared by all its runners; the CLI stores the signed line under it and prints it again.
-  const cmd = `harness ${a.join(' ')} --call ${run}.${session}.${++seq}`;
+  const call = `--call ${run}.${session}.${++seq}`, cmd = `harness ${a.join(' ')} ${call}`;
   const fp = fnv(canon(a));
   let r, out, runners = 0, retried = false;
   for (;;) {
-    r = await agent(`Run this command once, from the project root, exactly as written:\n${cmd} --fp ${fp}`, { agentType: 'harness:runner', label: a.slice(0, 3).join(' '), schema: RUNNER });
+    r = await runner(`${cmd} --fp ${fp}`, a.slice(0, 3).join(' '));
     // R1: only the first line counts, so a note after the JSON does no harm.
     let bad;
     try { out = JSON.parse(String(r.stdout).split('\n')[0]); } catch { bad = 'NOJSON'; }
@@ -91,7 +93,10 @@ async function harness(...a) {
       if (++runners >= 3) throw fail(`TRANSCRIPTION:${a[0]}`);
       continue;
     }
-    if (out?.fp === undefined) throw fail(`NOFP:${a[0]}`);
+    // A runner may retype a long line and drop fp, exit and ofp after the command ran (run direct-mode-202612082132, finish).
+    // 1 runner with --replay gets the stored line; the CLI never runs the command for it, so a call that ran without --fp
+    // (no stored line, NOREPLAY) or any other reply stops the run as before.
+    if (out?.fp === undefined) out = await replay(`harness ${a.join(' ')} --replay ${call} --fp ${fp}`, fp, a[0]);
     // R6: a signed body carries the exit code of the command; without it the run stops.
     if (!Number.isInteger(out.exit)) throw fail(`NOEXIT:${a[0]}`);
     break;
@@ -101,6 +106,15 @@ async function harness(...a) {
   // A check command also exits 1 on a thrown error (dirty worktree, lock timeout, no git.json): no findings, finding or open ids means an error.
   if (out.exit === 1 && !(out.findings || out.finding || out.open)) throw fail(ref);
   return { exit: out.exit, out };
+}
+
+async function replay(cmd, fp, name) {
+  const r = await runner(cmd, `replay ${name}`);
+  let o;
+  try { o = JSON.parse(String(r.stdout).split('\n')[0]); } catch { throw fail(`NOFP:${name}`); }
+  const { ofp, ...body } = o ?? {};
+  if (body.fp !== fp || ofp !== fnv(canon(body)) || body.code === 'NOREPLAY') throw fail(`NOFP:${name}`);
+  return body;
 }
 
 // R1: the absolute path of an agent file. begin empties the item dir, so no file of an earlier attempt joins an outcome.
