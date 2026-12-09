@@ -7,9 +7,9 @@ export const meta = {
 // PF4: no fs here. Each file, git and command operation is 1 harness CLI command run by a runner agent (R31).
 // R1, R2: the caller passes the small args harness args run prints: run, root, level (R115), goal_mode, max_parallel, the levels
 // slice of the level, the spec id, the base, items {id, depends_on, model, tier}, the ids already merged, and prior
-// {item, stop?, resolution?}. D1, R3: the spec text of each agent is in its context file under .harness/runs/<run>/context/,
+// {item, stop?, resolution?}, and the build mode (R8: direct or planned). D1, R3: the spec text of each agent is in its context file under .harness/runs/<run>/context/,
 // which harness args run writes on each start and resume and the agent reads by path.
-const { run, root = '.', spec: specId, base: planBase, items = [], levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false, session = 1 } = args;
+const { run, root = '.', spec: specId, base: planBase, items = [], levels = {}, level = 'full', max_parallel = 4, done = [], prior = [], goal_mode = false, session = 1, mode: buildMode = 'planned' } = args;
 let seq = 0;
 const spec = `harness/${specId}`;
 
@@ -45,6 +45,7 @@ const fingerprint = (a) => Object.fromEntries(Object.entries({
   items: a.items ?? [],
   max_parallel: a.max_parallel ?? 4,
   levels: Object.fromEntries(Object.entries(a.levels ?? {}).filter(([, v]) => v?.[level] != null).map(([k, v]) => [k, v[level]])),
+  mode: a.mode ?? 'planned',
 }).map(([k, v]) => [k, fnv(canon(v))]));
 const UP = { haiku: 'sonnet', sonnet: 'opus', opus: 'opus' };
 const lv = (role) => levels[role]?.[level] ?? {};
@@ -61,16 +62,18 @@ const CHECKS = new Set(['check', 'merge', 'audit', 'finish']);
 // D9: every argument stays in this alphabet, so a command needs no quoting and carries no free text a runner could rewrite.
 const SAFE = /^[A-Za-z0-9_.,=:/-]+$/;
 // R2, R6, R7: every call carries --fp, a fingerprint of its arguments that bin/harness.mjs recomputes before it runs the command.
-// A TRANSCRIPTION error or another fp means the runner typed a different command: a new runner, 3 in total. No fp means it ran unchecked: stop.
+// A TRANSCRIPTION error or another fp means the runner typed a different command: a new runner, 3 in total. No fp: 1 --replay runner,
+// then a stop when the call has no stored line, since the command then ran unchecked.
 // An argument outside the alphabet stops the run before a runner types it.
+const runner = (cmd, label) => agent(`Run this command once, from the project root, exactly as written:\n${cmd}`, { agentType: 'harness:runner', label, schema: RUNNER });
 async function harness(...a) {
   if (!a.every((s) => SAFE.test(s))) throw fail(`UNSAFE:${a[0]}`);
   // D1, R2: 1 call id per harness() call, shared by all its runners; the CLI stores the signed line under it and prints it again.
-  const cmd = `harness ${a.join(' ')} --call ${run}.${session}.${++seq}`;
+  const call = `--call ${run}.${session}.${++seq}`, cmd = `harness ${a.join(' ')} ${call}`;
   const fp = fnv(canon(a));
   let r, out, runners = 0, retried = false;
   for (;;) {
-    r = await agent(`Run this command once, from the project root, exactly as written:\n${cmd} --fp ${fp}`, { agentType: 'harness:runner', label: a.slice(0, 3).join(' '), schema: RUNNER });
+    r = await runner(`${cmd} --fp ${fp}`, a.slice(0, 3).join(' '));
     // R1: only the first line counts, so a note after the JSON does no harm.
     let bad;
     try { out = JSON.parse(String(r.stdout).split('\n')[0]); } catch { bad = 'NOJSON'; }
@@ -90,7 +93,10 @@ async function harness(...a) {
       if (++runners >= 3) throw fail(`TRANSCRIPTION:${a[0]}`);
       continue;
     }
-    if (out?.fp === undefined) throw fail(`NOFP:${a[0]}`);
+    // A runner may retype a long line and drop fp, exit and ofp after the command ran (run direct-mode-202612082132, finish).
+    // 1 runner with --replay gets the stored line; the CLI never runs the command for it, so a call that ran without --fp
+    // (no stored line, NOREPLAY) or any other reply stops the run as before.
+    if (out?.fp === undefined) out = await replay(`harness ${a.join(' ')} --replay ${call} --fp ${fp}`, fp, a[0]);
     // R6: a signed body carries the exit code of the command; without it the run stops.
     if (!Number.isInteger(out.exit)) throw fail(`NOEXIT:${a[0]}`);
     break;
@@ -100,6 +106,15 @@ async function harness(...a) {
   // A check command also exits 1 on a thrown error (dirty worktree, lock timeout, no git.json): no findings, finding or open ids means an error.
   if (out.exit === 1 && !(out.findings || out.finding || out.open)) throw fail(ref);
   return { exit: out.exit, out };
+}
+
+async function replay(cmd, fp, name) {
+  const r = await runner(cmd, `replay ${name}`);
+  let o;
+  try { o = JSON.parse(String(r.stdout).split('\n')[0]); } catch { throw fail(`NOFP:${name}`); }
+  const { ofp, ...body } = o ?? {};
+  if (body.fp !== fp || ofp !== fnv(canon(body)) || body.code === 'NOREPLAY') throw fail(`NOFP:${name}`);
+  return body;
 }
 
 // R1: the absolute path of an agent file. begin empties the item dir, so no file of an earlier attempt joins an outcome.
@@ -175,6 +190,8 @@ async function refute(id, round, findings, files, n, ctx, label) {
 async function assess(item, wt, round, impls, previous) {
   const c = await harness('check', run, item.id, '--base', wt.base);
   if (c.exit) return ['check.json'];
+  // R6, D3: a direct W1 has no item review; the final review reads the same whole diff right after it merges.
+  if (buildMode === 'direct') return [];
   const since = previous && wt.reviewed;
   wt.reviewed = c.out.head;
   const ctx = { context: contextOf(item.id), worktree: wt.worktree, base: wt.base, head: c.out.head, impl: impls.map((n) => fileOf(item.id, n)), ...(since && { previous, since }) };
@@ -210,7 +227,10 @@ async function runItem(item) {
     return implement(item, wt, fileOf(item.id, name), extra, model);
   };
   // R2: each record and merge names the files of the item so far, 1 --round per round, the current round last.
-  const flags = (status, ...more) => ['--level', level, '--status', status, '--impl', impls.join(','), ...(wt.explorer ? ['--explore', 'explore.json'] : []), ...rounds.flatMap((r) => ['--round', r.join(',')]), ...more];
+  // R6: an empty current round (a direct item whose check passed) names no --round at all: an empty argument is UNSAFE, and an
+  // earlier round would become the current one. Its check and merge files carry no Minor finding or note, so nothing is lost.
+  const roundFlags = () => (rounds.at(-1)?.length ? rounds.flatMap((r) => ['--round', r.join(',')]) : []);
+  const flags = (status, ...more) => ['--level', level, '--status', status, '--impl', impls.join(','), ...(wt.explorer ? ['--explore', 'explore.json'] : []), ...roundFlags(), ...more];
   let res = await implementNext();
   if (res.status === 'NEEDS_CONTEXT' && !res.stop) {
     await askFile(`Find the context work item ${item.id} is missing: its implementer named it in the concerns of its file.`, { context: contextOf(item.id), worktree: wt.worktree, impl: fileOf(item.id, 'impl-0.json'), out: fileOf(item.id, 'explore.json') }, opts('explorer', `explore:${item.id}`, EXPLORE, item));

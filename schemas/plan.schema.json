@@ -39,6 +39,12 @@
         "ultra"
       ]
     },
+    "mode": {
+      "enum": [
+        "direct",
+        "planned"
+      ]
+    },
     "constitution_version": {
       "type": "integer"
     },
@@ -99,8 +105,7 @@
           "tests",
           "checks",
           "model",
-          "tier",
-          "rung"
+          "tier"
         ],
         "properties": {
           "id": {

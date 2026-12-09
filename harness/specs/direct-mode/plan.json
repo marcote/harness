@@ -1,0 +1,1084 @@
+{
+  "spec": {
+    "id": "direct-mode",
+    "sha256": "ff25586262159f10dcf51acd42e0bf3c0b362be30c836ac6b1890f869bba6e68"
+  },
+  "base": "3c09b0addc70b62a418b2f6be919bf1afad71e33",
+  "level": "full",
+  "constitution_version": 7,
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "The run workflow runs each plan item through begin, implement, assess (harness check, then the item reviewer, the ponytail reviewer when its level row has a model, and the refuter), merge with a fix loop and breaker, then the final phase. assess returns ['check.json'] when the check fails and the review, ponytail and refute file names otherwise. The args destructure at line 12 reads run, root, spec, base, items, levels, level, max_parallel, done, prior, goal_mode and session.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        175,
+        196
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F2",
+      "claim": "harness args run builds the run args from plan.json (spec, base, items {id, depends_on, model, tier}, max_parallel, levels) and keeps goal_mode in the run dir as goal.json, written only when absent, so a resume stays in goal mode. It spreads smallArgs into the printed object after goal_mode, level and session.",
+      "file": "lib/cmd/args.mjs",
+      "lines": [
+        22,
+        50
+      ],
+      "blob": "f82ed2adbb02676589d470f2f706b2e6d1b9baf3"
+    },
+    {
+      "id": "F3",
+      "claim": "args-check fingerprints spec, base, items, max_parallel and the levels slice (fingerprint, lines 27-32, copied in workflows/run.mjs lines 42-48); smallArgs (lines 39-46) builds them from plan.json; contexts() builds each item's context file from its covers, scenarios and context ids, and the final context fences every item path.",
+      "file": "lib/cmd/args-check.mjs",
+      "lines": [
+        39,
+        104
+      ],
+      "blob": "20b2566732c9769fec811b42afa92be36e20e0fb"
+    },
+    {
+      "id": "F4",
+      "claim": "harness check allows the files of fence(items) (files.create, files.modify and test paths; final adds ruledOutside) and reports every other changed file that own() does not exempt as fence_outside, a finding 'files outside the <item> fence'. own(f) exempts every path under harness/ except harness/constitution.json (line 16).",
+      "file": "lib/cmd/check.mjs",
+      "lines": [
+        69,
+        72
+      ],
+      "blob": "aa3b2cab44dd7626a2853d416c880b295b163d54"
+    },
+    {
+      "id": "F5",
+      "claim": "harness fence refuses auto amendment files under harness/, .harness/ or idea/ and secret files (FENCE_PATH: the first part of posix.normalize of the path is harness, .harness or idea, or the last part matches /^\\.env(\\.|$)|\\.(pem|key)$|secret|credential/i), and caps auto amendments at 3 files per item. It reads plan.json and the target item before the sha check at line 33.",
+      "file": "lib/cmd/fence.mjs",
+      "lines": [
+        12,
+        51
+      ],
+      "blob": "483bb394bfd9d701070fee05b5a31cb4a06f5923"
+    },
+    {
+      "id": "F6",
+      "claim": "Spec step 15 hands off to the plan skill with no extra question after gate 1, on one line that starts with '15. '.",
+      "file": "skills/spec/SKILL.md",
+      "lines": [
+        73,
+        73
+      ],
+      "blob": "b0e628fd3c210c3107113227e6f9436b956286db"
+    },
+    {
+      "id": "F7",
+      "claim": "Goal mode overrides the spec, plan and run skills with recommended answers appended with --auto, and adds the word goal to harness args run. Step 1 reads a last word lite, full or ultra as the level and passes the rest to spec step 2.",
+      "file": "skills/goal/SKILL.md",
+      "lines": [
+        1,
+        31
+      ],
+      "blob": "44b5d0855ba4a7d58c7aa63cc8a31ea2e89cd8ee"
+    },
+    {
+      "id": "F8",
+      "claim": "The implementer creates exactly item.files.create, modifies only item.files.modify and writes only item.tests.",
+      "file": "agents/implementer.md",
+      "lines": [
+        14,
+        40
+      ],
+      "blob": "709c4b5bb87d4b471c0985c419aa56bbfee8c71b"
+    },
+    {
+      "id": "F9",
+      "claim": "harness tokens sums the workflow transcripts by role, phase and item into tokens.json and appends a tokens lesson; the planner runs in the session, outside these transcripts.",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        1,
+        45
+      ],
+      "blob": "a7235b3755f22f503ae79defcddaf8f7b68959e8"
+    },
+    {
+      "id": "F10",
+      "claim": "plan.schema.json requires spec, base, level, items and approved, refuses unknown top-level keys, and each item requires id, deliverable, covers, files, context, interfaces, tests, checks, model, tier and rung.",
+      "file": "schemas/plan.schema.json",
+      "blob": "18941e0daf81d5a4c9ee2ea29bf4b52734442ee5"
+    },
+    {
+      "id": "F11",
+      "claim": "harness approve plan computes sha256Artifact of plan.json and writes approved {at, sha256, by} last, returning {approved: sha256}; it files this spec's decision and later entries with fence(items), so an item with empty files and tests files nothing. harness fence calls its run() directly.",
+      "file": "lib/cmd/approve.mjs",
+      "lines": [
+        44,
+        55
+      ],
+      "blob": "4b8ee21997b7e4888ab00e4b7cc68ccb6cd9555f"
+    },
+    {
+      "id": "F12",
+      "claim": "assertApproved(path) throws an error with exit 1 and code UNAPPROVED or CHANGED when the stored approved.sha256 differs from the hash of the content; harness gate check spec is this call.",
+      "file": "lib/gate.mjs",
+      "lines": [
+        3,
+        13
+      ],
+      "blob": "653e07535ba8f9731db64213e5d000980dc1a886"
+    },
+    {
+      "id": "F13",
+      "claim": "harness audit, which harness finish runs first, reports each item's check evidence fence_outside and, from trunk to the spec head, every changed file outside fence(plan.items) that own() and the ruled files do not exempt, as 'plan fence: files outside every item'. A direct plan with empty item files fails it today.",
+      "file": "lib/cmd/audit.mjs",
+      "lines": [
+        23,
+        46
+      ],
+      "blob": "3686488ba10f9f4192ab2fe0bf955c2ddc1cb4ba"
+    },
+    {
+      "id": "F14",
+      "claim": "record prepare reads each --round flag as one round of named files; the last round is the current one and its non-Minor, non-refuted findings are open, so merge does not merge. With no --round the current round is empty. Minor findings, notes and concern verdicts come only from review and ponytail files of any round.",
+      "file": "lib/cmd/record.mjs",
+      "lines": [
+        66,
+        92
+      ],
+      "blob": "51ed2438bace6619a82ccc7877093cca9bad1f4a"
+    },
+    {
+      "id": "F15",
+      "claim": "harness() in the workflow throws UNSAFE:<command> for any argument outside SAFE /^[A-Za-z0-9_.,=:/-]+$/, an empty string included, before a runner types it.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        59,
+        67
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F16",
+      "claim": "runItem: flags() emits one --round per entry of rounds, joined with commas, the current round last; step() pushes the files assess returns, then merge decides; an open <item>-merge finding pushes merge.json onto the last round, and previous.files is the last round.",
+      "file": "workflows/run.mjs",
+      "lines": [
+        203,
+        252
+      ],
+      "blob": "5d6999f1149e04fee463b531fbb4e69aa19b4ef7"
+    },
+    {
+      "id": "F17",
+      "claim": "The shared workflow fixture builds a temp repo with commands {test: 'node --test', verify: \"node --test 'test/*.test.mjs'\"} and a plan with no mode whose items each create <id>.mjs and test/<id>.test.mjs; agents() stubs every agent type and really runs the harness CLI for runners; args() prints harness args run s r1 with the level and the goal word.",
+      "file": "test/support/wf-fixture.mjs",
+      "lines": [
+        20,
+        143
+      ],
+      "blob": "a80a57f2f23a08683fd3491ad45fedb0a2bf1950"
+    },
+    {
+      "id": "F18",
+      "claim": "harness summary builds its lines in this order: run status, merged, optional trunk, rulings, auto answers, auto fence amendments, deviations, signals, report, unreadable, skipped. It reads git.json and the plan from the run dir and spec dir.",
+      "file": "lib/cmd/summary.mjs",
+      "lines": [
+        19,
+        63
+      ],
+      "blob": "500db990150d5abad54f93996fcc7ec37f68cc16"
+    },
+    {
+      "id": "F19",
+      "claim": "The first s5-run test anchors the whole summary with one regex from '^run r1 \\(full\\): done\\nmerged: W1, W2\\n' to the skipped line and '$'.",
+      "file": "test/s5-run.test.mjs",
+      "lines": [
+        95,
+        95
+      ],
+      "blob": "8daaf1007ca6ef0f15d0d3e70e773412f51a37b0"
+    },
+    {
+      "id": "F20",
+      "claim": "harness tokens writes tokens.json on the output-only path (line 90) and on the transcripts path (lines 103-107), and appends the tokens lesson {run, at, signals} to harness/lessons.jsonl when the ledger has items (line 124).",
+      "file": "lib/cmd/tokens.mjs",
+      "lines": [
+        75,
+        125
+      ],
+      "blob": "a7235b3755f22f503ae79defcddaf8f7b68959e8"
+    },
+    {
+      "id": "F21",
+      "claim": "lesson.schema.json allows only run, at, level, signals, assumptions, corrections and budget at the top level (additionalProperties false).",
+      "file": "schemas/lesson.schema.json",
+      "blob": "7adcb4d9f1696aee1572ddebbabf9a077436e506"
+    },
+    {
+      "id": "F22",
+      "claim": "Plan lint rule P10 fails each item without a rung ('<id> has no rung' at /items/<k>/rung), so a linted planned plan still needs a rung when the schema stops requiring it.",
+      "file": "lib/lint-plan.mjs",
+      "lines": [
+        198,
+        207
+      ],
+      "blob": "86f80a1f1fb5c5c67b0e9372ccd218ed22961254"
+    },
+    {
+      "id": "F23",
+      "claim": "The s4-plan test 'an approved spec yields a plan that passes lint and shows waves' deletes items[1].rung and asserts the schema failure L1 [['/items/1', 'missing required property rung']].",
+      "file": "test/s4-plan.test.mjs",
+      "lines": [
+        103,
+        105
+      ],
+      "blob": "64d6e3e4b32b06e2a096ca7b5dd31529f007e2c2"
+    },
+    {
+      "id": "F24",
+      "claim": "The args S1 test deepEquals the printed run args without levels and root: run, level, goal_mode, session, max_parallel, spec, base, done, prior and items.",
+      "file": "test/args.test.mjs",
+      "lines": [
+        40,
+        58
+      ],
+      "blob": "17105044c222b50529eba8486d9a0c441c14fbb9"
+    },
+    {
+      "id": "F25",
+      "claim": "Run skill step 1 reads the slug and an optional level word; step 2 needs plan.json, runs gate check spec and plan and hands off to the spec or plan skill by error code; step 4 sends a run whose git.json plan differs from plan.json approved.sha256 to abandon or cancel; step 5 runs harness args run <slug> <run> <level>.",
+      "file": "skills/run/SKILL.md",
+      "lines": [
+        16,
+        35
+      ],
+      "blob": "0bdb78218c98a1801ce3f97dc079921f8bd8e601"
+    },
+    {
+      "id": "F26",
+      "claim": "Plan step 8 hands off to the run skill with arguments <slug> plus the level word, with no mode word, on one line that starts with '8. '.",
+      "file": "skills/plan/SKILL.md",
+      "lines": [
+        35,
+        35
+      ],
+      "blob": "1c87660d97ca6ab0e2cf29f3e78706bbce0617f7"
+    },
+    {
+      "id": "F27",
+      "claim": "goal-skill test S5 asserts that skills/goal/SKILL.md names skills/spec/SKILL.md and never skills/plan/SKILL.md or skills/run/SKILL.md, and that it keeps the Gate 1, Gate 2 and Final gate overrides.",
+      "file": "test/goal-skill.test.mjs",
+      "lines": [
+        37,
+        46
+      ],
+      "blob": "f9a9eae6929fb640b8e48fab305a30ee78d4d5bd"
+    },
+    {
+      "id": "F28",
+      "claim": "handoff-skill tests S1 and S2 read the one line of spec step 15 and plan step 8 and assert 'never approves a gate', the read of the plan or run skill 'with arguments `<slug>`, plus the level word of this call', and the stop-there text.",
+      "file": "test/handoff-skill.test.mjs",
+      "lines": [
+        8,
+        26
+      ],
+      "blob": "24a6e9d62228cecf46f3dda2adc67d4da74cade2"
+    },
+    {
+      "id": "F29",
+      "claim": "s1-install asserts that the frontmatter of every skills/<dir>/SKILL.md has the line 'disable-model-invocation: true'.",
+      "file": "test/s1-install.test.mjs",
+      "lines": [
+        29,
+        32
+      ],
+      "blob": "a7150fa1bf933df1c2fca554872da4058e49a013"
+    },
+    {
+      "id": "F30",
+      "claim": "bin/harness.mjs loads lib/cmd/<cmd>.mjs by its plain name and calls run(args, {root}); plan is not in RUN_COMMANDS, so a thrown error prints {error, code?, data?} and exits e.exit, default 1.",
+      "file": "bin/harness.mjs",
+      "lines": [
+        55,
+        86
+      ],
+      "blob": "ba28f12453693e202ca4b5f36fecb4e7d87f4ff3"
+    },
+    {
+      "id": "F31",
+      "claim": "check-head tests build a temp repo on main with a constitution and plan.json, run the real harness begin r1 W1, commit in the item worktree and run the real harness check r1 W1 --base <sha>, then read W1/check.json and W1.check.json.",
+      "file": "test/check-head.test.mjs",
+      "lines": [
+        8,
+        30
+      ],
+      "blob": "8a7666572b0c93a3d60fde6304bcd0713858642d"
+    },
+    {
+      "id": "F32",
+      "claim": "agents.test asserts regexes on workflows/run.mjs (implementNext with fix_round, previous = {findings: open, files, ledger, ledger_file}) and on text of agents/implementer.md, skills/plan/SKILL.md and skills/run/SKILL.md.",
+      "file": "test/agents.test.mjs",
+      "lines": [
+        100,
+        170
+      ],
+      "blob": "2c602ea6464cb73ebae2fe49f9bd1ff777173ded"
+    },
+    {
+      "id": "F33",
+      "claim": "The fence test fixture approves a spec and a 2-item plan, begins and merges W1 for run r1, and calls the real CLI; the FENCE_PATH test asserts the refused paths of an auto amendment.",
+      "file": "test/fence.test.mjs",
+      "lines": [
+        8,
+        31
+      ],
+      "blob": "0a9f830294c7cde81b70e5b3fc44950d0445dc29"
+    },
+    {
+      "id": "F34",
+      "claim": "verify-budget-docs asserts implementer.md says tests never sleep real time or reach the network.",
+      "file": "test/verify-budget-docs.test.mjs",
+      "lines": [
+        10,
+        16
+      ],
+      "blob": "1ae46f7e588984a0c8e98012f39f92d45615ef82"
+    },
+    {
+      "id": "F35",
+      "claim": "idea-spec-skill asserts text of skills/spec/SKILL.md outside step 15.",
+      "file": "test/idea-spec-skill.test.mjs",
+      "blob": "62ffed6cfce731fe5673718536ba4ce811fd53b4"
+    },
+    {
+      "id": "F36",
+      "claim": "spec-scope-skill asserts text of skills/spec/SKILL.md outside step 15.",
+      "file": "test/spec-scope-skill.test.mjs",
+      "blob": "10f6ca086378bdb92ad19a0656e2bd6434477678"
+    },
+    {
+      "id": "F37",
+      "claim": "The tokens-launches fixture writes a constitution, a ledger, git.json {slug: s}, a plan and agent transcripts (agent-*.meta.json and agent-*.jsonl), then runs the real harness tokens r1 --transcripts <dir>.",
+      "file": "test/tokens-launches.test.mjs",
+      "lines": [
+        11,
+        27
+      ],
+      "blob": "750422695877200b197bdeb6f622e7e5bced6fe7"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "deliverable": "Add lib/cmd/plan.mjs, so bin/harness.mjs loads `harness plan direct <dir> --by <round id>` by name; any other call is a usage error with exit 2 (R1, fact F30). It first runs assertApproved from lib/gate.mjs on <dir>/spec.json and lets its exit 1 error through before any write, so a spec that harness gate check spec refuses gets no plan.json (R16, fact F12). It sets base to the output of `git rev-parse <constitution branching.trunk>` run in the project root (R16). It writes <dir>/plan.json with spec {id: the dir basename, sha256: spec approved.sha256}, base, level (the constitution level, else full), mode direct, items [W1] and approved null, replacing any plan.json there (R1). W1 is {id W1, deliverable: the spec goal text, covers: the id of every requirement with priority must, scenarios: every scenario id, depends_on [], files {create [], modify []}, context {read [], decisions: every decision id, outcomes: every outcome id}, interfaces {produces [], consumes []}, tests [], checks [{kind command, run: constitution commands.test}], model opus, tier integration}, with no rung and no other planner-only field (R2, D1, D4). It then calls run(['plan', <dir>, '--by', <round id>], {root}) of lib/cmd/approve.mjs, as harness fence does, so approved holds the at, sha256 and by that harness approve writes and harness gate check plan passes (R1, fact F11). It starts no planner and runs no plan lint and no token estimate, and prints {plan: '<dir>/plan.json', approved: <sha256>} (R1). In schemas/plan.schema.json add a top-level property mode with enum direct and planned, and drop rung from the item required list (R3, fact F10). Lint rule P10 still fails a planned item without a rung, so the s4-plan test that expects L1 'missing required property rung' now expects the P10 failure 'W2 has no rung' at /items/1/rung (fact F22, fact F23). test/plan-direct.test.mjs builds a temp git repo on main with a constitution, a spec approved through the real harness approve spec (must and later requirements, 2 scenarios, decisions and outcomes) and an intent.json with a plan-phase Build mode answer R2.Q1, then runs the real CLI.",
+      "covers": [
+        "R1",
+        "R2",
+        "R3",
+        "R16"
+      ],
+      "scenarios": [
+        "S1",
+        "S8"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "lib/cmd/plan.mjs",
+          "test/plan-direct.test.mjs"
+        ],
+        "modify": [
+          "schemas/plan.schema.json",
+          "test/s4-plan.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/approve.mjs",
+            "lines": [
+              1,
+              55
+            ]
+          },
+          {
+            "path": "lib/gate.mjs"
+          },
+          {
+            "path": "lib/cmd/gate.mjs"
+          },
+          {
+            "path": "lib/cmd/fence.mjs",
+            "lines": [
+              1,
+              16
+            ]
+          },
+          {
+            "path": "bin/harness.mjs",
+            "lines": [
+              55,
+              86
+            ]
+          },
+          {
+            "path": "schemas/plan.schema.json"
+          },
+          {
+            "path": "lib/lint-plan.mjs",
+            "lines": [
+              198,
+              207
+            ]
+          },
+          {
+            "path": "test/s4-plan.test.mjs",
+            "lines": [
+              1,
+              106
+            ]
+          },
+          {
+            "path": "test/fence.test.mjs",
+            "lines": [
+              8,
+              31
+            ]
+          }
+        ],
+        "facts": [
+          "F10",
+          "F11",
+          "F12",
+          "F22",
+          "F23",
+          "F30",
+          "F33"
+        ],
+        "decisions": [
+          "D1",
+          "D2",
+          "D4"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness plan direct <dir> --by <round id>: writes <dir>/plan.json (schemas/plan.schema.json) with mode direct and the one item W1, approved through harness approve; prints {plan, approved}; exit 1 with no write when assertApproved refuses <dir>/spec.json; exit 2 on bad usage",
+          "schemas/plan.schema.json: optional top-level mode, enum direct and planned; item rung no longer required by the schema"
+        ],
+        "consumes": []
+      },
+      "tests": [
+        {
+          "scenario": "S1",
+          "path": "test/plan-direct.test.mjs",
+          "name": "S1: harness plan direct writes an approved one-item plan that validates, passes gate check plan and has the trunk head as base",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "scenario": "S8",
+          "path": "test/plan-direct.test.mjs",
+          "name": "S8: harness plan direct on a spec with approved null exits 1 and writes no plan.json",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "reason": "regression",
+          "path": "test/s4-plan.test.mjs",
+          "name": "an approved spec yields a plan that passes lint and shows waves"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/plan-direct.test.mjs test/s4-plan.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W2",
+      "deliverable": "In lib/cmd/check.mjs export barred(file), the path-limit test harness fence applies today: the first part of the normalized path is harness, .harness or idea, or the file name matches the secret pattern (R4, fact F5). Export outside(plan, files, allowed) next to it: with plan.mode direct it returns the files barred() holds, with no own() exemption, so harness/x.json stays a finding; otherwise it returns the files not in allowed and not own(), as line 72 does today (R4, fact F4). harness check computes fence_outside with outside() at item check and at --final check, and keeps the finding text 'files outside the <item> fence' (R4). harness audit computes its plan-level fence_outside with the same outside(), the ruled files still exempt, so harness finish passes the audit of a direct run (D1, D5, fact F13). lib/cmd/fence.mjs calls barred() for its FENCE_PATH test instead of its own copy, with the same refused paths (fact F5). Right after it reads plan.json, harness fence throws an error with exit 1, code FENCE_DIRECT and the message 'a direct plan has no item fence to amend' when plan.mode is direct, before any write, so plan.json and git.json keep their bytes (R5). test/check-direct.test.mjs follows the check-head fixture with a direct plan whose W1 has empty files and tests and checks [{kind command, run 'true'}] (fact F31). Its S2 test commits lib/a.mjs, test/a.test.mjs and harness/x.json in the W1 worktree, runs the real harness check r1 W1 and asserts that fence_outside of .harness/runs/r1/W1.check.json is ['harness/x.json']; a second repo whose W1 commit changes only lib/a.mjs and test/a.test.mjs gets exit 0 and an empty fence_outside. test/fence.test.mjs gets the S6 test: with a direct plan and run r1, harness fence r1 W1 --add lib/b.mjs --by R1.Q1 exits 1 and plan.json is unchanged.",
+      "covers": [
+        "R4",
+        "R5"
+      ],
+      "scenarios": [
+        "S2",
+        "S6"
+      ],
+      "depends_on": [],
+      "files": {
+        "create": [
+          "test/check-direct.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/check.mjs",
+          "lib/cmd/audit.mjs",
+          "lib/cmd/fence.mjs",
+          "test/fence.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/check.mjs",
+            "lines": [
+              1,
+              100
+            ]
+          },
+          {
+            "path": "lib/cmd/audit.mjs"
+          },
+          {
+            "path": "lib/cmd/fence.mjs"
+          },
+          {
+            "path": "test/check-head.test.mjs",
+            "lines": [
+              1,
+              31
+            ]
+          },
+          {
+            "path": "test/fence.test.mjs"
+          }
+        ],
+        "facts": [
+          "F4",
+          "F5",
+          "F13",
+          "F31",
+          "F33"
+        ],
+        "decisions": [
+          "D1",
+          "D5"
+        ],
+        "outcomes": [
+          "O1"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "lib/cmd/check.mjs barred(file): true for a path under harness/, .harness/ or idea/ or a secret file name",
+          "lib/cmd/check.mjs outside(plan, files, allowed): the changed files that are a fence finding; with plan.mode direct the barred ones, else the ones not in allowed and not own()",
+          "harness fence on a direct plan: exit 1, code FENCE_DIRECT, no write"
+        ],
+        "consumes": [
+          "plan.json mode (schemas/plan.schema.json)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S2",
+          "path": "test/check-direct.test.mjs",
+          "name": "S2: check on a direct W1 lists only harness/x.json as fence_outside, and a change only to lib/a.mjs and test/a.test.mjs has no fence finding",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "scenario": "S6",
+          "path": "test/fence.test.mjs",
+          "name": "S6: harness fence on a direct plan exits 1 and leaves plan.json unchanged",
+          "asserts": [
+            0
+          ]
+        },
+        {
+          "reason": "regression",
+          "path": "test/fence.test.mjs",
+          "name": "an auto fence amendment refuses .harness/, idea/, ./harness/, .env.local, .pem, .key, SECRET and credential names with FENCE_PATH and accepts test/env.test.mjs"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/check-direct.test.mjs test/fence.test.mjs test/check-head.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W3",
+      "deliverable": "smallArgs in lib/cmd/args-check.mjs adds mode: plan.mode, or planned when plan.json has none, and fingerprint hashes a mode key from a.mode, planned when absent (R8, fact F3). workflows/run.mjs keeps its fingerprint copy equal and reads mode from args, planned when absent (R8, fact F1). harness args run writes .harness/runs/<run>/mode.json {mode} on the first call of a run, as it writes goal.json, and prints mode from that file, so a resume keeps the mode the run started with and args-check fails naming mode when it differs from plan.json (R8, fact F2). The S1 deepEqual of test/args.test.mjs gains mode: 'planned' (fact F24). In a direct run, assess runs harness check and, when it passes, returns an empty round with no reviewer, ponytail reviewer or refuter agent (R6, D3, fact F1). A failed check still returns ['check.json'], so fix rounds, the stall rule and the breaker run as today (R6). runItem never sends an empty --round: when the current round is empty it names no --round at all, since every argument must be non-empty (fact F15) and record takes the last --round as the current one (fact F14, fact F16). Check and merge files carry no Minor finding or note, so a direct merge loses nothing; planned runs keep every flag as today. The final review, its fix wave, the goal-mode final gate and finish do not change (R6, D4, D5). The fixture function of test/support/wf-fixture.mjs takes an optional third argument mode: with 'direct' its plan gets mode direct and each item empty files, tests and interfaces, checks [{kind command, run: commands.test}], model opus and tier integration, as harness plan direct writes them (fact F17). Keep the test/agents.test.mjs regexes on implementNext and previous matching, or update them to the new text (fact F32). test/s16-direct-run.test.mjs runs the real workflow with the agent stub on a 1-item direct fixture. Its S3 test asserts W1 gets implement, check and merge with no reviewer or refuter call, that the final review and harness finish run with exit 0, and that the same fixture with goal_mode returns status stop with stop {item: final, class: review}. Its second test commits a failing test/W1.test.mjs first and a passing one in fix round 1, and asserts W1 merges after 1 fix round with no reviewer call and no UNSAFE error.",
+      "covers": [
+        "R6",
+        "R8"
+      ],
+      "scenarios": [
+        "S3",
+        "S4"
+      ],
+      "depends_on": [
+        "W2"
+      ],
+      "files": {
+        "create": [
+          "test/s16-direct-run.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/args.mjs",
+          "lib/cmd/args-check.mjs",
+          "workflows/run.mjs",
+          "test/args.test.mjs",
+          "test/support/wf-fixture.mjs",
+          "test/agents.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              1,
+              130
+            ]
+          },
+          {
+            "path": "workflows/run.mjs",
+            "lines": [
+              145,
+              300
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs"
+          },
+          {
+            "path": "lib/cmd/args-check.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "lib/cmd/record.mjs",
+            "lines": [
+              60,
+              92
+            ]
+          },
+          {
+            "path": "test/support/wf-fixture.mjs"
+          },
+          {
+            "path": "test/args.test.mjs",
+            "lines": [
+              1,
+              95
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              1,
+              60
+            ]
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              98,
+              110
+            ]
+          }
+        ],
+        "facts": [
+          "F1",
+          "F2",
+          "F3",
+          "F13",
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F24",
+          "F32"
+        ],
+        "decisions": [
+          "D1",
+          "D3",
+          "D4",
+          "D5"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "harness args run prints mode, direct or planned",
+          ".harness/runs/<run>/mode.json: {mode}, mode as the mode property of schemas/plan.schema.json defines it; written by harness args run on the first call of a run",
+          "args-check fingerprint key mode, equal in lib/cmd/args-check.mjs and workflows/run.mjs"
+        ],
+        "consumes": [
+          "plan.json mode (schemas/plan.schema.json)",
+          "lib/cmd/check.mjs outside() through harness check and harness audit"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S3",
+          "path": "test/s16-direct-run.test.mjs",
+          "name": "S3: a direct run takes W1 through implement, check and merge with no reviewer or refuter, then the final review and finish; in goal mode it stops at the final gate",
+          "asserts": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "scenario": "S4",
+          "path": "test/args.test.mjs",
+          "name": "S4: harness args run on a direct plan prints mode direct at start and on resume, and args-check fails when the args mode differs from plan.json",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "reason": "non_trivial_logic",
+          "path": "test/s16-direct-run.test.mjs",
+          "name": "a direct W1 whose first check fails merges after 1 fix round with no reviewer and no empty --round"
+        },
+        {
+          "reason": "regression",
+          "path": "test/args.test.mjs",
+          "name": "S1: harness args run prints only the small run args, with no deliverable, fact, requirement, decision, scenario or principle text"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/s16-direct-run.test.mjs test/args.test.mjs test/agents.test.mjs test/s5-run.test.mjs"
+        }
+      ],
+      "model": "opus",
+      "tier": "design",
+      "rung": "reuse"
+    },
+    {
+      "id": "W4",
+      "deliverable": "harness tokens reads the run mode from .harness/runs/<run>/mode.json, planned when the file is missing (a run from before this change), and writes it as mode in tokens.json on the transcripts path and on the output-only path (R9, fact F20). The tokens lesson it appends to harness/lessons.jsonl carries the same mode next to run, at and signals (R9). schemas/lesson.schema.json gets an optional top-level mode with enum direct and planned, since it refuses unknown keys (fact F21). harness summary reads the mode the same way and prints the line 'mode: <mode>' right after the merged line, so lines 0 and 1 stay where the summary tests read them (R9, fact F18). The full-summary regex of the first test of test/s5-run.test.mjs gains the line 'mode: planned' after the merged line (fact F19). test/direct-tokens.test.mjs builds a finished direct run as the tokens-launches fixture does, plus mode.json {mode: direct}, then runs the real harness tokens r1 --transcripts <dir> and harness summary r1 (fact F37). Its S5 test asserts tokens.json mode direct, mode direct on the last line of harness/lessons.jsonl and the summary line 'mode: direct'.",
+      "covers": [
+        "R9"
+      ],
+      "scenarios": [
+        "S5"
+      ],
+      "depends_on": [
+        "W3"
+      ],
+      "files": {
+        "create": [
+          "test/direct-tokens.test.mjs"
+        ],
+        "modify": [
+          "lib/cmd/tokens.mjs",
+          "lib/cmd/summary.mjs",
+          "schemas/lesson.schema.json",
+          "test/s5-run.test.mjs",
+          "test/summary.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "lib/cmd/tokens.mjs",
+            "lines": [
+              60,
+              127
+            ]
+          },
+          {
+            "path": "lib/cmd/summary.mjs"
+          },
+          {
+            "path": "schemas/lesson.schema.json"
+          },
+          {
+            "path": "test/tokens-launches.test.mjs",
+            "lines": [
+              1,
+              42
+            ]
+          },
+          {
+            "path": "test/s5-run.test.mjs",
+            "lines": [
+              90,
+              97
+            ]
+          },
+          {
+            "path": "lib/cmd/args.mjs",
+            "lines": [
+              36,
+              40
+            ]
+          }
+        ],
+        "facts": [
+          "F9",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "F37"
+        ],
+        "from_items": [
+          "W3"
+        ],
+        "decisions": [
+          "D2"
+        ],
+        "outcomes": [
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "tokens.json mode, direct or planned",
+          "harness/lessons.jsonl tokens lesson mode (schemas/lesson.schema.json)",
+          "harness summary line 'mode: <mode>' after the merged line"
+        ],
+        "consumes": [
+          ".harness/runs/<run>/mode.json {mode} written by harness args run (W3)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S5",
+          "path": "test/direct-tokens.test.mjs",
+          "name": "S5: harness tokens and harness summary of a finished direct run name mode direct in tokens.json, the tokens lesson and a summary line",
+          "asserts": [
+            0,
+            1
+          ]
+        },
+        {
+          "reason": "regression",
+          "path": "test/s5-run.test.mjs",
+          "name": "an approved plan runs to an audited report with 1 notification"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/direct-tokens.test.mjs test/s5-run.test.mjs test/summary.test.mjs test/tokens-launches.test.mjs test/s12-retro.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    },
+    {
+      "id": "W5",
+      "deliverable": "skills/goal/SKILL.md step 1 reads a mode word direct or planned before the optional level word; with none, goal mode first asks the user direct or planned, recommending direct, before it reads the spec skill, a real question the recommended-answers override never answers (R13, D6, D7, fact F7). Once the spec skill has run harness intent init, goal mode appends the reply or the mode word verbatim with `harness intent append <dir> --phase plan --q \"Build mode\" --answer-file <file>`, without --auto (R14). A new override for spec step 15 takes the branch of the recorded mode with no question; in direct the plan lint and gate 2 overrides never apply, and the rest of goal mode stays (R10). The goal skill keeps naming only the spec skill file (fact F27). New skills/direct/SKILL.md has the goal skill frontmatter with disable-model-invocation: true, reads skills/goal/SKILL.md and follows it with arguments `<dictation> direct` plus the level word of its call, and asks no mode question (R12, fact F29). skills/run/SKILL.md step 1 reads a mode word direct or planned; with none, its first question asks the user direct or planned, a real question, recommending planned when <dir>/plan.json exists with approved set and direct otherwise (R13). Run appends the mode as the Build mode answer the same way each time (R14). With direct, before step 2, run calls `harness plan direct <dir> --by <Build mode id>` each time, then the run as today; an exit 1 takes the spec handoff of step 2, and an unfinished planned run meets the changed-plan rule of step 4 (R11, fact F25). skills/spec/SKILL.md step 15 stays one line: an interactive spec asks direct or planned with direct recommended and appends the reply as Build mode; direct runs harness plan direct with that id and reads the run skill with `<slug>`, the level word and the word direct; planned reads the plan skill as today; in goal mode it asks nothing (R15, fact F6, fact F28). skills/plan/SKILL.md step 8 adds the word planned to its run skill handoff, so a planned flow, goal mode included, meets no second mode question (R13, D7, fact F26). agents/implementer.md gets one paragraph under Rules: an item with empty files and tests (a direct item) picks its files itself, writes exactly one acceptance test per scenario at its surface, keeps red before green and never touches files under harness/, .harness/ or idea/ or secret files; a fix round fixes its findings only (R7, fact F8). The rules on item.files.create, item.files.modify and item.tests then say they apply to planned items (R7). test/direct-skills.test.mjs holds the S7 test, which reads the five files and asserts each then item by text. Keep the other skill and agent text tests passing, and update an assert only where a changed step moves its text (fact F28, fact F32, fact F34, fact F35, fact F36).",
+      "covers": [
+        "R7",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "scenarios": [
+        "S7"
+      ],
+      "depends_on": [
+        "W1",
+        "W3"
+      ],
+      "files": {
+        "create": [
+          "skills/direct/SKILL.md",
+          "test/direct-skills.test.mjs"
+        ],
+        "modify": [
+          "skills/goal/SKILL.md",
+          "skills/run/SKILL.md",
+          "skills/spec/SKILL.md",
+          "skills/plan/SKILL.md",
+          "agents/implementer.md",
+          "test/goal-skill.test.mjs",
+          "test/handoff-skill.test.mjs",
+          "test/agents.test.mjs",
+          "test/idea-spec-skill.test.mjs",
+          "test/spec-scope-skill.test.mjs",
+          "test/verify-budget-docs.test.mjs",
+          "test/s1-install.test.mjs"
+        ]
+      },
+      "context": {
+        "read": [
+          {
+            "path": "skills/goal/SKILL.md"
+          },
+          {
+            "path": "skills/run/SKILL.md"
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              14,
+              30
+            ]
+          },
+          {
+            "path": "skills/spec/SKILL.md",
+            "lines": [
+              66,
+              73
+            ]
+          },
+          {
+            "path": "skills/plan/SKILL.md",
+            "lines": [
+              14,
+              35
+            ]
+          },
+          {
+            "path": "agents/implementer.md"
+          },
+          {
+            "path": "test/goal-skill.test.mjs"
+          },
+          {
+            "path": "test/handoff-skill.test.mjs"
+          },
+          {
+            "path": "test/agents.test.mjs",
+            "lines": [
+              125,
+              170
+            ]
+          }
+        ],
+        "facts": [
+          "F6",
+          "F7",
+          "F8",
+          "F25",
+          "F26",
+          "F27",
+          "F28",
+          "F29",
+          "F32",
+          "F34",
+          "F35",
+          "F36"
+        ],
+        "from_items": [
+          "W1"
+        ],
+        "decisions": [
+          "D2",
+          "D5",
+          "D6",
+          "D7"
+        ],
+        "outcomes": [
+          "O1",
+          "O2"
+        ]
+      },
+      "interfaces": {
+        "produces": [
+          "/harness:direct <dictation> [lite|full|ultra]: skills/direct/SKILL.md",
+          "intent.json Build mode answer: phase plan, q 'Build mode', answer direct or planned or the user's reply, never auto (schemas/intent.schema.json)"
+        ],
+        "consumes": [
+          "harness plan direct <dir> --by <round id> (W1)"
+        ]
+      },
+      "tests": [
+        {
+          "scenario": "S7",
+          "path": "test/direct-skills.test.mjs",
+          "name": "S7: goal and run ask the mode question and append Build mode, spec step 15 asks it, the direct skill follows goal with direct, and implementer.md has the empty-fence paragraph",
+          "asserts": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "reason": "regression",
+          "path": "test/handoff-skill.test.mjs",
+          "name": "S1: spec hands off to plan after gate 1"
+        },
+        {
+          "reason": "regression",
+          "path": "test/goal-skill.test.mjs",
+          "name": "S5: goal mode follows the spec skill only and keeps its overrides"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "command",
+          "run": "node --test test/direct-skills.test.mjs test/goal-skill.test.mjs test/handoff-skill.test.mjs test/agents.test.mjs test/idea-spec-skill.test.mjs test/spec-scope-skill.test.mjs test/verify-budget-docs.test.mjs test/s1-install.test.mjs"
+        }
+      ],
+      "model": "sonnet",
+      "tier": "integration",
+      "rung": "reuse"
+    }
+  ],
+  "review_focus": [
+    {
+      "input": "workflows/run.mjs runItem on a direct item whose round 0 check fails and whose fix round 1 check passes",
+      "expect": "the merge after round 1 sends no empty --round and no stale check.json as the current round, and W1 merges; a planned item still names every round as today",
+      "test_in": "W3"
+    },
+    {
+      "input": "harness finish (audit) on a direct run whose W1 created files no item list names",
+      "expect": "the audit reports no plan fence problem; a planned plan keeps fence(plan.items) with the own() and ruled-file exemptions",
+      "test_in": "W3"
+    }
+  ],
+  "flags": [
+    {
+      "kind": "note",
+      "text": "W5 changes plan step 8 (skills/plan/SKILL.md) to hand off to run with the word planned: without it the run skill would ask the mode question again after gate 2, a second stop in goal mode (D7)."
+    },
+    {
+      "kind": "note",
+      "text": "W2 applies the direct fence rule to harness audit too: harness finish runs the audit, which would refuse every file of a direct run (D1, fact F13)."
+    },
+    {
+      "kind": "note",
+      "text": "W5 breaches 2 slice limits (covers 7 of 6, files 14 of 8), below plan.slice.breach 3: S7 has one acceptance test over the five skill and agent files, and 7 of its files are tests that read those texts."
+    },
+    {
+      "kind": "note",
+      "text": "A direct item has no tests list, so harness check runs no scenario test at head and no red-at-base check for it; the check command, verify at merge and the final review are its guards."
+    }
+  ],
+  "approved": {
+    "at": "2026-12-08T23:52:47Z",
+    "sha256": "607866244b2d542c419af730dc6b14d5998ed8eb1b4c8c744132d18b32aaed6e",
+    "by": [
+      "R6.Q1",
+      "R5.Q1",
+      "R7.Q1"
+    ]
+  }
+}

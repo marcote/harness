@@ -18,6 +18,10 @@ const [cmd, ...args] = process.argv.slice(2);
 let call;
 const callAt = args.lastIndexOf('--call');
 if (callAt >= 0) call = args.splice(callAt, 2)[1];
+// --replay prints the stored line of the call and never runs the command: a runner lost fields of that line (NOFP).
+const replayAt = args.indexOf('--replay');
+const replay = replayAt >= 0;
+if (replay) args.splice(replayAt, 1);
 let fp;
 const at = args.lastIndexOf('--fp');
 if (at >= 0) {
@@ -41,6 +45,12 @@ const callFile = call !== undefined && fp !== undefined ? join(process.cwd(), '.
 if (callFile && existsSync(callFile)) {
   process.stdout.write(readFileSync(callFile));
   process.exit(0);
+}
+// No stored line: the first runner ran the command without --fp, or never ran it. Nothing runs and nothing is stored.
+if (replay) {
+  const o = { error: 'no stored line for this --call', code: 'NOREPLAY' };
+  out(fp === undefined ? o : { ...o, fp, exit: 1 });
+  process.exit(fp === undefined ? 1 : 0);
 }
 // Prints o with exit: in the body (and fp) with --fp, else as the process exit code.
 const finish = (o, exit) => {

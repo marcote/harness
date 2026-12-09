@@ -1,0 +1,50 @@
+{
+  "status": "active",
+  "kind": "decision",
+  "spec": {
+    "id": "direct-mode",
+    "ref": "D1"
+  },
+  "evidence": [],
+  "files": [
+    "lib/cmd/plan.mjs",
+    "test/plan-direct.test.mjs",
+    "schemas/plan.schema.json",
+    "test/s4-plan.test.mjs",
+    "test/check-direct.test.mjs",
+    "lib/cmd/check.mjs",
+    "lib/cmd/audit.mjs",
+    "lib/cmd/fence.mjs",
+    "test/fence.test.mjs",
+    "test/s16-direct-run.test.mjs",
+    "lib/cmd/args.mjs",
+    "lib/cmd/args-check.mjs",
+    "workflows/run.mjs",
+    "test/args.test.mjs",
+    "test/support/wf-fixture.mjs",
+    "test/agents.test.mjs",
+    "test/direct-tokens.test.mjs",
+    "lib/cmd/tokens.mjs",
+    "lib/cmd/summary.mjs",
+    "schemas/lesson.schema.json",
+    "test/s5-run.test.mjs",
+    "skills/direct/SKILL.md",
+    "test/direct-skills.test.mjs",
+    "skills/goal/SKILL.md",
+    "skills/run/SKILL.md",
+    "skills/spec/SKILL.md",
+    "skills/plan/SKILL.md",
+    "agents/implementer.md",
+    "test/goal-skill.test.mjs",
+    "test/handoff-skill.test.mjs",
+    "test/idea-spec-skill.test.mjs",
+    "test/spec-scope-skill.test.mjs",
+    "test/verify-budget-docs.test.mjs",
+    "test/s1-install.test.mjs"
+  ],
+  "origin": {
+    "by": "R4.Q1",
+    "spec": "direct-mode"
+  },
+  "id": "decision-80932875"
+}

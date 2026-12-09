@@ -34,6 +34,18 @@ test('S3: the same harness record with the same --call and --fp replays its line
   assert.deepEqual([f2.stdout, f2.json.exit], [f1.stdout, 2]);
 });
 
+test('--replay prints the stored line of the call and never runs the command; with no stored line it prints NOREPLAY and writes nothing', () => {
+  const dir = begun();
+  const a = cli(dir, blocked, [...sign(blocked), '--call', 'r1.1.4']);
+  const again = cli(dir, blocked, ['--replay', ...sign(blocked), '--call', 'r1.1.4']);
+  assert.equal(again.stdout, a.stdout);
+  assert.equal(records(dir).length, 1);
+  const none = cli(dir, blocked, ['--replay', ...sign(blocked), '--call', 'r1.1.5']);
+  assert.deepEqual([none.status, none.json.code, none.json.exit], [0, 'NOREPLAY', 1]);
+  assert.equal(records(dir).length, 1);
+  assert.equal(cli(dir, blocked, [...sign(blocked), '--call', 'r1.1.5']).json.exit, 0);
+});
+
 test('a TRANSCRIPTION refusal with --call stores nothing, so the right command with the same call id runs and writes its ledger record', () => {
   const dir = begun();
   const refused = cli(dir, blocked, [...sign([...blocked, '--x', 'y']), '--call', 'r1.1.3']);

@@ -32,16 +32,17 @@ test('S7: 3 runners that change the command stop the run', async () => {
   assert.match(retroCmd(log), /--error TRANSCRIPTION:args-check$/);
 });
 
-test('S8: a runner that drops --fp stops the run with no new runner', async () => {
+test('S8: a runner that drops --fp stops the run; its --replay finds no stored line, so the command never runs twice', async () => {
   const { log, result } = await run({ runner: (sent) => sent.replace(/ --fp [0-9a-f]+$/, '') });
-  assert.equal(argsChecks(log).length, 1);
+  assert.deepEqual(argsChecks(log).map((l) => l.cmd.endsWith(' --replay')), [false, true]);
   assert.equal('fp' in argsChecks(log)[0].out, false);
+  assert.equal(argsChecks(log)[1].out.code, 'NOREPLAY');
   assert.equal(result.status, 'failed');
   assert.match(retroCmd(log), /--error NOFP:args-check$/);
 });
 
 // Review focus: the runner count holds across mixed failures. The second runner types another command with its own fp.
-test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another new runner, then a stop', async () => {
+test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another new runner, a --replay runner the CLI refuses, then a stop', async () => {
   const other = ['args-check', 'r1', 's', 'lite', '--hashes', 'plan=ab'];
   const { log, result } = await run({
     runner: (sent, n) => (!sent.startsWith('harness args-check') ? sent
@@ -49,7 +50,7 @@ test('a TRANSCRIPTION error, then another fp, then no fp: a new runner, another 
         : n === 2 ? `harness args-check r1 s lite --hashes plan=ab --fp ${fnv(canon(other))}`
           : sent.replace(/ --fp [0-9a-f]+$/, '')),
   });
-  assert.deepEqual(argsChecks(log).map((l) => (l.out.code === 'TRANSCRIPTION' ? l.out.code : l.out.fp ?? 'no fp')), ['TRANSCRIPTION', fnv(canon(other)), 'no fp']);
+  assert.deepEqual(argsChecks(log).map((l) => (l.out.code === 'TRANSCRIPTION' ? l.out.code : l.out.fp ?? 'no fp')), ['TRANSCRIPTION', fnv(canon(other)), 'no fp', 'TRANSCRIPTION']);
   assert.equal(result.status, 'failed');
   assert.match(retroCmd(log), /--error NOFP:args-check$/);
 });
@@ -107,6 +108,20 @@ test('S1: a note after the record JSON line and a first non-JSON merge stdout do
   const merges = log.filter((l) => l.cmd.startsWith('harness merge '));
   assert.equal(merges.length, 2);
   assert.equal(merges[0].call, merges[1].call);
+});
+
+// Run direct-mode-202612082132: finish ran, then its runner retyped the long line and dropped fp, exit and ofp.
+test('a runner that drops fp, exit and ofp from the finish line gets the stored line with --replay, and finish runs once', async () => {
+  let dropped = 0;
+  const { log, result } = await run({
+    reply: (out, sent) => (sent.startsWith('harness finish ') && !dropped++ ? out.replace(/,"fp":"[0-9a-f]+","exit":\d+,"ofp":"[0-9a-f]+"\}/, '}') : undefined),
+  });
+  assert.equal(dropped, 2);
+  assert.equal(result.status, 'done');
+  const finishes = log.filter((l) => l.cmd.startsWith('harness finish '));
+  assert.deepEqual(finishes.map((l) => l.cmd.endsWith(' --replay')), [false, true]);
+  assert.equal(finishes[0].call, finishes[1].call);
+  assert.equal(finishes[1].stdout, finishes[0].stdout);
 });
 
 test('an empty stdout from both runners of a merge stops the run with NOJSON:merge after exactly 2 runners', async () => {
