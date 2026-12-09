@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger fence-followups-202610182044/W1"
   ],
@@ -18,5 +18,6 @@
     29
   ],
   "blob": "27308d7da5175e9d5288bacebd45cd2c90c6d643",
-  "id": "fact-0d7eeeeb"
+  "id": "fact-0d7eeeeb",
+  "reason": "Both empty catches now carry a ponytail: comment on the same line: lib/cmd/onboard.mjs:28 and lib/cmd/tokens.mjs:85 (main 03d7526), so constitution P9 holds and neither fact describes the code any more."
 }

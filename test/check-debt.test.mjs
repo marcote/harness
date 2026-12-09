@@ -81,9 +81,19 @@ test('a deleted file closes the entry hashed with its old path', () => {
   assert.deepEqual(r.evidence.debt_closed, [idOf(OLD)]);
 });
 
-test('a removed continuation line never joins an added ponytail comment', () => {
-  const before = code(`// ${tag} naive loop`, '// extra words', 'export const a = 1;');
-  const r = checked(code(`// ${tag} indexed loop`, 'export const a = 1;'), { before, old: 'naive loop extra words' });
-  assert.deepEqual(r.evidence.debt, [idOf('indexed loop')]);
-  assert.deepEqual(r.evidence.debt_closed, [idOf('naive loop extra words')]);
+// With -U0 git prints a hunk's removed lines before its added ones, so an added comment line can follow a removed
+// ponytail comment but never the other way round: this is the order the sign check guards.
+test('an added comment line never joins the removed ponytail comment above it', () => {
+  const r = checked(code('// extra words', 'export const a = 1;', 'export const b = 2;'));
+  assert.equal(r.entry(idOf(OLD)).status, 'done');
+  assert.deepEqual(r.evidence.debt_closed, [idOf(OLD)]);
+  assert.deepEqual(r.evidence.debt, []);
+});
+
+// Ablation judge, probe G: a removed '-- ' line, an added '++ ' line and the next hunk looked like a file header.
+test('a removed -- line and an added ++ line before the next hunk are content, not a file header', () => {
+  const before = code(`-- ${tag} sql old`, 'a', 'b', 'c', 'd');
+  const r = checked(code('++ plus', 'a', 'b', 'c', 'X'), { before, old: 'sql old' });
+  assert.equal(r.entry(idOf('sql old')).status, 'done');
+  assert.deepEqual(r.evidence.debt_closed, [idOf('sql old')]);
 });

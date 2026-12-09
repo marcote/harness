@@ -1,5 +1,5 @@
 {
   "name": "harness",
-  "version": "0.5.19",
+  "version": "0.5.20",
   "description": "Dictation to reviewed, merged code: a grilled spec you approve, then a direct build by one opus implementer (or a planned build in items), a fresh final review and a CLI that does every file, git and command operation."
 }
