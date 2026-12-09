@@ -84,6 +84,17 @@
           "auto": true
         }
       ]
+    },
+    {
+      "n": 8,
+      "questions": [
+        {
+          "id": "R8.Q1",
+          "q": "Stop final: review",
+          "answer": "Approve\n",
+          "phase": "plan"
+        }
+      ]
     }
   ]
 }
