@@ -21,3 +21,4 @@ Arguments: `$ARGUMENTS`. A word `lite`, `full` or `ultra` there is the user's an
 6. Run `harness lint constitution harness/constitution.json`. Show each failure with its pointer and fix it with the user.
 7. Run `harness render constitution` and give the user the HTML path, the files from `wrote`, `allow_added` and any `plugins_kept_enabled`.
 8. Commit only the files in `wrote` with message `harness: onboard`, so `/harness:run` starts from a clean trunk with a first commit.
+9. Tell the user the next step: `/harness:direct <dictation>` (recommended: spec, then one builder for the whole spec and a final review), or `/harness:spec <dictation>` to answer each question and pick the build mode after gate 1.
