@@ -791,7 +791,8 @@
           "lib/cmd/tokens.mjs",
           "lib/cmd/summary.mjs",
           "schemas/lesson.schema.json",
-          "test/s5-run.test.mjs"
+          "test/s5-run.test.mjs",
+          "test/summary.test.mjs"
         ]
       },
       "context": {
@@ -1072,11 +1073,12 @@
     }
   ],
   "approved": {
-    "at": "2026-12-08T21:32:47Z",
-    "sha256": "341c679b8481b5f6a532f6e7c7d26a969d777528be61a44f8a376945c3d3401f",
+    "at": "2026-12-08T23:52:47Z",
+    "sha256": "607866244b2d542c419af730dc6b14d5998ed8eb1b4c8c744132d18b32aaed6e",
     "by": [
       "R6.Q1",
-      "R5.Q1"
+      "R5.Q1",
+      "R7.Q1"
     ]
   }
 }
