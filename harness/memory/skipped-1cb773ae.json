@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger no-free-text-in-runner-202610121752/W1"
   ],
@@ -18,5 +18,6 @@
     "workflows/run.mjs",
     "test/s13-backlog.test.mjs"
   ],
-  "id": "skipped-1cb773ae"
+  "id": "skipped-1cb773ae",
+  "reason": "Already done: lib/cmd/merge.mjs:24 writes merge.json and lib/cmd/finish.mjs:15 writes finish.json."
 }

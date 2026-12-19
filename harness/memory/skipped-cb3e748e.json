@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger wire-agent-files-202610122104/W4"
   ],
@@ -20,5 +20,6 @@
     "test/s10-merge-fail.test.mjs",
     "test/findings-file.test.mjs"
   ],
-  "id": "skipped-cb3e748e"
+  "id": "skipped-cb3e748e",
+  "reason": "Already done: harness check no longer prints fence_outside; test/s13-backlog.test.mjs:110 asserts it is absent from the CLI output and reads it from the evidence file."
 }
