@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger idea-core-202610241934/W7"
   ],
@@ -15,5 +15,6 @@
     "test/idea-discard.test.mjs",
     "lib/cmd/intent.mjs"
   ],
-  "id": "skipped-69f55b83"
+  "id": "skipped-69f55b83",
+  "reason": "Closed 2026-12-19 (backlog zero): /harness:idea is superseded by the idea plugin, the research-to-spec front end; this work belongs there if anywhere."
 }

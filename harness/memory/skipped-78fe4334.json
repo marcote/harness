@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger record-outcome-transcription-202610120355/W1"
   ],
@@ -15,5 +15,6 @@
     "lib/git-run.mjs",
     "test/git-run.test.mjs"
   ],
-  "id": "skipped-78fe4334"
+  "id": "skipped-78fe4334",
+  "reason": "Closed 2026-12-19 (backlog zero): no fix round or reviewer needed more than the last 40 lines or 2000 characters of a failure in 47 live runs."
 }

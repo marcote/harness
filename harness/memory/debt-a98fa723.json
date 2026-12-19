@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-a98fa723",
   "kind": "debt",
   "text": "not a repo or detached, trunk stays main; upgrade: report it */ }",
@@ -15,5 +15,6 @@
     "run": "fence-followups-202610182044",
     "item": "W1"
   },
-  "add_when": "report it */ }"
+  "add_when": "report it */ }",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

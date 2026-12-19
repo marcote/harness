@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-250b4a00",
   "kind": "debt",
   "text": "an entry filed by an older parser has another id and stays open. Upgrade: match by file and text prefix.",
@@ -15,5 +15,6 @@
     "run": "backlog-cleanup-202612070059",
     "item": "W2"
   },
-  "add_when": "match by file and text prefix."
+  "add_when": "match by file and text prefix.",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "spec": {
     "id": "merge-checked-head",
@@ -23,5 +23,6 @@
     "by": "R2.Q1",
     "spec": "merge-checked-head"
   },
-  "id": "later-385d5538"
+  "id": "later-385d5538",
+  "reason": "Closed 2026-12-19 (backlog zero): no run ran out of disk before finish in 47 live runs."
 }

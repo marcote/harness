@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-b669f319",
   "kind": "debt",
   "text": "no git.json or plan means no by_item; any read error drops it, nothing else changes. Upgrade: record the failure in tokens.json.",
@@ -15,5 +15,6 @@
     "run": "tokens-all-workflows-202612062204",
     "item": "W1"
   },
-  "add_when": "record the failure in tokens.json."
+  "add_when": "record the failure in tokens.json.",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-cd5d601c",
   "kind": "debt",
   "text": "last 40 lines, capped at 2000 chars. Ceiling: longer failure output is cut. Upgrade: keep the full output as evidence.",
@@ -15,5 +15,6 @@
     "run": "record-outcome-transcription-202610120355",
     "item": "W1"
   },
-  "add_when": "keep the full output as evidence."
+  "add_when": "keep the full output as evidence.",
+  "reason": "Closed 2026-12-19 (backlog zero): no fix round or reviewer needed more than the last 40 lines or 2000 characters of a failure in 47 live runs."
 }

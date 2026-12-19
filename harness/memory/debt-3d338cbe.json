@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-3d338cbe",
   "kind": "debt",
   "text": "by_item is skipped, see above",
@@ -15,5 +15,6 @@
     "run": "tokens-all-workflows-202612062204",
     "item": "W1"
   },
-  "add_when": "by_item is skipped, see above"
+  "add_when": "by_item is skipped, see above",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

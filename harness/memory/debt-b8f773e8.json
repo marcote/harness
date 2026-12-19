@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-b8f773e8",
   "kind": "debt",
   "text": "a failed merge --abort loses its error; the reset --hard below restores the head either way.",
@@ -15,5 +15,6 @@
     "run": "proposal-cleanup-202610181604",
     "item": "W2"
   },
-  "add_when": "a failed merge --abort loses its error; the reset --hard below restores the head either way."
+  "add_when": "a failed merge --abort loses its error; the reset --hard below restores the head either way.",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

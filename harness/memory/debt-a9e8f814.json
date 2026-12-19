@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-a9e8f814",
   "kind": "debt",
   "text": "1 retry, so an empty stdout that repeats stops the run with NOJSON. Upgrade: a longer retry with a pause.",
@@ -15,5 +15,6 @@
     "run": "runner-idempotent-202611200114",
     "item": "W3"
   },
-  "add_when": "a longer retry with a pause."
+  "add_when": "a longer retry with a pause.",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

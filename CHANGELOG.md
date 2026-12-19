@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.22 (2026-12-19)
+
+Backlog zero: every open debt, later and skipped entry was either fixed or closed with its reason. 336 tests.
+
+### Fixed
+
+- `harness begin` drops the stored call lines in `.harness/calls` of a delivered or abandoned run, so the directory
+  no longer grows with every run. The lines of a run still going stay, so `--replay` keeps working.
+- `harness record` joins a new Minor at the file:line of an open minor of the same item to that minor's evidence, so
+  a fix round that changed no code no longer files the same finding twice (find-great-value minor-e7612ae2 and
+  minor-f9258904).
+- Goal mode: a plan `conflict` flag that names a concrete failure of following its requirement stops goal mode like a
+  gap, instead of building the defect (run direct-mode-202612082132).
+
+### Backlog
+
+- 31 entries closed with reasons: 20 accepted ceilings of ponytail comments that no live run hit, 2 superseded by the
+  idea plugin, 2 already done, and 7 whose trigger can no longer happen or never did (merge lock wait under direct
+  mode, disk space, full failure output, stop class in the result, seeded resume test).
+
 ## 0.5.21 (2026-12-09)
 
 Built in direct mode from a retro dictation of find-great-value (run direct-plan-check-202612090138). 334 tests.

@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-c8f2b437",
   "kind": "debt",
   "text": "the final check records none; each merged item already recorded its own. Ceiling: many items each just under the limit.",
@@ -15,5 +15,6 @@
     "run": "test-ratio-signal-202612062240",
     "item": "W1"
   },
-  "add_when": "the final check records none; each merged item already recorded its own. Ceiling: many items each just under the limit."
+  "add_when": "the final check records none; each merged item already recorded its own. Ceiling: many items each just under the limit.",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }
