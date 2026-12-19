@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-b3c501b2",
   "kind": "debt",
   "text": ".harness/calls is never cleaned, and a process killed between the command and the store runs the command again on a replay; upgrade: harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects. Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is.",
@@ -15,5 +15,6 @@
     "run": "runner-idempotent-202611200114",
     "item": "W1"
   },
-  "add_when": "harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects. Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is."
+  "add_when": "harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects. Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is.",
+  "reason": "Fixed 2026-12-19 (backlog zero): harness begin drops the .harness/calls lines of a delivered or abandoned run (lib/cmd/begin.mjs dropEndedCalls, test/call-replay.test.mjs). Finish cannot drop them: a lost finish output is read back with --replay. A process killed between command and store still reruns on replay; noted as a plain comment in bin/harness.mjs."
 }

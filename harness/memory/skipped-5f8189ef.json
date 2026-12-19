@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger no-free-text-in-runner-202610121752/W4"
   ],
@@ -19,5 +19,6 @@
     "schemas/agents/refuter.schema.json",
     "schemas/ledger-record.schema.json"
   ],
-  "id": "skipped-5f8189ef"
+  "id": "skipped-5f8189ef",
+  "reason": "Closed 2026-12-19: done. test/record-files.test.mjs covers each record rule (tie refutation, blocked, errors, duplicate ids, missing file)."
 }

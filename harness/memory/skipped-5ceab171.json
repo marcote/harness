@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "evidence": [
     "ledger agent-output-and-test-commits-202610181408/W3"
   ],
@@ -17,5 +17,6 @@
     "test/support/wf-fixture.mjs",
     "test/s5-run.test.mjs"
   ],
-  "id": "skipped-5ceab171"
+  "id": "skipped-5ceab171",
+  "reason": "Closed 2026-12-19: done. lib/git-run.mjs already comments specWorktree (the spec branch always lives in .harness/wt/spec-<slug>)."
 }

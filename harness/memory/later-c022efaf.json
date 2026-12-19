@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "text": "Goal mode takes a plan flag of kind conflict by following its requirement and rerunning the planner. In run direct-mode-202612082132 the planner flagged R11 with a concrete defect (rewriting plan.json on each /harness:run direct breaks the resume of a stopped direct run); the auto answer followed R11, the defect was built, and the final review had to fix it. Upgrade: a conflict whose text names a concrete failure of following the requirement stops goal mode like a gap and asks the user.",
   "add_when": "a second goal-mode run builds a defect that a conflict flag named at gate 2",
@@ -14,5 +14,6 @@
     "by": "gate-direct-mode-202612082132-1.1 decision",
     "run": "direct-mode-202612082132"
   },
-  "id": "later-c022efaf"
+  "id": "later-c022efaf",
+  "reason": "Fixed 2026-12-19 (backlog zero): skills/goal/SKILL.md gate 2: a conflict flag that names a concrete failure of following its requirement stops goal mode like a gap."
 }

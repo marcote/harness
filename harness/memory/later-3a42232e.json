@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "kind": "later",
   "text": "Part 3 of /harness:idea: retro calibration, deferred by the idea session idea-part3 (R1.Q1) because only 1 idea has history. When a run delivers a spec whose intent.json has idea-phase rounds, the retro compares the readiness card counts (decisions, assumptions by destination, challenges answered, challenger passes) with the downstream work (spec grilling rounds, refuted requirements in spec-check, gate corrections, plan items, fix rounds, fence stops, deviations); when ideas with few passes or challenges keep needing more downstream work, a retro pattern crosses and the proposer suggests a change to the idea skill, such as another challenger pass before finish. It also adds the real assumption check (R3.Q1): the retro matches the signal of each accepted assumption against run data, the upgrade named at lib/cmd/retro.mjs:177; today held means only that the run has ledger records and assumptions-seen.json does not name the id. The downstream data stays committed in intent.json, plan.json and the per-run signals of harness/lessons.jsonl, so the calibration can be rebuilt from history.",
   "files": [
@@ -18,5 +18,6 @@
     "spec": "idea-part3"
   },
   "add_when": "3 delivered specs whose intent.json has idea-phase rounds.",
-  "id": "later-3a42232e"
+  "id": "later-3a42232e",
+  "reason": "Closed 2026-12-19 (backlog zero): /harness:idea is superseded by the idea plugin, the research-to-spec front end; this work belongs there if anywhere."
 }

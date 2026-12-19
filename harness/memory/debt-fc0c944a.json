@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-fc0c944a",
   "kind": "debt",
   "text": "an unreadable file reads as no head; the error below names the path",
@@ -15,5 +15,6 @@
     "run": "merge-checked-head-202611230023",
     "item": "W2"
   },
-  "add_when": "an unreadable file reads as no head; the error below names the path"
+  "add_when": "an unreadable file reads as no head; the error below names the path",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

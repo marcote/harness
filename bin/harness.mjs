@@ -38,9 +38,8 @@ if (call !== undefined && !/^[A-Za-z0-9_-]+\.\d+\.\d+$/.test(call)) {
   out(fp === undefined ? { error: 'bad --call id: expected <run>.<n>.<n>' } : { error: 'bad --call id: expected <run>.<n>.<n>', fp, exit: 2 });
   process.exit(fp === undefined ? 2 : 0);
 }
-// ponytail: .harness/calls is never cleaned, and a process killed between the command and the store runs the command again on a replay;
-// upgrade: harness finish or abandon removes .harness/calls/<run>.*, and a store written before the command's side effects.
-// Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is.
+// harness begin drops the lines of a delivered or abandoned run. A process killed between the command and the store runs
+// the command again on a replay. Only a signed line (call with --fp, after the check passed) is stored, so a TRANSCRIPTION refusal never is.
 const callFile = call !== undefined && fp !== undefined ? join(process.cwd(), '.harness', 'calls', `${call}.json`) : undefined;
 if (callFile && existsSync(callFile)) {
   process.stdout.write(readFileSync(callFile));

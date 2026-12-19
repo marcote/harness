@@ -1,5 +1,5 @@
 {
-  "status": "open",
+  "status": "done",
   "id": "debt-0c313c9a",
   "kind": "debt",
   "text": "bad line skipped, its error is lost */ } }).find((x) => x?.id === ref); } catch { /* ponytail: no errors.jsonl, the run error text lacks its detail */ }",
@@ -15,5 +15,6 @@
     "run": "proposal-cleanup-202610181604",
     "item": "W3"
   },
-  "add_when": "bad line skipped, its error is lost */ } }).find((x) => x?.id === ref); } catch { /* ponytail: no errors.jsonl, the run error text lacks its detail */ }"
+  "add_when": "bad line skipped, its error is lost */ } }).find((x) => x?.id === ref); } catch { /* ponytail: no errors.jsonl, the run error text lacks its detail */ }",
+  "reason": "Closed 2026-12-19 (backlog zero): accepted ceiling. The ponytail comment names a deliberate degradation that no live run hit in 47 runs; it stays documented in the code."
 }

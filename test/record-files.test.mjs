@@ -189,6 +189,16 @@ test('S2: a minor recorded for W1 keeps the triage add_when and a minor recorded
   assert.deepEqual(addWhen, { W1: 'The final review triages it: fix in the final wave or keep in backlog.', final: 'The final fix wave fixes it.' });
 });
 
+test('later-db8d7be1: a fix round that files a Minor at the file:line of an open minor of the same item joins its evidence; another line files a new minor', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness record minor dedupe '));
+  put(dir, { 'ponytail-0.json': review([minor]), 'ponytail-1.json': review([{ ...minor, id: 'W1-p1-1', what: 'still open' }, { ...minor, id: 'W1-p1-2', line: 9 }]) });
+  assert.equal(cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'ponytail-0.json').code, 0);
+  assert.equal(cli(dir, 'record', 'r1', 'W1', '--level', 'full', '--status', 'DONE', '--round', 'ponytail-1.json').code, 0);
+  const minors = memoryOf(dir).filter((e) => e.kind === 'minor').sort((a, b) => a.text.localeCompare(b.text));
+  assert.deepEqual(minors.map((e) => e.text), ['b.mjs:1 drop the helper', 'b.mjs:9 drop the helper']);
+  assert.deepEqual(minors[0].evidence, ['ledger r1/W1', 'ledger r1/W1: b.mjs:1 still open']);
+});
+
 // S10, R10: the outcome only comes from files.
 test('record with --outcome and a JSON object exits 2 and writes no ledger record', () => {
   const dir = mkdtempSync(join(tmpdir(), 'harness record outcome '));
